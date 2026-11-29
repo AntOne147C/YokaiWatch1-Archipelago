@@ -267,6 +267,9 @@ maps of Springdale and follows by itself:
 - the items you have;
 - the chapter, the Watch rank and whether night is open, so it can show what is in logic.
 
+The checks your seed does not have are hidden: with Chest Sanity, Shop Sanity or Quest Sanity off,
+those checks leave the board as soon as the pack connects to the room.
+
 ## Client commands
 
 Type these in the client window's input box:

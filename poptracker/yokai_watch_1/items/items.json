@@ -124,6 +124,27 @@
     "img": "images/items/night.png"
   },
   {
+    "name": "Chest Sanity",
+    "codes": "chest_sanity",
+    "type": "toggle",
+    "initial_active_state": true,
+    "img": "images/items/chest_sanity.png"
+  },
+  {
+    "name": "Shop Sanity",
+    "codes": "shop_sanity",
+    "type": "toggle",
+    "initial_active_state": true,
+    "img": "images/items/shop_sanity.png"
+  },
+  {
+    "name": "Quest Sanity",
+    "codes": "quest_sanity",
+    "type": "toggle",
+    "initial_active_state": true,
+    "img": "images/items/quest_sanity.png"
+  },
+  {
     "name": "Photo of Amy (chapter 2)",
     "codes": "photo_of_amy",
     "type": "toggle",

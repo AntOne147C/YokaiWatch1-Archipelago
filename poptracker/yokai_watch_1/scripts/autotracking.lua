@@ -727,6 +727,13 @@ RANK_STAGE = {
     ["S"] = 5,
 }
 
+-- hidden toggle -> its key in slot_data.vanilla (on = vanilla)
+SANITY = {
+    ["chest_sanity"] = "chests",
+    ["shop_sanity"] = "shops",
+    ["quest_sanity"] = "quests",
+}
+
 -- The client writes the map the player is standing on into Archipelago's
 -- data storage; the board follows it here. Cosmetic, so a stale reading costs
 -- a wrong tab and nothing else.
@@ -810,6 +817,15 @@ function onClear(slot_data)
         local item = Tracker:FindObjectForCode(code)
         if item then
             item.Active = false
+        end
+    end
+    -- Chest / Shop / Quest Sanity off: slot_data.vanilla says so, and those
+    -- checks leave the board. A room from before has no such key: all shown.
+    local vanilla = (slot_data and slot_data["vanilla"]) or {}
+    for code, key in pairs(SANITY) do
+        local toggle = Tracker:FindObjectForCode(code)
+        if toggle then
+            toggle.Active = not vanilla[key]
         end
     end
     Tracker.BulkUpdate = false
