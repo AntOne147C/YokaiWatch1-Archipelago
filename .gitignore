@@ -1,0 +1,12 @@
+# nothing from the game belongs here
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.fa
+*.apyw1
+# Python and OS leftovers
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

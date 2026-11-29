@@ -1,0 +1,523 @@
+{
+  "tracker_default": {
+    "type": "dock",
+    "content": [
+      {
+        "type": "array",
+        "dock": "left",
+        "orientation": "vertical",
+        "margin": "0, 0, 6, 0",
+        "v_alignment": "top",
+        "content": [
+          {
+            "type": "group",
+            "header": "Progress",
+            "content": {
+              "type": "itemgrid",
+              "item_margin": "4, 4",
+              "item_size": "64, 64",
+              "h_alignment": "left",
+              "rows": [
+                [
+                  "chapter_2",
+                  "rank_e",
+                  "night"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "group",
+            "header": "Story items",
+            "content": {
+              "type": "itemgrid",
+              "item_margin": "4, 4",
+              "item_size": "64, 64",
+              "h_alignment": "left",
+              "rows": [
+                [
+                  "photo_of_amy",
+                  "watch_cog",
+                  "watch_screw",
+                  "watch_spring",
+                  "old_man_undies"
+                ],
+                [
+                  "old_mansion_key",
+                  "fishing_rod",
+                  "special_ring",
+                  "dad_s_papers",
+                  "vault_key"
+                ],
+                [
+                  "museum_ticket",
+                  "school_keys",
+                  "sheet_music",
+                  "pretty_rib",
+                  "blossoming_powder"
+                ],
+                [
+                  "shack_key"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "group",
+            "header": "Quest items",
+            "content": {
+              "type": "itemgrid",
+              "item_margin": "4, 4",
+              "item_size": "64, 64",
+              "h_alignment": "left",
+              "rows": [
+                [
+                  "composer_portrait",
+                  "frog_anatomy",
+                  "thermometer",
+                  "yo_kai_guide",
+                  "detective_badge"
+                ],
+                [
+                  "noko_dirt",
+                  "noko_skin",
+                  "detective_badge_plus",
+                  "comic_book",
+                  "toy_missile"
+                ],
+                [
+                  "detective_badge_ex",
+                  "super_badge",
+                  "ultra_det_badge",
+                  "bulletin_note",
+                  "faded_idol_pic"
+                ],
+                [
+                  "idol_poster",
+                  "kd_note",
+                  "love_poetry",
+                  "refreshing_herbs",
+                  "shiny_idol_pic"
+                ],
+                [
+                  "soccer_ball",
+                  "battered_boots",
+                  "empty_bottle",
+                  "empty_can",
+                  "precious_earring"
+                ],
+                [
+                  "used_firework",
+                  "illusion_blade"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "tabbed",
+        "tabs": [
+          {
+            "title": "Underground Waterway",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Springdale Underground Waterway",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t100d00"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Uptown Springdale",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Springdale Elementary - 1F North",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101i52"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Elementary - 1F South",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101i51"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Elementary - 2F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101i53"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Elementary - 3F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101i55"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Elementary - Roof",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101i58"
+                    ]
+                  }
+                },
+                {
+                  "title": "Uptown Springdale",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101g00"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Mount Wildwood",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Abandoned Tunnel East",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t102d32"
+                    ]
+                  }
+                },
+                {
+                  "title": "Abandoned Tunnel West",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t102d31"
+                    ]
+                  }
+                },
+                {
+                  "title": "Mount Wildwood",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t102g00"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Blossom Heights",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Blossom Heights",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103g00"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 1st Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d41"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 2nd Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d42"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 3rd Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d43"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 4th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d44"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 5th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d45"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 6th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d46"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 7th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d47"
+                    ]
+                  }
+                },
+                {
+                  "title": "Old Mansion - Main House",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d31"
+                    ]
+                  }
+                },
+                {
+                  "title": "Old Mansion - Main House Attic",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d35"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Downtown Springdale",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Construction Site - 1F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d31"
+                    ]
+                  }
+                },
+                {
+                  "title": "Construction Site - 2F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d32"
+                    ]
+                  }
+                },
+                {
+                  "title": "Construction Site - 3F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d33"
+                    ]
+                  }
+                },
+                {
+                  "title": "Downtown Springdale",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104g00"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Business Tower - 13F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d13"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Business Tower - 4F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d11"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Shopper's Row",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Nocturne Hospital - 1F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d41"
+                    ]
+                  }
+                },
+                {
+                  "title": "Nocturne Hospital - 2F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d43"
+                    ]
+                  }
+                },
+                {
+                  "title": "Nocturne Hospital - 3F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d45"
+                    ]
+                  }
+                },
+                {
+                  "title": "Shopper's Row",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105g00"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Flower Road",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105i20"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Breezy Hills",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Breezy Hills",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106g00"
+                    ]
+                  }
+                },
+                {
+                  "title": "Gourd Pond Museum - 1F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d31"
+                    ]
+                  }
+                },
+                {
+                  "title": "Gourd Pond Museum - 2F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d32"
+                    ]
+                  }
+                },
+                {
+                  "title": "Yo-kai World - Entry Hall",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d42"
+                    ]
+                  }
+                },
+                {
+                  "title": "Yo-kai World - Hooligan Road",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d44"
+                    ]
+                  }
+                },
+                {
+                  "title": "Yo-kai World - Hungry Pass",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d45"
+                    ]
+                  }
+                },
+                {
+                  "title": "Yo-kai World - Liar Mountain",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d43"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
