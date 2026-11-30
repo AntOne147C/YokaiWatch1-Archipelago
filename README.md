@@ -293,6 +293,9 @@ Type these in the client window's input box:
 **"WARNING the mod's Yo-kai are not the seed's", or the installed mod comes from another seed.**
 Install the `.apyw1` of the room you are connected to, then restart Azahar.
 
+**A Watch lock does not open although your Watch has the rank.** The rank arrived while you were
+on that map, and the map only reads it when it loads. Leave the area and come back.
+
 **Checks are not sent.** Make sure the save loaded is the one you started for this seed: the client
 binds itself to one save per seed.
 

@@ -5536,12 +5536,12 @@
             "name": "Reward for Beating Baku (Ch.4)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,photo_of_amy"
+              "chapter_4,photo_of_amy,old_mansion_key"
             ]
           }
         ],
         "access_rules": [
-          "chapter_4,photo_of_amy"
+          "chapter_4,photo_of_amy,old_mansion_key"
         ],
         "map_locations": [
           {
@@ -5754,7 +5754,7 @@
             "name": "Chest 8",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,photo_of_amy"
+              "chapter_4,rank_d,photo_of_amy"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -5762,7 +5762,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,photo_of_amy"
+          "chapter_4,rank_d,photo_of_amy"
         ],
         "visibility_rules": [
           "chest_sanity"
