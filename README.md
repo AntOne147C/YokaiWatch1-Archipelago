@@ -74,8 +74,8 @@ it unpacks them to `%LOCALAPPDATA%\YokaiWatch1Archipelago`.
   restart Azahar. The client reads and writes the game's memory through it. Without it, the client
   never finds the game.
 - **Dump the game's RomFS once**: in Azahar's game list, right-click Yo-kai Watch → *Dump RomFS*.
-  The client builds the mod from that dump (`yw1_a.fa`). The first time, it asks you where the dump
-  is if it cannot find it by itself.
+  The client builds the mod from that dump (`yw1_a.fa`). It finds it in Azahar's dump folder by
+  itself. If it cannot, a window asks you to choose `yw1_a.fa`.
 - **Nothing to set up for the mod itself**: the client installs it into Azahar's mods folder
   (`%APPDATA%\Azahar\load\mods\0004000000167700`), which Azahar reads at every boot.
 
@@ -117,8 +117,9 @@ Every option is described under [Options](#options).
    client's `/patch` command). The client builds the mod from your own game files and installs it.
 3. **Restart Azahar** so that it loads the new mod. When the mod is loaded, the title screen shows
    the Archipelago wordmark under the Yo-kai Watch logo.
-4. **Connect** the client to the room. **The client starts Azahar with the game by itself.** The
-   first time, it asks where `azahar.exe` and your game file are, then remembers them.
+4. **Connect** the client to the room. **The client starts Azahar with the game by itself.** It
+   finds your game from Azahar's recent games and game list. If it cannot find `azahar.exe` or your
+   `.3ds`, a window asks you for them once, then they are remembered.
 5. **Start a new game**, and save normally.
 
 Things to know:
@@ -294,6 +295,10 @@ Install the `.apyw1` of the room you are connected to, then restart Azahar.
 
 **Checks are not sent.** Make sure the save loaded is the one you started for this seed: the client
 binds itself to one save per seed.
+
+**"Where is yw1_a.fa?"** You have not dumped the game's RomFS yet, or it is somewhere unusual. In
+Azahar, right-click Yo-kai Watch → *Dump RomFS*, then install the patch again. If the window opens,
+choose `yw1_a.fa` inside the folder Azahar dumped to.
 
 **The client asks again where the game is.** Its settings are in
 `%LOCALAPPDATA%\YokaiWatch1Archipelago`. Run `/installed` to see what it is using.
