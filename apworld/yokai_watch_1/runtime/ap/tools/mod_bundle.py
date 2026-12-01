@@ -1,0 +1,353 @@
+"""The mod as DIFFERENCES against the player's own game, never as game data.
+
+A .apyw1 has to reach someone else's machine, so it cannot carry the game's
+files. What it carries is, for each archive member the mod replaces, a bsdiff4
+delta from that member as the game ships it to that member as the mod wants it.
+Applied to anything else the result would be rubbish, so every delta is kept
+with the sha256 of what it expects and of what it must produce, and both are
+checked - a patch that cannot prove it rebuilt the right bytes is refused.
+
+The whole set is seed-independent: the gates, the sentinel chests, the texts
+and the recompiled scripts are the same for every seed. What a seed decides is
+which Yo-kai stand where, and that is not in here - it travels as four numbers
+in the patch and is applied to the player's own vanilla tables, which they
+have and we do not.
+
+    mod_bundle.py                 build the bundle from the staged mod
+    mod_bundle.py --check         rebuild from the bundle and compare
+
+The bundle lands in research/mod_bundle: index.json, then one .bsdiff4 a file.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import struct
+import sys
+import time
+import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arc0 import Arc0  # noqa: E402
+from mod_files import replacement_files  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+# The game's own archive, to diff against: beside the project by default.
+SOURCE = os.environ.get("YW1_GAME_ARCHIVE") or os.path.join(
+    ROOT, "..", "0004000000167700", "yw1_a.fa")
+OUT = os.path.join(ROOT, "research", "mod_bundle")
+INDEX = "index.json"
+FORMAT = 1
+
+
+def digest(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
+class Archive:
+    """An ARC0 read by member name, without holding every member at once."""
+
+    def __init__(self, path):
+        self.arc = Arc0(path)
+        tables = self.arc.tables()
+        by_crc = {}
+        for raw in tables["names"].split(b"\0"):
+            if raw:
+                by_crc.setdefault(zlib.crc32(raw),
+                                  raw.decode("ascii", "replace"))
+        self.where = {}
+        for i in range(self.arc.file_count):
+            crc, _name, offset, size = struct.unpack_from(
+                "<4I", tables["files"], i * 16)
+            name = by_crc.get(crc)
+            if name:
+                self.where[name] = (offset, size)
+
+    def read(self, name):
+        offset, size = self.where[name]
+        start = self.arc.data_offset + offset
+        return self.arc.raw[start:start + size]
+
+
+def build(source, out, report=print):
+    """Diff every replaced member against the game's own copy of it."""
+    import bsdiff4
+
+    modded = replacement_files(report=report)
+    # A staged shuffle would be baked into the diffs, and every seed built
+    # from this bundle would then get THAT seed's Yo-kai whatever its own
+    # patch says - silently, since nothing downstream can tell.
+    staged = os.path.join(ROOT, "research", "mod_build", "yokai_shuffle.json")
+    if os.path.exists(staged):
+        raise SystemExit(
+            "a Yo-kai shuffle is pending in research/mod_build.\n"
+            "The bundle must not depend on the seed - the .apyw1 carries\n"
+            "the shuffle. Take it out first:\n"
+            "    randomise_yokai.py --mode 1 --write")
+    archive = Archive(source)
+    missing = sorted(set(modded) - set(archive.where))
+    if missing:
+        raise SystemExit(f"these files do not exist in the archive: "
+                         f"{missing}")
+
+    os.makedirs(out, exist_ok=True)
+    for stale in os.listdir(out):
+        os.remove(os.path.join(out, stale))
+
+    index = {"format": FORMAT, "built": time.strftime("%Y-%m-%d %H:%M"),
+             "source": os.path.basename(source), "files": {}}
+    total = 0
+    unchanged = []
+    for name in sorted(modded):
+        vanilla, new = archive.read(name), modded[name]
+        if vanilla == new:
+            # A base-mod file that happens to match the game, or a table we
+            # staged and then reverted. Carrying it would say the mod changes
+            # something it does not.
+            unchanged.append(name)
+            continue
+        delta = bsdiff4.diff(vanilla, new)
+        with open(os.path.join(out, name + ".bsdiff4"), "wb") as f:
+            f.write(delta)
+        index["files"][name] = {"base": digest(vanilla), "result": digest(new),
+                                "size": len(new), "delta": len(delta)}
+        total += len(delta)
+    with open(os.path.join(out, INDEX), "w", encoding="utf-8") as f:
+        json.dump(index, f, indent=1, sort_keys=True)
+
+    report(f"{len(index['files'])} diff(s), {total / 1024:.0f} Kio au total")
+    if unchanged:
+        report(f"{len(unchanged)} file(s) identical to the game, skipped: "
+               f"{', '.join(unchanged[:4])}"
+               f"{' ...' if len(unchanged) > 4 else ''}")
+    return index
+
+
+def read_bundle(bundle):
+    """The index and the deltas, from a folder or from an open zipfile."""
+    if hasattr(bundle, "read"):           # a zipfile, as inside a .apyw1
+        inside = {n.rsplit("/", 1)[-1]: n for n in bundle.namelist()
+                  if n.endswith(".bsdiff4")}
+        index = json.loads(bundle.read(
+            [n for n in bundle.namelist()
+             if n.rsplit("/", 1)[-1] == INDEX][0]))
+        return index, lambda name: bundle.read(inside[name + ".bsdiff4"])
+    with open(os.path.join(bundle, INDEX), encoding="utf-8") as f:
+        index = json.load(f)
+
+    def delta(name):
+        with open(os.path.join(bundle, name + ".bsdiff4"), "rb") as f:
+            return f.read()
+
+    return index, delta
+
+
+SENTINEL, SENTINEL_STAND_IN = 0xAC952579, 0x345E1EF4   # Dancing Star, Black Syrup
+
+
+def scrub_tbox(blob):
+    """A chest table AS THE BASE GAME HAS IT, minus the reporting sentinel.
+
+    For Chest Sanity off. The mod repurposes the Dancing Star as the item
+    whose quantity is a location id, and five base-game chests hold one
+    (Hidden Side Street, the Old Mansion attic, the construction site, the
+    hospital, Yo-kai World): opened in a vanilla table, each would report a
+    check that is not theirs. patch_chests.py swaps every stray sentinel for
+    a Black Syrup; this does the same to the vanilla table and nothing else.
+    """
+    import struct
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    data = bytearray(blob)
+    for row in CfgBin(None, bytes(blob)).by_key("ITABLE_DATA_MORE"):
+        if row.values[0] == SENTINEL:
+            struct.pack_into("<I", data, row.values_offset, SENTINEL_STAND_IN)
+    return bytes(data)
+
+
+QUEST_CONFIG = "quest_config_0.02.cfg.bin"
+ITEM_CONFIG = "item_config_0.05d.cfg.bin"
+FIVE_STAR, SPECIAL = 0xCB567D2C, 0x5BE960BD
+COIN_OF = {"p": FIVE_STAR, "u": SPECIAL, "f": SENTINEL}
+
+
+def apply_classes(files, classes, quest_codes, report=print):
+    """Show each check's class in the coin it hands over, for this seed.
+
+    `classes` is game id -> "p" (progression) or "u" (useful); anything else
+    is filler. ANT, 2026-11-27: Five-Star Coin for progression, Special Coin
+    for useful, Dancing Star for the rest. Three tables change here; the
+    scripts choose by flags the client sets (rewrite_ids.py).
+
+      chests   a chest's marker is a clone of the Dancing Star: its name,
+               icon and description fields are copied from the coin instead,
+               so it reads and looks like that coin. Id and stack stay.
+      quests   the quest's one reward row: coin x1; the coin is swapped.
+      shops    the line's item: the coin of its class.
+    """
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    from make_markers import marker_id
+    cls = {int(k): v for k, v in (classes or {}).items()}
+    changed = {"chests": 0, "quests": 0, "shops": 0}
+
+    if ITEM_CONFIG in files and cls:
+        raw = bytearray(files[ITEM_CONFIG])
+        cfg = CfgBin(None, bytes(raw))
+        rows = {e.values[0]: e for e in cfg.by_key("ITEM_CONSUME")}
+        for game_id, kind in cls.items():
+            marker = rows.get(marker_id(game_id))
+            if marker is None or kind not in ("p", "u"):
+                continue                     # not a chest, or filler
+            template = rows[COIN_OF[kind]]
+            for field, value in enumerate(template.values):
+                if field in (0, 6):          # its own id, its stack of 1
+                    continue
+                struct.pack_into("<I", raw, marker.values_offset + field * 4,
+                                 value & 0xFFFFFFFF)
+            changed["chests"] += 1
+        files[ITEM_CONFIG] = bytes(raw)
+
+    rewards_path = os.path.join(ROOT, "research", "quest_rewards.json")
+    if QUEST_CONFIG in files and os.path.isfile(rewards_path):
+        # Each quest's one reward row is the Dancing Star x1 (patch_quests.py);
+        # the quest itself reports through its flag (make_death_hook.py), so
+        # the row is found by its place in the table, not by a quantity.
+        with open(rewards_path, encoding="utf-8") as f:
+            by_row = {r["row"]: r["id"] for r in json.load(f)}
+        raw = bytearray(files[QUEST_CONFIG])
+        rows = CfgBin(None, bytes(raw)).by_key("QUEST_RSLT_ITEM")
+        for index, gid in by_row.items():
+            row = rows[index]
+            if row.values[0] != SENTINEL:
+                continue
+            kind = cls.get(gid, "f")
+            if kind in ("p", "u"):
+                struct.pack_into("<I", raw, row.values_offset, COIN_OF[kind])
+                changed["quests"] += 1
+        files[QUEST_CONFIG] = bytes(raw)
+
+    shops_path = os.path.join(ROOT, "research", "shop_locations.json")
+    if os.path.isfile(shops_path):
+        with open(shops_path, encoding="utf-8") as f:
+            lines = json.load(f)
+        for line in lines:
+            name = f"shop_{line['shop']}.cfg.bin"
+            if name not in files:
+                continue
+            raw = bytearray(files[name])
+            entries = CfgBin(None, bytes(raw)).by_key("SHOP_CONFIG_INFO")
+            entry = entries[line["index"]]
+            if f"{entry.values[0]:#010x}" != line["line_id"] \
+                    or entry.values[1] != SPECIAL:
+                continue
+            kind = cls.get(line["id"], "f")
+            if kind != "u":
+                struct.pack_into("<I", raw, entry.values_offset + 4,
+                                 COIN_OF[kind])
+                changed["shops"] += 1
+            files[name] = bytes(raw)
+    report(f"  check classes: {changed['chests']} chest(s), "
+           f"{changed['quests']} quest(s), {changed['shops']} shop "
+           f"line(s) changed coin")
+    return files
+
+
+def scrub_quests(blob):
+    """The game's quest rewards with the sentinel swapped out.
+
+    "The Invisible Girl" hands over two Dancing Stars on the "Quest completed"
+    screen in the base game, and the client would read that as location 2.
+    """
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    out = bytearray(blob)
+    for row in CfgBin(None, blob).by_key("QUEST_RSLT_ITEM"):
+        if row.values[0] == SENTINEL:
+            struct.pack_into("<I", out, row.values_offset, SENTINEL_STAND_IN)
+    return bytes(out)
+
+
+def vanilla_places(files, archive, chests=False, shops=False, quests=False,
+                   report=print):
+    """Chest / Shop / Quest Sanity off: put those tables back as the game has
+    them. The modded members are dropped from `files` (so the game's own
+    copy is used) - the chests' and the quests' scrubbed of the sentinel."""
+    put_back = 0
+    for name in list(files):
+        if chests and "_tbox" in name:
+            files[name] = scrub_tbox(archive.read(name))
+            put_back += 1
+        elif shops and name.startswith("shop_shpN"):
+            del files[name]
+            put_back += 1
+        elif quests and name == QUEST_CONFIG:
+            files[name] = scrub_quests(archive.read(name))
+            put_back += 1
+    report(f"  chests {'vanilla' if chests else 'randomised'}, shops "
+           f"{'vanilla' if shops else 'randomised'}, quests "
+           f"{'vanilla' if quests else 'randomised'} ({put_back} table(s) "
+           f"put back as the game has them)")
+    return files
+
+
+def apply(source, bundle, report=print):
+    """Rebuild the modded members from the player's own game.
+
+    Every member is checked twice: the game's copy must be the one the delta
+    was made against, and the result must be the bytes the mod intends. A
+    different dump, a different region, a half-written file - all of them show
+    up here rather than as a game that crashes an hour in.
+    """
+    import bsdiff4
+
+    index, delta = read_bundle(bundle)
+    if index.get("format") != FORMAT:
+        raise SystemExit(f"unknown bundle format {index.get('format')} "
+                         f"(expected {FORMAT})")
+    archive = Archive(source)
+    out, wrong = {}, []
+    for name, want in sorted(index["files"].items()):
+        if name not in archive.where:
+            wrong.append(f"{name}: not in the archive")
+            continue
+        vanilla = archive.read(name)
+        if digest(vanilla) != want["base"]:
+            wrong.append(f"{name}: the game copy does not match")
+            continue
+        new = bsdiff4.patch(vanilla, delta(name))
+        if digest(new) != want["result"]:
+            wrong.append(f"{name}: the result does not match")
+            continue
+        out[name] = new
+    if wrong:
+        for line in wrong[:8]:
+            report(f"  {line}")
+        raise SystemExit(f"{len(wrong)} file(s) could not be "
+                         f"rebuilt - is this really Yo-kai Watch 1 (USA)?")
+    report(f"{len(out)} file(s) rebuilt from your copy of the game")
+    return out
+
+
+def main(argv):
+    ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ask.add_argument("--source", default=SOURCE, help="the game's yw1_a.fa")
+    ask.add_argument("--out", default=OUT)
+    ask.add_argument("--check", action="store_true",
+                     help="apply the bundle back and compare with the mod")
+    args = ask.parse_args(argv)
+
+    if args.check:
+        rebuilt = apply(args.source, args.out)
+        modded = replacement_files()
+        bad = [n for n, blob in rebuilt.items() if modded.get(n) != blob]
+        print(f"{len(rebuilt)} reconstruit(s), {len(bad)} different(s) du mod")
+        return 1 if bad else 0
+
+    build(args.source, args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,26 @@
+{
+ "death": {
+  "battle_pointer": 6056360,
+  "first_hp": 588,
+  "stride": 712,
+  "allies": 6,
+  "defeat_counter": 413
+ },
+ "rank": {
+  "offset": 12232,
+  "width": 1,
+  "range": [
+   0,
+   5
+  ],
+  "ranks": {
+   "0": "E",
+   "1": "D",
+   "2": "C",
+   "3": "B",
+   "4": "A",
+   "5": "S"
+  },
+  "companion": 3
+ }
+}

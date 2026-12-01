@@ -26,6 +26,8 @@ send you. Each item shows up in an in-game speech bubble.
 - [Client commands](#client-commands)
 - [Troubleshooting](#troubleshooting)
 - [Known limitations](#known-limitations)
+- [Source code](#source-code)
+- [What it does on your computer](#what-it-does-on-your-computer)
 - [Credits](#credits)
 - [License](#license)
 
@@ -55,8 +57,9 @@ send you. Each item shows up in an in-game speech bubble.
 
 - **Archipelago 0.6.7 or later**, with its Launcher.
 - **Azahar** (3DS emulator).
-- **Your own copy of Yo-kai Watch (USA)**. Nothing from the game is in this repository: the mod
-  ships as *differences* that are applied to your own game files on your own machine.
+- **Your own copy of Yo-kai Watch (USA)**. No game file is in this repository: the mod ships as
+  *differences* (binary patches) that are applied to your own game files on your own machine. The
+  PopTracker pack does contain map images and sprites taken from the game (see [License](#license)).
 
 ## Installation
 
@@ -314,6 +317,56 @@ choose `yw1_a.fa` inside the folder Azahar dumped to.
 - **Quest rewards only ever hold filler.** What a quest really waits on is not modelled.
 - **Savestates** can leave the game and the client out of step. Use the game's own saves.
 
+## Source code
+
+Everything the release contains can be read here, without downloading anything:
+
+| Folder | What it is |
+| --- | --- |
+| [`apworld/yokai_watch_1`](apworld/yokai_watch_1) | The apworld itself: the world (`__init__.py`, `options.py`, `data.py`), the Launcher entry (`client.py`), the client and installer it carries (`runtime/ap/client`, `runtime/ap/tools`), the tables they read (`runtime/ap/research`) and the mod (`mod`). |
+| [`release/yokai_watch_1.apworld`](release/yokai_watch_1.apworld) | The same folder, zipped: that is the file Archipelago installs. |
+| [`poptracker/yokai_watch_1`](poptracker/yokai_watch_1) | The PopTracker pack (JSON, Lua and images). |
+
+`release/yokai_watch_1.apworld` is exactly `apworld/yokai_watch_1`, file for file:
+`python verify_release.py` checks it (standard library only) and `python verify_release.py --build`
+rebuilds the zip from the folder.
+
+Two things in that folder are not plain source:
+
+- **`mod/*.bsdiff4`** are binary patches (bsdiff4) against the game's own files: its scripts
+  (`*.xq`), tables (`*.cfg.bin`), the item icons (`*.xi`) and the title screen (`title_u00_en.xa`).
+  `mod/index.json` lists every patched file with the checksum of the game file it expects and of the
+  result. They are generated from the game's files by build scripts that read those files, which is
+  why they are kept out of this repository; the scripts' changes are described in
+  [How the randomizer works](#how-the-randomizer-works): item locations hand over Archipelago
+  items, flags report checks to the client, a hook shows the item bubbles, Death Link and traps.
+- **`runtime/ap/research/*.json`** are tables extracted from the game (locations, items, flags,
+  memory offsets) that the client reads.
+
+Two files in `runtime/ap/client` are development leftovers that nothing in the client imports or
+runs: `gamepad.py` (a test helper that can send keyboard presses to the Azahar window, used to test
+the game during development) and `poc_client.py` (the first proof-of-concept client).
+
+## What it does on your computer
+
+- **The Launcher** imports the apworld like any other Archipelago world.
+- **The first time the client starts**, it unpacks `runtime/` to
+  `%LOCALAPPDATA%\YokaiWatch1Archipelago` and runs from there. It keeps its settings there
+  (`setup.json`: where your game and Azahar are, `installed.json`: which seed is installed) and a
+  readable log of the session (`research/journal.md`).
+- **Installing a seed** (`/patch`) reads your own game files (your RomFS dump or your .3ds), applies
+  the patches in memory and writes **two files into Azahar's mod folder**:
+  `load/mods/0004000000167700/romfs/yw1_a.fa` (the modded game archive) and, when the EXP or money
+  rate is not x1, `load/mods/0004000000167700/exefs/code.ips` (a patch of three numbers in the
+  game's code). It never touches your game files themselves, and never replaces a `code.ips` that it
+  did not write. It may ask you, in a file window, where the game and Azahar are.
+- **While you play**, the client connects to **Azahar's RPC server on your own machine (UDP port
+  45987)** and reads and writes the game's memory: it reads your inventory, flags and Medallium to
+  report checks, and writes items into your bag, the text of the item bubbles and a few flags.
+  When the client starts it launches Azahar on the game once, and `/azahar` asks again; both check
+  with `tasklist` that Azahar is not already running.
+- **On the network**, it only talks to the Archipelago server you connect it to.
+
 ## Credits
 
 Made by **ANT** ([AntOne147C](https://github.com/AntOne147C)).
@@ -321,15 +374,26 @@ Made by **ANT** ([AntOne147C](https://github.com/AntOne147C)).
 AI was used extensively to write this project, but every line of code has been reviewed by me. The
 assets (the Archipelago item icons and the title screen wordmark) are designs I created myself.
 
-Thanks to:
+Thanks to, and built with:
 
-- the Archipelago community;
-- Tiniifan's YKWrandomizer, whose reading of the Yo-kai tables the Yo-kai randomizers follow;
-- the Yo-kai Watch data-mining work that made the game's files readable.
+- [Archipelago](https://github.com/ArchipelagoMW/Archipelago) (MIT) and its community: the
+  multiworld, the Launcher and the client framework this world runs in;
+- Tiniifan's [YKWrandomizer](https://github.com/Tiniifan/YKWrandomizer) (MIT), whose reading of the
+  Yo-kai tables the Yo-kai randomizers follow (no code of it is included);
+- [XtractQuery](https://github.com/onepiecefreak3/XtractQuery), used at build time to decompile and
+  recompile the game's scripts (not included);
+- [bsdiff4](https://github.com/ilanschnell/bsdiff4) (BSD), which applies the mod's patches - it
+  comes with Archipelago, not with this repository;
+- 101Leafy's [Mt. Wildwood](https://mtwildwood.net/yw1) data, extracted from the game, and the
+  [Yo-kai Watch Wiki](https://yokaiwatch.fandom.com/wiki/Quests), used to date the quests and
+  places for the logic;
+- [Azahar](https://azahar-emu.org), whose RPC server the client talks to, and
+  [PopTracker](https://github.com/black-sliver/PopTracker).
 
 ## License
 
 The code in this repository is under the [MIT License](LICENSE), like Archipelago itself.
 
 Yo-kai Watch and its assets belong to LEVEL-5. The map images and game sprites in the PopTracker
-pack are theirs, and no game files are distributed here.
+pack are theirs and are used only to make the tracker readable; the mod is distributed as patches,
+and no game file is distributed here.

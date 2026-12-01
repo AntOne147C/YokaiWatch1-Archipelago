@@ -1,0 +1,1534 @@
+{
+ "ITEM_IMPORTANT": [
+  {
+   "id": "0x4f6b8097",
+   "name": "Yo-kai Watch"
+  },
+  {
+   "id": "0xd662d12d",
+   "name": "Yo-kai Watch"
+  },
+  {
+   "id": "0xa165e1bb",
+   "name": "Yo-kai Medallium"
+  },
+  {
+   "id": "0x3f017418",
+   "name": "Blossoming Powder"
+  },
+  {
+   "id": "0x4806448e",
+   "name": "Bug Net"
+  },
+  {
+   "id": "0xd10f1534",
+   "name": "Fishing Rod"
+  },
+  {
+   "id": "0xa60825a2",
+   "name": "Museum Ticket"
+  },
+  {
+   "id": "0x36b73833",
+   "name": "Vault Key"
+  },
+  {
+   "id": "0x41b008a5",
+   "name": "Photo of Amy"
+  },
+  {
+   "id": "0x21778140",
+   "name": "Old Man Undies"
+  },
+  {
+   "id": "0x5670b1d6",
+   "name": "Bicycle"
+  },
+  {
+   "id": "0xcf79e06c",
+   "name": "Bicycle"
+  },
+  {
+   "id": "0xb87ed0fa",
+   "name": "Watch Cog"
+  },
+  {
+   "id": "0x261a4559",
+   "name": "Watch Screw"
+  },
+  {
+   "id": "0x511d75cf",
+   "name": "Old Mansion Key"
+  },
+  {
+   "id": "0xc8142475",
+   "name": "Special Ring"
+  },
+  {
+   "id": "0xbf1314e3",
+   "name": "Dad's Papers"
+  },
+  {
+   "id": "0x2fac0972",
+   "name": "Pretty Rib"
+  },
+  {
+   "id": "0x58ab39e4",
+   "name": "School Keys"
+  },
+  {
+   "id": "0x0a5ad283",
+   "name": "Sheet Music"
+  },
+  {
+   "id": "0x7d5de215",
+   "name": "Watch Spring"
+  },
+  {
+   "id": "0xe454b3af",
+   "name": "Shack Key"
+  },
+  {
+   "id": "0x93538339",
+   "name": "Signiton Engine"
+  },
+  {
+   "id": "0x0d37169a",
+   "name": "Payn Oil"
+  },
+  {
+   "id": "0x7a30260c",
+   "name": "Leadoni Wheel"
+  },
+  {
+   "id": "0xe33977b6",
+   "name": "Yo-kai World Key"
+  },
+  {
+   "id": "0x04815ab1",
+   "name": "Tasty Mushroom"
+  },
+  {
+   "id": "0x73866a27",
+   "name": "Comic Book"
+  },
+  {
+   "id": "0x1341e3c2",
+   "name": "Walkappa's Bottle"
+  },
+  {
+   "id": "0x6446d354",
+   "name": "Cracked Plate"
+  },
+  {
+   "id": "0xfd4f82ee",
+   "name": "Shabby Charm"
+  },
+  {
+   "id": "0x8a48b278",
+   "name": "Golden Tofu"
+  },
+  {
+   "id": "0x142c27db",
+   "name": "Toy Missile"
+  },
+  {
+   "id": "0x632b174d",
+   "name": "Soccer Ball"
+  },
+  {
+   "id": "0xfa2246f7",
+   "name": "Love Poetry"
+  },
+  {
+   "id": "0x8d257661",
+   "name": "Refreshing Herbs"
+  },
+  {
+   "id": "0x1d9a6bf0",
+   "name": "Betrayed Blade"
+  },
+  {
+   "id": "0x6a9d5b66",
+   "name": "Shiny Idol Pic"
+  },
+  {
+   "id": "0x5c007505",
+   "name": "Faded Idol Pic"
+  },
+  {
+   "id": "0x2b074593",
+   "name": "Rare Model Kit"
+  },
+  {
+   "id": "0xb20e1429",
+   "name": "Precious Earring"
+  },
+  {
+   "id": "0xc50924bf",
+   "name": "Time Capsule"
+  },
+  {
+   "id": "0x5b6db11c",
+   "name": "Illusion Blade"
+  },
+  {
+   "id": "0x2c6a818a",
+   "name": "Typhoon Fan"
+  },
+  {
+   "id": "0xb563d030",
+   "name": "Forever Flower"
+  },
+  {
+   "id": "0xc264e0a6",
+   "name": "Slither Trophy"
+  },
+  {
+   "id": "0x52dbfd37",
+   "name": "Hunger Trophy"
+  },
+  {
+   "id": "0x25dccda1",
+   "name": "Meow Trophy"
+  },
+  {
+   "id": "0x451b4444",
+   "name": "Granny Trophy"
+  },
+  {
+   "id": "0x321c74d2",
+   "name": "Horse Trophy"
+  },
+  {
+   "id": "0xab152568",
+   "name": "Mane Trophy"
+  },
+  {
+   "id": "0xdc1215fe",
+   "name": "Hood Trophy"
+  },
+  {
+   "id": "0x4276805d",
+   "name": "Wrinkly Trophy"
+  },
+  {
+   "id": "0x3571b0cb",
+   "name": "Katana Trophy"
+  },
+  {
+   "id": "0xac78e171",
+   "name": "Papa Trophy"
+  },
+  {
+   "id": "0xdb7fd1e7",
+   "name": "Tengu Trophy"
+  },
+  {
+   "id": "0x4bc0cc76",
+   "name": "Cicada Trophy"
+  },
+  {
+   "id": "0x3cc7fce0",
+   "name": "Mochi Trophy"
+  },
+  {
+   "id": "0x6e361787",
+   "name": "Bird Trophy"
+  },
+  {
+   "id": "0x19312711",
+   "name": "Wannabe Trophy"
+  },
+  {
+   "id": "0x803876ab",
+   "name": "Gambler Trophy"
+  },
+  {
+   "id": "0xf73f463d",
+   "name": "Good Job Prize"
+  },
+  {
+   "id": "0x695bd39e",
+   "name": "Wild Trophy"
+  },
+  {
+   "id": "0x1e5ce308",
+   "name": "Cool Hair Prize"
+  },
+  {
+   "id": "0x8755b2b2",
+   "name": "Flutter Trophy"
+  },
+  {
+   "id": "0xf0528224",
+   "name": "Shogun Trophy"
+  },
+  {
+   "id": "0x60ed9fb5",
+   "name": "Kids' Trophy"
+  },
+  {
+   "id": "0x17eaaf23",
+   "name": "Daze Trophy"
+  },
+  {
+   "id": "0x772d26c6",
+   "name": "Owl Trophy"
+  },
+  {
+   "id": "0x002a1650",
+   "name": "Kimono Trophy"
+  },
+  {
+   "id": "0x992347ea",
+   "name": "Glasses Trophy"
+  },
+  {
+   "id": "0xee24777c",
+   "name": "Buzz Trophy"
+  },
+  {
+   "id": "0x7040e2df",
+   "name": "Kappa Trophy"
+  },
+  {
+   "id": "0x0747d249",
+   "name": "Guardian Trophy"
+  },
+  {
+   "id": "0x9e4e83f3",
+   "name": "Heart Trophy"
+  },
+  {
+   "id": "0xe949b365",
+   "name": "Master Trophy"
+  },
+  {
+   "id": "0x79f6aef4",
+   "name": "Snake Trophy"
+  },
+  {
+   "id": "0x0ef19e62",
+   "name": "Bottle Trophy"
+  },
+  {
+   "id": "0xf0b53a09",
+   "name": "Lion Trophy"
+  },
+  {
+   "id": "0x87b20a9f",
+   "name": "Cloak Trophy"
+  },
+  {
+   "id": "0x1ebb5b25",
+   "name": "Hat Trophy"
+  },
+  {
+   "id": "0x69bc6bb3",
+   "name": "Stilt Trophy"
+  },
+  {
+   "id": "0xf7d8fe10",
+   "name": "Stylish Trophy"
+  },
+  {
+   "id": "0x80dfce86",
+   "name": "Stag Trophy"
+  },
+  {
+   "id": "0x19d69f3c",
+   "name": "Cupid Trophy"
+  },
+  {
+   "id": "0x6ed1afaa",
+   "name": "Comedy Trophy"
+  },
+  {
+   "id": "0xfe6eb23b",
+   "name": "Beetle Trophy"
+  },
+  {
+   "id": "0x896982ad",
+   "name": "Darkness Trophy"
+  },
+  {
+   "id": "0xe9ae0b48",
+   "name": "Toothpick Trophy"
+  },
+  {
+   "id": "0x9ea93bde",
+   "name": "Eel Trophy"
+  },
+  {
+   "id": "0x07a06a64",
+   "name": "Shark Trophy"
+  },
+  {
+   "id": "0x70a75af2",
+   "name": "Demon Trophy"
+  },
+  {
+   "id": "0xeec3cf51",
+   "name": "Seaweed Trophy"
+  },
+  {
+   "id": "0x99c4ffc7",
+   "name": "Dragon Trophy"
+  },
+  {
+   "id": "0x00cdae7d",
+   "name": "Shell Trophy"
+  },
+  {
+   "id": "0x77ca9eeb",
+   "name": "Triclops Trophy"
+  },
+  {
+   "id": "0xe775837a",
+   "name": "Cyclops Trophy"
+  },
+  {
+   "id": "0x4ea9eaa0",
+   "name": "Sapphire Bell"
+  },
+  {
+   "id": "0xd7a0bb1a",
+   "name": "Emerald Bell"
+  },
+  {
+   "id": "0xa0a78b8c",
+   "name": "Ruby Bell"
+  },
+  {
+   "id": "0x3ec31e2f",
+   "name": "Topaz Bell"
+  },
+  {
+   "id": "0x49c42eb9",
+   "name": "Diamond Bell"
+  },
+  {
+   "id": "0xf7d7e7f2",
+   "name": "Composer Portrait"
+  },
+  {
+   "id": "0x6edeb648",
+   "name": "Frog Anatomy"
+  },
+  {
+   "id": "0x19d986de",
+   "name": "Yo-kai Guide"
+  },
+  {
+   "id": "0x87bd137d",
+   "name": "Thermometer"
+  },
+  {
+   "id": "0xf0ba23eb",
+   "name": "Principal Photo"
+  },
+  {
+   "id": "0x69b37251",
+   "name": "Noko Skin"
+  },
+  {
+   "id": "0x1eb442c7",
+   "name": "Noko Dung"
+  },
+  {
+   "id": "0x8e0b5f56",
+   "name": "Noko Dirt"
+  },
+  {
+   "id": "0xf90c6fc0",
+   "name": "Detective Badge"
+  },
+  {
+   "id": "0x99cbe625",
+   "name": "Cracked Plate"
+  },
+  {
+   "id": "0xeeccd6b3",
+   "name": "Munched Cucumber"
+  },
+  {
+   "id": "0x77c58709",
+   "name": "Dusty Charm"
+  },
+  {
+   "id": "0x00c2b79f",
+   "name": "Detective Badge+"
+  },
+  {
+   "id": "0x9ea6223c",
+   "name": "Detective Badge EX"
+  },
+  {
+   "id": "0xe9a112aa",
+   "name": "Busted Bucket"
+  },
+  {
+   "id": "0x70a84310",
+   "name": "Plastic Bottle"
+  },
+  {
+   "id": "0x07af7386",
+   "name": "Old Magazine"
+  },
+  {
+   "id": "0x97106e17",
+   "name": "Super Badge"
+  },
+  {
+   "id": "0xe0175e81",
+   "name": "KD Note"
+  },
+  {
+   "id": "0xb2e6b5e6",
+   "name": "Ultra Det. Badge"
+  },
+  {
+   "id": "0xc5e18570",
+   "name": "Bulletin Note"
+  },
+  {
+   "id": "0x5ce8d4ca",
+   "name": "Idol Poster"
+  },
+  {
+   "id": "0x2befe45c",
+   "name": "Empty Can"
+  },
+  {
+   "id": "0xb58b71ff",
+   "name": "Empty Bottle"
+  },
+  {
+   "id": "0xc28c4169",
+   "name": "Battered Boots"
+  },
+  {
+   "id": "0x5b8510d3",
+   "name": "Used Firework"
+  },
+  {
+   "id": "0x2c822045",
+   "name": "Plastic Bag"
+  }
+ ],
+ "ITEM_EQUIPMENT": [
+  {
+   "id": "0x4511aa26",
+   "name": "Worn Bangle"
+  },
+  {
+   "id": "0xdc18fb9c",
+   "name": "Rocker Wrist"
+  },
+  {
+   "id": "0xab1fcb0a",
+   "name": "Brute Bracer"
+  },
+  {
+   "id": "0x357b5ea9",
+   "name": "Sun Bracelet"
+  },
+  {
+   "id": "0x427c6e3f",
+   "name": "Fiend Band"
+  },
+  {
+   "id": "0x44d3c011",
+   "name": "Rusty Ring"
+  },
+  {
+   "id": "0xddda91ab",
+   "name": "Pretty Ring"
+  },
+  {
+   "id": "0xaadda13d",
+   "name": "Illusion Ring"
+  },
+  {
+   "id": "0x34b9349e",
+   "name": "Lunar Ring"
+  },
+  {
+   "id": "0x43be0408",
+   "name": "Fiend Ring"
+  },
+  {
+   "id": "0xdab755b2",
+   "name": "Fire Ring"
+  },
+  {
+   "id": "0xadb06524",
+   "name": "Water Ring"
+  },
+  {
+   "id": "0x3d0f78b5",
+   "name": "Lightning Ring"
+  },
+  {
+   "id": "0x4a084823",
+   "name": "Earth Ring"
+  },
+  {
+   "id": "0x2acfc1c6",
+   "name": "Ice Ring"
+  },
+  {
+   "id": "0x5dc8f150",
+   "name": "Wind Ring"
+  },
+  {
+   "id": "0x46957e48",
+   "name": "Aged Charm"
+  },
+  {
+   "id": "0xdf9c2ff2",
+   "name": "Runic Charm"
+  },
+  {
+   "id": "0xa89b1f64",
+   "name": "Armor Charm"
+  },
+  {
+   "id": "0x36ff8ac7",
+   "name": "Galaxy Charm"
+  },
+  {
+   "id": "0x41f8ba51",
+   "name": "Fiend Charm"
+  },
+  {
+   "id": "0xd8f1ebeb",
+   "name": "Blaze Charm"
+  },
+  {
+   "id": "0xaff6db7d",
+   "name": "Flood Charm"
+  },
+  {
+   "id": "0x3f49c6ec",
+   "name": "Bolt Charm"
+  },
+  {
+   "id": "0x484ef67a",
+   "name": "Quake Charm"
+  },
+  {
+   "id": "0x28897f9f",
+   "name": "Frost Charm"
+  },
+  {
+   "id": "0x5f8e4f09",
+   "name": "Storm Charm"
+  },
+  {
+   "id": "0x4757147f",
+   "name": "Simple Badge"
+  },
+  {
+   "id": "0xde5e45c5",
+   "name": "Shiny Badge"
+  },
+  {
+   "id": "0xa9597553",
+   "name": "Hermes Badge"
+  },
+  {
+   "id": "0x373de0f0",
+   "name": "Meteor Badge"
+  },
+  {
+   "id": "0x403ad066",
+   "name": "Fiend Badge"
+  },
+  {
+   "id": "0x421802fa",
+   "name": "Cicada Sword"
+  },
+  {
+   "id": "0xdb115340",
+   "name": "Beefy Bell"
+  },
+  {
+   "id": "0xac1663d6",
+   "name": "Spell Bell"
+  },
+  {
+   "id": "0x3272f675",
+   "name": "Tough Bell"
+  },
+  {
+   "id": "0x4575c6e3",
+   "name": "Speed Bell"
+  },
+  {
+   "id": "0xdc7c9759",
+   "name": "Big Bottle"
+  },
+  {
+   "id": "0xab7ba7cf",
+   "name": "Tengu Fan"
+  },
+  {
+   "id": "0x3bc4ba5e",
+   "name": "Cheery Coat"
+  },
+  {
+   "id": "0x4cc38ac8",
+   "name": "Nail Bat"
+  },
+  {
+   "id": "0x2c04032d",
+   "name": "Reversword"
+  },
+  {
+   "id": "0x5b0333bb",
+   "name": "Turnabeads"
+  },
+  {
+   "id": "0xc20a6201",
+   "name": "Reflector"
+  },
+  {
+   "id": "0x43da68cd",
+   "name": "Ritzy Studs"
+  },
+  {
+   "id": "0xdad33977",
+   "name": "Sleep 'n' Study"
+  },
+  {
+   "id": "0xadd409e1",
+   "name": "Die of Fate"
+  },
+  {
+   "id": "0x33b09c42",
+   "name": "Iron Plates"
+  },
+  {
+   "id": "0x44b7acd4",
+   "name": "Thick Specs"
+  },
+  {
+   "id": "0xddbefd6e",
+   "name": "Ancient Scale"
+  },
+  {
+   "id": "0xaab9cdf8",
+   "name": "Venoct Gauntlet"
+  },
+  {
+   "id": "0x3a06d069",
+   "name": "Heavenly Sash"
+  },
+  {
+   "id": "0x4d01e0ff",
+   "name": "Ski Mask"
+  },
+  {
+   "id": "0x2dc6691a",
+   "name": "Sticker of Hate"
+  },
+  {
+   "id": "0x5ac1598c",
+   "name": "Vampiric Fangs"
+  },
+  {
+   "id": "0xc3c80836",
+   "name": "Crystal Ball"
+  },
+  {
+   "id": "0xb4cf38a0",
+   "name": "Sleepillow"
+  },
+  {
+   "id": "0x419cd694",
+   "name": "Restraint Belt"
+  },
+  {
+   "id": "0xd895872e",
+   "name": "Guard Gem"
+  },
+  {
+   "id": "0xaf92b7b8",
+   "name": "Monkey Circlet"
+  }
+ ],
+ "ITEM_CONSUME": [
+  {
+   "id": "0x6b85c07a",
+   "name": "Plum Rice Ball"
+  },
+  {
+   "id": "0xf28c91c0",
+   "name": "Leaf Rice Ball"
+  },
+  {
+   "id": "0x858ba156",
+   "name": "Roe Rice Ball"
+  },
+  {
+   "id": "0x1bef34f5",
+   "name": "Shrimp Rice Ball"
+  },
+  {
+   "id": "0x6a47aa4d",
+   "name": "Sandwich"
+  },
+  {
+   "id": "0xf34efbf7",
+   "name": "Custard Bread"
+  },
+  {
+   "id": "0x6d2a6e54",
+   "name": "Curry Bread"
+  },
+  {
+   "id": "0x8449cb61",
+   "name": "Baguette"
+  },
+  {
+   "id": "0x1a2d5ec2",
+   "name": "Blehgel"
+  },
+  {
+   "id": "0x68011414",
+   "name": "10-Cent Gum"
+  },
+  {
+   "id": "0xf10845ae",
+   "name": "Gooey Candy"
+  },
+  {
+   "id": "0x860f7538",
+   "name": "Giant Cracker"
+  },
+  {
+   "id": "0x186be09b",
+   "name": "Fruit Drops"
+  },
+  {
+   "id": "0x6f6cd00d",
+   "name": "Shaved Ice"
+  },
+  {
+   "id": "0xf66581b7",
+   "name": "Candy Apple"
+  },
+  {
+   "id": "0x69c37e23",
+   "name": "Milk"
+  },
+  {
+   "id": "0xf0ca2f99",
+   "name": "Coffee Milk"
+  },
+  {
+   "id": "0x87cd1f0f",
+   "name": "Fruit Milk"
+  },
+  {
+   "id": "0x19a98aac",
+   "name": "Amazing Milk"
+  },
+  {
+   "id": "0x6c8c68a6",
+   "name": "Y-Cola"
+  },
+  {
+   "id": "0xf585391c",
+   "name": "Soul Tea"
+  },
+  {
+   "id": "0x8282098a",
+   "name": "Spiritizer Y"
+  },
+  {
+   "id": "0x1ce69c29",
+   "name": "VoltXtreme"
+  },
+  {
+   "id": "0x6d4e0291",
+   "name": "Hamburger"
+  },
+  {
+   "id": "0xf447532b",
+   "name": "Cheeseburger"
+  },
+  {
+   "id": "0x834063bd",
+   "name": "Double Burger"
+  },
+  {
+   "id": "0x1d24f61e",
+   "name": "Nom Burger"
+  },
+  {
+   "id": "0x6ecad6ff",
+   "name": "Ramen Cup"
+  },
+  {
+   "id": "0xf7c38745",
+   "name": "Pork Ramen"
+  },
+  {
+   "id": "0x80c4b7d3",
+   "name": "Deluxe Ramen"
+  },
+  {
+   "id": "0x1ea02270",
+   "name": "Everything Ramen"
+  },
+  {
+   "id": "0x6454fbf5",
+   "name": "Pot Stickers"
+  },
+  {
+   "id": "0xfd5daa4f",
+   "name": "Liver & Chives"
+  },
+  {
+   "id": "0x8a5a9ad9",
+   "name": "Crab Omelet"
+  },
+  {
+   "id": "0x143e0f7a",
+   "name": "Chili Shrimp"
+  },
+  {
+   "id": "0xd2fbcd28",
+   "name": "Carrot"
+  },
+  {
+   "id": "0x4bf29c92",
+   "name": "Cucumber"
+  },
+  {
+   "id": "0x3cf5ac04",
+   "name": "Bamboo Shoot"
+  },
+  {
+   "id": "0xa29139a7",
+   "name": "Matsutake"
+  },
+  {
+   "id": "0xd0bd7371",
+   "name": "Chicken Thigh"
+  },
+  {
+   "id": "0x49b422cb",
+   "name": "Slab Bacon"
+  },
+  {
+   "id": "0x3eb3125d",
+   "name": "Beef Tongue"
+  },
+  {
+   "id": "0xa0d787fe",
+   "name": "Marbled Beef"
+  },
+  {
+   "id": "0xd17f1946",
+   "name": "Dried Mackerel"
+  },
+  {
+   "id": "0x487648fc",
+   "name": "Yellowtail"
+  },
+  {
+   "id": "0x3f71786a",
+   "name": "Fresh Urchin"
+  },
+  {
+   "id": "0xa115edc9",
+   "name": "Choice Tuna"
+  },
+  {
+   "id": "0x1320eac0",
+   "name": "Small Exporb"
+  },
+  {
+   "id": "0x8a29bb7a",
+   "name": "Medium Exporb"
+  },
+  {
+   "id": "0xfd2e8bec",
+   "name": "Large Exporb"
+  },
+  {
+   "id": "0x634a1e4f",
+   "name": "Mega Exporb"
+  },
+  {
+   "id": "0x144d2ed9",
+   "name": "Holy Exporb"
+  },
+  {
+   "id": "0x17ad9672",
+   "name": "Staminum"
+  },
+  {
+   "id": "0x8ea4c7c8",
+   "name": "Staminum Alpha"
+  },
+  {
+   "id": "0x10a43eae",
+   "name": "Hidden Hits"
+  },
+  {
+   "id": "0x89ad6f14",
+   "name": "Top Techniques"
+  },
+  {
+   "id": "0xfeaa5f82",
+   "name": "Soul Secrets"
+  },
+  {
+   "id": "0x1bf87993",
+   "name": "A Serious Life"
+  },
+  {
+   "id": "0x82f12829",
+   "name": "Think Karate"
+  },
+  {
+   "id": "0xf5f618bf",
+   "name": "Use Karate"
+  },
+  {
+   "id": "0x6b928d1c",
+   "name": "Skill Compendium"
+  },
+  {
+   "id": "0x1c95bd8a",
+   "name": "Skill Encycloped."
+  },
+  {
+   "id": "0x859cec30",
+   "name": "Get Guarding"
+  },
+  {
+   "id": "0xf29bdca6",
+   "name": "Guard Gloriously"
+  },
+  {
+   "id": "0x6224c137",
+   "name": "Li'l Angel Heals"
+  },
+  {
+   "id": "0x1523f1a1",
+   "name": "Bye, Li'l Angel"
+  },
+  {
+   "id": "0x75e47844",
+   "name": "The Pest's Quest"
+  },
+  {
+   "id": "0x02e348d2",
+   "name": "The Perfect Pest"
+  },
+  {
+   "id": "0x9bea1968",
+   "name": "Support Life #7"
+  },
+  {
+   "id": "0xeced29fe",
+   "name": "Support Special"
+  },
+  {
+   "id": "0x15eb282b",
+   "name": "Strength Talisman"
+  },
+  {
+   "id": "0x8ce27991",
+   "name": "Spirit Talisman"
+  },
+  {
+   "id": "0xfbe54907",
+   "name": "Defense Talisman"
+  },
+  {
+   "id": "0x6581dca4",
+   "name": "Speed Talisman"
+  },
+  {
+   "id": "0x1429421c",
+   "name": "Nasty Medicine"
+  },
+  {
+   "id": "0x8d2013a6",
+   "name": "Bitter Medicine"
+  },
+  {
+   "id": "0xfa272330",
+   "name": "Mighty Medicine"
+  },
+  {
+   "id": "0x166ffc45",
+   "name": "Getaway Plush"
+  },
+  {
+   "id": "0x11665499",
+   "name": "Bronze Doll"
+  },
+  {
+   "id": "0x886f0523",
+   "name": "Silver Doll"
+  },
+  {
+   "id": "0xff6835b5",
+   "name": "Golden Doll"
+  },
+  {
+   "id": "0xad574f4e",
+   "name": "Fish Bait"
+  },
+  {
+   "id": "0x345e1ef4",
+   "name": "Black Syrup"
+  },
+  {
+   "id": "0x9a89bf7c",
+   "name": "Red Coin"
+  },
+  {
+   "id": "0x0380eec6",
+   "name": "Yellow Coin"
+  },
+  {
+   "id": "0x7487de50",
+   "name": "Orange Coin"
+  },
+  {
+   "id": "0xeae34bf3",
+   "name": "Pink Coin"
+  },
+  {
+   "id": "0x9de47b65",
+   "name": "Green Coin"
+  },
+  {
+   "id": "0x04ed2adf",
+   "name": "Blue Coin"
+  },
+  {
+   "id": "0x73ea1a49",
+   "name": "Purple Coin"
+  },
+  {
+   "id": "0xe35507d8",
+   "name": "Light-Blue Coin"
+  },
+  {
+   "id": "0xbb3c89a3",
+   "name": "Sapphire Coin"
+  },
+  {
+   "id": "0xcc3bb935",
+   "name": "Emerald Coin"
+  },
+  {
+   "id": "0x525f2c96",
+   "name": "Ruby Coin"
+  },
+  {
+   "id": "0x25581c00",
+   "name": "Topaz Coin"
+  },
+  {
+   "id": "0x2235d819",
+   "name": "Diamond Coin"
+  },
+  {
+   "id": "0xbc514dba",
+   "name": "Excitement Coin"
+  },
+  {
+   "id": "0xcb567d2c",
+   "name": "Five-Star Coin"
+  },
+  {
+   "id": "0x5be960bd",
+   "name": "Special Coin"
+  },
+  {
+   "id": "0xac952579",
+   "name": "Dancing Star"
+  },
+  {
+   "id": "0x1a3a13a4",
+   "name": "Legendary Blade"
+  },
+  {
+   "id": "0x8333421e",
+   "name": "Cursed Blade"
+  },
+  {
+   "id": "0x845e8607",
+   "name": "Holy Blade"
+  },
+  {
+   "id": "0xf4347288",
+   "name": "General's Soul"
+  },
+  {
+   "id": "0x6a50e72b",
+   "name": "Love Buster"
+  },
+  {
+   "id": "0x1d57d7bd",
+   "name": "GHz Orb"
+  },
+  {
+   "id": "0x63e6ab00",
+   "name": "Unbeatable Soul"
+  },
+  {
+   "id": "0x9a28735f",
+   "name": "Platinum Bar"
+  },
+  {
+   "id": "0x14e19b96",
+   "name": "Snowstorm Cloak"
+  },
+  {
+   "id": "0x74261273",
+   "name": "Love Scepter"
+  },
+  {
+   "id": "0xf359b691",
+   "name": "Glacial Clip"
+  },
+  {
+   "id": "0x032122e5",
+   "name": "Buff Weight"
+  },
+  {
+   "id": "0x734bd66a",
+   "name": "Shard of Evil"
+  },
+  {
+   "id": "0xed2f43c9",
+   "name": "Ageless Powder"
+  },
+  {
+   "id": "0xdf19214b",
+   "name": "Drop of Joy"
+  },
+  {
+   "id": "0x9d45b746",
+   "name": "Dragon Orb"
+  },
+  {
+   "id": "0xea4287d0",
+   "name": "Holy Water"
+  },
+  {
+   "id": "0x7afd9a41",
+   "name": "Dingy Scale"
+  },
+  {
+   "id": "0x0dfaaad7",
+   "name": "Venoct Aura"
+  },
+  {
+   "id": "0x5f0b41b0",
+   "name": "Tattered Gauntlet"
+  },
+  {
+   "id": "0x280c7126",
+   "name": "Cracked Crystal"
+  },
+  {
+   "id": "0xb105209c",
+   "name": "Crystal Shard"
+  },
+  {
+   "id": "0xc602100a",
+   "name": "Clenzall"
+  },
+  {
+   "id": "0x586685a9",
+   "name": "Yellowed Sash"
+  },
+  {
+   "id": "0x2f61b53f",
+   "name": "Plain Ring"
+  },
+  {
+   "id": "0xb668e485",
+   "name": "Blank Charm"
+  },
+  {
+   "id": "0xc16fd413",
+   "name": "Ruby"
+  },
+  {
+   "id": "0x51d0c982",
+   "name": "Aquamarine"
+  },
+  {
+   "id": "0x26d7f914",
+   "name": "Topaz"
+  },
+  {
+   "id": "0x461070f1",
+   "name": "Tourmaline"
+  },
+  {
+   "id": "0x31174067",
+   "name": "Opal"
+  },
+  {
+   "id": "0xa81e11dd",
+   "name": "Emerald"
+  }
+ ],
+ "ITEM_CREATURE": [
+  {
+   "id": "0xd03e27fe",
+   "name": "Green Cicada"
+  },
+  {
+   "id": "0xce48d2a6",
+   "name": "★Green Cicada"
+  },
+  {
+   "id": "0x49377644",
+   "name": "Brown Cicada"
+  },
+  {
+   "id": "0x5741831c",
+   "name": "★Brown Cicada"
+  },
+  {
+   "id": "0x3e3046d2",
+   "name": "Evening Cicada"
+  },
+  {
+   "id": "0x2046b38a",
+   "name": "★Evening Cicada"
+  },
+  {
+   "id": "0xa054d371",
+   "name": "Rhino Beetle"
+  },
+  {
+   "id": "0xb0f9ae1b",
+   "name": "★Rhino Beetle"
+  },
+  {
+   "id": "0xd753e3e7",
+   "name": "Dorcus Stag"
+  },
+  {
+   "id": "0xc7fe9e8d",
+   "name": "★Dorcus Stag"
+  },
+  {
+   "id": "0x4e5ab25d",
+   "name": "Sawtooth Stag"
+  },
+  {
+   "id": "0x950f75ea",
+   "name": "★Sawtooth Stag"
+  },
+  {
+   "id": "0x395d82cb",
+   "name": "Grasshopper"
+  },
+  {
+   "id": "0xe208457c",
+   "name": "★Grasshopper"
+  },
+  {
+   "id": "0xa9e29f5a",
+   "name": "Praying Mantis"
+  },
+  {
+   "id": "0x7b0114c6",
+   "name": "★Praying Mantis"
+  },
+  {
+   "id": "0xdee5afcc",
+   "name": "Locust"
+  },
+  {
+   "id": "0x0c062450",
+   "name": "★Locust"
+  },
+  {
+   "id": "0xbe222629",
+   "name": "Firefly"
+  },
+  {
+   "id": "0x9262b1f3",
+   "name": "★Firefly"
+  },
+  {
+   "id": "0xc92516bf",
+   "name": "Swallowtail"
+  },
+  {
+   "id": "0xe5658165",
+   "name": "★Swallowtail"
+  },
+  {
+   "id": "0x502c4705",
+   "name": "Long-Horn"
+  },
+  {
+   "id": "0x7c6cd0df",
+   "name": "★Long-Horn"
+  },
+  {
+   "id": "0x272b7793",
+   "name": "Flower Scarab"
+  },
+  {
+   "id": "0x0b6be049",
+   "name": "★Flower Scarab"
+  },
+  {
+   "id": "0xb94fe230",
+   "name": "Ladybug"
+  },
+  {
+   "id": "0x9bd4fdd8",
+   "name": "★Ladybug"
+  },
+  {
+   "id": "0xd1fc4dc9",
+   "name": "Turtle"
+  },
+  {
+   "id": "0x2184d9bd",
+   "name": "★Turtle"
+  },
+  {
+   "id": "0x48f51c73",
+   "name": "Black Bass"
+  },
+  {
+   "id": "0xb13bc42c",
+   "name": "★Black Bass"
+  },
+  {
+   "id": "0x3ff22ce5",
+   "name": "Giant Huchen"
+  },
+  {
+   "id": "0xc63cf4ba",
+   "name": "★Giant Huchen"
+  },
+  {
+   "id": "0xa196b946",
+   "name": "Carp"
+  },
+  {
+   "id": "0x94cd1fdd",
+   "name": "★Carp"
+  },
+  {
+   "id": "0xd69189d0",
+   "name": "Sweetfish"
+  },
+  {
+   "id": "0xe3ca2f4b",
+   "name": "★Sweetfish"
+  },
+  {
+   "id": "0x4f98d86a",
+   "name": "Snakehead"
+  },
+  {
+   "id": "0x7ac37ef1",
+   "name": "★Snakehead"
+  },
+  {
+   "id": "0x389fe8fc",
+   "name": "Mackerel"
+  },
+  {
+   "id": "0x0dc44e67",
+   "name": "★Mackerel"
+  },
+  {
+   "id": "0xa820f56d",
+   "name": "Red Snapper"
+  },
+  {
+   "id": "0x93a0dbc4",
+   "name": "★Red Snapper"
+  },
+  {
+   "id": "0xdf27c5fb",
+   "name": "Cowfish"
+  },
+  {
+   "id": "0xe4a7eb52",
+   "name": "★Cowfish"
+  },
+  {
+   "id": "0xbfe04c1e",
+   "name": "Marlin"
+  },
+  {
+   "id": "0x7daebae8",
+   "name": "★Marlin"
+  },
+  {
+   "id": "0xc8e77c88",
+   "name": "Jellyfish"
+  },
+  {
+   "id": "0x0aa98a7e",
+   "name": "★Jellyfish"
+  },
+  {
+   "id": "0x51ee2d32",
+   "name": "Firefly Squid"
+  },
+  {
+   "id": "0x9a1697ef",
+   "name": "★Firefly Squid"
+  },
+  {
+   "id": "0x26e91da4",
+   "name": "Anglerfish"
+  },
+  {
+   "id": "0xed11a779",
+   "name": "★Anglerfish"
+  },
+  {
+   "id": "0xb88d8807",
+   "name": "Catfish"
+  },
+  {
+   "id": "0x8dd62e9c",
+   "name": "★Catfish"
+  },
+  {
+   "id": "0xcf8ab891",
+   "name": "Rockfish"
+  },
+  {
+   "id": "0xfad11e0a",
+   "name": "★Rockfish"
+  },
+  {
+   "id": "0x5683e92b",
+   "name": "Beakfish"
+  },
+  {
+   "id": "0x63d84fb0",
+   "name": "★Beakfish"
+  }
+ ]
+}

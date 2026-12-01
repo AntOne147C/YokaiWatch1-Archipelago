@@ -1,0 +1,20 @@
+{
+ "filler": {
+  "item": "0xac952579",
+  "name": "Dancing Star",
+  "rank": 99,
+  "note": "the current sentinel, and the template every marker is cloned from"
+ },
+ "useful": {
+  "item": "0x5be960bd",
+  "name": "Special Coin",
+  "rank": 98,
+  "note": "unused: no loot row, no shop line, no script grant"
+ },
+ "progression": {
+  "item": "0xcb567d2c",
+  "name": "Five-Star Coin",
+  "rank": 97,
+  "note": "unused: no loot row, no shop line, no script grant"
+ }
+}

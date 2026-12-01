@@ -1,0 +1,4919 @@
+[
+ {
+  "id": 201,
+  "name": "Springdale Underground Waterway : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   1350.2900390625,
+   -20.0,
+   439.8900146484375,
+   180.0
+  ],
+  "flags": [
+   409,
+   281
+  ]
+ },
+ {
+  "id": 202,
+  "name": "Springdale Underground Waterway : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_002",
+  "vanilla_item": "0x73ea1a49",
+  "vanilla_name": "Purple Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -651.4400024414062,
+   0.0,
+   -403.1700134277344,
+   45.0
+  ],
+  "flags": [
+   410,
+   282
+  ]
+ },
+ {
+  "id": 203,
+  "name": "Springdale Underground Waterway : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_003",
+  "vanilla_item": "0x6224c137",
+  "vanilla_name": "Li'l Angel Heals",
+  "vanilla_count": 1,
+  "pos": [
+   -1316.02001953125,
+   10.0,
+   272.6700134277344,
+   180.0
+  ],
+  "flags": [
+   411,
+   283
+  ]
+ },
+ {
+  "id": 204,
+  "name": "Springdale Underground Waterway : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_004",
+  "vanilla_item": "0x82f12829",
+  "vanilla_name": "Think Karate",
+  "vanilla_count": 1,
+  "pos": [
+   -167.47999572753906,
+   -0.23000000417232513,
+   -722.8499755859375,
+   -90.0
+  ],
+  "flags": [
+   412,
+   284
+  ]
+ },
+ {
+  "id": 205,
+  "name": "Springdale Underground Waterway : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_005",
+  "vanilla_item": "0x9a89bf7c",
+  "vanilla_name": "Red Coin",
+  "vanilla_count": 1,
+  "pos": [
+   121.66999816894531,
+   9.899999618530273,
+   -626.2000122070312,
+   90.0
+  ],
+  "flags": [
+   413,
+   285
+  ]
+ },
+ {
+  "id": 206,
+  "name": "Springdale Underground Waterway : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_006",
+  "vanilla_item": "0x7487de50",
+  "vanilla_name": "Orange Coin",
+  "vanilla_count": 1,
+  "pos": [
+   619.530029296875,
+   -30.0,
+   887.6199951171875,
+   -135.0
+  ],
+  "flags": [
+   414,
+   286
+  ]
+ },
+ {
+  "id": 207,
+  "name": "Springdale Underground Waterway : Chest 7",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_007",
+  "vanilla_item": "0x04ed2adf",
+  "vanilla_name": "Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   119.70999908447266,
+   -30.139999389648438,
+   722.780029296875,
+   90.0
+  ],
+  "flags": [
+   415,
+   287
+  ]
+ },
+ {
+  "id": 208,
+  "name": "Springdale Underground Waterway : Chest 8",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x0dfa6be9",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_008",
+  "vanilla_item": "0xeae34bf3",
+  "vanilla_name": "Pink Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -488.510009765625,
+   -20.0,
+   411.95001220703125,
+   45.0
+  ],
+  "flags": [
+   416,
+   288
+  ]
+ },
+ {
+  "id": 209,
+  "name": "Springdale Underground Waterway : Chest 9",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7afd5b7f",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_009",
+  "vanilla_item": "0x9bea1968",
+  "vanilla_name": "Support Life #7",
+  "vanilla_count": 1,
+  "pos": [
+   -1023.8900146484375,
+   -30.0,
+   1189.77001953125,
+   -45.0
+  ],
+  "flags": [
+   417,
+   289
+  ]
+ },
+ {
+  "id": 210,
+  "name": "Springdale Underground Waterway : Chest 10",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x1a3ad29a",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_010",
+  "vanilla_item": "0x9de47b65",
+  "vanilla_name": "Green Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -752.5800170898438,
+   -20.0,
+   784.4299926757812,
+   -45.0
+  ],
+  "flags": [
+   418,
+   290
+  ]
+ },
+ {
+  "id": 211,
+  "name": "Springdale Underground Waterway : Chest 11",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x6d3de20c",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_011",
+  "vanilla_item": "0x0380eec6",
+  "vanilla_name": "Yellow Coin",
+  "vanilla_count": 1,
+  "pos": [
+   817.4199829101562,
+   0.05000000074505806,
+   -871.8400268554688,
+   135.0
+  ],
+  "flags": [
+   419,
+   291
+  ]
+ },
+ {
+  "id": 212,
+  "name": "Springdale Underground Waterway : Chest 12",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xf434b3b6",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_012",
+  "vanilla_item": "0xe35507d8",
+  "vanilla_name": "Light-Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -44.41999816894531,
+   20.0,
+   -1160.3199462890625,
+   180.0
+  ],
+  "flags": [
+   420,
+   292
+  ]
+ },
+ {
+  "id": 213,
+  "name": "Springdale Underground Waterway : Chest 13",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x83338320",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_013",
+  "vanilla_item": "0x357b5ea9",
+  "vanilla_name": "Sun Bracelet",
+  "vanilla_count": 1,
+  "pos": [
+   864.0999755859375,
+   -29.979999542236328,
+   644.9400024414062,
+   -135.0
+  ],
+  "flags": [
+   421,
+   293
+  ]
+ },
+ {
+  "id": 214,
+  "name": "Springdale Underground Waterway : Chest 14",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x1d571683",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_014",
+  "vanilla_item": "0x373de0f0",
+  "vanilla_name": "Meteor Badge",
+  "vanilla_count": 1,
+  "pos": [
+   546.9000244140625,
+   -30.0,
+   663.1500244140625,
+   -45.0
+  ],
+  "flags": [
+   422,
+   294
+  ]
+ },
+ {
+  "id": 215,
+  "name": "Springdale Underground Waterway : Chest 15",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x6a502615",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_015",
+  "vanilla_item": "0x44d3c011",
+  "vanilla_name": "Rusty Ring",
+  "vanilla_count": 1,
+  "pos": [
+   970.0,
+   -30.0,
+   751.0,
+   -135.0
+  ],
+  "flags": [
+   423,
+   295
+  ]
+ },
+ {
+  "id": 216,
+  "name": "Springdale Underground Waterway : Chest 16",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xf35977af",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_016",
+  "vanilla_item": "0x89ad6f14",
+  "vanilla_name": "Top Techniques",
+  "vanilla_count": 1,
+  "pos": [
+   52.369998931884766,
+   -16.31999969482422,
+   305.9200134277344,
+   0.0
+  ],
+  "flags": [
+   424,
+   296
+  ]
+ },
+ {
+  "id": 217,
+  "name": "Springdale Underground Waterway : Chest 17",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x845e4739",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_017",
+  "vanilla_item": "0xa9597553",
+  "vanilla_name": "Hermes Badge",
+  "vanilla_count": 1,
+  "pos": [
+   877.3200073242188,
+   -20.0,
+   -58.41999816894531,
+   0.0
+  ],
+  "flags": [
+   425,
+   297
+  ]
+ },
+ {
+  "id": 218,
+  "name": "Springdale Underground Waterway : Chest 18",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x14e15aa8",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_018",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   -1306.1400146484375,
+   10.050000190734863,
+   -172.3300018310547,
+   0.0
+  ],
+  "flags": [
+   426,
+   298
+  ]
+ },
+ {
+  "id": 219,
+  "name": "Springdale Underground Waterway : Chest 19",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x63e66a3e",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_019",
+  "vanilla_item": "0xfeaa5f82",
+  "vanilla_name": "Soul Secrets",
+  "vanilla_count": 1,
+  "pos": [
+   -988.739990234375,
+   0.0,
+   205.07000732421875,
+   90.0
+  ],
+  "flags": [
+   427,
+   299
+  ]
+ },
+ {
+  "id": 220,
+  "name": "Springdale Underground Waterway : Chest 20",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x31178159",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_020",
+  "vanilla_item": "0xf29bdca6",
+  "vanilla_name": "Guard Gloriously",
+  "vanilla_count": 1,
+  "pos": [
+   1152.27001953125,
+   10.0,
+   -656.969970703125,
+   -135.0
+  ],
+  "flags": [
+   428,
+   300
+  ]
+ },
+ {
+  "id": 221,
+  "name": "Springdale Underground Waterway : Chest 21",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x4610b1cf",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_021",
+  "vanilla_item": "0x634a1e4f",
+  "vanilla_name": "Mega Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   1126.0,
+   -40.0,
+   1255.27001953125,
+   45.0
+  ],
+  "flags": [
+   405,
+   277
+  ]
+ },
+ {
+  "id": 222,
+  "name": "Springdale Underground Waterway : Chest 22",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xdf19e075",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_022",
+  "vanilla_item": "0xa89b1f64",
+  "vanilla_name": "Armor Charm",
+  "vanilla_count": 1,
+  "pos": [
+   1496.969970703125,
+   -49.66999816894531,
+   1771.0,
+   -135.0
+  ],
+  "flags": [
+   406,
+   278
+  ]
+ },
+ {
+  "id": 223,
+  "name": "Springdale Underground Waterway : Chest 23",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xa81ed0e3",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_023",
+  "vanilla_item": "0x1ce69c29",
+  "vanilla_name": "VoltXtreme",
+  "vanilla_count": 1,
+  "pos": [
+   -1277.280029296875,
+   -40.0,
+   1460.5400390625,
+   -135.0
+  ],
+  "flags": [
+   407,
+   279
+  ]
+ },
+ {
+  "id": 224,
+  "name": "Springdale Underground Waterway : Chest 24",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x367a4540",
+  "map": "t100d00",
+  "area": "Springdale Underground Waterway",
+  "chest": "tbox_024",
+  "vanilla_item": "0xddbefd6e",
+  "vanilla_name": "Ancient Scale",
+  "vanilla_count": 1,
+  "pos": [
+   55.27000045776367,
+   30.0,
+   -1731.0799560546875,
+   180.0
+  ],
+  "flags": [
+   408,
+   280
+  ]
+ },
+ {
+  "id": 225,
+  "name": "Shady Back Alley : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101d01",
+  "area": "Shady Back Alley",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1320eac0",
+  "vanilla_name": "Small Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -63.130001068115234,
+   0.4000000059604645,
+   32.599998474121094,
+   180.0
+  ],
+  "flags": [
+   146,
+   18
+  ]
+ },
+ {
+  "id": 226,
+  "name": "Lonely Waterway : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101d02",
+  "area": "Lonely Waterway",
+  "chest": "tbox_001",
+  "vanilla_item": "0x17ad9672",
+  "vanilla_name": "Staminum",
+  "vanilla_count": 1,
+  "pos": [
+   -140.1699981689453,
+   0.30000001192092896,
+   -100.5,
+   0.0
+  ],
+  "flags": [
+   148,
+   20
+  ]
+ },
+ {
+  "id": 227,
+  "name": "Lonely Waterway : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101d02",
+  "area": "Lonely Waterway",
+  "chest": "tbox_002",
+  "vanilla_item": "0x166ffc45",
+  "vanilla_name": "Getaway Plush",
+  "vanilla_count": 1,
+  "pos": [
+   -19.809999465942383,
+   0.30000001192092896,
+   105.04000091552734,
+   -90.0
+  ],
+  "flags": [
+   149,
+   21
+  ]
+ },
+ {
+  "id": 228,
+  "name": "The Catwalk : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101d03",
+  "area": "The Catwalk",
+  "chest": "tbox_001",
+  "vanilla_item": "0x11665499",
+  "vanilla_name": "Bronze Doll",
+  "vanilla_count": 1,
+  "pos": [
+   45.099998474121094,
+   0.30000001192092896,
+   -48.09000015258789,
+   0.0
+  ],
+  "flags": [
+   150,
+   22
+  ]
+ },
+ {
+  "id": 229,
+  "name": "Desolate Lane : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101d05",
+  "area": "Desolate Lane",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1429421c",
+  "vanilla_name": "Nasty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   -1.5499999523162842,
+   -4.699999809265137,
+   -138.94000244140625,
+   0.0
+  ],
+  "flags": [
+   151,
+   23
+  ]
+ },
+ {
+  "id": 230,
+  "name": "Desolate Lane : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101d05",
+  "area": "Desolate Lane",
+  "chest": "tbox_002",
+  "vanilla_item": "0xfd2e8bec",
+  "vanilla_name": "Large Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   158.8000030517578,
+   0.30000001192092896,
+   72.77999877929688,
+   -90.0
+  ],
+  "flags": [
+   152,
+   24
+  ]
+ },
+ {
+  "id": 231,
+  "name": "Uptown Springdale : Chest 1",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101g00",
+  "area": "Uptown Springdale",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1320eac0",
+  "vanilla_name": "Small Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   383.0,
+   25.0,
+   -1320.0,
+   90.0
+  ],
+  "flags": [
+   129,
+   1
+  ]
+ },
+ {
+  "id": 232,
+  "name": "Uptown Springdale : Chest 2",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101g00",
+  "area": "Uptown Springdale",
+  "chest": "tbox_002",
+  "vanilla_item": "0x166ffc45",
+  "vanilla_name": "Getaway Plush",
+  "vanilla_count": 1,
+  "pos": [
+   181.8000030517578,
+   20.0,
+   -1542.9000244140625,
+   90.0
+  ],
+  "flags": [
+   130,
+   2
+  ]
+ },
+ {
+  "id": 233,
+  "name": "Uptown Springdale : Chest 3",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t101g00",
+  "area": "Uptown Springdale",
+  "chest": "tbox_003",
+  "vanilla_item": "0x82f12829",
+  "vanilla_name": "Think Karate",
+  "vanilla_count": 1,
+  "pos": [
+   651.4199829101562,
+   0.0,
+   465.79998779296875,
+   90.0
+  ],
+  "flags": [
+   131,
+   3
+  ]
+ },
+ {
+  "id": 234,
+  "name": "Uptown Springdale : Chest 4",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t101g00",
+  "area": "Uptown Springdale",
+  "chest": "tbox_004",
+  "vanilla_item": "0xf28c91c0",
+  "vanilla_name": "Leaf Rice Ball",
+  "vanilla_count": 1,
+  "pos": [
+   577.5,
+   0.0,
+   -993.5,
+   0.0
+  ],
+  "flags": [
+   132,
+   4
+  ]
+ },
+ {
+  "id": 235,
+  "name": "Uptown Springdale : Chest 5",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t101g00",
+  "area": "Uptown Springdale",
+  "chest": "tbox_006",
+  "vanilla_item": "0x1429421c",
+  "vanilla_name": "Nasty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   477.3999938964844,
+   0.0,
+   894.2999877929688,
+   90.0
+  ],
+  "flags": [
+   226,
+   98
+  ]
+ },
+ {
+  "id": 236,
+  "name": "Springdale Elementary - 1F South : Chest 1 (Night)",
+  "chapter": 9,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101i51",
+  "area": "Springdale Elementary - 1F South",
+  "chest": "tbox_002",
+  "vanilla_item": "0x8d2013a6",
+  "vanilla_name": "Bitter Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   -321.7799987792969,
+   0.0,
+   -99.56999969482422,
+   0.0
+  ],
+  "flags": [
+   227,
+   99
+  ]
+ },
+ {
+  "id": 237,
+  "name": "Springdale Elementary - 1F North : Chest 1 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101i52",
+  "area": "Springdale Elementary - 1F North",
+  "chest": "tbox_001",
+  "vanilla_item": "0xa9597553",
+  "vanilla_name": "Hermes Badge",
+  "vanilla_count": 1,
+  "pos": [
+   188.1999969482422,
+   0.0,
+   -28.18000030517578,
+   0.0
+  ],
+  "flags": [
+   155,
+   27
+  ]
+ },
+ {
+  "id": 238,
+  "name": "Springdale Elementary - 1F North : Chest 2 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101i52",
+  "area": "Springdale Elementary - 1F North",
+  "chest": "tbox_002",
+  "vanilla_item": "0x9a89bf7c",
+  "vanilla_name": "Red Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -73.8499984741211,
+   0.0,
+   41.45000076293945,
+   180.0
+  ],
+  "flags": [
+   156,
+   28
+  ]
+ },
+ {
+  "id": 239,
+  "name": "Springdale Elementary - 2F : Chest 1 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101i53",
+  "area": "Springdale Elementary - 2F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   390.4800109863281,
+   0.0,
+   -322.510009765625,
+   0.0
+  ],
+  "flags": [
+   157,
+   29
+  ]
+ },
+ {
+  "id": 240,
+  "name": "Springdale Elementary - 2F : Chest 2 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101i53",
+  "area": "Springdale Elementary - 2F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x3f49c6ec",
+  "vanilla_name": "Bolt Charm",
+  "vanilla_count": 1,
+  "pos": [
+   53.900001525878906,
+   0.0,
+   -194.5,
+   0.0
+  ],
+  "flags": [
+   158,
+   30
+  ]
+ },
+ {
+  "id": 241,
+  "name": "Springdale Elementary - 2F : Chest 3 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t101i53",
+  "area": "Springdale Elementary - 2F",
+  "chest": "tbox_004",
+  "vanilla_item": "0xeced29fe",
+  "vanilla_name": "Support Special",
+  "vanilla_count": 1,
+  "pos": [
+   -269.29998779296875,
+   0.0,
+   -85.5999984741211,
+   0.0
+  ],
+  "flags": [
+   160,
+   32
+  ]
+ },
+ {
+  "id": 242,
+  "name": "Springdale Elementary - 3F : Chest 1 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101i55",
+  "area": "Springdale Elementary - 3F",
+  "chest": "tbox_001",
+  "vanilla_item": "0xfd2e8bec",
+  "vanilla_name": "Large Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   353.0400085449219,
+   0.0,
+   -224.55999755859375,
+   90.0
+  ],
+  "flags": [
+   161,
+   33
+  ]
+ },
+ {
+  "id": 243,
+  "name": "Springdale Elementary - 3F : Chest 2 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t101i55",
+  "area": "Springdale Elementary - 3F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x89ad6f14",
+  "vanilla_name": "Top Techniques",
+  "vanilla_count": 1,
+  "pos": [
+   235.7899932861328,
+   0.0,
+   -26.899999618530273,
+   180.0
+  ],
+  "flags": [
+   162,
+   34
+  ]
+ },
+ {
+  "id": 244,
+  "name": "Springdale Elementary - 3F : Chest 3 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t101i55",
+  "area": "Springdale Elementary - 3F",
+  "chest": "tbox_004",
+  "vanilla_item": "0xc20a6201",
+  "vanilla_name": "Reflector",
+  "vanilla_count": 1,
+  "pos": [
+   88.0999984741211,
+   0.0,
+   -338.8999938964844,
+   0.0
+  ],
+  "flags": [
+   164,
+   36
+  ]
+ },
+ {
+  "id": 245,
+  "name": "Springdale Elementary - Roof : Chest 1 (Night)",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t101i58",
+  "area": "Springdale Elementary - Roof",
+  "chest": "tbox_001",
+  "vanilla_item": "0x7487de50",
+  "vanilla_name": "Orange Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -105.1500015258789,
+   0.0,
+   47.189998626708984,
+   180.0
+  ],
+  "flags": [
+   165,
+   37
+  ]
+ },
+ {
+  "id": 246,
+  "name": "Abandoned Tunnel West : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t102d31",
+  "area": "Abandoned Tunnel West",
+  "chest": "tbox_001",
+  "vanilla_item": "0x858ba156",
+  "vanilla_name": "Roe Rice Ball",
+  "vanilla_count": 1,
+  "pos": [
+   150.07000732421875,
+   40.599998474121094,
+   -263.8699951171875,
+   -135.0
+  ],
+  "flags": [
+   191,
+   63
+  ]
+ },
+ {
+  "id": 247,
+  "name": "Abandoned Tunnel West : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t102d31",
+  "area": "Abandoned Tunnel West",
+  "chest": "tbox_002",
+  "vanilla_item": "0x04ed2adf",
+  "vanilla_name": "Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -182.97999572753906,
+   40.599998474121094,
+   -339.82000732421875,
+   90.0
+  ],
+  "flags": [
+   192,
+   64
+  ]
+ },
+ {
+  "id": 248,
+  "name": "Abandoned Tunnel West : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t102d31",
+  "area": "Abandoned Tunnel West",
+  "chest": "tbox_003",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -79.94000244140625,
+   40.599998474121094,
+   -422.6700134277344,
+   90.0
+  ],
+  "flags": [
+   193,
+   65
+  ]
+ },
+ {
+  "id": 249,
+  "name": "Abandoned Tunnel West : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t102d31",
+  "area": "Abandoned Tunnel West",
+  "chest": "tbox_004",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   172.69000244140625,
+   41.060001373291016,
+   -414.239990234375,
+   -45.0
+  ],
+  "flags": [
+   194,
+   66
+  ]
+ },
+ {
+  "id": 250,
+  "name": "Abandoned Tunnel West : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t102d31",
+  "area": "Abandoned Tunnel West",
+  "chest": "tbox_005",
+  "vanilla_item": "0xf0ca2f99",
+  "vanilla_name": "Coffee Milk",
+  "vanilla_count": 1,
+  "pos": [
+   -49.119998931884766,
+   40.599998474121094,
+   -87.37000274658203,
+   45.0
+  ],
+  "flags": [
+   195,
+   67
+  ]
+ },
+ {
+  "id": 251,
+  "name": "Abandoned Tunnel West : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t102d31",
+  "area": "Abandoned Tunnel West",
+  "chest": "tbox_006",
+  "vanilla_item": "0x3a06d069",
+  "vanilla_name": "Heavenly Sash",
+  "vanilla_count": 1,
+  "pos": [
+   151.5800018310547,
+   0.0,
+   -243.5399932861328,
+   -20.0
+  ],
+  "flags": [
+   196,
+   68
+  ]
+ },
+ {
+  "id": 252,
+  "name": "Abandoned Tunnel East : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t102d32",
+  "area": "Abandoned Tunnel East",
+  "chest": "tbox_001",
+  "vanilla_item": "0x0380eec6",
+  "vanilla_name": "Yellow Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -56.060001373291016,
+   30.299999237060547,
+   -324.510009765625,
+   90.0
+  ],
+  "flags": [
+   197,
+   69
+  ]
+ },
+ {
+  "id": 253,
+  "name": "Abandoned Tunnel East : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t102d32",
+  "area": "Abandoned Tunnel East",
+  "chest": "tbox_003",
+  "vanilla_item": "0xf29bdca6",
+  "vanilla_name": "Guard Gloriously",
+  "vanilla_count": 1,
+  "pos": [
+   50.36000061035156,
+   1.4500000476837158,
+   -264.25,
+   0.0
+  ],
+  "flags": [
+   199,
+   71
+  ]
+ },
+ {
+  "id": 254,
+  "name": "Abandoned Tunnel East : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t102d32",
+  "area": "Abandoned Tunnel East",
+  "chest": "tbox_004",
+  "vanilla_item": "0xeae34bf3",
+  "vanilla_name": "Pink Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -211.8300018310547,
+   0.30000001192092896,
+   158.60000610351562,
+   160.0
+  ],
+  "flags": [
+   200,
+   72
+  ]
+ },
+ {
+  "id": 255,
+  "name": "Abandoned Tunnel East : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t102d32",
+  "area": "Abandoned Tunnel East",
+  "chest": "tbox_005",
+  "vanilla_item": "0x10a43eae",
+  "vanilla_name": "Hidden Hits",
+  "vanilla_count": 1,
+  "pos": [
+   -257.70001220703125,
+   20.299999237060547,
+   -424.79998779296875,
+   45.0
+  ],
+  "flags": [
+   201,
+   73
+  ]
+ },
+ {
+  "id": 256,
+  "name": "Abandoned Tunnel East : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t102d32",
+  "area": "Abandoned Tunnel East",
+  "chest": "tbox_006",
+  "vanilla_item": "0xfa272330",
+  "vanilla_name": "Mighty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   179.66000366210938,
+   -0.5400000214576721,
+   44.86000061035156,
+   -103.75
+  ],
+  "flags": [
+   202,
+   74
+  ]
+ },
+ {
+  "id": 257,
+  "name": "Abandoned Tunnel East : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t102d32",
+  "area": "Abandoned Tunnel East",
+  "chest": "tbox_007",
+  "vanilla_item": "0xe35507d8",
+  "vanilla_name": "Light-Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -130.97999572753906,
+   1.4500000476837158,
+   109.94999694824219,
+   0.0
+  ],
+  "flags": [
+   203,
+   75
+  ]
+ },
+ {
+  "id": 258,
+  "name": "Mount Wildwood : Chest 1",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t102g00",
+  "area": "Mount Wildwood",
+  "chest": "tbox_001",
+  "vanilla_item": "0x10a43eae",
+  "vanilla_name": "Hidden Hits",
+  "vanilla_count": 1,
+  "pos": [
+   -605.5399780273438,
+   -29.209999084472656,
+   -941.6799926757812,
+   -90.0
+  ],
+  "flags": [
+   179,
+   51
+  ]
+ },
+ {
+  "id": 259,
+  "name": "Mount Wildwood : Chest 2",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t102g00",
+  "area": "Mount Wildwood",
+  "chest": "tbox_002",
+  "vanilla_item": "0x11665499",
+  "vanilla_name": "Bronze Doll",
+  "vanilla_count": 1,
+  "pos": [
+   667.6099853515625,
+   100.19999694824219,
+   -528.6799926757812,
+   180.0
+  ],
+  "flags": [
+   180,
+   52
+  ]
+ },
+ {
+  "id": 260,
+  "name": "Mount Wildwood : Chest 3",
+  "chapter": 11,
+  "gated": true,
+  "loot_key": "0x9a28b261",
+  "map": "t102g00",
+  "area": "Mount Wildwood",
+  "chest": "tbox_003",
+  "vanilla_item": "0x34b9349e",
+  "vanilla_name": "Lunar Ring",
+  "vanilla_count": 1,
+  "pos": [
+   255.92999267578125,
+   -2.759999990463257,
+   66.19999694824219,
+   0.0
+  ],
+  "flags": [
+   181,
+   53
+  ]
+ },
+ {
+  "id": 261,
+  "name": "Mount Wildwood : Chest 4",
+  "chapter": 1,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t102g00",
+  "area": "Mount Wildwood",
+  "chest": "tbox_004",
+  "vanilla_item": "0x28897f9f",
+  "vanilla_name": "Frost Charm",
+  "vanilla_count": 1,
+  "pos": [
+   273.239990234375,
+   -2.569999933242798,
+   66.19999694824219,
+   0.0
+  ],
+  "flags": [
+   182,
+   54
+  ]
+ },
+ {
+  "id": 262,
+  "name": "Tucked Away Lot : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d01",
+  "area": "Tucked Away Lot",
+  "chest": "tbox_001",
+  "vanilla_item": "0x6b928d1c",
+  "vanilla_name": "Skill Compendium",
+  "vanilla_count": 1,
+  "pos": [
+   -149.0,
+   -1.600000023841858,
+   36.720001220703125,
+   90.0
+  ],
+  "flags": [
+   229,
+   101
+  ]
+ },
+ {
+  "id": 263,
+  "name": "Hidden Side Street : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d03",
+  "area": "Hidden Side Street",
+  "chest": "tbox_001",
+  "vanilla_item": "0xac952579",
+  "vanilla_name": "Dancing Star",
+  "vanilla_count": 1,
+  "pos": [
+   46.470001220703125,
+   0.019999999552965164,
+   -112.58999633789062,
+   0.0
+  ],
+  "flags": [
+   232,
+   104
+  ]
+ },
+ {
+  "id": 264,
+  "name": "Secret Byway : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d11",
+  "area": "Secret Byway",
+  "chest": "tbox_001",
+  "vanilla_item": "0x44d3c011",
+  "vanilla_name": "Rusty Ring",
+  "vanilla_count": 1,
+  "pos": [
+   80.19999694824219,
+   -9.949999809265137,
+   51.119998931884766,
+   -90.0
+  ],
+  "flags": [
+   234,
+   106
+  ]
+ },
+ {
+  "id": 265,
+  "name": "Old Mansion - Main House : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "0xfda836d6",
+  "vanilla_item": "0x511d75cf",
+  "vanilla_name": "Old Mansion Key",
+  "vanilla_count": 1,
+  "pos": null,
+  "flags": [
+   238,
+   110
+  ]
+ },
+ {
+  "id": 266,
+  "name": "Old Mansion - Main House : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_002",
+  "vanilla_item": "0x4511aa26",
+  "vanilla_name": "Worn Bangle",
+  "vanilla_count": 1,
+  "pos": [
+   -364.989990234375,
+   -7.0,
+   -126.9800033569336,
+   0.0
+  ],
+  "flags": [
+   239,
+   111
+  ]
+ },
+ {
+  "id": 267,
+  "name": "Old Mansion - Main House : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_003",
+  "vanilla_item": "0x9de47b65",
+  "vanilla_name": "Green Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -238.52000427246094,
+   0.0,
+   7.539999961853027,
+   0.0
+  ],
+  "flags": [
+   240,
+   112
+  ]
+ },
+ {
+  "id": 268,
+  "name": "Old Mansion - Main House : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_004",
+  "vanilla_item": "0x1320eac0",
+  "vanilla_name": "Small Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   138.72000122070312,
+   -7.0,
+   -181.5399932861328,
+   0.0
+  ],
+  "flags": [
+   241,
+   113
+  ]
+ },
+ {
+  "id": 269,
+  "name": "Old Mansion - Main House : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_005",
+  "vanilla_item": "0x11665499",
+  "vanilla_name": "Bronze Doll",
+  "vanilla_count": 1,
+  "pos": [
+   280.8999938964844,
+   -7.0,
+   210.1999969482422,
+   180.0
+  ],
+  "flags": [
+   242,
+   114
+  ]
+ },
+ {
+  "id": 270,
+  "name": "Old Mansion - Main House : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_006",
+  "vanilla_item": "0x166ffc45",
+  "vanilla_name": "Getaway Plush",
+  "vanilla_count": 1,
+  "pos": [
+   -120.9800033569336,
+   -7.0,
+   -183.10000610351562,
+   0.0
+  ],
+  "flags": [
+   243,
+   115
+  ]
+ },
+ {
+  "id": 271,
+  "name": "Old Mansion - Main House : Chest 7",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_007",
+  "vanilla_item": "0x9de47b65",
+  "vanilla_name": "Green Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -159.44000244140625,
+   -7.0,
+   -183.10000610351562,
+   0.0
+  ],
+  "flags": [
+   244,
+   116
+  ]
+ },
+ {
+  "id": 272,
+  "name": "Old Mansion - Main House : Chest 8",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x0dfa6be9",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_008",
+  "vanilla_item": "0x89ad6f14",
+  "vanilla_name": "Top Techniques",
+  "vanilla_count": 1,
+  "pos": [
+   -72.0999984741211,
+   0.0,
+   -92.5,
+   180.0
+  ],
+  "flags": [
+   245,
+   117
+  ]
+ },
+ {
+  "id": 273,
+  "name": "Old Mansion - Main House : Chest 9",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7afd5b7f",
+  "map": "t103d31",
+  "area": "Old Mansion - Main House",
+  "chest": "tbox_009",
+  "vanilla_item": "0x4511aa26",
+  "vanilla_name": "Worn Bangle",
+  "vanilla_count": 1,
+  "pos": [
+   -117.5,
+   -7.0,
+   -125.01000213623047,
+   -90.0
+  ],
+  "flags": [
+   246,
+   118
+  ]
+ },
+ {
+  "id": 274,
+  "name": "Old Mansion - Main House Attic : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d35",
+  "area": "Old Mansion - Main House Attic",
+  "chest": "tbox_001",
+  "vanilla_item": "0xac952579",
+  "vanilla_name": "Dancing Star",
+  "vanilla_count": 1,
+  "pos": [
+   73.88999938964844,
+   0.0,
+   -137.2100067138672,
+   0.0
+  ],
+  "flags": [
+   247,
+   119
+  ]
+ },
+ {
+  "id": 275,
+  "name": "Old Mansion - Main House Attic : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d35",
+  "area": "Old Mansion - Main House Attic",
+  "chest": "tbox_002",
+  "vanilla_item": "0x46957e48",
+  "vanilla_name": "Aged Charm",
+  "vanilla_count": 1,
+  "pos": [
+   -226.41000366210938,
+   0.0,
+   -89.55000305175781,
+   90.0
+  ],
+  "flags": [
+   248,
+   120
+  ]
+ },
+ {
+  "id": 276,
+  "name": "Old Mansion - Main House Attic : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t103d35",
+  "area": "Old Mansion - Main House Attic",
+  "chest": "tbox_003",
+  "vanilla_item": "0xf28c91c0",
+  "vanilla_name": "Leaf Rice Ball",
+  "vanilla_count": 1,
+  "pos": [
+   -132.08999633789062,
+   0.0,
+   -29.6200008392334,
+   -90.0
+  ],
+  "flags": [
+   249,
+   121
+  ]
+ },
+ {
+  "id": 277,
+  "name": "Old Mansion - Main House Attic : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t103d35",
+  "area": "Old Mansion - Main House Attic",
+  "chest": "tbox_004",
+  "vanilla_item": "0x73ea1a49",
+  "vanilla_name": "Purple Coin",
+  "vanilla_count": 1,
+  "pos": [
+   105.25,
+   0.0,
+   -6.550000190734863,
+   180.0
+  ],
+  "flags": [
+   250,
+   122
+  ]
+ },
+ {
+  "id": 278,
+  "name": "Old Mansion - Main House Attic : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t103d35",
+  "area": "Old Mansion - Main House Attic",
+  "chest": "tbox_005",
+  "vanilla_item": "0xb668e485",
+  "vanilla_name": "Blank Charm",
+  "vanilla_count": 1,
+  "pos": [
+   262.8900146484375,
+   0.0,
+   143.6999969482422,
+   180.0
+  ],
+  "flags": [
+   251,
+   123
+  ]
+ },
+ {
+  "id": 279,
+  "name": "Infinite Inferno - 1st Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d41",
+  "area": "Infinite Inferno - 1st Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x634a1e4f",
+  "vanilla_name": "Mega Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   83.54000091552734,
+   0.0,
+   133.66000366210938,
+   0.0
+  ],
+  "flags": [
+   256,
+   128
+  ]
+ },
+ {
+  "id": 280,
+  "name": "Infinite Inferno - 1st Circle : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d41",
+  "area": "Infinite Inferno - 1st Circle",
+  "chest": "tbox_002",
+  "vanilla_item": "0xff6835b5",
+  "vanilla_name": "Golden Doll",
+  "vanilla_count": 1,
+  "pos": [
+   112.19999694824219,
+   0.0,
+   133.66000366210938,
+   0.0
+  ],
+  "flags": [
+   257,
+   129
+  ]
+ },
+ {
+  "id": 281,
+  "name": "Infinite Inferno - 1st Circle : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t103d41",
+  "area": "Infinite Inferno - 1st Circle",
+  "chest": "tbox_003",
+  "vanilla_item": "0x10a43eae",
+  "vanilla_name": "Hidden Hits",
+  "vanilla_count": 1,
+  "pos": [
+   138.33999633789062,
+   0.0,
+   133.66000366210938,
+   0.0
+  ],
+  "flags": [
+   258,
+   130
+  ]
+ },
+ {
+  "id": 282,
+  "name": "Infinite Inferno - 1st Circle : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t103d41",
+  "area": "Infinite Inferno - 1st Circle",
+  "chest": "tbox_004",
+  "vanilla_item": "0x04ed2adf",
+  "vanilla_name": "Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   399.8800048828125,
+   0.0,
+   -11.930000305175781,
+   0.0
+  ],
+  "flags": [
+   259,
+   131
+  ]
+ },
+ {
+  "id": 283,
+  "name": "Infinite Inferno - 2nd Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d42",
+  "area": "Infinite Inferno - 2nd Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x5dc8f150",
+  "vanilla_name": "Wind Ring",
+  "vanilla_count": 1,
+  "pos": [
+   -213.60000610351562,
+   0.0,
+   -133.39999389648438,
+   0.0
+  ],
+  "flags": [
+   260,
+   132
+  ]
+ },
+ {
+  "id": 284,
+  "name": "Infinite Inferno - 3rd Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d43",
+  "area": "Infinite Inferno - 3rd Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x89ad6f14",
+  "vanilla_name": "Top Techniques",
+  "vanilla_count": 1,
+  "pos": [
+   351.2300109863281,
+   0.0,
+   -309.7900085449219,
+   0.0
+  ],
+  "flags": [
+   261,
+   133
+  ]
+ },
+ {
+  "id": 285,
+  "name": "Infinite Inferno - 3rd Circle : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d43",
+  "area": "Infinite Inferno - 3rd Circle",
+  "chest": "tbox_002",
+  "vanilla_item": "0xadb06524",
+  "vanilla_name": "Water Ring",
+  "vanilla_count": 1,
+  "pos": [
+   -119.69999694824219,
+   0.0,
+   -65.80999755859375,
+   -90.0
+  ],
+  "flags": [
+   262,
+   134
+  ]
+ },
+ {
+  "id": 286,
+  "name": "Infinite Inferno - 3rd Circle : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t103d43",
+  "area": "Infinite Inferno - 3rd Circle",
+  "chest": "tbox_003",
+  "vanilla_item": "0xd8f1ebeb",
+  "vanilla_name": "Blaze Charm",
+  "vanilla_count": 1,
+  "pos": [
+   109.05999755859375,
+   0.0,
+   3.990000009536743,
+   180.0
+  ],
+  "flags": [
+   263,
+   135
+  ]
+ },
+ {
+  "id": 287,
+  "name": "Infinite Inferno - 3rd Circle : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t103d43",
+  "area": "Infinite Inferno - 3rd Circle",
+  "chest": "tbox_004",
+  "vanilla_item": "0x2acfc1c6",
+  "vanilla_name": "Ice Ring",
+  "vanilla_count": 1,
+  "pos": [
+   441.45001220703125,
+   0.0,
+   -49.90999984741211,
+   90.0
+  ],
+  "flags": [
+   264,
+   136
+  ]
+ },
+ {
+  "id": 288,
+  "name": "Infinite Inferno - 3rd Circle : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t103d43",
+  "area": "Infinite Inferno - 3rd Circle",
+  "chest": "tbox_005",
+  "vanilla_item": "0xfa272330",
+  "vanilla_name": "Mighty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   -45.5,
+   0.0,
+   203.75999450683594,
+   90.0
+  ],
+  "flags": [
+   265,
+   137
+  ]
+ },
+ {
+  "id": 289,
+  "name": "Infinite Inferno - 3rd Circle : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t103d43",
+  "area": "Infinite Inferno - 3rd Circle",
+  "chest": "tbox_006",
+  "vanilla_item": "0xeae34bf3",
+  "vanilla_name": "Pink Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -252.97999572753906,
+   0.0,
+   -255.5,
+   90.0
+  ],
+  "flags": [
+   228,
+   100
+  ]
+ },
+ {
+  "id": 290,
+  "name": "Infinite Inferno - 4th Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d44",
+  "area": "Infinite Inferno - 4th Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x3d0f78b5",
+  "vanilla_name": "Lightning Ring",
+  "vanilla_count": 1,
+  "pos": [
+   -197.39999389648438,
+   0.0,
+   -208.8000030517578,
+   0.0
+  ],
+  "flags": [
+   266,
+   138
+  ]
+ },
+ {
+  "id": 291,
+  "name": "Infinite Inferno - 4th Circle : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d44",
+  "area": "Infinite Inferno - 4th Circle",
+  "chest": "tbox_002",
+  "vanilla_item": "0x73ea1a49",
+  "vanilla_name": "Purple Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -89.76000213623047,
+   0.0,
+   -185.33999633789062,
+   0.0
+  ],
+  "flags": [
+   267,
+   139
+  ]
+ },
+ {
+  "id": 292,
+  "name": "Infinite Inferno - 4th Circle : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t103d44",
+  "area": "Infinite Inferno - 4th Circle",
+  "chest": "tbox_003",
+  "vanilla_item": "0xaff6db7d",
+  "vanilla_name": "Flood Charm",
+  "vanilla_count": 1,
+  "pos": [
+   112.41000366210938,
+   0.0,
+   -33.709999084472656,
+   90.0
+  ],
+  "flags": [
+   268,
+   140
+  ]
+ },
+ {
+  "id": 293,
+  "name": "Infinite Inferno - 5th Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d45",
+  "area": "Infinite Inferno - 5th Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8ea4c7c8",
+  "vanilla_name": "Staminum Alpha",
+  "vanilla_count": 1,
+  "pos": [
+   239.94000244140625,
+   0.0,
+   -113.56999969482422,
+   180.0
+  ],
+  "flags": [
+   269,
+   141
+  ]
+ },
+ {
+  "id": 294,
+  "name": "Infinite Inferno - 5th Circle : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d45",
+  "area": "Infinite Inferno - 5th Circle",
+  "chest": "tbox_002",
+  "vanilla_item": "0x9a89bf7c",
+  "vanilla_name": "Red Coin",
+  "vanilla_count": 1,
+  "pos": [
+   154.0,
+   0.0,
+   394.0,
+   0.0
+  ],
+  "flags": [
+   270,
+   142
+  ]
+ },
+ {
+  "id": 295,
+  "name": "Infinite Inferno - 6th Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d46",
+  "area": "Infinite Inferno - 6th Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   -320.04998779296875,
+   0.0,
+   132.6199951171875,
+   180.0
+  ],
+  "flags": [
+   271,
+   143
+  ]
+ },
+ {
+  "id": 296,
+  "name": "Infinite Inferno - 6th Circle : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d46",
+  "area": "Infinite Inferno - 6th Circle",
+  "chest": "tbox_002",
+  "vanilla_item": "0x0380eec6",
+  "vanilla_name": "Yellow Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -159.25,
+   0.0,
+   219.07000732421875,
+   0.0
+  ],
+  "flags": [
+   272,
+   144
+  ]
+ },
+ {
+  "id": 297,
+  "name": "Infinite Inferno - 7th Circle : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103d47",
+  "area": "Infinite Inferno - 7th Circle",
+  "chest": "tbox_001",
+  "vanilla_item": "0x34b9349e",
+  "vanilla_name": "Lunar Ring",
+  "vanilla_count": 1,
+  "pos": [
+   259.7799987792969,
+   0.0,
+   -38.86000061035156,
+   90.0
+  ],
+  "flags": [
+   273,
+   145
+  ]
+ },
+ {
+  "id": 298,
+  "name": "Infinite Inferno - 7th Circle : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103d47",
+  "area": "Infinite Inferno - 7th Circle",
+  "chest": "tbox_002",
+  "vanilla_item": "0xfeaa5f82",
+  "vanilla_name": "Soul Secrets",
+  "vanilla_count": 1,
+  "pos": [
+   -17.760000228881836,
+   0.0,
+   82.05000305175781,
+   180.0
+  ],
+  "flags": [
+   274,
+   146
+  ]
+ },
+ {
+  "id": 299,
+  "name": "Blossom Heights : Chest 1",
+  "chapter": 5,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t103g00",
+  "area": "Blossom Heights",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1429421c",
+  "vanilla_name": "Nasty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   -150.0800018310547,
+   100.30000305175781,
+   -825.489990234375,
+   90.0
+  ],
+  "flags": [
+   252,
+   124
+  ]
+ },
+ {
+  "id": 300,
+  "name": "Blossom Heights : Chest 2",
+  "chapter": 5,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t103g00",
+  "area": "Blossom Heights",
+  "chest": "tbox_002",
+  "vanilla_item": "0x7487de50",
+  "vanilla_name": "Orange Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -8.100000381469727,
+   20.200000762939453,
+   821.7999877929688,
+   90.0
+  ],
+  "flags": [
+   253,
+   125
+  ]
+ },
+ {
+  "id": 301,
+  "name": "Blossom Heights : Chest 3",
+  "chapter": 5,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t103g00",
+  "area": "Blossom Heights",
+  "chest": "tbox_003",
+  "vanilla_item": "0x89ad6f14",
+  "vanilla_name": "Top Techniques",
+  "vanilla_count": 1,
+  "pos": [
+   205.60000610351562,
+   100.19999694824219,
+   509.6000061035156,
+   45.0
+  ],
+  "flags": [
+   166,
+   38
+  ]
+ },
+ {
+  "id": 302,
+  "name": "Blossom Heights : Chest 4",
+  "chapter": 5,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t103g00",
+  "area": "Blossom Heights",
+  "chest": "tbox_004",
+  "vanilla_item": "0x1320eac0",
+  "vanilla_name": "Small Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -580.989990234375,
+   150.3000030517578,
+   -78.37000274658203,
+   -91.61000061035156
+  ],
+  "flags": [
+   167,
+   39
+  ]
+ },
+ {
+  "id": 303,
+  "name": "Blossom Heights : Chest 5",
+  "chapter": 5,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t103g00",
+  "area": "Blossom Heights",
+  "chest": "tbox_005",
+  "vanilla_item": "0x15eb282b",
+  "vanilla_name": "Strength Talisman",
+  "vanilla_count": 1,
+  "pos": [
+   826.5,
+   0.30000001192092896,
+   703.9000244140625,
+   90.0
+  ],
+  "flags": [
+   168,
+   40
+  ]
+ },
+ {
+  "id": 304,
+  "name": "Behind Frostia's Place : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d03",
+  "area": "Behind Frostia's Place",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   213.5,
+   0.0,
+   3.799999952316284,
+   180.0
+  ],
+  "flags": [
+   275,
+   147
+  ]
+ },
+ {
+  "id": 305,
+  "name": "Delivery Bay : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d05",
+  "area": "Delivery Bay",
+  "chest": "tbox_001",
+  "vanilla_item": "0x82f12829",
+  "vanilla_name": "Think Karate",
+  "vanilla_count": 1,
+  "pos": [
+   -55.93000030517578,
+   0.20000000298023224,
+   -72.66000366210938,
+   90.0
+  ],
+  "flags": [
+   281,
+   153
+  ]
+ },
+ {
+  "id": 306,
+  "name": "Springdale Business Tower - 4F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d11",
+  "area": "Springdale Business Tower - 4F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   -83.2699966430664,
+   0.20000000298023224,
+   -97.5999984741211,
+   0.0
+  ],
+  "flags": [
+   282,
+   154
+  ]
+ },
+ {
+  "id": 307,
+  "name": "Springdale Business Tower - 4F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t104d11",
+  "area": "Springdale Business Tower - 4F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x9bea1968",
+  "vanilla_name": "Support Life #7",
+  "vanilla_count": 1,
+  "pos": [
+   -13.920000076293945,
+   0.20000000298023224,
+   -12.239999771118164,
+   20.0
+  ],
+  "flags": [
+   283,
+   155
+  ]
+ },
+ {
+  "id": 308,
+  "name": "Springdale Business Tower - 4F : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t104d11",
+  "area": "Springdale Business Tower - 4F",
+  "chest": "tbox_003",
+  "vanilla_item": "0x6ecad6ff",
+  "vanilla_name": "Ramen Cup",
+  "vanilla_count": 1,
+  "pos": [
+   -9.199999809265137,
+   0.20000000298023224,
+   -108.30000305175781,
+   -30.0
+  ],
+  "flags": [
+   284,
+   156
+  ]
+ },
+ {
+  "id": 309,
+  "name": "Springdale Business Tower - 4F : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t104d11",
+  "area": "Springdale Business Tower - 4F",
+  "chest": "tbox_004",
+  "vanilla_item": "0x8ea4c7c8",
+  "vanilla_name": "Staminum Alpha",
+  "vanilla_count": 1,
+  "pos": [
+   155.88999938964844,
+   0.20000000298023224,
+   -71.72000122070312,
+   60.0
+  ],
+  "flags": [
+   285,
+   157
+  ]
+ },
+ {
+  "id": 310,
+  "name": "Springdale Business Tower - 13F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d13",
+  "area": "Springdale Business Tower - 13F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x859cec30",
+  "vanilla_name": "Get Guarding",
+  "vanilla_count": 1,
+  "pos": [
+   144.22000122070312,
+   0.20000000298023224,
+   -91.77999877929688,
+   180.0
+  ],
+  "flags": [
+   286,
+   158
+  ]
+ },
+ {
+  "id": 311,
+  "name": "Springdale Business Tower - 13F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t104d13",
+  "area": "Springdale Business Tower - 13F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x8282098a",
+  "vanilla_name": "Spiritizer Y",
+  "vanilla_count": 1,
+  "pos": [
+   -166.60000610351562,
+   0.20000000298023224,
+   28.799999237060547,
+   90.0
+  ],
+  "flags": [
+   287,
+   159
+  ]
+ },
+ {
+  "id": 312,
+  "name": "Springdale Business Tower - 13F : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t104d13",
+  "area": "Springdale Business Tower - 13F",
+  "chest": "tbox_003",
+  "vanilla_item": "0x634a1e4f",
+  "vanilla_name": "Mega Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -66.0999984741211,
+   0.20000000298023224,
+   -97.5,
+   0.0
+  ],
+  "flags": [
+   276,
+   148
+  ]
+ },
+ {
+  "id": 313,
+  "name": "Construction Site - 1F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1c95bd8a",
+  "vanilla_name": "Skill Encycloped.",
+  "vanilla_count": 1,
+  "pos": [
+   -63.5,
+   15.0,
+   60.97999954223633,
+   90.0
+  ],
+  "flags": [
+   288,
+   160
+  ]
+ },
+ {
+  "id": 314,
+  "name": "Construction Site - 1F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -102.04000091552734,
+   10.0,
+   122.55999755859375,
+   -90.0
+  ],
+  "flags": [
+   289,
+   161
+  ]
+ },
+ {
+  "id": 315,
+  "name": "Construction Site - 1F : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_003",
+  "vanilla_item": "0x834063bd",
+  "vanilla_name": "Double Burger",
+  "vanilla_count": 1,
+  "pos": [
+   -132.72000122070312,
+   0.0,
+   175.5,
+   90.0
+  ],
+  "flags": [
+   290,
+   162
+  ]
+ },
+ {
+  "id": 316,
+  "name": "Construction Site - 1F : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_004",
+  "vanilla_item": "0x7487de50",
+  "vanilla_name": "Orange Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -160.02999877929688,
+   0.0,
+   -38.16999816894531,
+   90.0
+  ],
+  "flags": [
+   291,
+   163
+  ]
+ },
+ {
+  "id": 317,
+  "name": "Construction Site - 1F : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_005",
+  "vanilla_item": "0xac952579",
+  "vanilla_name": "Dancing Star",
+  "vanilla_count": 1,
+  "pos": [
+   -62.79999923706055,
+   0.0,
+   -136.1699981689453,
+   180.0
+  ],
+  "flags": [
+   292,
+   164
+  ]
+ },
+ {
+  "id": 318,
+  "name": "Construction Site - 1F : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_006",
+  "vanilla_item": "0x166ffc45",
+  "vanilla_name": "Getaway Plush",
+  "vanilla_count": 1,
+  "pos": [
+   27.540000915527344,
+   0.0,
+   -170.5,
+   90.0
+  ],
+  "flags": [
+   293,
+   165
+  ]
+ },
+ {
+  "id": 319,
+  "name": "Construction Site - 1F : Chest 7",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_007",
+  "vanilla_item": "0xdc18fb9c",
+  "vanilla_name": "Rocker Wrist",
+  "vanilla_count": 1,
+  "pos": [
+   -45.45000076293945,
+   15.0,
+   -30.290000915527344,
+   180.0
+  ],
+  "flags": [
+   294,
+   166
+  ]
+ },
+ {
+  "id": 320,
+  "name": "Construction Site - 1F : Chest 8",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x0dfa6be9",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_008",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   61.470001220703125,
+   0.0,
+   -120.0,
+   180.0
+  ],
+  "flags": [
+   295,
+   167
+  ]
+ },
+ {
+  "id": 321,
+  "name": "Construction Site - 1F : Chest 9",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7afd5b7f",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_009",
+  "vanilla_item": "0xde5e45c5",
+  "vanilla_name": "Shiny Badge",
+  "vanilla_count": 1,
+  "pos": [
+   45.060001373291016,
+   0.0,
+   -80.5,
+   0.0
+  ],
+  "flags": [
+   296,
+   168
+  ]
+ },
+ {
+  "id": 322,
+  "name": "Construction Site - 1F : Chest 10",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x1a3ad29a",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_010",
+  "vanilla_item": "0x8ea4c7c8",
+  "vanilla_name": "Staminum Alpha",
+  "vanilla_count": 1,
+  "pos": [
+   169.77000427246094,
+   10.0,
+   17.239999771118164,
+   180.0
+  ],
+  "flags": [
+   297,
+   169
+  ]
+ },
+ {
+  "id": 323,
+  "name": "Construction Site - 1F : Chest 11",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x6d3de20c",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_011",
+  "vanilla_item": "0x8282098a",
+  "vanilla_name": "Spiritizer Y",
+  "vanilla_count": 1,
+  "pos": [
+   42.79999923706055,
+   0.03999999910593033,
+   130.5,
+   0.0
+  ],
+  "flags": [
+   298,
+   170
+  ]
+ },
+ {
+  "id": 324,
+  "name": "Construction Site - 1F : Chest 12",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xf434b3b6",
+  "map": "t104d31",
+  "area": "Construction Site - 1F",
+  "chest": "tbox_012",
+  "vanilla_item": "0xdab755b2",
+  "vanilla_name": "Fire Ring",
+  "vanilla_count": 1,
+  "pos": [
+   157.02999877929688,
+   0.0,
+   165.36000061035156,
+   -90.0
+  ],
+  "flags": [
+   299,
+   171
+  ]
+ },
+ {
+  "id": 325,
+  "name": "Construction Site - 2F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d32",
+  "area": "Construction Site - 2F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x36ff8ac7",
+  "vanilla_name": "Galaxy Charm",
+  "vanilla_count": 1,
+  "pos": [
+   25.940000534057617,
+   0.0,
+   -159.22999572753906,
+   0.0
+  ],
+  "flags": [
+   300,
+   172
+  ]
+ },
+ {
+  "id": 326,
+  "name": "Construction Site - 2F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t104d32",
+  "area": "Construction Site - 2F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x8d2013a6",
+  "vanilla_name": "Bitter Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   -162.8300018310547,
+   0.0,
+   31.809999465942383,
+   180.0
+  ],
+  "flags": [
+   301,
+   173
+  ]
+ },
+ {
+  "id": 327,
+  "name": "Construction Site - 2F : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t104d32",
+  "area": "Construction Site - 2F",
+  "chest": "tbox_003",
+  "vanilla_item": "0xaadda13d",
+  "vanilla_name": "Illusion Ring",
+  "vanilla_count": 1,
+  "pos": [
+   94.12000274658203,
+   0.0,
+   88.54000091552734,
+   -90.0
+  ],
+  "flags": [
+   302,
+   174
+  ]
+ },
+ {
+  "id": 328,
+  "name": "Construction Site - 2F : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t104d32",
+  "area": "Construction Site - 2F",
+  "chest": "tbox_004",
+  "vanilla_item": "0xfd2e8bec",
+  "vanilla_name": "Large Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   129.89999389648438,
+   0.0,
+   -102.80000305175781,
+   170.0
+  ],
+  "flags": [
+   277,
+   149
+  ]
+ },
+ {
+  "id": 329,
+  "name": "Construction Site - 2F : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t104d32",
+  "area": "Construction Site - 2F",
+  "chest": "tbox_005",
+  "vanilla_item": "0xeae34bf3",
+  "vanilla_name": "Pink Coin",
+  "vanilla_count": 1,
+  "pos": [
+   151.3000030517578,
+   0.0,
+   -111.4000015258789,
+   -170.0
+  ],
+  "flags": [
+   278,
+   150
+  ]
+ },
+ {
+  "id": 330,
+  "name": "Construction Site - 3F : Chest 1",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_001",
+  "vanilla_item": "0xd895872e",
+  "vanilla_name": "Guard Gem",
+  "vanilla_count": 1,
+  "pos": [
+   -168.2100067138672,
+   10.0,
+   -107.44000244140625,
+   180.0
+  ],
+  "flags": [
+   303,
+   175
+  ]
+ },
+ {
+  "id": 331,
+  "name": "Construction Site - 3F : Chest 2",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x0380eec6",
+  "vanilla_name": "Yellow Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -105.47000122070312,
+   14.0,
+   -127.37000274658203,
+   90.0
+  ],
+  "flags": [
+   304,
+   176
+  ]
+ },
+ {
+  "id": 332,
+  "name": "Construction Site - 3F : Chest 3",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_003",
+  "vanilla_item": "0x484ef67a",
+  "vanilla_name": "Quake Charm",
+  "vanilla_count": 1,
+  "pos": [
+   189.17999267578125,
+   0.0,
+   -168.9600067138672,
+   0.0
+  ],
+  "flags": [
+   305,
+   177
+  ]
+ },
+ {
+  "id": 333,
+  "name": "Construction Site - 3F : Chest 4",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_004",
+  "vanilla_item": "0x19a98aac",
+  "vanilla_name": "Amazing Milk",
+  "vanilla_count": 1,
+  "pos": [
+   -70.0199966430664,
+   0.0,
+   158.83999633789062,
+   180.0
+  ],
+  "flags": [
+   306,
+   178
+  ]
+ },
+ {
+  "id": 334,
+  "name": "Construction Site - 3F : Chest 5",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_005",
+  "vanilla_item": "0x9a89bf7c",
+  "vanilla_name": "Red Coin",
+  "vanilla_count": 1,
+  "pos": [
+   14.699999809265137,
+   14.0,
+   144.52999877929688,
+   180.0
+  ],
+  "flags": [
+   307,
+   179
+  ]
+ },
+ {
+  "id": 335,
+  "name": "Construction Site - 3F : Chest 6",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_006",
+  "vanilla_item": "0x02e348d2",
+  "vanilla_name": "The Perfect Pest",
+  "vanilla_count": 1,
+  "pos": [
+   113.94999694824219,
+   0.0,
+   152.57000732421875,
+   0.0
+  ],
+  "flags": [
+   308,
+   180
+  ]
+ },
+ {
+  "id": 336,
+  "name": "Construction Site - 3F : Chest 7",
+  "chapter": 7,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t104d33",
+  "area": "Construction Site - 3F",
+  "chest": "tbox_007",
+  "vanilla_item": "0xfeaa5f82",
+  "vanilla_name": "Soul Secrets",
+  "vanilla_count": 1,
+  "pos": [
+   -170.5,
+   0.0,
+   184.5,
+   90.0
+  ],
+  "flags": [
+   309,
+   181
+  ]
+ },
+ {
+  "id": 337,
+  "name": "Downtown Springdale : Chest 1",
+  "chapter": 6,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t104g00",
+  "area": "Downtown Springdale",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -826.8200073242188,
+   0.0,
+   -159.9199981689453,
+   -135.0
+  ],
+  "flags": [
+   310,
+   182
+  ]
+ },
+ {
+  "id": 338,
+  "name": "Downtown Springdale : Chest 2",
+  "chapter": 6,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t104g00",
+  "area": "Downtown Springdale",
+  "chest": "tbox_002",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   -37.15999984741211,
+   28.0,
+   -527.6199951171875,
+   180.0
+  ],
+  "flags": [
+   311,
+   183
+  ]
+ },
+ {
+  "id": 339,
+  "name": "Downtown Springdale : Chest 3",
+  "chapter": 6,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t104g00",
+  "area": "Downtown Springdale",
+  "chest": "tbox_003",
+  "vanilla_item": "0xa115edc9",
+  "vanilla_name": "Choice Tuna",
+  "vanilla_count": 1,
+  "pos": [
+   980.1099853515625,
+   -60.0,
+   171.75,
+   -180.0
+  ],
+  "flags": [
+   312,
+   184
+  ]
+ },
+ {
+  "id": 340,
+  "name": "Shopping Street Narrows : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d01",
+  "area": "Shopping Street Narrows",
+  "chest": "tbox_001",
+  "vanilla_item": "0xdf9c2ff2",
+  "vanilla_name": "Runic Charm",
+  "vanilla_count": 1,
+  "pos": [
+   -4.699999809265137,
+   -2.9000000953674316,
+   -104.26000213623047,
+   0.0
+  ],
+  "flags": [
+   329,
+   201
+  ]
+ },
+ {
+  "id": 341,
+  "name": "Tranquility Apts. - A-103 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d11",
+  "area": "Tranquility Apts. - A-103",
+  "chest": "tbox_001",
+  "vanilla_item": "0xf585391c",
+  "vanilla_name": "Soul Tea",
+  "vanilla_count": 1,
+  "pos": [
+   38.65999984741211,
+   0.4000000059604645,
+   -81.30999755859375,
+   -30.0
+  ],
+  "flags": [
+   330,
+   202
+  ]
+ },
+ {
+  "id": 342,
+  "name": "Tranquility Apts. - A-301 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d13",
+  "area": "Tranquility Apts. - A-301",
+  "chest": "tbox_001",
+  "vanilla_item": "0x2f61b53f",
+  "vanilla_name": "Plain Ring",
+  "vanilla_count": 1,
+  "pos": [
+   -14.600000381469727,
+   0.4000000059604645,
+   -50.08000183105469,
+   120.0
+  ],
+  "flags": [
+   331,
+   203
+  ]
+ },
+ {
+  "id": 343,
+  "name": "Tranquility Apts. - B-102 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d14",
+  "area": "Tranquility Apts. - B-102",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8d2013a6",
+  "vanilla_name": "Bitter Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   24.360000610351562,
+   0.4000000059604645,
+   -83.94000244140625,
+   30.0
+  ],
+  "flags": [
+   332,
+   204
+  ]
+ },
+ {
+  "id": 344,
+  "name": "Tranquility Apts. - B-201 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d15",
+  "area": "Tranquility Apts. - B-201",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   32.90999984741211,
+   0.4000000059604645,
+   -88.5,
+   0.0
+  ],
+  "flags": [
+   333,
+   205
+  ]
+ },
+ {
+  "id": 345,
+  "name": "Tranquility Apts. - B-203 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d16",
+  "area": "Tranquility Apts. - B-203",
+  "chest": "tbox_001",
+  "vanilla_item": "0x9de47b65",
+  "vanilla_name": "Green Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -15.470000267028809,
+   0.4000000059604645,
+   -62.2400016784668,
+   30.0
+  ],
+  "flags": [
+   334,
+   206
+  ]
+ },
+ {
+  "id": 346,
+  "name": "Tranquility Apts. - B-301 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d17",
+  "area": "Tranquility Apts. - B-301",
+  "chest": "tbox_001",
+  "vanilla_item": "0x8ce27991",
+  "vanilla_name": "Spirit Talisman",
+  "vanilla_count": 1,
+  "pos": [
+   43.849998474121094,
+   0.4000000059604645,
+   -66.7300033569336,
+   -70.0
+  ],
+  "flags": [
+   335,
+   207
+  ]
+ },
+ {
+  "id": 347,
+  "name": "Tranquility Apts. - C-303 : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d22",
+  "area": "Tranquility Apts. - C-303",
+  "chest": "tbox_001",
+  "vanilla_item": "0xf10845ae",
+  "vanilla_name": "Gooey Candy",
+  "vanilla_count": 1,
+  "pos": [
+   24.969999313354492,
+   0.4000000059604645,
+   -78.0999984741211,
+   15.0
+  ],
+  "flags": [
+   336,
+   208
+  ]
+ },
+ {
+  "id": 348,
+  "name": "Tranquility Apts. - C-303 : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t105d22",
+  "area": "Tranquility Apts. - C-303",
+  "chest": "tbox_002",
+  "vanilla_item": "0x04ed2adf",
+  "vanilla_name": "Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   44.5,
+   0.4000000059604645,
+   -87.44000244140625,
+   -30.0
+  ],
+  "flags": [
+   337,
+   209
+  ]
+ },
+ {
+  "id": 349,
+  "name": "Nocturne Hospital - 1F : Chest 1",
+  "chapter": 10,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d41",
+  "area": "Nocturne Hospital - 1F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x2f61b53f",
+  "vanilla_name": "Plain Ring",
+  "vanilla_count": 1,
+  "pos": [
+   -55.81999969482422,
+   0.30000001192092896,
+   -133.85000610351562,
+   60.0
+  ],
+  "flags": [
+   338,
+   210
+  ]
+ },
+ {
+  "id": 350,
+  "name": "Nocturne Hospital - 1F : Chest 2",
+  "chapter": 10,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t105d41",
+  "area": "Nocturne Hospital - 1F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x1ce69c29",
+  "vanilla_name": "VoltXtreme",
+  "vanilla_count": 1,
+  "pos": [
+   -144.16000366210938,
+   0.30000001192092896,
+   -36.4900016784668,
+   0.0
+  ],
+  "flags": [
+   339,
+   211
+  ]
+ },
+ {
+  "id": 351,
+  "name": "Nocturne Hospital - 1F : Chest 3",
+  "chapter": 10,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t105d41",
+  "area": "Nocturne Hospital - 1F",
+  "chest": "tbox_003",
+  "vanilla_item": "0xfa272330",
+  "vanilla_name": "Mighty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   -172.2899932861328,
+   0.30000001192092896,
+   -48.56999969482422,
+   -60.0
+  ],
+  "flags": [
+   340,
+   212
+  ]
+ },
+ {
+  "id": 352,
+  "name": "Nocturne Hospital - 1F : Chest 4",
+  "chapter": 10,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t105d41",
+  "area": "Nocturne Hospital - 1F",
+  "chest": "tbox_004",
+  "vanilla_item": "0xfeaa5f82",
+  "vanilla_name": "Soul Secrets",
+  "vanilla_count": 1,
+  "pos": [
+   142.42999267578125,
+   0.30000001192092896,
+   -50.20000076293945,
+   -30.0
+  ],
+  "flags": [
+   341,
+   213
+  ]
+ },
+ {
+  "id": 353,
+  "name": "Nocturne Hospital - 1F : Chest 5",
+  "chapter": 10,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t105d41",
+  "area": "Nocturne Hospital - 1F",
+  "chest": "tbox_005",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   152.8000030517578,
+   0.30000001192092896,
+   50.5,
+   0.0
+  ],
+  "flags": [
+   342,
+   214
+  ]
+ },
+ {
+  "id": 354,
+  "name": "Nocturne Hospital - 2F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d43",
+  "area": "Nocturne Hospital - 2F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x886f0523",
+  "vanilla_name": "Silver Doll",
+  "vanilla_count": 1,
+  "pos": [
+   -243.1300048828125,
+   0.30000001192092896,
+   -151.35000610351562,
+   30.0
+  ],
+  "flags": [
+   343,
+   215
+  ]
+ },
+ {
+  "id": 355,
+  "name": "Nocturne Hospital - 2F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t105d43",
+  "area": "Nocturne Hospital - 2F",
+  "chest": "tbox_002",
+  "vanilla_item": "0xb668e485",
+  "vanilla_name": "Blank Charm",
+  "vanilla_count": 1,
+  "pos": [
+   123.16999816894531,
+   0.30000001192092896,
+   -167.7100067138672,
+   0.0
+  ],
+  "flags": [
+   344,
+   216
+  ]
+ },
+ {
+  "id": 356,
+  "name": "Nocturne Hospital - 2F : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t105d43",
+  "area": "Nocturne Hospital - 2F",
+  "chest": "tbox_003",
+  "vanilla_item": "0x6d2a6e54",
+  "vanilla_name": "Curry Bread",
+  "vanilla_count": 1,
+  "pos": [
+   157.05999755859375,
+   0.30000001192092896,
+   -158.67999267578125,
+   -60.0
+  ],
+  "flags": [
+   345,
+   217
+  ]
+ },
+ {
+  "id": 357,
+  "name": "Nocturne Hospital - 2F : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t105d43",
+  "area": "Nocturne Hospital - 2F",
+  "chest": "tbox_004",
+  "vanilla_item": "0xfd2e8bec",
+  "vanilla_name": "Large Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -193.17999267578125,
+   0.30000001192092896,
+   -47.43000030517578,
+   15.0
+  ],
+  "flags": [
+   346,
+   218
+  ]
+ },
+ {
+  "id": 358,
+  "name": "Nocturne Hospital - 2F : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t105d43",
+  "area": "Nocturne Hospital - 2F",
+  "chest": "tbox_005",
+  "vanilla_item": "0x9de47b65",
+  "vanilla_name": "Green Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -109.08000183105469,
+   0.30000001192092896,
+   110.0199966430664,
+   120.0
+  ],
+  "flags": [
+   347,
+   219
+  ]
+ },
+ {
+  "id": 359,
+  "name": "Nocturne Hospital - 2F : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t105d43",
+  "area": "Nocturne Hospital - 2F",
+  "chest": "tbox_006",
+  "vanilla_item": "0xac952579",
+  "vanilla_name": "Dancing Star",
+  "vanilla_count": 1,
+  "pos": [
+   115.31999969482422,
+   0.30000001192092896,
+   51.349998474121094,
+   75.0
+  ],
+  "flags": [
+   348,
+   220
+  ]
+ },
+ {
+  "id": 360,
+  "name": "Nocturne Hospital - 3F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105d45",
+  "area": "Nocturne Hospital - 3F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x1523f1a1",
+  "vanilla_name": "Bye, Li'l Angel",
+  "vanilla_count": 1,
+  "pos": [
+   -166.0500030517578,
+   0.30000001192092896,
+   40.650001525878906,
+   -45.0
+  ],
+  "flags": [
+   349,
+   221
+  ]
+ },
+ {
+  "id": 361,
+  "name": "Nocturne Hospital - 3F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t105d45",
+  "area": "Nocturne Hospital - 3F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x73ea1a49",
+  "vanilla_name": "Purple Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -31.790000915527344,
+   0.30000001192092896,
+   37.66999816894531,
+   15.0
+  ],
+  "flags": [
+   350,
+   222
+  ]
+ },
+ {
+  "id": 362,
+  "name": "Shopper's Row : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t105g00",
+  "area": "Shopper's Row",
+  "chest": "tbox_001",
+  "vanilla_item": "0x2f61b53f",
+  "vanilla_name": "Plain Ring",
+  "vanilla_count": 1,
+  "pos": [
+   336.010009765625,
+   0.2800000011920929,
+   752.239990234375,
+   0.0
+  ],
+  "flags": [
+   351,
+   223
+  ]
+ },
+ {
+  "id": 363,
+  "name": "Shopper's Row : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t105g00",
+  "area": "Shopper's Row",
+  "chest": "tbox_002",
+  "vanilla_item": "0x10a43eae",
+  "vanilla_name": "Hidden Hits",
+  "vanilla_count": 1,
+  "pos": [
+   -25.1200008392334,
+   0.10000000149011612,
+   438.3900146484375,
+   -90.0
+  ],
+  "flags": [
+   354,
+   226
+  ]
+ },
+ {
+  "id": 364,
+  "name": "Shopper's Row : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t105g00",
+  "area": "Shopper's Row",
+  "chest": "tbox_003",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -167.61000061035156,
+   0.0,
+   -238.6199951171875,
+   180.0
+  ],
+  "flags": [
+   355,
+   227
+  ]
+ },
+ {
+  "id": 365,
+  "name": "Shopper's Row : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t105g00",
+  "area": "Shopper's Row",
+  "chest": "tbox_004",
+  "vanilla_item": "0xddda91ab",
+  "vanilla_name": "Pretty Ring",
+  "vanilla_count": 1,
+  "pos": [
+   403.29998779296875,
+   0.2199999988079071,
+   -207.30999755859375,
+   0.0
+  ],
+  "flags": [
+   356,
+   228
+  ]
+ },
+ {
+  "id": 366,
+  "name": "Rugged Path : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106d11",
+  "area": "Rugged Path",
+  "chest": "tbox_001",
+  "vanilla_item": "0xe35507d8",
+  "vanilla_name": "Light-Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -27.139999389648438,
+   18.829999923706055,
+   -40.36000061035156,
+   90.0
+  ],
+  "flags": [
+   379,
+   251
+  ]
+ },
+ {
+  "id": 367,
+  "name": "Gourd Pond Museum - 1F : Chest 1",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106d31",
+  "area": "Gourd Pond Museum - 1F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x73ea1a49",
+  "vanilla_name": "Purple Coin",
+  "vanilla_count": 1,
+  "pos": [
+   -226.4499969482422,
+   0.4000000059604645,
+   -115.9000015258789,
+   30.0
+  ],
+  "flags": [
+   382,
+   254
+  ]
+ },
+ {
+  "id": 368,
+  "name": "Gourd Pond Museum - 1F : Chest 2",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t106d31",
+  "area": "Gourd Pond Museum - 1F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x8ea4c7c8",
+  "vanilla_name": "Staminum Alpha",
+  "vanilla_count": 1,
+  "pos": [
+   -45.15999984741211,
+   0.4000000059604645,
+   -97.31999969482422,
+   0.0
+  ],
+  "flags": [
+   383,
+   255
+  ]
+ },
+ {
+  "id": 369,
+  "name": "Gourd Pond Museum - 1F : Chest 3",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106d31",
+  "area": "Gourd Pond Museum - 1F",
+  "chest": "tbox_003",
+  "vanilla_item": "0x8a29bb7a",
+  "vanilla_name": "Medium Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   45.959999084472656,
+   0.4000000059604645,
+   -97.31999969482422,
+   0.0
+  ],
+  "flags": [
+   384,
+   256
+  ]
+ },
+ {
+  "id": 370,
+  "name": "Gourd Pond Museum - 1F : Chest 4",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106d31",
+  "area": "Gourd Pond Museum - 1F",
+  "chest": "tbox_004",
+  "vanilla_item": "0x5f8e4f09",
+  "vanilla_name": "Storm Charm",
+  "vanilla_count": 1,
+  "pos": [
+   179.77000427246094,
+   0.4000000059604645,
+   127.47000122070312,
+   180.0
+  ],
+  "flags": [
+   385,
+   257
+  ]
+ },
+ {
+  "id": 371,
+  "name": "Gourd Pond Museum - 2F : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106d32",
+  "area": "Gourd Pond Museum - 2F",
+  "chest": "tbox_001",
+  "vanilla_item": "0x4a084823",
+  "vanilla_name": "Earth Ring",
+  "vanilla_count": 1,
+  "pos": [
+   -232.24000549316406,
+   0.5,
+   -44.75,
+   90.0
+  ],
+  "flags": [
+   386,
+   258
+  ]
+ },
+ {
+  "id": 372,
+  "name": "Gourd Pond Museum - 2F : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t106d32",
+  "area": "Gourd Pond Museum - 2F",
+  "chest": "tbox_002",
+  "vanilla_item": "0x5b0333bb",
+  "vanilla_name": "Turnabeads",
+  "vanilla_count": 1,
+  "pos": [
+   -201.6300048828125,
+   0.5,
+   113.23999786376953,
+   160.0
+  ],
+  "flags": [
+   387,
+   259
+  ]
+ },
+ {
+  "id": 373,
+  "name": "Gourd Pond Museum - 2F : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106d32",
+  "area": "Gourd Pond Museum - 2F",
+  "chest": "tbox_003",
+  "vanilla_item": "0xe35507d8",
+  "vanilla_name": "Light-Blue Coin",
+  "vanilla_count": 1,
+  "pos": [
+   61.5,
+   0.5,
+   156.5,
+   150.0
+  ],
+  "flags": [
+   388,
+   260
+  ]
+ },
+ {
+  "id": 374,
+  "name": "Gourd Pond Museum - 2F : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106d32",
+  "area": "Gourd Pond Museum - 2F",
+  "chest": "tbox_004",
+  "vanilla_item": "0x10a43eae",
+  "vanilla_name": "Hidden Hits",
+  "vanilla_count": 1,
+  "pos": [
+   229.6699981689453,
+   0.5,
+   127.5,
+   -90.0
+  ],
+  "flags": [
+   389,
+   261
+  ]
+ },
+ {
+  "id": 375,
+  "name": "Yo-kai World - Entry Hall : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_003",
+  "vanilla_item": "0x8ea4c7c8",
+  "vanilla_name": "Staminum Alpha",
+  "vanilla_count": 1,
+  "pos": [
+   297.70001220703125,
+   0.0,
+   974.0700073242188,
+   -152.5
+  ],
+  "flags": [
+   207,
+   79
+  ]
+ },
+ {
+  "id": 376,
+  "name": "Yo-kai World - Entry Hall : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_004",
+  "vanilla_item": "0xac952579",
+  "vanilla_name": "Dancing Star",
+  "vanilla_count": 1,
+  "pos": [
+   129.13999938964844,
+   0.0,
+   427.3299865722656,
+   -27.5
+  ],
+  "flags": [
+   208,
+   80
+  ]
+ },
+ {
+  "id": 377,
+  "name": "Yo-kai World - Entry Hall : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_006",
+  "vanilla_item": "0x166ffc45",
+  "vanilla_name": "Getaway Plush",
+  "vanilla_count": 1,
+  "pos": [
+   -297.1700134277344,
+   0.0,
+   355.30999755859375,
+   152.5
+  ],
+  "flags": [
+   210,
+   82
+  ]
+ },
+ {
+  "id": 378,
+  "name": "Yo-kai World - Entry Hall : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7afd5b7f",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_009",
+  "vanilla_item": "0x89ad6f14",
+  "vanilla_name": "Top Techniques",
+  "vanilla_count": 1,
+  "pos": [
+   -122.58999633789062,
+   0.0,
+   -273.7799987792969,
+   -152.5
+  ],
+  "flags": [
+   213,
+   85
+  ]
+ },
+ {
+  "id": 379,
+  "name": "Yo-kai World - Entry Hall : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x1a3ad29a",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_010",
+  "vanilla_item": "0x6581dca4",
+  "vanilla_name": "Speed Talisman",
+  "vanilla_count": 1,
+  "pos": [
+   130.14999389648438,
+   0.0,
+   -400.3800048828125,
+   -152.5
+  ],
+  "flags": [
+   214,
+   86
+  ]
+ },
+ {
+  "id": 380,
+  "name": "Yo-kai World - Entry Hall : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x6d3de20c",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_011",
+  "vanilla_item": "0xfd2e8bec",
+  "vanilla_name": "Large Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   206.24000549316406,
+   0.0,
+   -818.8599853515625,
+   152.5
+  ],
+  "flags": [
+   215,
+   87
+  ]
+ },
+ {
+  "id": 381,
+  "name": "Yo-kai World - Entry Hall : Chest 7",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xf434b3b6",
+  "map": "t106d42",
+  "area": "Yo-kai World - Entry Hall",
+  "chest": "tbox_012",
+  "vanilla_item": "0x15eb282b",
+  "vanilla_name": "Strength Talisman",
+  "vanilla_count": 1,
+  "pos": [
+   185.6699981689453,
+   0.0,
+   -973.0700073242188,
+   -27.5
+  ],
+  "flags": [
+   216,
+   88
+  ]
+ },
+ {
+  "id": 382,
+  "name": "Yo-kai World - Liar Mountain : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_001",
+  "vanilla_item": "0xf29bdca6",
+  "vanilla_name": "Guard Gloriously",
+  "vanilla_count": 1,
+  "pos": [
+   508.010009765625,
+   32.369998931884766,
+   -34.529998779296875,
+   -10.3100004196167
+  ],
+  "flags": [
+   217,
+   89
+  ]
+ },
+ {
+  "id": 383,
+  "name": "Yo-kai World - Liar Mountain : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_002",
+  "vanilla_item": "0xf5f618bf",
+  "vanilla_name": "Use Karate",
+  "vanilla_count": 1,
+  "pos": [
+   554.719970703125,
+   48.33000183105469,
+   -341.260009765625,
+   -72.80999755859375
+  ],
+  "flags": [
+   218,
+   90
+  ]
+ },
+ {
+  "id": 384,
+  "name": "Yo-kai World - Liar Mountain : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_003",
+  "vanilla_item": "0x886f0523",
+  "vanilla_name": "Silver Doll",
+  "vanilla_count": 1,
+  "pos": [
+   482.0799865722656,
+   32.45000076293945,
+   -409.5899963378906,
+   -45.0
+  ],
+  "flags": [
+   219,
+   91
+  ]
+ },
+ {
+  "id": 385,
+  "name": "Yo-kai World - Liar Mountain : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_004",
+  "vanilla_item": "0x1bf87993",
+  "vanilla_name": "A Serious Life",
+  "vanilla_count": 1,
+  "pos": [
+   286.4200134277344,
+   48.27000045776367,
+   -398.510009765625,
+   -27.190000534057617
+  ],
+  "flags": [
+   220,
+   92
+  ]
+ },
+ {
+  "id": 386,
+  "name": "Yo-kai World - Liar Mountain : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_005",
+  "vanilla_item": "0x02e348d2",
+  "vanilla_name": "The Perfect Pest",
+  "vanilla_count": 1,
+  "pos": [
+   257.1300048828125,
+   32.20000076293945,
+   -53.380001068115234,
+   -121.25
+  ],
+  "flags": [
+   221,
+   93
+  ]
+ },
+ {
+  "id": 387,
+  "name": "Yo-kai World - Liar Mountain : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_006",
+  "vanilla_item": "0x1523f1a1",
+  "vanilla_name": "Bye, Li'l Angel",
+  "vanilla_count": 1,
+  "pos": [
+   -263.5799865722656,
+   33.040000915527344,
+   -72.77999877929688,
+   135.0
+  ],
+  "flags": [
+   222,
+   94
+  ]
+ },
+ {
+  "id": 388,
+  "name": "Yo-kai World - Liar Mountain : Chest 7",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_007",
+  "vanilla_item": "0x1c95bd8a",
+  "vanilla_name": "Skill Encycloped.",
+  "vanilla_count": 1,
+  "pos": [
+   -97.51000213623047,
+   32.529998779296875,
+   -185.44000244140625,
+   -20.31999969482422
+  ],
+  "flags": [
+   223,
+   95
+  ]
+ },
+ {
+  "id": 389,
+  "name": "Yo-kai World - Liar Mountain : Chest 8",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x0dfa6be9",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_008",
+  "vanilla_item": "0xeced29fe",
+  "vanilla_name": "Support Special",
+  "vanilla_count": 1,
+  "pos": [
+   181.74000549316406,
+   15.430000305175781,
+   -518.4500122070312,
+   -45.0
+  ],
+  "flags": [
+   224,
+   96
+  ]
+ },
+ {
+  "id": 390,
+  "name": "Yo-kai World - Liar Mountain : Chest 9",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7afd5b7f",
+  "map": "t106d43",
+  "area": "Yo-kai World - Liar Mountain",
+  "chest": "tbox_009",
+  "vanilla_item": "0x10a43eae",
+  "vanilla_name": "Hidden Hits",
+  "vanilla_count": 1,
+  "pos": [
+   -229.27000427246094,
+   0.20000000298023224,
+   -457.5,
+   -88.73999786376953
+  ],
+  "flags": [
+   225,
+   97
+  ]
+ },
+ {
+  "id": 391,
+  "name": "Yo-kai World - Hooligan Road : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106d44",
+  "area": "Yo-kai World - Hooligan Road",
+  "chest": "tbox_001",
+  "vanilla_item": "0xfa272330",
+  "vanilla_name": "Mighty Medicine",
+  "vanilla_count": 1,
+  "pos": [
+   21.8700008392334,
+   0.0,
+   -383.80999755859375,
+   34.689998626708984
+  ],
+  "flags": [
+   366,
+   238
+  ]
+ },
+ {
+  "id": 392,
+  "name": "Yo-kai World - Hooligan Road : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t106d44",
+  "area": "Yo-kai World - Hooligan Road",
+  "chest": "tbox_002",
+  "vanilla_item": "0x634a1e4f",
+  "vanilla_name": "Mega Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -256.55999755859375,
+   0.0,
+   -235.55999755859375,
+   -110.9000015258789
+  ],
+  "flags": [
+   367,
+   239
+  ]
+ },
+ {
+  "id": 393,
+  "name": "Yo-kai World - Hooligan Road : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106d44",
+  "area": "Yo-kai World - Hooligan Road",
+  "chest": "tbox_003",
+  "vanilla_item": "0xfeaa5f82",
+  "vanilla_name": "Soul Secrets",
+  "vanilla_count": 1,
+  "pos": [
+   53.459999084472656,
+   0.0,
+   -53.790000915527344,
+   -69.68000030517578
+  ],
+  "flags": [
+   368,
+   240
+  ]
+ },
+ {
+  "id": 394,
+  "name": "Yo-kai World - Hooligan Road : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106d44",
+  "area": "Yo-kai World - Hooligan Road",
+  "chest": "tbox_004",
+  "vanilla_item": "0xab1fcb0a",
+  "vanilla_name": "Brute Bracer",
+  "vanilla_count": 1,
+  "pos": [
+   -308.82000732421875,
+   0.0,
+   298.9200134277344,
+   124.66999816894531
+  ],
+  "flags": [
+   369,
+   241
+  ]
+ },
+ {
+  "id": 395,
+  "name": "Yo-kai World - Hungry Pass : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_001",
+  "vanilla_item": "0xa0d787fe",
+  "vanilla_name": "Marbled Beef",
+  "vanilla_count": 1,
+  "pos": [
+   -143.33999633789062,
+   40.29999923706055,
+   273.8399963378906,
+   83.12000274658203
+  ],
+  "flags": [
+   370,
+   242
+  ]
+ },
+ {
+  "id": 396,
+  "name": "Yo-kai World - Hungry Pass : Chest 2",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_002",
+  "vanilla_item": "0x1ea02270",
+  "vanilla_name": "Everything Ramen",
+  "vanilla_count": 1,
+  "pos": [
+   93.97000122070312,
+   40.29999923706055,
+   147.6999969482422,
+   -100.62000274658203
+  ],
+  "flags": [
+   371,
+   243
+  ]
+ },
+ {
+  "id": 397,
+  "name": "Yo-kai World - Hungry Pass : Chest 3",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_003",
+  "vanilla_item": "0x1ce69c29",
+  "vanilla_name": "VoltXtreme",
+  "vanilla_count": 1,
+  "pos": [
+   144.66000366210938,
+   -19.770000457763672,
+   291.5799865722656,
+   66.25
+  ],
+  "flags": [
+   372,
+   244
+  ]
+ },
+ {
+  "id": 398,
+  "name": "Yo-kai World - Hungry Pass : Chest 4",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_004",
+  "vanilla_item": "0x834063bd",
+  "vanilla_name": "Double Burger",
+  "vanilla_count": 1,
+  "pos": [
+   116.62000274658203,
+   -19.780000686645508,
+   75.0199966430664,
+   107.5
+  ],
+  "flags": [
+   373,
+   245
+  ]
+ },
+ {
+  "id": 399,
+  "name": "Yo-kai World - Hungry Pass : Chest 5",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x734b1754",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_005",
+  "vanilla_item": "0x3eb3125d",
+  "vanilla_name": "Beef Tongue",
+  "vanilla_count": 1,
+  "pos": [
+   -168.91000366210938,
+   -19.780000686645508,
+   149.2899932861328,
+   158.66000366210938
+  ],
+  "flags": [
+   374,
+   246
+  ]
+ },
+ {
+  "id": 400,
+  "name": "Yo-kai World - Hungry Pass : Chest 6",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xea4246ee",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_006",
+  "vanilla_item": "0x6d2a6e54",
+  "vanilla_name": "Curry Bread",
+  "vanilla_count": 1,
+  "pos": [
+   -295.489990234375,
+   18.200000762939453,
+   -131.16000366210938,
+   41.560001373291016
+  ],
+  "flags": [
+   375,
+   247
+  ]
+ },
+ {
+  "id": 401,
+  "name": "Yo-kai World - Hungry Pass : Chest 7",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x9d457678",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_007",
+  "vanilla_item": "0x3f71786a",
+  "vanilla_name": "Fresh Urchin",
+  "vanilla_count": 1,
+  "pos": [
+   -2.319999933242798,
+   0.20000000298023224,
+   258.6400146484375,
+   98.23999786376953
+  ],
+  "flags": [
+   376,
+   248
+  ]
+ },
+ {
+  "id": 402,
+  "name": "Yo-kai World - Hungry Pass : Chest 8",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x0dfa6be9",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_008",
+  "vanilla_item": "0xa29139a7",
+  "vanilla_name": "Matsutake",
+  "vanilla_count": 1,
+  "pos": [
+   -146.94000244140625,
+   18.299999237060547,
+   197.55999755859375,
+   45.0
+  ],
+  "flags": [
+   377,
+   249
+  ]
+ },
+ {
+  "id": 403,
+  "name": "Yo-kai World - Hungry Pass : Chest 9",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7afd5b7f",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_009",
+  "vanilla_item": "0x860f7538",
+  "vanilla_name": "Giant Cracker",
+  "vanilla_count": 1,
+  "pos": [
+   85.1500015258789,
+   0.20000000298023224,
+   93.4000015258789,
+   135.0
+  ],
+  "flags": [
+   378,
+   250
+  ]
+ },
+ {
+  "id": 404,
+  "name": "Yo-kai World - Hungry Pass : Chest 10",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x1a3ad29a",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_010",
+  "vanilla_item": "0x8a5a9ad9",
+  "vanilla_name": "Crab Omelet",
+  "vanilla_count": 1,
+  "pos": [
+   -9.420000076293945,
+   -29.799999237060547,
+   -87.43000030517578,
+   0.0
+  ],
+  "flags": [
+   323,
+   195
+  ]
+ },
+ {
+  "id": 405,
+  "name": "Yo-kai World - Hungry Pass : Chest 11",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x6d3de20c",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_011",
+  "vanilla_item": "0x19a98aac",
+  "vanilla_name": "Amazing Milk",
+  "vanilla_count": 1,
+  "pos": [
+   80.45999908447266,
+   -19.799999237060547,
+   -382.1499938964844,
+   90.0
+  ],
+  "flags": [
+   324,
+   196
+  ]
+ },
+ {
+  "id": 406,
+  "name": "Yo-kai World - Hungry Pass : Chest 12",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0xf434b3b6",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_012",
+  "vanilla_item": "0x8449cb61",
+  "vanilla_name": "Baguette",
+  "vanilla_count": 1,
+  "pos": [
+   -383.5400085449219,
+   -19.799999237060547,
+   -197.1699981689453,
+   -171.88999938964844
+  ],
+  "flags": [
+   325,
+   197
+  ]
+ },
+ {
+  "id": 407,
+  "name": "Yo-kai World - Hungry Pass : Chest 13",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x83338320",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_013",
+  "vanilla_item": "0x80c4b7d3",
+  "vanilla_name": "Deluxe Ramen",
+  "vanilla_count": 1,
+  "pos": [
+   -114.43000030517578,
+   0.20000000298023224,
+   -280.0,
+   118.6500015258789
+  ],
+  "flags": [
+   326,
+   198
+  ]
+ },
+ {
+  "id": 408,
+  "name": "Yo-kai World - Hungry Pass : Chest 14",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x1d571683",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_014",
+  "vanilla_item": "0xa115edc9",
+  "vanilla_name": "Choice Tuna",
+  "vanilla_count": 1,
+  "pos": [
+   -72.13999938964844,
+   18.200000762939453,
+   -432.32000732421875,
+   -135.0
+  ],
+  "flags": [
+   327,
+   199
+  ]
+ },
+ {
+  "id": 409,
+  "name": "Yo-kai World - Hungry Pass : Chest 15",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x6a502615",
+  "map": "t106d45",
+  "area": "Yo-kai World - Hungry Pass",
+  "chest": "tbox_015",
+  "vanilla_item": "0x143e0f7a",
+  "vanilla_name": "Chili Shrimp",
+  "vanilla_count": 1,
+  "pos": [
+   -269.3800048828125,
+   0.1899999976158142,
+   -437.739990234375,
+   -127.0
+  ],
+  "flags": [
+   328,
+   200
+  ]
+ },
+ {
+  "id": 410,
+  "name": "Breezy Hills : Chest 1",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106g00",
+  "area": "Breezy Hills",
+  "chest": "tbox_001",
+  "vanilla_item": "0xfd2e8bec",
+  "vanilla_name": "Large Exporb",
+  "vanilla_count": 1,
+  "pos": [
+   -323.25,
+   180.5,
+   -741.239990234375,
+   131.55999755859375
+  ],
+  "flags": [
+   390,
+   262
+  ]
+ },
+ {
+  "id": 411,
+  "name": "Breezy Hills : Chest 2",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0xed2f82f7",
+  "map": "t106g00",
+  "area": "Breezy Hills",
+  "chest": "tbox_002",
+  "vanilla_item": "0xfeaa5f82",
+  "vanilla_name": "Soul Secrets",
+  "vanilla_count": 1,
+  "pos": [
+   -707.72998046875,
+   39.900001525878906,
+   108.8499984741211,
+   -48.0
+  ],
+  "flags": [
+   391,
+   263
+  ]
+ },
+ {
+  "id": 412,
+  "name": "Breezy Hills : Chest 3",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0x9a28b261",
+  "map": "t106g00",
+  "area": "Breezy Hills",
+  "chest": "tbox_003",
+  "vanilla_item": "0x886f0523",
+  "vanilla_name": "Silver Doll",
+  "vanilla_count": 1,
+  "pos": [
+   -497.989990234375,
+   48.04999923706055,
+   164.75,
+   -48.0
+  ],
+  "flags": [
+   392,
+   264
+  ]
+ },
+ {
+  "id": 413,
+  "name": "Breezy Hills : Chest 4",
+  "chapter": 8,
+  "gated": false,
+  "loot_key": "0x044c27c2",
+  "map": "t106g00",
+  "area": "Breezy Hills",
+  "chest": "tbox_004",
+  "vanilla_item": "0xc16fd413",
+  "vanilla_name": "Ruby",
+  "vanilla_count": 1,
+  "pos": [
+   -812.3499755859375,
+   140.1999969482422,
+   -593.2000122070312,
+   42.0
+  ],
+  "flags": [
+   393,
+   265
+  ]
+ },
+ {
+  "id": 414,
+  "name": "Stone House : Chest 1",
+  "chapter": 11,
+  "gated": false,
+  "loot_key": "0x7426d34d",
+  "map": "t106i05",
+  "area": "Stone House",
+  "chest": "tbox_001",
+  "vanilla_item": "0x886f0523",
+  "vanilla_name": "Silver Doll",
+  "vanilla_count": 1,
+  "pos": [
+   45.52000045776367,
+   0.30000001192092896,
+   -54.060001373291016,
+   -140.0
+  ],
+  "flags": [
+   404,
+   276
+  ]
+ }
+]

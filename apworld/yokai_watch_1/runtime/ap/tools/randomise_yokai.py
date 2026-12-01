@@ -1,0 +1,1221 @@
+"""Randomise who the Yo-kai are, and where they stand - two separate things.
+
+ANT's design, 2026-11-25, as two YAML options:
+
+    --status    Yo-kai Status Randomizer (YStR). Each Yo-kai takes another's
+                rank, befriending tier and rarity, 1:1, so the modded game has
+                as many rank S Yo-kai as the base game. The tribe alone is
+                drawn freely, one of the eight real ones per Yo-kai.
+    --spawns    Yo-kai Spawn Randomizer (YSpR). Every spot is repopulated
+                RANK BY RANK: a rank E spot keeps a rank E Yo-kai. With YStR
+                off that is one that was E in the base game; with YStR on it
+                is one that may have been any rank and is E in the mod.
+
+    --friend <x>      multiply every befriending chance by x
+    --seed <n>        the permutation's seed
+    --from-seed       take all of it from the patch the client installed,
+                      which is the normal way: the YAML already chose, and
+                      retyping flags is how a mod ends up being a different
+                      world from the one that was generated.
+
+YStR IS A SINGLE CYCLE, which is ANT's design and the right one: Roughraff
+takes Komajiro's attributes, Komajiro the next one's, and the last takes
+Roughraff's. One permutation preserves every count by construction - as many
+rank S as vanilla, as many of each tier, no arithmetic to check - and leaves
+nobody holding their own, which independent draws would not.
+
+YSpR pairs, per rank, the Yo-kai that HELD spots at that rank with the Yo-kai
+that END UP at that rank. Those two sets are the same size exactly because
+YStR is 1:1, which is why the two options compose instead of fighting. A rank
+with only one Yo-kai on the spots - rank S has exactly one - cannot move, and
+that is reported rather than hidden.
+
+EVERY YO-KAI STAYS OBTAINABLE: see GIVEN_YOKAI, the legendary swap and the
+encounter draw, which gives every wild Yo-kai at least one place.
+check_yokai.py holds all of it.
+
+WHERE EVERYTHING LIVES, measured rather than assumed:
+
+    param = res/character/chara_param_0.02.cfg.bin  CHARA_PARAM_INFO
+       [0]  the id the scripts use        [1]  the SHARED id
+       [27] befriending classes, six nibbles (see BEFRIEND_IN_PARAM), each an
+            index into CHARA_FRIEND_RATE_INFO, which is NINE ROWS OF THE SAME
+            FILE - hence one Table for both. ([8] is something else.)
+    base  = res/character/chara_base_0.04j.cfg.bin  CHARA_BASE_YOKAI_INFO
+       [0]  the shared id               [11]  RANK, 0..5 = E..S
+    spot  = res/map/yokaispot_common_0.08h.cfg.bin
+       YS_YOKAI  [0] shared id, [3] appearance rate out of 100
+       YS_DATA   [9],[10] offset/count into YS_NPC (the inspirited people),
+                 [11],[12] offset/count into YS_YOKAI
+
+The three tables were linked by intersecting their id columns: param[1],
+base[0] and spot[0] share one space, 100% of the spot ids being found in both
+others. The rank was confirmed against Yo-kai whose id the chapter scripts
+name - Jibanyan reads 1, which is rank D, and he is rank D.
+
+Every change here is an INTEGER WRITTEN IN PLACE. No string moves, no entry is
+added, no file changes size, so none of the care that trigger tables need
+applies. The result is read back and compared field by field before it is kept.
+"""
+
+import argparse
+import json
+import os
+import random
+import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cfgbin import CfgBin  # noqa: E402
+import encounter_reach  # noqa: E402
+from encounter_reach import row_tags, wild_rows  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROMFS = os.path.join(ROOT, "research", "romfs", "data", "res")
+OUT = os.path.join(ROOT, "research", "mod_build")
+# What the client's last install put in place. The patch is the source of
+# truth now: it carries the seed's four numbers, and install.py records them.
+REQUEST = os.path.join(ROOT, "client", "installed.json")
+
+PARAM = ("character/chara_param_0.02.cfg.bin", "CHARA_PARAM_INFO")
+BASE = ("character/chara_base_0.04j.cfg.bin", "CHARA_BASE_YOKAI_INFO")
+SPOT = ("map/yokaispot_common_0.08h.cfg.bin", "YS_YOKAI")
+
+MANIFEST = "yokai_shuffle.json"
+SHARED_IN_PARAM = 1
+SHARED_IN_BASE, RANK_IN_BASE = 0, 11
+SHARED_IN_SPOT, RATE_IN_SPOT = 0, 3
+# The tribe, measured: nine values, 0 for the 121 rows that are not Yo-kai and
+# 1..8 unevenly spread - which is how tribes are distributed, unlike the nine
+# groups of exactly 23 in chara_base[15] that looked promising and was not.
+# The order is Tiniifan/YKWrandomizer's Tribes.YW1, and the data agrees with
+# it twice over: Shogunyan reads Brave and Gargaros reads Tough.
+TRIBE_IN_PARAM = 2
+TRIBES = ("Untribe", "Brave", "Mysterious", "Tough", "Charming", "Heartful",
+          "Shady", "Eerie", "Slippery", "Boss")
+# Rarity, as two per-Yo-kai flags in chara_base. 53 Yo-kai are rare; exactly
+# five are legendary, all rank S, and their descriptions say so - the
+# legendary Jibanyan, Komasan, Manjimutt and Hungramps, and the strongest Oni.
+RARE_IN_BASE, LEGEND_IN_BASE = 12, 13
+# The PHYSICAL encounters: map/<map>/<map>_enc_*.cfg.bin, one file per map,
+# ENCOUNT_CHARA rows of [yokai, level, ...]. Measured: 80 maps, 1422 rows, 209
+# distinct Yo-kai, and 100% of them are param[0] - the script id, not the
+# shared one. These are the Yo-kai that wander a zone, which is a different
+# mechanism from the spot pools in yokaispot_common.
+ENC_MARK, ENC_SKIP, ENC_TABLE, YOKAI_IN_ENC = "_enc_", "_enc_pos", \
+    "ENCOUNT_CHARA", 0
+# The legendary Yo-kai and the Medallium seals that unlock them.
+#   legend/legend_config.cfg.bin, LEGEND_DATA_CONFIG, 5 rows x 19 columns:
+#     [0] the legend's own key, in no Yo-kai id space - never touched
+#     [1] YokaiHash: WHICH Yo-kai this legendary is          (param[0])
+#     [2..17] eight pairs (SealNHash, SpoilSealN)            (param[0])
+#     [18] SealNumbers, 8 in every row
+# chara_param[27] is ScoutableHash: 0 means the Yo-kai cannot be caught. The
+# five legendary Yo-kai all read 0 and all forty seal Yo-kai read non-zero,
+# which is what makes the seal the only way to get a legendary.
+# Every Yo-kai the story and quest scripts NAME, measured from the decompiled
+# scripts in research/mod_src: all 23 are GIVEN, by
+# `call(0xE2FFAE59h, <yokai>, 1, <level>, ...)` - Buhu at level 2 in chapter 1,
+# Walkappa at 14, Tengu at 55. A gift reaches the player whatever the tables
+# say, so ANT's rule (2026-11-26) is that these are randomised like anybody
+# else. One exception: none of them may become LEGENDARY, since a legendary
+# that the story hands over for free would make its own seal pointless.
+# test_fixes.py recomputes this list from the scripts.
+GIVEN_YOKAI = {
+    0x2C203544: "Rattelle", 0x490D4E9F: "Venoct", 0x4C42581A: "Zerberker",
+    0x4D80322D: "Frostina", 0x8559B825: "Wazzat", 0x86DD6C4B: "Cadin",
+    0x9A894B8F: "Tengu", 0x9E04373D: "Kyubi", 0x9FC65D0A: "Dromp",
+    0xADF03F88: "Buhu", 0xB3E2A615: "Draggie", 0xB4EB0EC9: "Jibanyan",
+    0xB99262C6: "Almi", 0xD3031FA3: "Mirapo", 0xD64C0926: "Lodo",
+    0xD78E6311: "Babblong", 0xE1357D21: "Baku", 0xE2B1A94F: "Komasan",
+    0xE63CD5FD: "Chatalie", 0xF82E4C60: "Tattletell", 0xF9EC2657: "Chansin",
+    0xFBAA980E: "Walkappa", 0xFD615AE5: "Dismarelda",
+}
+# NO Yo-kai is held in place for a quest, and this is measured, not assumed.
+# A quest names a Yo-kai in quest/quest_config: QUEST_CONFIG [6],[7] give its
+# phases, QUEST_PHASE [3],[4] its conditions, and a QUEST_NECESSARY_CONDITION
+# of type 1 names a Yo-kai ("Defeat <count> more <Yo-kai>"). Every one of
+# them is in #122..#131 - the FAVORS, which are no Archipelago location, so
+# there is nothing to protect (ANT, 2026-11-26). The pre-placed fights (Watch
+# rank quests, 'Take Out Tengu!') are type 4, an event rather than a Yo-kai,
+# and their battles live in battle/common_enc, which nothing here touches.
+# test_fixes.py fails if a type-1 condition ever appears outside the favors.
+# The favors stay doable anyway: every wild Yo-kai keeps a place somewhere.
+FAVOR_QUESTS = range(122, 132)             # QUEST_CONFIG rows, #122..#131
+# The story's own encounters, as YKWrandomizer protects them (its FixYokai
+# and FixArea, found by play), 2026-11-26. ANT hit the first in chapter 1:
+# the tutorial has you search a tree on Mount Wildwood with the lens and
+# fight Buhu there, then c01_trigger Phase27 gives him. In the seed he was
+# playing Buhu had become rank C - invisible to a rank E Watch - and YSpR
+# had replaced him in t102g00 anyway.
+#   rank  pinned to what the base game gives, which is what YKW forces:
+#         Buhu E, Dulluma E, Mochismo D (YKW caps him at D)
+#   zone  the Yo-kai keeps every encounter row of that zone, and no other
+#         Yo-kai of the zone is turned into it. YKW's FixArea writes Dulluma
+#         back into The Catwalk (t101d03 rows 0,3,6,7, all Dulluma in the
+#         base game) and its rows 7,9,11,15 of t103d11 are the base game's
+#         Mochismo: the fusion quest. Mount Wildwood is Buhu's tutorial.
+STORY_RANK = {0xADF03F88: "Buhu", 0x871F067C: "Dulluma",
+              0xAFB681D1: "Mochismo"}
+STORY_ZONES = {0xADF03F88: ("t102g00",), 0x871F067C: ("t101d03",),
+               0xAFB681D1: ("t103d11",)}
+NEVER_LEGENDARY = set(GIVEN_YOKAI) | set(STORY_RANK)
+# YKW's wild pool: only these script ids are ever replaced, or used as a
+# replacement, in the encounter tables. The others are scripted variants -
+# the white Yo-kai of the Infinite Tunnel, the treasure-box Boxes, story-only
+# forms of Zerberker and Insomni - which no wild encounter should become.
+SHOWN_IN_PARAM = 50
+TRIBE_FIRST, TRIBE_LAST = 1, 8             # Brave .. Slippery, never 0 or 9
+LEGEND = ("legend/legend_config.cfg.bin", "LEGEND_DATA_CONFIG")
+YOKAI_IN_LEGEND, FIRST_SEAL, SEALS, SEAL_STRIDE = 1, 2, 8, 2
+SCOUT_IN_PARAM = 27
+# BEFRIENDING, corrected 2026-11-26 after ANT measured 1 befriend in 25
+# fights where the old reading promised 30%. Mt. Wildwood's data-mined YW1
+# page gives the formula, "chance = 1/N + food bonus + popularity bonus", and
+# its class table is CHARA_FRIEND_RATE_INFO column for column:
+#   [0] N, the base: 1/8 for class 1 ... 1/1024 for class 8
+#   [1..4] the bonus of a food of rank 1..4 (basis points, x1.5 if it is the
+#          Yo-kai's favourite kind)      [5] the Popularity bonus
+#   [6] the Unpopularity malus (signed)  [7] 1000, the befriending Wisp's +10%
+#   [8] 10000, the denominator
+# And a Yo-kai's CLASS is chara_param[27], the field YKWrandomizer calls
+# ScoutableHash: six nibbles from the top, one class per copy (1st..6th
+# copy owned), then one byte of something else. Pandle 0x13345632 is
+# 1,3,3,4,5,6 and Undy 0x4445671e is 4,4,4,5,6,7, exactly the wiki's rows;
+# all eight checked matched. 0 means never befriendable, which is why every
+# legendary reads 0. chara_param[8], which this file used to call the tier,
+# is NOT the befriending class (Undy 1 for class 4, D'wanna 4 for class 1),
+# so YStR no longer touches it.
+BEFRIEND_IN_PARAM = SCOUT_IN_PARAM
+# The rewards of a defeated Yo-kai: [29] money, [30] EXP (see shuffle).
+MONEY_IN_PARAM, EXP_IN_PARAM, EXP_CAP = 29, 30, 0x7FFFFFFF
+EXP_RAW_ABOVE = 100              # a base above this is given as it is
+# YStR's parts, each on its own in the YAML (ANT, 2026-11-29)
+STATUS_PARTS = ("rank", "befriend", "tribe", "rarity")
+BASE_IN_FRIEND, FRIEND_BONUSES, DENOM_IN_FRIEND = 0, (1, 2, 3, 4, 5), 8
+RANKS = "EDCBAS"
+
+
+def source(rel):
+    """ALWAYS the romfs, never a staged copy.
+
+    Every other tool here patches incrementally and reads back what it wrote.
+    This one must not: a shuffle applied to a shuffle is a third shuffle, so
+    running it twice with the same seed would not give the same world. Reading
+    vanilla each time makes the seed mean what it says.
+    """
+    return os.path.join(ROMFS, rel.replace("/", os.sep))
+
+
+class Table:
+    """One cfg.bin, its row-sets by key, and in-place integer writes.
+
+    One object per FILE, not per key. The befriending table and the Yo-kai
+    parameters live in the same chara_param file, and loading it twice meant
+    two bytearrays each saving over the other - the multiplier and the tier
+    shuffle could not both survive.
+    """
+
+    def __init__(self, rel, key, raw=None):
+        self.rel = rel
+        self.name = os.path.basename(rel)
+        # `raw` is how the installer uses this: it reads the tables out of the
+        # player's own game archive, where there is no file to open.
+        self.path = None if raw is not None else source(rel)
+        self.config = CfgBin(self.path, raw)
+        self.data = bytearray(self.config.raw)
+        self.rows = self.by(key)
+
+    def by(self, key):
+        rows = [e for e in self.config.entries if e.key == key]
+        if not rows:
+            raise SystemExit(f"{self.name}: no {key}")
+        return rows
+
+    def set(self, entry, index, value):
+        struct.pack_into("<I", self.data, entry.values_offset + index * 4,
+                         value)
+
+    def get(self, entry, index):
+        """The value as it stands NOW, after any set().
+
+        `entry.values` is what was parsed at the start and never changes, so
+        a second pass reading it sees the base game, not the first pass's
+        work. That is exactly how a new legendary that YSpR had just placed
+        on a spot survived the swap that was meant to remove it.
+        """
+        return struct.unpack_from("<I", self.data,
+                                  entry.values_offset + index * 4)[0]
+
+    def save(self):
+        os.makedirs(OUT, exist_ok=True)
+        target = os.path.join(OUT, self.name)
+        with open(target, "wb") as f:
+            f.write(bytes(self.data))
+        return target
+
+
+def clear(names):
+    """Drop every staged copy of the tables this tool owns.
+
+    Including the ones this run does not touch: a mode 2 run after a mode 3
+    one was otherwise keeping the shuffled ranks and shipping a world that was
+    neither of the two.
+    """
+    os.makedirs(OUT, exist_ok=True)
+    gone = 0
+    for name in names:
+        stale = os.path.join(OUT, name)
+        if os.path.exists(stale):
+            os.remove(stale)
+            gone += 1
+    return gone
+
+
+def legends(raw, base, param, wild, shared_of, rng, report, rank_now,
+            never=frozenset(), allowed=None):
+    """Move the legendary Yo-kai, and rewrite the seals that unlock them.
+
+    THE WHOLE DIFFICULTY IS OBTAINABILITY, which is what ANT asked for and
+    what YKWrandomizer does not do: its seal draw has no rule against a
+    legendary being its own requirement, and nothing puts the FORMER
+    legendaries back into the world - a Yo-kai that became catchable but
+    stands nowhere is simply gone.
+
+    So this does not draw values, it makes two Yo-kai SWAP IDENTITIES. The new
+    legendary and the one it replaces exchange three things:
+
+        the legendary flag          chara_base[13]
+        whether they can be caught  chara_param[27], 0 for a legendary
+        their place in the world    every wild appearance of the one is
+                                    given to the other
+
+    Which leaves everything obtainable by construction. The new legendary is
+    uncatchable and comes from its seal; the former legendary is catchable
+    again AND stands exactly where the new one used to stand; the multiset of
+    ScoutableHash values over the whole roster does not change, so no Yo-kai
+    inherits a value the game never used.
+
+    The seals are then forty distinct Yo-kai, none of them legendary, every
+    one of them catchable and present in the wild - otherwise its seal could
+    never be completed. All eight are revealed: hidden random requirements
+    would be a hunt with no clue.
+    """
+    name = os.path.basename(LEGEND[0])
+    if name not in raw:
+        report("   legendaries: no legend_config, nothing to do")
+        return {}, {}
+    table = Table(LEGEND[0], LEGEND[1], raw=raw[name])
+
+    script_of = {shared: script for script, shared in shared_of.items()}
+    was_legend = [e.values[YOKAI_IN_LEGEND] for e in table.rows]
+    by_param = {}
+    for e in param.rows:
+        by_param.setdefault(e.values[0], []).append(e)
+    by_base = {e.values[SHARED_IN_BASE]: e for e in base.rows}
+
+    def scoutable(script):
+        # As it stands NOW: YStR may already have moved the befriending
+        # classes (the same field), and swapping the parsed vanilla value
+        # would hand a Yo-kai a class that someone else now holds too.
+        rows = by_param.get(script)
+        return param.get(rows[0], SCOUT_IN_PARAM) if rows else 0
+
+    # Who may become legendary: catchable, with an entry, standing somewhere in
+    # the world today - so that the Yo-kai taking its place has a place.
+    # One script id per Yo-kai: several forms share a shared id, and two forms
+    # of one Yo-kai must never become two legendaries, nor a legendary and
+    # its own seal.
+    legend_shared = {shared_of.get(i) for i in was_legend}
+
+    def one_per_yokai(ids):
+        seen, out = set(), []
+        for i in sorted(ids):
+            s = shared_of.get(i)
+            if s is not None and s not in seen:
+                seen.add(s)
+                out.append(i)
+        return out
+
+    # Never one the story gives: it would arrive for free and make its seal
+    # pointless.
+    pool = one_per_yokai(i for i in wild
+                         if scoutable(i) and shared_of.get(i) in by_base
+                         and shared_of.get(i) not in legend_shared
+                         and shared_of.get(i) not in NEVER_LEGENDARY
+                         and shared_of.get(i) not in never
+                         # one that WANDERS somewhere now, so the former
+                         # legendary taking its wandering places is met as a
+                         # field Yo-kai: it hides nowhere in the base game.
+                         and (allowed is None or shared_of.get(i) in allowed))
+    if len(pool) < len(table.rows):
+        report(f"   legendaries: only {len(pool)} candidate(s), "
+               f"nothing to do")
+        return {}, {}
+
+    chosen = rng.sample(pool, len(table.rows))
+    swap = {}
+    for old, new in zip(was_legend, chosen):
+        swap[new] = old                      # new takes old's role
+        # the flag
+        if shared_of.get(old) in by_base:
+            base.set(by_base[shared_of[old]], LEGEND_IN_BASE, 0)
+        base.set(by_base[shared_of[new]], LEGEND_IN_BASE, 1)
+        # and whether they can be caught, exchanged rather than invented
+        def classes_of(shared):
+            """The Yo-kai's classes: its first form that has any."""
+            for e in param.rows:
+                if e.values[SHARED_IN_PARAM] == shared:
+                    value = param.get(e, SCOUT_IN_PARAM)
+                    if value:
+                        return value
+            return 0
+
+        mine = classes_of(shared_of.get(new))
+        theirs = classes_of(shared_of.get(old))
+        # Over EVERY form of both, by shared id: this field is also the
+        # befriending classes, and a second form of the new legendary left
+        # with its classes was a legendary that could still be befriended.
+        for e in param.rows:
+            if e.values[SHARED_IN_PARAM] == shared_of.get(new):
+                param.set(e, SCOUT_IN_PARAM, theirs)
+            elif e.values[SHARED_IN_PARAM] == shared_of.get(old):
+                param.set(e, SCOUT_IN_PARAM, mine)
+        # AND THE RANK, which is what makes the swap safe for the spots. The
+        # former legendary takes the new one's place in the world, so it must
+        # take its rank too, or a rank C spot would end up with a rank S
+        # Yo-kai standing on it - exactly what the rank rule forbids. The
+        # first version of this did not swap the rank and check_yokai.py
+        # caught it.
+        here, there = rank_now[shared_of[new]], rank_now[shared_of[old]]
+        base.set(by_base[shared_of[new]], RANK_IN_BASE, there)
+        base.set(by_base[shared_of[old]], RANK_IN_BASE, here)
+        rank_now[shared_of[new]], rank_now[shared_of[old]] = there, here
+
+    for entry, new in zip(table.rows, chosen):
+        table.set(entry, YOKAI_IN_LEGEND, new)
+
+    # The seals: catchable, in the wild, never a legendary, all distinct.
+    legendary = {shared_of.get(i) for i in set(chosen) | set(was_legend)}
+    candidates = one_per_yokai(i for i in wild
+                               if shared_of.get(i) not in legendary
+                               and scoutable(i)
+                               and shared_of.get(i) in by_base)
+    needed = len(table.rows) * SEALS
+    if len(candidates) < needed:
+        report(f"   seals: {len(candidates)} candidate(s) for {needed} "
+               f"places, seals left as they are")
+    else:
+        picked = rng.sample(candidates, needed)
+        for n, entry in enumerate(table.rows):
+            for s in range(SEALS):
+                at = FIRST_SEAL + s * SEAL_STRIDE
+                table.set(entry, at, picked[n * SEALS + s])
+                table.set(entry, at + 1, 1)      # revealed, never hidden
+        report(f"   seals: {needed} Yo-kai, all different, all "
+               f"catchable and present in the world")
+
+    report(f"   legendaries: {len(chosen)} identity swap(s), "
+           f"the former ones become catchable where the new ones were")
+    return {table.name: bytes(table.data)}, swap
+
+
+def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
+               swap=None, **kwargs):
+    """Repopulate the physical encounters, ZONE BY ZONE.
+
+    ANT's rule for these, and it is stricter than the spot pools': inside one
+    zone, every appearance of a Yo-kai is replaced by ONE SINGLE other Yo-kai.
+    Meeting the same creature in the same street twice should show the same
+    creature, and a zone where one Yo-kai became five different ones would
+    read as noise rather than as a world.
+
+    So the replacement is chosen per (zone, Yo-kai), injectively within the
+    zone - two Yo-kai of a zone never collapse into one - and always of the
+    same rank, by the same rule as the spots: the rank the replacement has IN
+    THE MOD must equal the rank the original had in the base game.
+
+    The pool is the Yo-kai the game already puts in the wild, nobody else: the
+    209 that appear in these tables. Bosses and quest-only Yo-kai stay out of
+    the fields.
+
+    AND NOBODY VANISHES. Drawing each zone's replacements independently left
+    8 to 13 Yo-kai drawn nowhere: a Yo-kai that stood on no spot and was picked
+    by no zone was simply gone from the game. So the draw is made rank by rank
+    over all the zones at once, and every wild Yo-kai that stands on no spot
+    is given a place before the remaining places are drawn freely. Those on a
+    spot are already safe: the spot shuffle is a bijection.
+    """
+    # Neither replaced nor replacing: the special Yo-kai.
+    keep = set(kwargs.get("keep") or ())
+    on_spots = set(kwargs.get("on_spots") or ())
+    # area -> shared ids kept in that zone only (STORY_ZONES)
+    keep_in = {a: set(v) for a, v in (kwargs.get("keep_in") or {}).items()}
+    # script ids that may be replaced or replace (YKW's wild pool); None = all
+    pool_ok = kwargs.get("pool")
+    repopulate = kwargs.get("repopulate", True)
+    files = encounter_names(raw)
+    if not files:
+        report("   YSpR: no encounter table given")
+        return {}
+
+    tables, rows_of = {}, {}
+    for area, name in files.items():
+        try:
+            table = Table(name, ENC_TABLE, raw=raw[name])
+        except SystemExit:
+            continue                      # a map whose table has no Yo-kai
+        tables[area] = table
+        rows_of[area] = table.rows
+
+    pool = sorted({e.values[YOKAI_IN_ENC] for rows in rows_of.values()
+                   for e in rows})
+    # The ids here are script ids; rank lives against the shared id.
+    # Never a replacement, and (below) never replaced: the story's Yo-kai keep
+    # every encounter the base game gives them.
+    known = [i for i in pool if shared_of and i in shared_of
+             and shared_of[i] in vanilla_rank
+             and shared_of[i] not in keep
+             and (pool_ok is None or i in pool_ok)]
+    if not repopulate:
+        # Only the legendary swap: a new legendary leaves the world and the
+        # Yo-kai it replaced takes its place, so nothing becomes unobtainable.
+        # Matched by shared identity as well as by script id: an encounter
+        # may name another FORM of the Yo-kai that became legendary.
+        by_shared = {shared_of[n]: o for n, o in (swap or {}).items()
+                     if shared_of and n in shared_of}
+        # The former legendary never stands anywhere in the base game, so it
+        # can neither hide nor wander as far as anyone knows (see `fits`
+        # below): it takes the new one's place only where nothing is asked,
+        # and everywhere else a catchable Yo-kai of the same rank that FITS
+        # takes it - one per zone, not already in the zone. The former one
+        # is met on the new one's spots (legends() picks new legendaries
+        # among spot Yo-kai for exactly that reason).
+        kinds = kwargs.get("kinds")
+        caps = kinds[1] if kinds else None
+        rank_of = rank_now or {}
+        moved, redrawn = 0, 0
+        for area, rows in rows_of.items():
+            tags = row_tags(raw[files[area]], kinds[0].get(area, {})) \
+                if kinds else {}
+            present = {e.values[YOKAI_IN_ENC] for e in rows}
+            choice = {}
+            # what the new legendary's places ask for, over the whole zone
+            zone_want = {}
+            for n, entry in enumerate(rows):
+                zone_want.setdefault(entry.values[YOKAI_IN_ENC], set()).update(
+                    "hide" if t.startswith("w") else t
+                    for t in tags.get(n, ()))
+            for n, entry in enumerate(rows):
+                held = entry.values[YOKAI_IN_ENC]
+                # A scripted variant of the new legendary (a story-only
+                # Insomni, say) is not the wild Yo-kai and stays as it is.
+                if pool_ok is not None and held not in pool_ok:
+                    continue
+                target = (swap or {}).get(held) or by_shared.get(
+                    shared_of.get(held) if shared_of else None)
+                if not target:
+                    continue
+                want = zone_want.get(held, set())
+                # Only a HIDING place needs a stand-in: the former legendary
+                # takes the wandering ones itself.
+                if "hide" in want and caps is not None:
+                    if held not in choice:
+                        rank = rank_of.get(shared_of.get(target))
+                        fitting = sorted(
+                            i for i in (pool_ok or ())
+                            if i not in present and i not in choice.values()
+                            and rank_of.get(shared_of.get(i)) == rank
+                            and shared_of.get(i) not in by_shared
+                            and want <= {"hide" if t.startswith("w") else t
+                                         for t in caps.get(i, ())})
+                        choice[held] = rng.choice(fitting) if fitting else target
+                        redrawn += bool(fitting)
+                    target = choice[held]
+                tables[area].set(entry, YOKAI_IN_ENC, target)
+                moved += 1
+        report(f"   legendaries: {moved} wild appearance(s) of the "
+               f"new legendaries given back ({redrawn} zone(s) to a Yo-kai "
+               f"of the same rank that shows there)")
+        return {t.name: bytes(t.data) for t in tables.values()
+                if t.data != t.config.raw}
+    if not known:
+        report(f"   YSpR: {len(pool)} wild Yo-kai, none with a known "
+               f"rank - encounters left as they are")
+        return {}
+
+    by_effective = {}
+    for i in known:
+        by_effective.setdefault(rank_now[shared_of[i]], []).append(i)
+    # A place is WILD when at least one of its rows is reached by a table the
+    # world really uses for wild encounters (encounter_reach.py): the files
+    # also list quest battles, scripted fights and treasure-box ambushes, and
+    # a Yo-kai whose only place is one of those is not met in the wild. With
+    # no reach data every place counts, which is the old behaviour.
+    reach = kwargs.get("reach")
+    wild_at = {}
+    for area in rows_of:
+        if reach is None:
+            wild_at[area] = None
+        else:
+            wild_at[area] = wild_rows(raw[files[area]], reach.get(area, set()))
+
+    def wild_place(area, held):
+        if wild_at[area] is None:
+            return True
+        return any(e.values[YOKAI_IN_ENC] == held and n in wild_at[area]
+                   for n, e in enumerate(rows_of[area]))
+
+    # HOW a place is met, and who can be met that way (encounter_kinds.json):
+    # a hiding place of watchmap category c only shows a Yo-kai that hides
+    # in category c in the base game - one without the animation simply is
+    # not there, which emptied every car in Uptown - and a wandering table
+    # only one that wanders somewhere. A place asks for every tag of every
+    # table its Yo-kai is in, in that zone.
+    kinds = kwargs.get("kinds")
+    need = {}
+    if kinds is not None:
+        tags, caps = kinds
+        for area in rows_of:
+            per_row = row_tags(raw[files[area]], tags.get(area, {}))
+            for n, e in enumerate(rows_of[area]):
+                need.setdefault((area, e.values[YOKAI_IN_ENC]), set()).update(
+                    per_row.get(n, ()))
+
+    # The category of a hiding place does NOT matter, it turned out: Blips
+    # showed in Uptown's trees in categories it never hides in in the base
+    # game. What matters is hiding AT ALL - and for the whole party, since
+    # Papa Bolt and Signibble, hiders both, never showed in tables shared
+    # with Lava Lord or Jibanyan. Every member of a table is a place, so
+    # asking each place for a hider is asking it of the whole party.
+    def broad(tagset):
+        return {"hide" if t.startswith("w") else t for t in tagset}
+
+    def fits(taker, area, held):
+        if kinds is None:
+            return True
+        return broad(need.get((area, held), set())) <= broad(
+            kinds[1].get(taker, set()))
+
+    # Every place to fill, rank by rank: one per (zone, Yo-kai of the zone).
+    places, wild_somewhere = {}, set()
+    held_back = {}                  # area -> script ids left in place there
+    for area, rows in rows_of.items():
+        mine = keep_in.get(area, set())
+        held_back[area] = {e.values[YOKAI_IN_ENC] for e in rows
+                           if shared_of.get(e.values[YOKAI_IN_ENC]) in mine}
+        here = sorted({e.values[YOKAI_IN_ENC] for e in rows
+                       if shared_of.get(e.values[YOKAI_IN_ENC]) not in keep
+                       and shared_of.get(e.values[YOKAI_IN_ENC]) not in mine
+                       and (pool_ok is None
+                            or e.values[YOKAI_IN_ENC] in pool_ok)})
+        for rank, group in _by_rank(here, shared_of, vanilla_rank).items():
+            places.setdefault(rank, []).extend((area, i) for i in group)
+        wild_somewhere |= {i for i in here if wild_place(area, i)}
+    # Who must be drawn at least once, onto a WILD place: every Yo-kai met in
+    # the wild in the base game that stands on no spot.
+    must = {i for i in known if shared_of[i] not in on_spots
+            and i in wild_somewhere}
+
+    replacement = {area: {} for area in rows_of}
+    # A Yo-kai held in its zone already stands there, so no other Yo-kai of
+    # the zone may be turned into it: two would collapse into one. Matched by
+    # shared id, since a taker may be another form of the same Yo-kai.
+    used = {area: set(held_back[area]) for area in rows_of}
+    held_shared = {area: {shared_of.get(i) for i in held_back[area]}
+                   for area in rows_of}
+    stuck, missed = [], []
+    for rank in sorted(places):
+        todo = list(places[rank])
+        rng.shuffle(todo)
+        takers = sorted(by_effective.get(rank, []))
+        first = [t for t in takers if t in must]
+        rng.shuffle(first)
+        rest = []
+        # A place that NO Yo-kai of its rank can take - one only an
+        # all-round hider fits, say - keeps its own. Claimed before anything
+        # is drawn, so no other place of the zone is turned into it.
+        for area, held in list(todo):
+            if not any(fits(t, area, held) for t in takers):
+                used[area].add(held)
+                todo.remove((area, held))
+                stuck.append((area, RANKS[rank]))
+        # First the ones that would otherwise vanish, one WILD place each...
+        for area, held in todo:
+            pick = None
+            if wild_place(area, held):
+                pick = next((t for t in first if t not in used[area]
+                             and shared_of.get(t) not in held_shared[area]
+                             and fits(t, area, held)),
+                            None)
+            if pick is None:
+                rest.append((area, held))
+                continue
+            first.remove(pick)
+            replacement[area][held] = pick
+            used[area].add(pick)
+        missed += first
+        # ...then every other place, drawn freely, never twice in one zone,
+        # the tightest first so they are not left with nobody.
+        def choices_for(area, held):
+            return [t for t in takers if t not in used[area]
+                    and shared_of.get(t) not in held_shared[area]
+                    and fits(t, area, held)]
+        rest.sort(key=lambda p: len(choices_for(*p)))
+        for area, held in rest:
+            choices = choices_for(area, held)
+            if not choices:
+                # Everyone who fits is already used in this zone. Its own
+                # Yo-kai is the only safe answer - unless it is taken too.
+                if held not in used[area]:
+                    used[area].add(held)
+                stuck.append((area, RANKS[rank]))
+                continue
+            pick = rng.choice(choices)
+            replacement[area][held] = pick
+            used[area].add(pick)
+
+    moved_rows = 0
+    for area, rows in rows_of.items():
+        for entry in rows:
+            held = entry.values[YOKAI_IN_ENC]
+            new = replacement[area].get(held, held)
+            if new != held:
+                tables[area].set(entry, YOKAI_IN_ENC, new)
+                moved_rows += 1
+            # And last, the legendary swap, so that whoever ends up standing
+            # here is never a Yo-kai that cannot be caught.
+            if swap and new in swap:
+                tables[area].set(entry, YOKAI_IN_ENC, swap[new])
+
+    report(f"   YSpR: {moved_rows} physical encounter(s) out of "
+           f"{sum(len(r) for r in rows_of.values())} in "
+           f"{len(tables)} zone(s), one Yo-kai per Yo-kai and per zone, "
+           f"{len(must) - len(missed)}/{len(must)} wild Yo-kai off the spots "
+           f"placed at least once in the wild"
+           + ("" if reach is not None else
+              " (no encounter_reach.json: every table counted)"))
+    if stuck:
+        report(f"      {len(stuck)} place(s) left as they are for lack of "
+               f"candidates of the right rank: {stuck[:4]}")
+    if missed:
+        report(f"      {len(missed)} Yo-kai with no place at all: {missed[:6]}")
+    return {t.name: bytes(t.data) for t in tables.values()
+            if t.data != t.config.raw}
+
+
+def _by_rank(ids, shared_of, vanilla_rank):
+    """The ids of one zone, grouped by the rank they had in the base game."""
+    groups = {}
+    for i in ids:
+        shared = shared_of.get(i) if shared_of else None
+        if shared is None or shared not in vanilla_rank:
+            continue
+        groups.setdefault(vanilla_rank[shared], []).append(i)
+    return groups
+
+
+def encounter_names(names):
+    """One encounter file per map: the newest, skipping the position files.
+
+    Chosen from BASENAMES alone - `t101g00_enc_0.02m.cfg.bin` names its map
+    before the mark and its version after - because the installer has only the
+    names inside the player's archive, no romfs to walk. Several versions of a
+    map's table ship side by side and the game reads the last.
+    """
+    best = {}
+    for name in names:
+        if not name.endswith(".cfg.bin"):
+            continue
+        if ENC_MARK not in name or ENC_SKIP in name:
+            continue
+        area = name.split(ENC_MARK)[0]
+        # Only a MAP's own table. The installer reads the archive, which is
+        # flat, so `battle/common_enc_*` arrived here as an area called
+        # "common" - and that one holds the static and boss encounters, a
+        # different feature and one that can break the story. Map ids are all
+        # "t" and three digits.
+        if not (len(area) > 4 and area[0] == "t" and area[1:4].isdigit()):
+            continue
+        if area not in best or name > best[area]:
+            best[area] = name
+    return dict(sorted(best.items()))
+
+
+def cycle(items, rng):
+    """A permutation in ONE cycle: nobody keeps their own place."""
+    order = list(items)
+    rng.shuffle(order)
+    return {order[i]: order[(i + 1) % len(order)] for i in range(len(order))}
+
+
+def status_parts(status):
+    """YStR's parts (ANT, 2026-11-29: choose which stats are randomised): a
+    set out of STATUS_PARTS. True - a patch from before the choice - is all
+    of them, False or empty none."""
+    if status is True:
+        return set(STATUS_PARTS)
+    if not status:
+        return set()
+    if isinstance(status, str):
+        status = [status]
+    return {p for p in status if p in STATUS_PARTS}
+
+
+def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
+            seed=0, report=print, forced=(), exp=1.0, money=1.0):
+    """Randomise the Yo-kai in tables handed over AS BYTES.
+
+    Two independent things, which is ANT's design:
+
+      status (YStR)  each Yo-kai takes another's attributes - its rank and its
+                     befriending tier - 1:1, so the modded game has as many
+                     rank S Yo-kai as the base game.
+      spawns (YSpR)  every spot is repopulated, RANK BY RANK: a rank E spot
+                     keeps a rank E Yo-kai. With YStR off that means one that
+                     was E in the base game; with YStR on, one that may have
+                     been anything and is E in the mod.
+
+    Either can be used alone. Together they are what makes a spot's rank mean
+    something while its occupant is unrecognisable.
+
+    `raw` maps each of the three table file names to the game's own bytes; the
+    return maps the names that changed to the modded bytes. This is the form
+    the client installs with - it reads the tables out of the player's own
+    archive, so nothing about where a romfs was extracted applies - and the
+    command line below is the same work with files on disk.
+
+    `forced` (Medallium Sanity) is the shared ids of the Yo-kai whose
+    Medallium entry holds a progression or useful item. The logic dated that
+    entry from the BASE GAME - where the Yo-kai is met and at what rank - so
+    each of them is left exactly as the base game had it: rank, befriending
+    tier, rarity, every spot and every encounter, and never legendary. Only
+    its tribe moves, which no rule depends on.
+    """
+    forced = set(forced or ())
+    parts = status_parts(status)
+    status = bool(parts)
+    rng = random.Random(seed)
+    param = Table(PARAM[0], PARAM[1], raw=raw[os.path.basename(PARAM[0])])
+    base = Table(BASE[0], BASE[1], raw=raw[os.path.basename(BASE[0])])
+    spot = Table(SPOT[0], SPOT[1], raw=raw[os.path.basename(SPOT[0])])
+    # The befriending thresholds are rows of the SAME file as the parameters,
+    # so they are a second row-set on param's buffer, never a second object.
+    friend_rows = param.by("CHARA_FRIEND_RATE_INFO")
+
+    on_spot = sorted({e.values[SHARED_IN_SPOT] for e in spot.rows})
+    by_base = {e.values[SHARED_IN_BASE]: e for e in base.rows}
+    # Only ORDINARY Yo-kai: with a real tribe and catchable on at least
+    # one form. Sproink stands on spots with tribe 0 on every row and cannot
+    # be caught - a special Yo-kai, not a wild one - and letting YStR move its
+    # attributes handed "Untribe" to Beetler, which would take Beetler out of
+    # every Medallium page. The tier-0 anchoring below was the same problem
+    # met from the other side; this rule makes it unnecessary.
+    first_param = {}
+    catchable = set()
+    for e in param.rows:
+        first_param.setdefault(e.values[SHARED_IN_PARAM], e)
+        if e.values[SCOUT_IN_PARAM]:
+            catchable.add(e.values[SHARED_IN_PARAM])
+    ordinary = {s for s, e in first_param.items()
+                if e.values[TRIBE_IN_PARAM] and s in catchable}
+    movable = [i for i in on_spot if i in by_base and i in ordinary]
+    special = [i for i in on_spot if i in by_base and i not in ordinary]
+    # The forced ones take no part in the rank, tier and rarity cycles nor in
+    # the spot pairing. Leaving them out of BOTH sides of the pairing keeps
+    # every per-rank pairing the same size, since their rank does not move.
+    placed = [i for i in movable if i not in forced]
+    if forced:
+        report(f"   Medallium: {len(forced)} Yo-kai kept as the base game "
+               f"has them (their entry holds an important item)")
+    if special:
+        report(f"   {len(special)} special Yo-kai left as they "
+               f"are: tribeless or impossible to catch")
+    report(f"{len(spot.rows)} spot entry(ies), {len(on_spot)} distinct "
+           f"Yo-kai, {len(movable)} with an entry")
+
+    if not status and not spawns and not legendary and friend == 1.0 \
+            and exp == 1.0 and money == 1.0:
+        return {}
+
+    # Ranks for EVERY Yo-kai with an entry, not only those on spots: the
+    # physical encounters draw on 209 Yo-kai, most of which never stand on a
+    # spot, and they need a rank too.
+    vanilla_rank = {e.values[SHARED_IN_BASE]: e.values[RANK_IN_BASE]
+                    for e in base.rows}
+    rank_now = dict(vanilla_rank)
+    # The encounter tables speak in script ids; everything else speaks in
+    # shared ids, so one map between them.
+    shared_of = {}
+    for e in param.rows:
+        shared_of.setdefault(e.values[0], e.values[SHARED_IN_PARAM])
+    wild = {}
+    script_of = {shared: script for script, shared in shared_of.items()}
+
+    legend_files, swap = {}, {}
+    # YKW's wild pool, read off the BASE GAME's parameters (param.rows still
+    # holds them): catchable and shown in the Medallium.
+    pool_ok = {e.values[0] for e in param.rows
+               if e.values[SCOUT_IN_PARAM]
+               and SHOWN_IN_PARAM < len(e.values)
+               and e.values[SHOWN_IN_PARAM]}
+
+    # ---- YStR: the Yo-kai's own attributes, permuted 1:1 among them.
+    #
+    # One cycle, so nobody keeps their own: rank and befriending tier travel
+    # together, and because they travel in ONE permutation every count is
+    # preserved by construction - as many rank S as vanilla, as many of each
+    # tier, no arithmetic to check.
+    if parts:
+        moved = cycle(placed, rng)
+    if "rank" in parts:
+        # The rank in a cycle of its own, without the story's three
+        # (STORY_RANK), whose rank the base game's own encounters need. They
+        # still take part in the spot pairing: their rank is unchanged, so
+        # both sides of every per-rank pairing stay the same size.
+        rank_set = [i for i in placed if i not in STORY_RANK]
+        ranked = cycle(rank_set, rng)
+        # The ranks AS THEY STAND, which is vanilla unless the legendary swap
+        # has already moved some: permuting the vanilla ones would undo it.
+        source = dict(rank_now)
+        for i in rank_set:
+            base.set(by_base[i], RANK_IN_BASE, source[ranked[i]])
+            rank_now[i] = source[ranked[i]]
+
+    tiers = {}
+    for e in param.rows:
+        tiers.setdefault(e.values[SHARED_IN_PARAM], []).append(e)
+    if "befriend" in parts:
+        # The befriending classes, chara_param[27], one value per Yo-kai: the
+        # one its catchable forms carry. A form with another value - a
+        # scripted variant, 0 - keeps its own. Every `placed` Yo-kai is
+        # ordinary, so catchable, so none of the values that travel is 0 and
+        # nobody becomes impossible to befriend.
+        was = {}
+        for i in placed:
+            for e in tiers.get(i, []):
+                if e.values[BEFRIEND_IN_PARAM]:
+                    was[i] = e.values[BEFRIEND_IN_PARAM]
+                    break
+        want = {i: was[moved[i]] for i in was if moved[i] in was}
+        for i, classes in want.items():
+            for e in tiers[i]:
+                if e.values[BEFRIEND_IN_PARAM] == was[i]:
+                    param.set(e, BEFRIEND_IN_PARAM, classes)
+
+    tribe_now, tribe_was, tribal = {}, {}, []
+    if "tribe" in parts:
+        # The tribe is the one attribute that is NOT 1:1 - ANT's rule,
+        # 2026-11-26: each Yo-kai draws one of the eight real tribes, freely,
+        # so the mod may have more Charming than the base game. Never 0
+        # (Untribe, which takes a Yo-kai out of the Medallium pages) nor 9
+        # (Boss); only ordinary Yo-kai are here, so none of them had either.
+        # EVERY ordinary Yo-kai, not only those on spots: nothing ties a tribe
+        # to a place, and limiting it to the spots left Tengu, Kyubi or
+        # Komajiro with their own.
+        tribal = sorted(i for i in ordinary if i in by_base and i in tiers)
+        tribe_was = {i: tiers[i][0].values[TRIBE_IN_PARAM] for i in tribal}
+        for i in tribal:
+            if i in tiers:
+                tribe_now[i] = rng.randint(TRIBE_FIRST, TRIBE_LAST)
+                for e in tiers[i]:
+                    param.set(e, TRIBE_IN_PARAM, tribe_now[i])
+
+    rare_was = {i: by_base[i].values[RARE_IN_BASE] for i in placed}
+    if "rarity" in parts:
+        # And the rare flag. NOT the legendary one: those five are obtained by
+        # finishing the Medallium, not in the wild, and moving the flag that
+        # says so is the kind of change that makes a Yo-kai unobtainable -
+        # the same reason tier 0 stays with its owner.
+        for i in placed:
+            base.set(by_base[i], RARE_IN_BASE, rare_was[moved[i]])
+
+    if parts:
+        changed_rank = sum(1 for i in placed
+                           if rank_now[i] != vanilla_rank[i])
+        changed_tribe = sum(1 for i in tribe_now
+                            if tribe_now[i] != tribe_was.get(i))
+        report(f"   YStR: {changed_rank}/{len(placed)} change rank, "
+               f"{changed_tribe}/{len(tribal)} tribe, "
+               f"{sum(1 for i in placed if rare_was[i] != rare_was[moved[i]]) if 'rarity' in parts else 0}"
+               f" rarity ({', '.join(p for p in STATUS_PARTS if p in parts)})")
+
+    # ---- YSpR: who stands where, RANK BY RANK.
+    #
+    # ANT's rule, and the whole point of the pair: a rank E spot stays a rank
+    # E spot. What satisfies it is the rank the Yo-kai has IN THE MOD, so with
+    # YStR off a spot keeps a Yo-kai of its own vanilla rank, and with YStR on
+    # it gets one that may have been any rank in the base game and is now E.
+    #
+    # It works because YStR is a 1:1 permutation: for every rank, as many
+    # Yo-kai END UP at that rank as held spots at it, so the two sides pair up
+    # exactly. The assert says so rather than trusting it.
+    # THE SPOTS ARE NOT TOUCHED (2026-11-26), which is YKWrandomizer's way:
+    # it rewrites the encounter tables and never yokaispot_common. ANT found
+    # nothing under Uptown's cars, bins and vending machines while the spots
+    # were shuffled; most of those places are FIXED spots (one Yo-kai at
+    # 100% at one object - Dimmy, Coughkoff, Jibanyan...), which evidently do
+    # not take just anyone. So YSpR is the encounters only: wandering Yo-kai
+    # and the hiding places of the watchmap, rank by rank, zone by zone.
+    if spawns:
+        special_all = {s for s in by_base if s not in ordinary}
+        keep_in = {}
+        for shared, areas in STORY_ZONES.items():
+            for area in areas:
+                keep_in.setdefault(area, set()).add(shared)
+        wild.update(encounters(raw, rank_now, vanilla_rank, rng, report,
+                               shared_of=shared_of,
+                               keep=special_all | forced,
+                               on_spots=on_spot,
+                               reach=encounter_reach.load(),
+                               kinds=encounter_reach.load_kinds(),
+                               keep_in=keep_in, pool=pool_ok))
+
+    # ---- The legendary Yo-kai and their seals, LAST, over whatever the spawn
+    # work left. That is safe for the rank rule because the swap exchanges the
+    # RANK too: the former legendary takes the new one's place and its rank,
+    # so every spot still hosts the rank it asked for. (Running this first was
+    # tried and is worse: it changes who stands on the spots before YSpR has
+    # counted them, and the per-rank pairing no longer adds up.)
+    if legendary:
+        current = dict(raw)
+        current.update(wild)          # the encounter tables as YSpR left them
+        # Met in the WILD only: a seal Yo-kai or a new legendary's
+        # stand-in whose only place is a quest battle would not be.
+        reach = encounter_reach.load()
+        in_world = set()
+        for area, name in encounter_names(current).items():
+            rows = _enc_rows(current, name)
+            live = (None if reach is None
+                    else wild_rows(current[name], reach.get(area, set())))
+            in_world |= {e.values[YOKAI_IN_ENC] for n, e in enumerate(rows)
+                         if live is None or n in live}
+        in_world |= {script_of[spot.get(e, SHARED_IN_SPOT)] for e in spot.rows
+                     if spot.get(e, SHARED_IN_SPOT) in script_of}
+        # A new legendary must stand on NO spot (the spots are the base
+        # game's and stay so) and must WANDER somewhere now: the former
+        # legendary, who hides and wanders nowhere in the base game, takes
+        # its wandering places - a field Yo-kai shows whoever it is, as far
+        # as anything seen so far says - while its hiding places go to a
+        # same-rank hider (encounters(repopulate=False)).
+        kinds = encounter_reach.load_kinds()
+        wanders = set()
+        if kinds is not None:
+            for area, name in encounter_names(current).items():
+                rows = _enc_rows(current, name)
+                live = wild_rows(current[name], reach.get(area, set())) \
+                    if reach is not None else None
+                per_row = row_tags(current[name], kinds[0].get(area, {}))
+                for n, e in enumerate(rows):
+                    t = per_row.get(n, set())
+                    if (live is None or n in live) and "pos" in t and not any(
+                            x.startswith("w") for x in t):
+                        wanders.add(e.values[YOKAI_IN_ENC])
+        spotted = {spot.get(e, SHARED_IN_SPOT) for e in spot.rows}
+        legend_files, swap = legends(current, base, param, in_world,
+                                     shared_of, rng, report, rank_now,
+                                     never=forced | spotted,
+                                     allowed=None if kinds is None else
+                                     {shared_of.get(i) for i in wanders})
+        if swap:
+            # Wherever a new legendary stood, the Yo-kai it replaced stands.
+            wild.update(encounters(current, rank_now, vanilla_rank, rng,
+                                   report, shared_of=shared_of, swap=swap,
+                                   repopulate=False, pool=pool_ok,
+                                   kinds=kinds))
+
+    # the befriending table, multiplied. The BASE chance is 1/N with N in
+    #    column 0, so multiplying the chance by x divides N by x - this is
+    #    what the option failed to do until 2026-11-26: it multiplied only the
+    #    food and Popularity bonuses, and an unfed Yo-kai kept its 1/128. N
+    #    stays at least 1 (always). The bonuses are multiplied too, each
+    #    capped by the denominator; the Unpopularity malus and the Wisp's
+    #    bonus are left as they are.
+    if friend != 1.0:
+        for e in friend_rows:
+            cap = (e.values[DENOM_IN_FRIEND]
+                   if DENOM_IN_FRIEND < len(e.values) else 10000) or 10000
+            n = e.values[BASE_IN_FRIEND]
+            if n > 0:
+                param.set(e, BASE_IN_FRIEND, max(1, int(round(n / friend))))
+            for i in FRIEND_BONUSES:
+                if i < len(e.values) and e.values[i] > 0:
+                    param.set(e, i,
+                              min(cap, int(round(e.values[i] * friend))))
+
+    # The EXP a defeated Yo-kai gives (ANT, 2026-11-29: "an experience
+    # multiplier"). chara_param[30] is its BASE, B (Komasan 18, Walkappa
+    # 18 on mtwildwood). The game turns B into EXP in its code, and a B up to
+    # 100 is multiplied there (install.py writes the code patch): doubling B
+    # itself pushed the tutorial Buhu's 70 over 100, where the game hands B
+    # over as it is - 140 EXP instead of 12. Only a B ABOVE 100 is given
+    # unchanged, so only those rows are multiplied here, which is exact.
+    if exp != 1.0:
+        for e in param.rows:
+            v = e.values[EXP_IN_PARAM]
+            if isinstance(v, int) and v > EXP_RAW_ABOVE:
+                param.set(e, EXP_IN_PARAM,
+                          min(EXP_CAP, max(EXP_RAW_ABOVE + 1,
+                                           int(round(v * exp)))))
+    # Money Rate, the same way (ANT, 2026-11-29): the money twin of the EXP
+    # formula (code 0x00403F64) hands a base above 100 over as it is, so
+    # only those rows are multiplied here; install.py patches the rest.
+    if money != 1.0:
+        for e in param.rows:
+            v = e.values[MONEY_IN_PARAM]
+            if isinstance(v, int) and v > EXP_RAW_ABOVE:
+                param.set(e, MONEY_IN_PARAM,
+                          min(EXP_CAP, max(EXP_RAW_ABOVE + 1,
+                                           int(round(v * money)))))
+
+    written ={t.name: bytes(t.data) for t in (spot, base, param)
+               if t.data != t.config.raw}
+    written.update(wild)
+    written.update(legend_files)
+    return written
+
+
+def _enc_rows(raw, name):
+    """The ENCOUNT_CHARA rows of one encounter file, or nothing."""
+    try:
+        return CfgBin(None, raw[name]).by_key(ENC_TABLE)
+    except Exception:
+        return []
+
+
+def vanilla_tables():
+    """Everything the randomiser reads, as the game ships it.
+
+    The three character and spot tables, plus one encounter table per map -
+    the same set the installer hands over, except that it reads them out of
+    the player's own archive instead of an extracted romfs.
+    """
+    out = {}
+    for rel, _key in (PARAM, BASE, SPOT, LEGEND):
+        with open(source(rel), "rb") as f:
+            out[os.path.basename(rel)] = f.read()
+
+    maps = os.path.join(ROMFS, "map")
+    everywhere = {}
+    for folder in sorted(os.listdir(maps)):
+        here = os.path.join(maps, folder)
+        if os.path.isdir(here):
+            for name in os.listdir(here):
+                everywhere[name] = os.path.join(here, name)
+    for name in encounter_names(everywhere).values():
+        with open(everywhere[name], "rb") as f:
+            out[name] = f.read()
+    return out
+
+
+def main(argv):
+    ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ask.add_argument("--status", default="",
+                     help="YStR parts, comma separated: rank, befriend, "
+                          "tribe, rarity, or all")
+    ask.add_argument("--spawns", action="store_true",
+                     help="YSpR: repopulate every spot, rank by rank")
+    ask.add_argument("--legendary", action="store_true",
+                     help="move the legendary Yo-kai and their seals")
+    ask.add_argument("--seed", type=int, default=0)
+    ask.add_argument("--friend", type=float, default=1.0)
+    ask.add_argument("--exp", type=float, default=1.0,
+                     help="multiply the EXP every Yo-kai gives")
+    ask.add_argument("--money", type=float, default=1.0,
+                     help="multiply the money every Yo-kai gives")
+    ask.add_argument("--write", action="store_true")
+    ask.add_argument("--from-seed", action="store_true",
+                     help="take both options, the multiplier and the seed "
+                          "from the patch the client installed")
+    ask.add_argument("--forced", default="",
+                     help="shared ids (comma separated, 0x...) the Medallium "
+                          "holds in place, for testing; --from-seed reads them")
+    args = ask.parse_args(argv)
+    args.forced = [int(s, 0) for s in args.forced.split(",") if s.strip()]
+    args.status = (True if args.status.strip() == "all" else
+                   [s.strip() for s in args.status.split(",") if s.strip()])
+
+    # What the seed asked for, as the client's install recorded it. Retyping
+    # flags by hand is how a mod ends up being a different world from the one
+    # that was generated.
+    if args.from_seed:
+        try:
+            with open(REQUEST, encoding="utf-8") as f:
+                want = json.load(f).get("yokai") or {}
+        except OSError:
+            raise SystemExit(f"nothing installed in {REQUEST}: install "
+                             f"your room's .apyw1 first")
+        args.status = want.get("status") or False
+        args.money = float(want.get("money") or 1.0)
+        args.legendary = bool(want.get("legendary"))
+        args.spawns = bool(want.get("spawns"))
+        args.friend = float(want.get("friend") or 1.0)
+        args.exp = float(want.get("exp") or 1.0)
+        args.seed = int(want.get("seed") or 0)
+        args.forced = [int(s) for s in want.get("forced") or ()]
+        print(f"the seed asks: {len(args.forced)} Yo-kai held by the "
+              f"Medallium")
+        print(f"the seed asks: YStR {args.status}, YSpR {args.spawns}, "
+              f"legendaries {args.legendary}, befriending x{args.friend}, "
+              f"seed {args.seed}")
+
+    # Everything this tool may have staged: the three tables, and whatever
+    # encounter files a previous run left behind - undoing has to remove those
+    # too, or a zone would keep the Yo-kai of a seed nobody is playing.
+    names = [os.path.basename(rel) for rel, _key in
+             (SPOT, BASE, PARAM, LEGEND)]
+    if os.path.isdir(OUT):
+        names += [n for n in sorted(os.listdir(OUT))
+                  if ENC_MARK in n and ENC_SKIP not in n]
+
+    if not (args.status or args.spawns or args.legendary) \
+            and args.friend == 1.0 and args.exp == 1.0 \
+            and args.money == 1.0:
+        # Vanilla is not "nothing to do" when a shuffle is already staged: the
+        # build would keep shipping the old one. Asking for vanilla has to
+        # UNDO, which means clearing the staged tables and the manifest with
+        # them, so the client stops seeing a shuffle the seed never wanted.
+        if args.write:
+            undone = clear(names)
+            note = os.path.join(OUT, MANIFEST)
+            if os.path.exists(note):
+                os.remove(note)
+                undone += 1
+            print(f"\nno option on: {undone} file(s) "
+                  f"taken out of mod_build, the Yo-kai go back to the base "
+                  f"game")
+            return 0
+        print("\nboth options are off: nothing to randomise")
+        return 0
+
+    changed = shuffle(vanilla_tables(), status=args.status,
+                      spawns=args.spawns, legendary=args.legendary,
+                      friend=args.friend, seed=args.seed, forced=args.forced,
+                      exp=args.exp, money=args.money)
+
+    if not args.write:
+        print("\nrun again with --write to write into research/mod_build")
+        return 1
+
+    clear(names)
+    for name, blob in sorted(changed.items()):
+        with open(os.path.join(OUT, name), "wb") as f:
+            f.write(blob)
+        print(f"-> {os.path.normpath(os.path.join(OUT, name))}")
+    if not changed:
+        print("nothing changed")
+
+    # What this build contains, so check_yokai.py knows which invariants to
+    # hold it to and so a seed can be traced back from a mod.
+    with open(os.path.join(OUT, MANIFEST), "w", encoding="utf-8") as f:
+        json.dump({"status": sorted(status_parts(args.status)),
+                   "spawns": args.spawns, "legendary": args.legendary,
+                   "friend": args.friend, "exp": args.exp,
+                   "money": args.money, "seed": args.seed,
+                   "forced": args.forced},
+                  f, indent=2)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
