@@ -23,6 +23,9 @@ import sys
 import time
 import zipfile
 
+import befriend
+import fieldpoll
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 
@@ -165,68 +168,100 @@ EXP_LITERAL = 0x00403DC0 - 0x00100000
 # one Yo-kai's money base is in that bracket. Up to 80 it is exact.
 MONEY_LITERALS = ((0x00403FD0 - 0x00100000, 10.0),
                   (0x00403FD4 - 0x00100000, 1.0))
-OUR_OFFSETS = {EXP_LITERAL} | {o for o, _v in MONEY_LITERALS}
+# All Befriending Possibilities, 2026-11-30: a code cave and three hooks in
+# the battle result builder (befriend.py says why and how).
+# ... and where earlier versions of the field poll wrote (Test51/52: the
+# watch routine's gate 0x00440A24 and its counter 0x00440A14). 2026-12-01: a
+# code.ips from one of those was "not ours" any more, so installing the next
+# seed left it in place - and the new poll never reached the game.
+OLD_OFFSETS = {0x00440A14 - 0x00100000, 0x00440A24 - 0x00100000}
+OUR_OFFSETS = ({EXP_LITERAL} | {o for o, _v in MONEY_LITERALS}
+               | befriend.OFFSETS | fieldpoll.OFFSETS | OLD_OFFSETS)
+BEFRIEND_MENU = "AddMemberMenu.xq"     # the bundle's wrapped menu
+FUSION_TABLE = "combine_config.cfg.bin"   # Fusion Randomization's table
 
 
 def exefs_folder(emulator):
     return os.path.join(emulator, "load", "mods", TITLE_ID, "exefs")
 
 
-def code_patch(exp=1.0, money=1.0):
-    """An IPS patch over the EXP and money formulas' literals, or None."""
-    records = []
+def code_patch(exp=1.0, money=1.0, befriend_all=False, poll=True):
+    """An IPS patch over the EXP and money formulas' literals, plus the
+    befriend hooks when asked and the field poll (always, 2026-12-01: the
+    bubbles, traps and Death Link indoors - fieldpoll.py), or None when
+    there is nothing to change."""
+    records = list(fieldpoll.records()) if poll else []
     if exp != 1.0:
-        records.append((EXP_LITERAL, float(exp)))
+        records.append((EXP_LITERAL, struct.pack("<f", float(exp))))
     if money != 1.0:
-        records += [(at, base * float(money)) for at, base in MONEY_LITERALS]
+        records += [(at, struct.pack("<f", base * float(money)))
+                    for at, base in MONEY_LITERALS]
+    if befriend_all:
+        records += befriend.records()
     if not records:
         return None
-    body = b"".join(at.to_bytes(3, "big") + (4).to_bytes(2, "big")
-                    + struct.pack("<f", value) for at, value in records)
+    body = b"".join(at.to_bytes(3, "big") + len(blob).to_bytes(2, "big")
+                    + blob for at, blob in records)
     return b"PATCH" + body + b"EOF"
 
 
 def exp_patch(rate):
     """The EXP record alone (kept for the tests)."""
-    return code_patch(exp=rate)
+    return code_patch(exp=rate, poll=False)
+
+
+def ips_records(raw):
+    """[(offset, bytes)] of a plain IPS patch (no RLE), or None."""
+    if len(raw) < 8 or raw[:5] != b"PATCH" or raw[-3:] != b"EOF":
+        return None
+    out, i = [], 5
+    while i < len(raw) - 3:
+        if i + 5 > len(raw) - 3:
+            return None
+        at = int.from_bytes(raw[i:i + 3], "big")
+        size = int.from_bytes(raw[i + 3:i + 5], "big")
+        if size == 0 or i + 5 + size > len(raw) - 3:
+            return None
+        out.append((at, raw[i + 5:i + 5 + size]))
+        i += 5 + size
+    return out
 
 
 def is_exp_patch(raw):
-    """One of ours: PATCH, 4-byte records at our offsets only, EOF."""
-    if len(raw) < 17 or raw[:5] != b"PATCH" or raw[-3:] != b"EOF" \
-            or (len(raw) - 8) % 9:
-        return False
-    for i in range(5, len(raw) - 3, 9):
-        if int.from_bytes(raw[i:i + 3], "big") not in OUR_OFFSETS \
-                or raw[i + 3:i + 5] != b"\x00\x04":
-            return False
-    return True
+    """One of ours: PATCH, records at our offsets only, EOF."""
+    recs = ips_records(raw)
+    return bool(recs) and all(at in OUR_OFFSETS for at, _b in recs)
 
 
-def install_exp(emulator, rate, report=print, money=1.0):
-    """Write the code patch for the Experience and Money Rates, or take ours
-    away at x1 both. A code.ips that is not ours is never touched."""
+def install_exp(emulator, rate, report=print, money=1.0, befriend_all=False):
+    """Write the code patch for the Experience and Money Rates and the
+    befriend hooks, or take ours away when none is wanted. A code.ips that
+    is not ours is never touched."""
     path = os.path.join(exefs_folder(emulator), "code.ips")
     try:
         with open(path, "rb") as f:
             old = f.read()
     except OSError:
         old = None
-    patch = code_patch(rate, money)
+    patch = code_patch(rate, money, befriend_all)
     if old is not None and not is_exp_patch(old):
         if patch:
-            report(f"  WARNING {path} exists and is not ours: "
-                   f"the Experience/Money Rate is not applied")
+            report(f"  WARNING {path} exists and is not ours: the "
+                   f"Experience/Money Rate, All Befriending Possibilities "
+                   f"and the indoor bubbles are not applied")
         return
     if patch is None:
         if old is not None:
             os.remove(path)
-            report("  EXP/money: code patch removed (x1)")
+            report("  code patch removed (EXP x1, money x1, one befriend "
+                   "per battle)")
         return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(patch)
-    report(f"  EXP x{rate}, money x{money} in the game's code -> {path}")
+    report(f"  EXP x{rate}, money x{money}"
+           f"{', every befriend kept' if befriend_all else ''}"
+           f", field poll in the game's code -> {path}")
 
 
 # Exporbs and dolls follow the rates too (ANT, 2026-11-29): item_config,
@@ -286,16 +321,100 @@ DOLL_TEXTS = {
 }
 
 
+# Goal Items (ANT, 2026-12-03): the Excitement Coin becomes the boss's token,
+# named by the boss the YAML asks for and drawn with ANT's own drawings
+# (make_goal_icons.py -> research/goal_icons.json). Its icon is number 300:
+# item_300.xi, the 64x64 picture, and cell 300 of the 32x32 sheet the lists
+# draw from (item_icon.xi, 16 cells a row).
+EXCITEMENT_COIN = 0xBC514DBA
+TOKEN_ICON = 300
+TOKEN_ICON_FILE, ICON_SHEET = "item_300.xi", "item_icon.xi"
+ICON_CELL, ICON_PER_ROW = 32, 16
+GOAL_ICONS = os.path.join(HERE, "..", "research", "goal_icons.json")
+GOAL_TOKEN_LOOK = {
+    "Torn Ofuda": ("Torn Ofuda", "Torn Ofuda",
+                   "A torn charm from a shrine. Gather\\n"
+                   "enough to face Wobblewok!"),
+    "Blossoming Petals": ("Blossoming Petals", "Blossoming Petals",
+                          "Petals that never wilt. Gather\\n"
+                          "enough to face McKraken!"),
+}
+
+
+def token_icons(token, sheet):
+    """{file name: bytes}: the token's 64x64 picture and the 32x32 sheet
+    (`sheet`, the bytes the game would read) with its cell redrawn; {} when
+    the drawings are not at hand."""
+    import base64
+    try:
+        with open(GOAL_ICONS, encoding="utf-8") as f:
+            look = json.load(f).get(token)
+    except (OSError, ValueError):
+        look = None
+    if not look:
+        return {}
+    import imgc
+    cell = TOKEN_ICON - 1
+    left = (cell % ICON_PER_ROW) * ICON_CELL
+    top = (cell // ICON_PER_ROW) * ICON_CELL
+    return {TOKEN_ICON_FILE: base64.b64decode(look["xi"]),
+            ICON_SHEET: imgc.patch_etc1a4(sheet, left, top, ICON_CELL,
+                                          ICON_CELL,
+                                          base64.b64decode(look["cell"]))}
+
+
+# Mirapo on First Visit (ANT, 2026-12-04): in the base game the Mirapo only
+# stand on their maps from chapter 8, phase 90010. Every map's npc_set table
+# shows them (mir001 asleep, mir002 awake) under a condition holding
+# "GetPhase() >= 90010" - push int 90010 is 32 00 01 5f 9a in the game's
+# condition bytecode. With the option, that 90010 becomes 0: the Mirapo are
+# there from the start (Mount Wildwood's keeps its chapter 11 upper bound).
+# The new condition is a new string: shared ones (Shopper's Row and Breezy
+# Hills townsfolk use mir002's) keep their own.
+MIRAPO_NPCS = ("mir001", "mir002")
+MIRAPO_PHASE = bytes.fromhex("3200015f9a")
+MIRAPO_PHASE_NOW = bytes.fromhex("3200000000")
+
+
+def mirapo_files(names):
+    """The npc_set tables that may place a Mirapo, among `names`."""
+    return sorted(n for n in names if "_npc_set_" in n
+                  and n.startswith("t1") and n.endswith(".cfg.bin"))
+
+
+def mirapo_from_start(raw):
+    """npc_set bytes with the Mirapo's chapter-8 gate lifted; the same bytes
+    when the table places no Mirapo."""
+    import base64
+    from cfgbin import CfgBin
+    from cfgbin_edit import set_strings
+    table = CfgBin(None, raw)
+    text = table.string_map()
+    edits = []
+    for row in table.by_key("NPC_APPEAR"):
+        if len(row.values) < 4 or row.types[3] != 0 \
+                or text.get(row.values[0]) not in MIRAPO_NPCS:
+            continue
+        try:
+            blob = base64.b64decode(text[row.values[3]], validate=True)
+        except (KeyError, ValueError):
+            continue
+        if MIRAPO_PHASE in blob:
+            blob = blob.replace(MIRAPO_PHASE, MIRAPO_PHASE_NOW)
+            edits.append((row, 3, base64.b64encode(blob).decode("ascii")))
+    return set_strings(raw, edits) if edits else raw
+
+
 def dollars(value):
     """A price as the US game shows it: the table counts cents."""
     whole, cents = divmod(int(value), 100)
     return f"${whole:,}" + (f".{cents:02d}" if cents else "")
 
 
-def item_texts(raw, config):
+def item_texts(raw, config, token=None):
     """item_text_en bytes with the Archipelago items' names and descriptions,
     and the Exporbs' EXP and the dolls' price as `config` (item_config bytes,
-    already scaled) gives them."""
+    already scaled) gives them; the Excitement Coin as `token` (Goal Items)."""
     from cfgbin import CfgBin
     from cfgbin_edit import set_strings
     text = CfgBin(None, raw)
@@ -308,6 +427,9 @@ def item_texts(raw, config):
         desc = lines.get(row.values[DESC_FIELD] & 0xFFFFFFFF)
         if item in MARKER_TEXTS:
             one, many, says = MARKER_TEXTS[item]
+            edits += [(noun, 5, one), (noun, 9, many), (desc, 2, says)]
+        elif item == EXCITEMENT_COIN and token in GOAL_TOKEN_LOOK:
+            one, many, says = GOAL_TOKEN_LOOK[token]
             edits += [(noun, 5, one), (noun, 9, many), (desc, 2, says)]
         elif item in DOLL_TEXTS:
             edits.append((desc, 2, DOLL_TEXTS[item].format(
@@ -572,6 +694,11 @@ def install(patch_path, report=print):
     # to the player's own tables. Those tables are deliberately NOT part of the
     # bundle, so this adds to the set rather than fighting with it.
     yokai = data.get("yokai") or {}
+    # All Befriending Possibilities (2026-12-01): the wrapped AddMember menu
+    # asks the native patch for the next Yo-kai; without that patch it would
+    # get the same one back. So the menu goes in only with the patch.
+    if not yokai.get("befriend_all"):
+        files.pop(BEFRIEND_MENU, None)
     # YStR: a list of the parts the YAML chose (an older patch: a bool)
     status = yokai.get("status") or False
     if isinstance(status, list):
@@ -579,6 +706,8 @@ def install(patch_path, report=print):
     spawns = bool(yokai.get("spawns"))
     legendary = bool(yokai.get("legendary"))
     friend = float(yokai.get("friend") or 1.0)
+    # Befriend Guarantee (2026-11-30): every befriendable Yo-kai says yes
+    guarantee = bool(yokai.get("befriend_guarantee"))
     # Experience Rate (2026-11-29): the EXP every Yo-kai gives, same tables.
     exp = float(yokai.get("exp") or 1.0)
     money = float(yokai.get("money") or 1.0)
@@ -588,33 +717,61 @@ def install(patch_path, report=print):
     medallium = data.get("medallium") or {"sanity": False}
     forced = sorted(int(s) for s in medallium.get("forced") or ())
     if status or spawns or legendary or friend != 1.0 or exp != 1.0 \
-            or money != 1.0:
+            or money != 1.0 or guarantee or yokai.get("plan"):
         archive = mod_bundle.Archive(game)
         names = [os.path.basename(rel) for rel, _key in
                  (randomise_yokai.PARAM, randomise_yokai.BASE,
                   randomise_yokai.SPOT, randomise_yokai.LEGEND)]
+        # Fusion Randomization (2026-12-01): the fusion table too
+        if (yokai.get("plan") or {}).get("fusion"):
+            names.append(FUSION_TABLE)
         # Plus one encounter table per map, chosen from the archive's own
         # member names: the physical spawns live there, one file a zone.
         names += list(randomise_yokai.encounter_names(archive.where).values())
+        # and the older versions of those tables, which get the same Yo-kai
+        names += [n for v in randomise_yokai.encounter_versions(
+            archive.where).values() for n in v]
         clash = sorted(set(names) & set(files))
         if clash:
             raise SystemExit(f"the bundle already holds {clash}: it was "
                              f"built with a shuffle pending")
-        shuffled = randomise_yokai.shuffle(
-            {name: archive.read(name) for name in names},
-            status=status, spawns=spawns, legendary=legendary, friend=friend,
-            seed=int(yokai.get("seed") or 0), report=report, forced=forced,
-            exp=exp, money=money)
+        tables = {name: archive.read(name) for name in names}
+        plan = yokai.get("plan")
+        if plan:
+            # Decided at generation (randomise_yokai.make_plan), so the logic
+            # knew who stands where: only written here. The multipliers are
+            # not decisions and are still the installer's.
+            shuffled = randomise_yokai.apply_plan(tables, plan)
+            tables.update(shuffled)
+            shuffled.update(randomise_yokai.shuffle(
+                tables, friend=friend, exp=exp, money=money, report=report,
+                guarantee=guarantee))
+            report(f"  Yo-kai plan from the seed: "
+                   f"{sum(len(w) for k in plan['tables'].values() for w in k.values())}"
+                   f" value(s) written"
+                   + (f", {len(plan['evolve'])} evolution(s)"
+                      if plan.get("evolve") is not None else "")
+                   + (f", {len(plan['fusion'])} fusion(s)"
+                      if plan.get("fusion") else ""))
+        else:
+            # A patch from before the plan: the shuffle runs here, as it did.
+            shuffled = randomise_yokai.shuffle(
+                tables, status=status, spawns=spawns, legendary=legendary,
+                friend=friend, seed=int(yokai.get("seed") or 0),
+                report=report, forced=forced, exp=exp, money=money,
+                guarantee=guarantee)
         files.update(shuffled)
         report(f"  Yo-kai: YStR {status}, YSpR {spawns}, legendaries "
-               f"{legendary}, befriending x{friend}, EXP x{exp}, "
+               f"{legendary}, befriending x{friend}"
+               f"{' (guaranteed)' if guarantee else ''}, EXP x{exp}, "
                f"money x{money}, seed "
                f"{yokai.get('seed')} "
                f"-> {len(shuffled)} table(s)")
     else:
         report("  Yo-kai: nothing randomised by this seed")
 
-    install_exp(config["emulator"], exp, report=report, money=money)
+    install_exp(config["emulator"], exp, report=report, money=money,
+                befriend_all=bool(yokai.get("befriend_all")))
     archive = None
 
     def own(name):
@@ -630,9 +787,28 @@ def install(patch_path, report=print):
     if exp != 1.0 or money != 1.0:
         files[ITEM_CONFIG] = items
         report(f"  Exporbs x{exp} EXP, dolls x{money} sell price")
+    # Goal Items: the Excitement Coin named and drawn as the boss's token
+    token = data.get("goal_token")
+    if token:
+        drawn = token_icons(token, own(ICON_SHEET))
+        files.update(drawn)
+        report(f"  the Excitement Coin is now the {token}"
+               + ("" if drawn else " (its drawing is missing: old icon)"))
     # What the menus say, from the table the game will really use: the three
     # Archipelago items by class, the Exporbs' EXP and the dolls' price.
-    files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items)
+    files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items, token)
+    # Mirapo on First Visit: the Mirapo on their maps from the start
+    if data.get("mirapo_first_visit"):
+        if archive is None:
+            archive = mod_bundle.Archive(game)
+        lifted = 0
+        for name in mirapo_files(set(archive.where) | set(files)):
+            raw = own(name)
+            new = mirapo_from_start(raw)
+            if new != raw:
+                files[name] = new
+                lifted += 1
+        report(f"  Mirapo there from the start ({lifted} map(s))")
 
     target = mods_folder(config["emulator"])
     os.makedirs(target, exist_ok=True)
@@ -650,7 +826,9 @@ def install(patch_path, report=print):
         "yokai": {"status": status, "spawns": spawns, "legendary": legendary,
                   "friend": friend, "exp": exp, "money": money,
                   "seed": int(yokai.get("seed") or 0),
-                  "forced": forced},
+                  "forced": forced,
+                  "befriend_all": bool(yokai.get("befriend_all")),
+                  "guarantee": guarantee},
         "vanilla": {"chests": bool(vanilla.get("chests")),
                     "shops": bool(vanilla.get("shops")),
                     "quests": bool(vanilla.get("quests"))},

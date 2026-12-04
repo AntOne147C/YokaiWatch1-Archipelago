@@ -32,9 +32,15 @@ from .data import (CHAPTERS, CHESTS, CREATURES, EXCLUDED, FILLER_NAMES,
                    STARTER, STARTER_GRANTS, STORY_WATCH, WATCH_COPIES,
                    WATCH_ITEM, WATCH_RULES)
 from .data import TRAPS
-from .options import (BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
+from .data import MAP_COSTS, MAP_NEEDS, MEDAL_GIFTS, QUEST_YOKAI
+from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
+from .data import SCENE_OBJECTS
+from .data import EXCITEMENT_COIN, GOAL_TOKENS
+from .data import NIGHT_CREATURES
+from .options import (AllBefriendingPossibilities, BefriendGuarantee,
+                      BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
                       MoneyRate,
-                      InfiniteStamina, ItemNotifications,
+                      InfiniteStamina, ItemNotifications, MirapoFirstVisit,
                       StartWithBicycle, TerrorTimeTrapWeight, TrapPercentage,
                       YokaiWatchOptions)
 
@@ -156,6 +162,21 @@ def bundled_client():
                           "into %s (%s)", CLIENT_NAME, home, error)
             return None
     return folder if os.path.isfile(os.path.join(folder, "ap_client.py"))         else None
+
+
+def yokai_tools():
+    """randomise_yokai, from the project or from the client the apworld
+    carries (unpacked, so it can read its tables), or None."""
+    client = client_folder()
+    if not client:
+        return None
+    tools = os.path.join(os.path.dirname(client), "tools")
+    if not os.path.isfile(os.path.join(tools, "randomise_yokai.py")):
+        return None
+    if tools not in sys.path:
+        sys.path.append(tools)
+    import importlib
+    return importlib.import_module("randomise_yokai")
 
 
 def client_path():
@@ -344,7 +365,10 @@ class YokaiWatchWeb(WebWorld):
         OptionGroup("Quality of Life", [StartWithBicycle, ItemNotifications,
                                         BefriendRate, ExperienceRate,
                                         MoneyRate,
-                                        InfiniteStamina]),
+                                        AllBefriendingPossibilities,
+                                        BefriendGuarantee,
+                                        InfiniteStamina,
+                                        MirapoFirstVisit]),
         OptionGroup("Traps", [TrapPercentage, TerrorTimeTrapWeight,
                               ChangeTimeTrapWeight]),
         OptionGroup("Death Link", [DeathLink]),
@@ -480,13 +504,28 @@ class YokaiWatchWorld(World):
                    and self.chapter_reached(state, chapter)
                    for chapter, count in pairs)
 
+    def goal_boss(self) -> str:
+        return "wobblewok" if self.options.goal_boss.value == 1 else "mckraken"
+
     def goal_conditions(self) -> list:
-        """The goal conditions the YAML turned on, McKraken if none is."""
-        on = [goal for goal, option in (
-            ("mckraken", self.options.goal_mckraken),
-            ("wobblewok", self.options.goal_wobblewok),
-            ("medallium", self.options.goal_medallium)) if option.value]
-        return on or ["mckraken"]
+        """The goal's event conditions: the boss, always (ANT, 2026-12-03),
+        and the Medallium count when it is on. The Goal Items are counted
+        apart (goal_token)."""
+        on = [self.goal_boss()]
+        if self.options.goal_medallium.value:
+            on.append("medallium")
+        return on
+
+    def goal_token(self):
+        """The boss's own token (Torn Ofuda / Blossoming Petals) when Goal
+        Items is on, else None."""
+        if not self.options.goal_items.value:
+            return None
+        return GOAL_TOKENS[self.goal_boss()]
+
+    def goal_items_required(self) -> int:
+        return min(self.options.goal_items_required.value,
+                   self.options.goal_items_placed.value)
 
     def check_classes(self) -> dict:
         """game id -> "p" (progression) or "u" (useful) for every check of
@@ -530,8 +569,8 @@ class YokaiWatchWorld(World):
                 "quests": not self.options.quest_sanity.value}
 
     def goals_required(self) -> int:
-        return max(1, min(self.options.goals_required.value,
-                          len(self.goal_conditions())))
+        """Every condition: the boss, the Medallium count, the Goal Items."""
+        return len(self.goal_conditions()) + bool(self.goal_token())
 
     def medallium_trigger(self) -> str:
         return ("seen" if self.options.medallium_trigger.value == 1
@@ -553,7 +592,11 @@ class YokaiWatchWorld(World):
         YAML's percentage is drawn among the dated ones.
         """
         self.medallium_locations = {}
+        self.build_medal_paths()
         if not self.options.medallium_sanity.value:
+            return
+        if self.medal_info is not None:
+            self.create_medallium_seeded(order, regions)
             return
         rules = MEDALLIUM_RULES[self.medallium_trigger()]
         names = sorted(MEDALLIUM)
@@ -579,6 +622,166 @@ class YokaiWatchWorld(World):
             regions[target].locations.append(location)
             self.medallium_locations[name] = (index, kind, filler_only)
 
+    NIGHT_CHAPTER = 5       # night opens once chapter 4 is finished
+
+    def build_medal_paths(self) -> None:
+        """Every way to fill each Medallium entry in THIS seed's world.
+
+        A path is ("route", map, Watch count, night), ("gift", chapter, Watch
+        count, items), ("from", base entry) for an evolution, or ("seals",
+        entries) for a legendary. `medal_paths` keeps only the paths that
+        clear the YAML's two minimums (Medallium Minimum Chance / Befriend
+        Chance); `medal_paths_all` keeps every one.
+        """
+        self.medal_paths, self.medal_paths_all = {}, {}
+        self.fusion_items = set()
+        info = self.medal_info
+        if info is None:
+            return
+        min_chance = self.options.medallium_minimum_chance.value
+        min_friend = (self.options.medallium_minimum_befriend_chance.value
+                      if self.medallium_trigger() == "befriended" else 0)
+        item_names = {int(str(game_id), 16): name
+                      for name, (_code, game_id) in ITEMS.items()}
+        for index, e in info.items():
+            every, kept = [], []
+            for area, watch, night, chance in e["routes"]:
+                if area not in MAP_COSTS:
+                    continue
+                path = ("route", area, watch, night)
+                every.append(path)
+                if chance >= min_chance and e["befriend"] >= min_friend:
+                    kept.append(path)
+            for chapter, watch, items in MEDAL_GIFTS.get(index, ()):
+                path = ("gift", chapter, watch, tuple(items))
+                every.append(path)
+                kept.append(path)
+            for base in e["from"]:
+                every.append(("from", base))
+                kept.append(("from", base))
+            if e["seals"]:
+                every.append(("seals", tuple(e["seals"])))
+                kept.append(("seals", tuple(e["seals"])))
+            # Fusion Randomization (2026-12-01): ("fuse", entry A, entry B
+            # or None, item name or None) - an item ingredient only when it
+            # is an item of this world's pool (or held from the start); the
+            # logic then has to see it, so it is made progression
+            for a, b, item in e.get("fused") or ():
+                name = None
+                if item is not None:
+                    name = item_names.get(item & 0xFFFFFFFF)
+                    if name is None or not (POOL.get(name) or
+                                            name in STARTER):
+                        continue
+                    self.fusion_items.add(name)
+                every.append(("fuse", a, b, name))
+                kept.append(("fuse", a, b, name))
+            self.medal_paths_all[index] = every
+            self.medal_paths[index] = kept
+        # An evolution, a legendary or a fusion is only as good as what it
+        # stands on: drop a path whose entries have no kept path.
+
+        def stands(table, p):
+            if p[0] == "from":
+                return bool(table.get(p[1]))
+            if p[0] == "seals":
+                return all(table.get(i) for i in p[1])
+            if p[0] == "fuse":
+                return bool(table.get(p[1])) and (
+                    p[2] is None or bool(table.get(p[2])))
+            return True
+
+        for table in (self.medal_paths, self.medal_paths_all):
+            changed = True
+            while changed:
+                changed = False
+                for index, paths in table.items():
+                    keep = [p for p in paths if stands(table, p)]
+                    if len(keep) != len(paths):
+                        table[index] = keep
+                        changed = True
+
+    def medal_ok(self, state, index: int, every: bool = False,
+                 depth: int = 0) -> bool:
+        """Can the player fill this entry, on one of its paths?"""
+        player = self.player
+        paths = (self.medal_paths_all if every else self.medal_paths).get(
+            index, ())
+        for path in paths:
+            kind = path[0]
+            if kind == "route":
+                _kind, area, watch, night = path
+                if not state.has_all(MAP_NEEDS.get(area, ()), player):
+                    continue
+                floor = self.NIGHT_CHAPTER if night else 0
+                for chapter, rank in MAP_COSTS[area]:
+                    if state.has(WATCH_ITEM, player, max(rank, watch)) and                             self.chapter_reached(state, max(chapter, floor)):
+                        return True
+            elif kind == "gift":
+                _kind, chapter, watch, items = path
+                if state.has_all(items, player) and                         state.has(WATCH_ITEM, player, watch) and                         self.chapter_reached(state, chapter):
+                    return True
+            elif depth < 6 and kind == "from":
+                if self.medal_ok(state, path[1], every, depth + 1):
+                    return True
+            elif depth < 6 and kind == "seals":
+                if all(self.medal_ok(state, s, every, depth + 1)
+                       for s in path[1]):
+                    return True
+            elif depth < 6 and kind == "fuse":
+                _kind, a, b, item = path
+                if not self.fusion_open(state, depth + 1):
+                    continue
+                if item is not None and not state.has(item, player):
+                    continue
+                if self.medal_ok(state, a, every, depth + 1) and (
+                        b is None or self.medal_ok(state, b, every,
+                                                   depth + 1)):
+                    return True
+        return False
+
+    def fusion_open(self, state, depth: int = 0) -> bool:
+        """Can the player fuse? "Fusion Time!" at the Shoten Temple: its
+        chapter, Watch and items, and Dulluma and Mochismo themselves (ANT,
+        2026-12-01: "absolutely"). One of the two with no path at all in
+        this seed is left out rather than closing fusing for good."""
+        chapter, watch, needs = FUSION_ACCESS
+        if not (self.chapter_reached(state, chapter)
+                and state.has(WATCH_ITEM, self.player, watch)
+                and state.has_all(needs, self.player)):
+            return False
+        if depth >= 6:
+            return False
+        paths = getattr(self, "medal_paths_all", None) or {}
+        return all(self.medal_ok(state, i, True, depth)
+                   for i in FUSION_YOKAI if paths.get(i))
+
+    def create_medallium_seeded(self, order, regions) -> None:
+        """Medallium Sanity on the seed's own world (medallium_logic.py).
+
+        An entry with a path that clears the two minimums can hold anything,
+        and its rule is that path. One without is filler only and waits for
+        the post-game, its rule whatever path it has at all. On top of those
+        the YAML's filler percentage is drawn among the ones that can hold
+        anything.
+        """
+        names = sorted(MEDALLIUM)
+        able = [n for n in names if self.medal_paths.get(MEDALLIUM[n][1])]
+        want = -(-len(names) * self.options.medallium_filler_percentage.value
+                 // 100)
+        drawn = set(self.random.sample(
+            able, min(len(able), max(0, want - (len(names) - len(able))))))
+        for name in names:
+            code, index = MEDALLIUM[name]
+            filler_only = name not in able or name in drawn
+            region = regions[order[-1]] if name not in able else                 regions[order[0]]
+            location = YokaiWatchLocation(self.player, name, code, region)
+            if filler_only:
+                location.progress_type = LocationProgressType.EXCLUDED
+            region.locations.append(location)
+            kind = "seeded" if name in able else "other"
+            self.medallium_locations[name] = (index, kind, filler_only)
+
     def create_creatures(self, order, regions) -> None:
         """Bug Sanity: one location per bug and fish species (rare forms
         too). ANT's logic, 2026-11-28: every bug from chapter 2 with the Bug
@@ -601,6 +804,8 @@ class YokaiWatchWorld(World):
         for name in names:
             code, item, bug = CREATURES[name]
             chapter, tool = (2, "Bug Net") if bug else (5, "Fishing Rod")
+            if name in NIGHT_CREATURES:
+                chapter = self.NIGHT_CHAPTER     # a bug of the night only
             target = min((c for c in order if c >= chapter), default=order[-1])
             location = YokaiWatchLocation(player, name, code, regions[target])
             location.access_rule = (lambda state, t=tool:
@@ -618,6 +823,8 @@ class YokaiWatchWorld(World):
         the tables say. Only meaningful after fill.
         """
         out = set()
+        if getattr(self, "medal_info", None) is not None:
+            return []        # the seeded logic freezes nobody
         for name, (index, kind, _filler) in getattr(
                 self, "medallium_locations", {}).items():
             if kind != "wild":
@@ -639,7 +846,17 @@ class YokaiWatchWorld(World):
         # And the Watch rank its Yo-kai (or a lock on the way) asks for.
         player = self.player
         rules = MEDALLIUM_RULES[self.medallium_trigger()]
+        seeded = self.medal_info is not None
         for name, (index, _kind, _filler) in self.medallium_locations.items():
+            if seeded:
+                # the seed's own world: a kept path, else any path at all
+                every = not self.medal_paths.get(index)
+                if (self.medal_paths_all if every else
+                        self.medal_paths).get(index):
+                    self.multiworld.get_location(name, player).access_rule = (
+                        lambda state, i=index, e=every:
+                        self.medal_ok(state, i, e))
+                continue
             _chapter, _how, extra, watch = rules[index]
             if extra or watch:
                 location = self.multiworld.get_location(name, player)
@@ -672,19 +889,70 @@ class YokaiWatchWorld(World):
                     state.has_all(items, player)
                     and (not routes or self.watch_ok(state, routes))))
 
-        # X of the goal conditions, as the YAML asks. The client reports the
-        # goal itself, from the Medallium, once that many are met in game.
-        events, need = tuple(self.goal_events), self.goals_required()
+        # Quest Sanity (ANT, 2026-11-30): a quest that asks for a Yo-kai is
+        # in logic once that Yo-kai can be met in this seed's world - before
+        # the quest or at the same time. A Yo-kai with no path at all is left
+        # out rather than making the quest unreachable.
+        if self.options.quest_sanity.value and self.medal_info is not None:
+            for name, indexes in QUEST_YOKAI.items():
+                if name in self.vanilla_places:
+                    continue
+                try:
+                    location = self.multiworld.get_location(name, player)
+                except KeyError:
+                    continue
+                wanted = tuple(i for i in indexes
+                               if self.medal_paths_all.get(i))
+                if not wanted:
+                    continue
+                before = location.access_rule
+                location.access_rule = (
+                    lambda state, old=before, ids=wanted: (
+                        old(state) and all(self.medal_ok(state, i, True)
+                                           for i in ids)))
+
+        # The Shoten Temple (ANT, 2026-12-01: "absolutely"): "Fusion Time!"
+        # wants Dulluma and Mochismo with or without Quest Sanity - the rule
+        # above only runs with it on.
+        target = FUSION_TIME
+        if FUSION_TIME in self.vanilla_places:
+            # Quest Sanity off: its EVENT, when its vanilla item is one
+            target = self.vanilla_events.get(FUSION_TIME)
+        if self.medal_info is not None and target is not None:
+            try:
+                location = self.multiworld.get_location(target, player)
+            except KeyError:
+                location = None
+            if location is not None:
+                before = location.access_rule
+                location.access_rule = (
+                    lambda state, old=before: old(state)
+                    and self.fusion_open(state))
+
+        # Every goal condition (ANT, 2026-12-03): the boss, the Medallium
+        # count when on, and the Goal Items when on. The client reports the
+        # goal itself once all hold in game.
+        events = tuple(self.goal_events)
+        token, want = self.goal_token(), self.goal_items_required()
         self.multiworld.completion_condition[self.player] = (
-            lambda state: sum(state.has(e, self.player) for e in events) >= need
+            lambda state: all(state.has(e, self.player) for e in events)
+            and (token is None or state.has(token, self.player, want))
         )
 
     def classification(self, name: str) -> ItemClassification:
+        # the Goal Items: only the count matters, so they stay out of
+        # progression balancing
+        if name in GOAL_TOKENS.values():
+            return ItemClassification.progression_skip_balancing
         if name in TRAPS:
             return ItemClassification.trap
         if name in PROGRESSION:
             return ItemClassification.progression
         if name in QUEST_ITEMS and self.options.quest_sanity.value:
+            return ItemClassification.progression
+        # an item a fusion of the Medallium logic takes (Glacial Clip, ...):
+        # the logic only counts progression items
+        if name in getattr(self, "fusion_items", ()):
             return ItemClassification.progression
         # quest turn-ins are not logic-bearing, but they are not junk either
         if ITEMS[name][1] in KEY_ITEM_IDS:
@@ -736,6 +1004,17 @@ class YokaiWatchWorld(World):
             pool = [item for item in pool
                     if int(str(ITEMS[item.name][1]), 16) not in creature_ids]
 
+        # Goal Items (ANT, 2026-12-03): the boss's tokens, in place of
+        # fillers (trimmed just below). The game's own Excitement Coins leave
+        # the pool: the token IS that coin in game, renamed, and a vanilla
+        # one would look like a token that counts for nothing.
+        token = self.goal_token()
+        if token:
+            pool = [item for item in pool
+                    if str(ITEMS[item.name][1]) != EXCITEMENT_COIN]
+            pool += [self.create_item(token)
+                     for _ in range(self.options.goal_items_placed.value)]
+
         # One item more than vanilla had places for: the fifth Progressive
         # Watch, rank D, which a cutscene used to give. A filler makes room.
         room = len(self.multiworld.get_unfilled_locations(self.player))
@@ -768,7 +1047,12 @@ class YokaiWatchWorld(World):
         self.multiworld.itempool += pool
 
     def get_filler_item_name(self) -> str:
-        return self.options.filler_item.chosen(self.random)
+        # a fusion ingredient is progression here: not a filler, if the list
+        # leaves anything else
+        names = self.options.filler_item.names()
+        spare = [n for n in names if n not in getattr(self, "fusion_items",
+                                                      ())]
+        return self.random.choice(spare or names)
 
     def generate_early(self) -> None:
         # The story rewards are filler only (their quests are not modelled),
@@ -783,15 +1067,224 @@ class YokaiWatchWorld(World):
         # different worlds to build.
         self.yokai = {
             # YStR's parts, as randomise_yokai.STATUS_PARTS names them
-            "status": sorted(STATUS_PART[k] for k in
-                             self.options.yokai_status_randomizer.value),
+            "status": sorted(STATUS_PART[k] for k in (
+                STATUS_PART if "All" in self.options.yokai_status_randomizer.value
+                else self.options.yokai_status_randomizer.value)),
             "money": self.options.money_rate.value / 100,
             "spawns": bool(self.options.yokai_spawn_randomizer.value),
             "legendary": bool(self.options.legendary_randomizer.value),
             "friend": self.options.befriend_rate.value / 100,
             "exp": self.options.experience_rate.value / 100,
             "seed": self.random.randrange(1 << 31),
+            # the installer adds the code patch that keeps every befriend
+            "befriend_all":
+                bool(self.options.all_befriending_possibilities.value),
+            # the installer sets every befriending class's N to 1
+            "befriend_guarantee": bool(self.options.befriend_guarantee.value),
+            # Evolution / Fusion Randomization (evolutions.py): decided below
+            # and carried by the plan
+            "evolution": ("off", "random", "pairs")[
+                self.options.evolution_randomization.value],
+            "fusion": bool(self.options.fusion_randomization.value),
         }
+        # The shuffle itself, decided here, before the fill (2026-11-30): the
+        # Medallium logic reads the world the player will really get, so no
+        # Yo-kai has to be frozen as the base game had it any more. Without
+        # the tools (an old project), the old way: dated from the base game.
+        self.yokai_plan, self.medal_info = None, None
+        self.yokai_model, self.medal_logic = None, None
+        tools = yokai_tools()
+        if tools is not None:
+            model = tools.load_model()
+            if "extra" in model:
+                self.yokai_model = model
+                y = self.yokai
+                if y["status"] or y["spawns"] or y["legendary"]:
+                    self.yokai_plan = tools.make_plan(
+                        model, status=y["status"], spawns=y["spawns"],
+                        legendary=y["legendary"], seed=y["seed"], forced=(),
+                        report=lambda *_a: None)
+                import importlib
+                if (y["evolution"] != "off" or y["fusion"]) and                         "fusion" in model["extra"]:
+                    # on the world the shuffle leaves (ranks after YStR)
+                    evo = importlib.import_module("evolutions")
+                    plan = self.yokai_plan or {
+                        "format": tools.PLAN_FORMAT, "seed": y["seed"],
+                        "tables": {}}
+                    raw = tools.raw_from_model(model)
+                    raw.update(tools.apply_plan(raw, plan, structural=False))
+                    plan.update(evo.decide(raw, model["extra"], y["evolution"],
+                                           y["fusion"], y["seed"]))
+                    self.yokai_plan = plan
+                logic = importlib.import_module("medallium_logic")
+                self.medal_logic = logic
+                self.medal_info = logic.entries(
+                    model, self.yokai_plan, trigger=self.medallium_trigger(),
+                    # Befriend Guarantee: N = 1 for every class, 100 %
+                    friend_rate=1024.0 if y["befriend_guarantee"]
+                    else y["friend"])
+
+    def spot_table(self):
+        """(every slot of the base game, slot key -> the Medallium index
+        holding it this seed), worked out once; ([], {}) without Medallium
+        Sanity or the tools."""
+        if getattr(self, "_spot_table", None) is None:
+            if not self.options.medallium_sanity.value or                     getattr(self, "medal_logic", None) is None:
+                self._spot_table = ([], {})
+            else:
+                slot_list = self.medal_logic.slots(self.yokai_model)
+                self._spot_table = (slot_list, self.medal_logic.slot_holders(
+                    self.yokai_model, self.yokai_plan, slot_list))
+        return self._spot_table
+
+    @staticmethod
+    def objects_text(seen):
+        """(text, best chance, night only) of a Yo-kai's objects in a zone:
+        where it hides itself first, then where it only comes along with
+        the one hiding - "cars, blue vending machines; with a group: trees"
+        (ANT, 2026-12-02: "Dulluma never in trees")."""
+        order = sorted(seen.items(), key=lambda kv: -kv[1][0])
+        own = [SCENE_OBJECTS.get(sc, "?") for sc, v in order
+               if len(v) < 3 or v[2]]
+        group = [SCENE_OBJECTS.get(sc, "?") for sc, v in order
+                 if len(v) >= 3 and not v[2]]
+        text = ", ".join(own)
+        if group:
+            text += ("; " if own else "") + "with a group: " + ", ".join(group)
+        best = max(v[0] for v in seen.values())
+        night = all(v[1] for v in seen.values())
+        return text, best, night
+
+    def slot_info(self) -> dict:
+        """slot key -> [objects, chance, night] for the Yo-kai holding that
+        hiding slot this seed: the objects of its zone it really shows in
+        and its best chance per search of one of them (medal_info "spots",
+        the leader rule - ANT, 2026-12-02: "some only in trees, some only
+        under cars"). Wandering slots and unknown ones are left out."""
+        slot_list, holders = self.spot_table()
+        out = {}
+        for s in slot_list:
+            index = holders.get(s["key"])
+            if not s["zone"] or index is None:
+                continue
+            seen = ((self.medal_info or {}).get(index) or {}).get(
+                "spots", {}).get((s["area"],
+                                  self.medal_logic.watch_cat(s["zone"])))
+            if not seen:
+                continue
+            out[s["key"]] = list(self.objects_text(seen))
+        return out
+
+    def yokai_slots(self) -> dict:
+        """slot key -> Medallium location id, for the tracker's panel."""
+        code_of = {index: code for code, index in MEDALLIUM.values()}
+        _slots, holders = self.spot_table()
+        return {key: code_of[index] for key, index in holders.items()
+                if index in code_of}
+
+    def yokai_spots(self) -> dict:
+        """map -> [[spot name, Medallium location id or 0]], for the client's
+        /spots (ANT, 2026-12-01: the spots "on the client" too)."""
+        held = self.yokai_slots()
+        info = self.slot_info()
+        out = {}
+        for s in self.spot_table()[0]:
+            name = s["name"]
+            if s["key"] in info:
+                objects, chance, night = info[s["key"]]
+                name = (f"{s['where']} - {objects} - Rank "
+                        f"{s['short'].split()[1]} ({chance:g}%"
+                        f"{', night' if night else ''})")
+            out.setdefault(s["area"], []).append(
+                [name, held.get(s["key"], 0)])
+        return out
+
+    def spot_hints(self) -> dict:
+        """Medallium location id -> where that Yo-kai is met this seed:
+        every spot it holds (map, zone, chance, night), else how else it
+        comes (an evolution, a fusion, a gift)."""
+        slot_list, holders = self.spot_table()
+        if not slot_list:
+            return {}
+        name_of = {index: name.split(" - ", 1)[-1]
+                   for name, (_code, index) in MEDALLIUM.items()}
+        by_index = {}
+        zone_name = {(s["area"], self.medal_logic.watch_cat(s["zone"])):
+                     s.get("where") or f"Zone {s['zone']}"
+                     for s in slot_list if s["zone"]}
+        for s in slot_list:
+            index = holders.get(s["key"])
+            if index is None or s["zone"]:
+                continue                     # the wanderers; hiding below
+            spot = f"{s.get('where') or 'Wandering'} {s['chance']:g}%" + (
+                " night" if s["night"] else "")
+            area = MAP_NAMES.get(s["area"], s["area"])
+            by_index.setdefault(index, {}).setdefault(area, []).append(spot)
+        # hiding: where the Yo-kai really shows this seed, object by object
+        # (medal_info "spots", the leader rule)
+        for index, e in (self.medal_info or {}).items():
+            for (area_id, zone), seen in sorted(e.get("spots", {}).items()):
+                objects, best, night = self.objects_text(seen)
+                where = zone_name.get((area_id, zone), f"Zone {zone}")
+                spot = f"{where} [{objects}] {best:g}%" + (" night" if night
+                                                           else "")
+                area = MAP_NAMES.get(area_id, area_id)
+                by_index.setdefault(index, {}).setdefault(area, []).append(
+                    spot)
+        out = {}
+        for name, (code, index) in MEDALLIUM.items():
+            parts = [f"{area} ({', '.join(spots)})" for area, spots in
+                     sorted(by_index.get(index, {}).items())]
+            e = (self.medal_info or {}).get(index) or {}
+            for base in e.get("from") or ():
+                parts.append(f"evolves from {name_of.get(base, base)}")
+            for a, b, item in e.get("fused") or ():
+                other = name_of.get(b, b) if b is not None else "an item"
+                parts.append(f"fusion of {name_of.get(a, a)} + {other}")
+            if e.get("seals"):
+                parts.append("legendary (Medallium seal)")
+            if not parts and MEDAL_GIFTS.get(index):
+                parts.append("given by the story or a quest")
+            if parts:
+                out[code] = "; ".join(parts)
+        return out
+
+    def extend_hint_information(self, hint_data) -> None:
+        # ANT, 2026-12-01: hinting a Yo-kai's entry says every spot it
+        # appears at (the "entrance" part of the hint)
+        mine = {loc.address for loc in
+                self.multiworld.get_locations(self.player)
+                if loc.address is not None}
+        texts = {code: text for code, text in self.spot_hints().items()
+                 if code in mine}
+        if texts:
+            hint_data.setdefault(self.player, {}).update(texts)
+
+    def yokai_with_plan(self) -> dict:
+        """The Yo-kai options, plus the shuffle itself, decided here.
+
+        2026-11-30: the shuffle runs at generation, on the model the apworld
+        carries (randomise_yokai.make_plan), and the installer only writes
+        the result. Same seed, same tables as before - test_fixes.py proves
+        it - but now the world knows who stands where.
+        """
+        out = dict(self.yokai)
+        if getattr(self, "yokai_plan", None) is not None:
+            out["plan"] = self.yokai_plan      # decided in generate_early
+            return out
+        if not (out["status"] or out["spawns"] or out["legendary"]):
+            return out
+        tools = yokai_tools()
+        if tools is None:
+            # No tools: the installer shuffles as it used to, from the seed.
+            logging.warning("%s: Yo-kai tools not found, the shuffle is left "
+                            "to the installer", self.player_name)
+            return out
+        out["plan"] = tools.make_plan(
+            tools.load_model(), status=out["status"], spawns=out["spawns"],
+            legendary=out["legendary"], seed=out["seed"],
+            forced=self.medallium_forced(), report=lambda *_a: None)
+        return out
 
     def generate_output(self, output_directory: str) -> None:
         """Write the .apyw1 this player installs before playing."""
@@ -804,7 +1297,7 @@ class YokaiWatchWorld(World):
                 "game": self.game,
                 "seed_name": self.multiworld.seed_name,
                 "slot": self.player_name,
-                "yokai": self.yokai,
+                "yokai": self.yokai_with_plan(),
                 # Which Yo-kai the randomiser must leave alone, so that the
                 # Medallium entries holding something important can be had
                 # when the logic says. Decided by the fill, hence here.
@@ -819,8 +1312,60 @@ class YokaiWatchWorld(World):
                 # patch from another seed cannot be mistaken for this one.
                 "title_id": "0004000000167700",
                 "archive": "yw1_a.fa",
+                # Goal Items: the installer draws the Excitement Coin as it
+                "goal_token": self.goal_token(),
+                # Mirapo on First Visit: the installer lifts their chapter-8
+                # gate so they stand on their maps from the start
+                "mirapo_first_visit": bool(
+                    self.options.mirapo_first_visit.value),
             })
         patch.write()
+        self.write_poptracker_pack(output_directory, base)
+
+    def write_poptracker_pack(self, output_directory: str, base: str) -> None:
+        """A PopTracker pack of this player's own, beside the .apyw1 (ANT,
+        2026-12-02): the whole pack the apworld carries (poptracker/), under
+        a name and uid of its own so it sits beside the plain one, with the
+        Yo-kai spots named after this seed's Yo-kai and what they hide in -
+        the names PopTracker cannot change at run time, and the slot table
+        that greys them, written to match."""
+        if not (self.options.poptracker_yokai_names.value
+                and self.options.medallium_sanity.value):
+            return
+        try:
+            files = json.loads(pkgutil.get_data(__name__,
+                                                "poptracker/files.json"))
+        except Exception:
+            logging.warning("%s: no PopTracker pack in the apworld",
+                            self.player_name)
+            return
+        client = client_folder()
+        if not client:
+            return
+        if client not in sys.path:
+            sys.path.insert(0, client)
+        import importlib
+        names = importlib.import_module("poptracker_names")
+        name_of_location = {code: name.split(" - ", 1)[-1]
+                            for name, (code, _index) in MEDALLIUM.items()}
+        tree, lua = names.build(self.yokai_slots(), name_of_location,
+                                self.slot_info())
+        seed = self.multiworld.seed_name
+        path = os.path.join(output_directory, base + "_PopTracker.zip")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for rel in files:
+                data = pkgutil.get_data(__name__, "poptracker/" + rel)
+                if rel == "manifest.json":
+                    manifest = json.loads(data)
+                    manifest["package_uid"] = f"yokai_watch_1_{seed}_{self.player}"
+                    manifest["name"] = (f"Yo-kai Watch 1 - {self.player_name} "
+                                        f"({seed})")
+                    data = json.dumps(manifest, indent=1).encode()
+                elif rel == "locations/yokai_spots.json":
+                    data = tree.encode("utf-8")
+                elif rel == "scripts/yokai_slots.lua":
+                    data = lua.encode("utf-8")
+                z.writestr(rel, data)
 
     def fill_slot_data(self) -> Mapping[str, Any]:
         return {
@@ -841,7 +1386,11 @@ class YokaiWatchWorld(World):
             "befriend_rate": self.yokai["friend"],
             "experience_rate": self.yokai["exp"],
             "money_rate": self.yokai["money"],
+            "befriend_all": self.yokai["befriend_all"],
+            "befriend_guarantee": self.yokai["befriend_guarantee"],
             "infinite_stamina": bool(self.options.infinite_stamina.value),
+            "mirapo_first_visit": bool(
+                self.options.mirapo_first_visit.value),
             "yokai_seed": self.yokai["seed"],
             # Medallium index -> location id, for the entries that are
             # locations in this seed; empty without Medallium Sanity.
@@ -849,6 +1398,17 @@ class YokaiWatchWorld(World):
                           for name, (index, _k, _f)
                           in getattr(self, "medallium_locations", {}).items()},
             "medallium_trigger": self.medallium_trigger(),
+            # PopTracker's spawn panel (2026-11-30): with Medallium Sanity,
+            # each slot of the base game ("map|zone|script") -> the location
+            # of the Medallium entry whose Yo-kai holds it in this seed.
+            "medallium_sanity": bool(self.options.medallium_sanity.value),
+            "yokai_slots": self.yokai_slots(),
+            "yokai_spots": self.yokai_spots(),
+            # hiding slot -> [objects, chance, night] for the Yo-kai there
+            "yokai_slot_info": self.slot_info(),
+            # the client names the PopTracker spots after this seed's Yo-kai
+            "poptracker_yokai_names": bool(
+                self.options.poptracker_yokai_names.value),
             # Bug Sanity: in-game creature item -> location id; empty off.
             "creatures": {item: CREATURES[name][0] for name, item
                           in getattr(self, "creature_locations", {}).items()},
@@ -889,5 +1449,11 @@ class YokaiWatchWorld(World):
                               if "medallium" in self.goal_conditions() else 0),
                 "pages": GOAL_PAGES,
                 "required": self.goals_required(),
+                # Goal Items: the token's id and how many, counted by the
+                # client from the server's history
+                "items": ({"id": ITEM_NAME_TO_ID[self.goal_token()],
+                           "name": self.goal_token(),
+                           "required": self.goal_items_required()}
+                          if self.goal_token() else None),
             },
         }

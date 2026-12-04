@@ -18,19 +18,7 @@ LOCATION = {
     [95710044] = "@Mount Wildwood/Item from Q-\"Noko Hunt!\" 2/Item from Q-\"Noko Hunt!\" 2",
     [95710045] = "@Mount Wildwood/Item from Q-\"Noko Hunt!\" 3/Item from Q-\"Noko Hunt!\" 3",
     [95710049] = "@Mount Wildwood/Item from Q-\"Ms. Frost's Favor\"/Item from Q-\"Ms. Frost's Favor\"",
-    [95710057] = "@Blossom Heights/Tucked Away Lot/Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 1",
-    [95710058] = "@Blossom Heights/Tucked Away Lot/Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 2",
     [95710059] = "@Blossom Heights/Tucked Away Lot/Item from Q-\"Detective Quest 2\" (Roughraff)",
-    [95710060] = "@Blossom Heights/Tucked Away Lot/Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 3",
-    [95710061] = "@Blossom Heights/Tucked Away Lot/Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 4",
-    [95710062] = "@Blossom Heights/Tucked Away Lot/Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 5",
-    [95710063] = "@Blossom Heights/Tucked Away Lot/Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 6",
-    [95710064] = "@Blossom Heights/Hidden Side Street/Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 1",
-    [95710065] = "@Blossom Heights/Hidden Side Street/Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 2",
-    [95710066] = "@Blossom Heights/Hidden Side Street/Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 3",
-    [95710067] = "@Blossom Heights/Hidden Side Street/Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 4",
-    [95710068] = "@Blossom Heights/Hidden Side Street/Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 5",
-    [95710069] = "@Blossom Heights/Hidden Side Street/Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 6",
     [95710070] = "@Old Mansion - Main House/Item from Q-\"Precious Illusion\" 1/Item from Q-\"Precious Illusion\" 1",
     [95710071] = "@Blossom Heights/Reward from Q-\"Precious Illusion\"/Reward from Q-\"Precious Illusion\"",
     [95710073] = "@Blossom Heights/Item from Papa Bolt (Night & Rain)/Item from Papa Bolt (Night & Rain)",
@@ -537,47 +525,47 @@ ITEM = {
     [95711011] = "noko_dirt",
     [95711013] = "noko_skin",
     [95711014] = "refreshing_herbs",
-    [95711017] = "detective_badge_plus",
-    [95711022] = "illusion_blade",
-    [95711026] = "idol_poster",
-    [95711028] = "soccer_ball",
-    [95711030] = "love_poetry",
-    [95711031] = "toy_missile",
-    [95711032] = "shiny_idol_pic",
-    [95711033] = "empty_can",
-    [95711034] = "battered_boots",
-    [95711035] = "used_firework",
-    [95711037] = "empty_bottle",
-    [95711038] = "super_badge",
-    [95711039] = "faded_idol_pic",
-    [95711044] = "detective_badge_ex",
-    [95711054] = "kd_note",
-    [95711055] = "precious_earring",
-    [95711056] = "photo_of_amy",
-    [95711057] = "watch_cog",
-    [95711058] = "watch_screw",
-    [95711059] = "watch_spring",
-    [95711060] = "old_man_undies",
-    [95711061] = "fishing_rod",
-    [95711062] = "special_ring",
-    [95711063] = "dad_s_papers",
-    [95711065] = "vault_key",
-    [95711066] = "museum_ticket",
-    [95711067] = "sheet_music",
-    [95711068] = "school_keys",
-    [95711069] = "pretty_rib",
-    [95711070] = "blossoming_powder",
-    [95711071] = "shack_key",
-    [95711106] = "old_mansion_key",
+    [95711015] = "detective_badge_plus",
+    [95711016] = "illusion_blade",
+    [95711020] = "idol_poster",
+    [95711022] = "soccer_ball",
+    [95711024] = "love_poetry",
+    [95711025] = "toy_missile",
+    [95711026] = "shiny_idol_pic",
+    [95711027] = "empty_can",
+    [95711028] = "battered_boots",
+    [95711029] = "used_firework",
+    [95711031] = "empty_bottle",
+    [95711032] = "super_badge",
+    [95711033] = "faded_idol_pic",
+    [95711038] = "detective_badge_ex",
+    [95711048] = "kd_note",
+    [95711049] = "precious_earring",
+    [95711050] = "photo_of_amy",
+    [95711052] = "watch_cog",
+    [95711053] = "watch_screw",
+    [95711054] = "watch_spring",
+    [95711055] = "old_man_undies",
+    [95711056] = "fishing_rod",
+    [95711057] = "special_ring",
+    [95711058] = "dad_s_papers",
+    [95711060] = "vault_key",
+    [95711061] = "museum_ticket",
+    [95711062] = "sheet_music",
+    [95711063] = "school_keys",
+    [95711064] = "pretty_rib",
+    [95711065] = "blossoming_powder",
+    [95711066] = "shack_key",
+    [95711105] = "old_mansion_key",
 }
 
 -- where to send the board when the player moves
 MAP_TAB = {
     ["t100d00"] = {"Underground Waterway", "Springdale Underground Waterway"},
-    ["t101d01"] = {"Uptown Springdale", "Uptown Springdale"},
-    ["t101d02"] = {"Uptown Springdale", "Uptown Springdale"},
-    ["t101d03"] = {"Uptown Springdale", "Uptown Springdale"},
-    ["t101d05"] = {"Uptown Springdale", "Uptown Springdale"},
+    ["t101d01"] = {"Uptown Springdale", "Shady Back Alley"},
+    ["t101d02"] = {"Uptown Springdale", "Lonely Waterway"},
+    ["t101d03"] = {"Uptown Springdale", "The Catwalk"},
+    ["t101d05"] = {"Uptown Springdale", "Desolate Lane"},
     ["t101g00"] = {"Uptown Springdale", "Uptown Springdale"},
     ["t101i01"] = {"Uptown Springdale", "Uptown Springdale"},
     ["t101i02"] = {"Uptown Springdale", "Uptown Springdale"},
@@ -599,9 +587,9 @@ MAP_TAB = {
     ["t102d32"] = {"Mount Wildwood", "Abandoned Tunnel East"},
     ["t102g00"] = {"Mount Wildwood", "Mount Wildwood"},
     ["t102i21"] = {"Mount Wildwood", "Mount Wildwood"},
-    ["t103d01"] = {"Blossom Heights", "Blossom Heights"},
-    ["t103d03"] = {"Blossom Heights", "Blossom Heights"},
-    ["t103d11"] = {"Blossom Heights", "Blossom Heights"},
+    ["t103d01"] = {"Blossom Heights", "Tucked Away Lot"},
+    ["t103d03"] = {"Blossom Heights", "Hidden Side Street"},
+    ["t103d11"] = {"Blossom Heights", "Secret Byway"},
     ["t103d31"] = {"Blossom Heights", "Old Mansion - Main House"},
     ["t103d33"] = {"Blossom Heights", "Blossom Heights"},
     ["t103d35"] = {"Blossom Heights", "Old Mansion - Main House Attic"},
@@ -637,9 +625,9 @@ MAP_TAB = {
     ["t103i67"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i68"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i69"] = {"Blossom Heights", "Blossom Heights"},
-    ["t104d01"] = {"Downtown Springdale", "Downtown Springdale"},
-    ["t104d03"] = {"Downtown Springdale", "Downtown Springdale"},
-    ["t104d05"] = {"Downtown Springdale", "Downtown Springdale"},
+    ["t104d01"] = {"Downtown Springdale", "Academy Shortcut"},
+    ["t104d03"] = {"Downtown Springdale", "Behind Frostia's Place"},
+    ["t104d05"] = {"Downtown Springdale", "Delivery Bay"},
     ["t104d11"] = {"Downtown Springdale", "Springdale Business Tower - 4F"},
     ["t104d13"] = {"Downtown Springdale", "Springdale Business Tower - 13F"},
     ["t104d31"] = {"Downtown Springdale", "Construction Site - 1F"},
@@ -653,22 +641,22 @@ MAP_TAB = {
     ["t104i29"] = {"Downtown Springdale", "Downtown Springdale"},
     ["t104i31"] = {"Downtown Springdale", "Downtown Springdale"},
     ["t104i33"] = {"Downtown Springdale", "Downtown Springdale"},
-    ["t104i51"] = {"Downtown Springdale", "Downtown Springdale"},
+    ["t104i51"] = {"Downtown Springdale", "Springdale Business Tower - 1F"},
     ["t104i53"] = {"Downtown Springdale", "Downtown Springdale"},
     ["t104i61"] = {"Downtown Springdale", "Downtown Springdale"},
-    ["t105d01"] = {"Shopper's Row", "Shopper's Row"},
+    ["t105d01"] = {"Shopper's Row", "Shopping Street Narrows"},
     ["t105d11"] = {"Shopper's Row", "Shopper's Row"},
-    ["t105d12"] = {"Shopper's Row", "Shopper's Row"},
+    ["t105d12"] = {"Shopper's Row", "Tranquility Apts. - A-204"},
     ["t105d13"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d14"] = {"Shopper's Row", "Shopper's Row"},
-    ["t105d15"] = {"Shopper's Row", "Shopper's Row"},
-    ["t105d16"] = {"Shopper's Row", "Shopper's Row"},
+    ["t105d15"] = {"Shopper's Row", "Tranquility Apts. - B-201"},
+    ["t105d16"] = {"Shopper's Row", "Tranquility Apts. - B-203"},
     ["t105d17"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d18"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d19"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d20"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d21"] = {"Shopper's Row", "Shopper's Row"},
-    ["t105d22"] = {"Shopper's Row", "Shopper's Row"},
+    ["t105d22"] = {"Shopper's Row", "Tranquility Apts. - C-303"},
     ["t105d23"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d24"] = {"Shopper's Row", "Shopper's Row"},
     ["t105d25"] = {"Shopper's Row", "Shopper's Row"},
@@ -685,7 +673,7 @@ MAP_TAB = {
     ["t105i31"] = {"Shopper's Row", "Shopper's Row"},
     ["t105i33"] = {"Shopper's Row", "Springdale Flower Road"},
     ["t105i35"] = {"Shopper's Row", "Shopper's Row"},
-    ["t106d11"] = {"Breezy Hills", "Breezy Hills"},
+    ["t106d11"] = {"Breezy Hills", "Rugged Path"},
     ["t106d31"] = {"Breezy Hills", "Gourd Pond Museum - 1F"},
     ["t106d32"] = {"Breezy Hills", "Gourd Pond Museum - 2F"},
     ["t106d33"] = {"Breezy Hills", "Gourd Pond Museum - 1F"},
@@ -734,6 +722,7 @@ SANITY = {
     ["quest_sanity"] = "quests",
 }
 
+-- spawn panel: SLOT comes from scripts/yokai_slots.lua
 -- The client writes the map the player is standing on into Archipelago's
 -- data storage; the board follows it here. Cosmetic, so a stale reading costs
 -- a wrong tab and nothing else.
@@ -828,6 +817,29 @@ function onClear(slot_data)
             toggle.Active = not vanilla[key]
         end
     end
+    -- The spawn panel: shown with Medallium Sanity; each slot is ticked by
+    -- the Medallium entry of the Yo-kai holding it in this seed (yokai_slots)
+    -- and a slot no entry holds is left done.
+    local med = Tracker:FindObjectForCode("medallium_sanity")
+    if med then
+        med.Active = (slot_data and slot_data["medallium_sanity"]) == true
+    end
+    MEDAL_SLOT = {}
+    local held = (slot_data and slot_data["yokai_slots"]) or {}
+    for key, path in pairs(SLOT) do
+        local section = Tracker:FindObjectForCode(path)
+        local loc = held[key]
+        if section then
+            if loc then
+                section.AvailableChestCount = section.ChestCount
+                loc = math.floor(loc)
+                MEDAL_SLOT[loc] = MEDAL_SLOT[loc] or {}
+                table.insert(MEDAL_SLOT[loc], path)
+            else
+                section.AvailableChestCount = 0
+            end
+        end
+    end
     Tracker.BulkUpdate = false
 end
 
@@ -843,6 +855,15 @@ function onItem(index, item_id, item_name, player_number)
 end
 
 function onLocation(location_id, location_name)
+    local slotted = MEDAL_SLOT and MEDAL_SLOT[location_id]
+    if slotted then
+        for _, slot in ipairs(slotted) do
+            local done = Tracker:FindObjectForCode(slot)
+            if done then
+                done.AvailableChestCount = 0
+            end
+        end
+    end
     local path = LOCATION[location_id]
     if not path then
         return

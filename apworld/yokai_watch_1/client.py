@@ -171,6 +171,32 @@ class YW1CommandProcessor(ClientCommandProcessor):
             return
         asyncio.create_task(self.ctx.install_patch(chosen))
 
+    def _cmd_spots(self):
+        """List the Yo-kai spots of the map you are on, the Medallium check
+        each one holds in this seed, and which are done."""
+        def name(loc):
+            try:
+                return self.ctx.location_names.lookup_in_slot(loc)
+            except Exception:
+                return None
+        for line in self.ctx.spots_report(name):
+            self.output(line)
+
+    def _cmd_goal(self):
+        """Where the goal stands: the boss, the Medallium, the Goal Items
+        collected out of those needed."""
+        line = self.ctx.goal_items_line()
+        if line:
+            self.output(line)
+        said = getattr(self.ctx, "goal_said", None)
+        self.output(f"goal: {said}" if said else
+                    "goal: read once a save is loaded")
+
+    def _cmd_actual_save(self):
+        """Make the save loaded in the game this seed's save (even one
+        played with another seed). What it has already done does not count."""
+        self.output(self.ctx.adopt_loaded_save())
+
     def _cmd_azahar(self):
         """Start Azahar on the game (or say that it is already running)."""
         self.ctx.launched = True
@@ -232,6 +258,15 @@ class YW1Context(CommonContext, ap_client.Client):
         class YW1Manager(GameManager):
             logging_pairs = [("Client", "Archipelago")]
             base_title = "Archipelago Yo-kai Watch 1 Client"
+
+            def update_texts(self, dt):
+                # Goal Items in the window's title, always in sight (ANT,
+                # 2026-12-04: "Collected : 16/30")
+                super().update_texts(dt)
+                line = self.ctx.goal_items_line() if self.ctx.server \
+                    else None
+                if line:
+                    self.title += f" | {line}"
 
         self.ui = YW1Manager(self)
         self.ui_task = asyncio.create_task(self.ui.async_run(), name="UI")

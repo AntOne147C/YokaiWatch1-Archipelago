@@ -8,30 +8,31 @@ from Options import (Choice, DeathLink, DefaultOnToggle, OptionSet,
 from .data import FILLER_NAMES
 
 
-class FillerItem(Choice):
-    """Which item fills a location Archipelago has nothing else to put in.
+FILLER_SLUGS = {'black_syrup': 'Black Syrup', 'a_serious_life': 'A Serious Life', 'medium_exporb': 'Medium Exporb', 'getaway_plush': 'Getaway Plush', 'bronze_doll': 'Bronze Doll', 'hidden_hits': 'Hidden Hits', 'silver_doll': 'Silver Doll', 'staminum_alpha': 'Staminum Alpha'}
 
-    Only matters when the item pool is smaller than the location count,
-    which happens once locations are added without items to match.
+
+class FillerItem(OptionSet):
+    """The items that fill a location Archipelago has nothing else to put in
+    (Medallium and bug entries, and the like): each one is drawn at random
+    from this list. List item names, or [All] for every filler offered
+    (the commonest non-progression items of the game). An older YAML
+    naming one item (a_serious_life) still works.
     """
 
-    display_name = "Filler Item"
-    option_black_syrup = 0
-    option_a_serious_life = 1
-    option_medium_exporb = 2
-    option_getaway_plush = 3
-    option_bronze_doll = 4
-    option_plum_rice_ball = 5
-    option_nasty_medicine = 6
-    option_small_exporb = 7
-    option_random_filler = 8
-    default = 0
+    display_name = "Filler Items"
+    valid_keys = frozenset(list(FILLER_NAMES) + list(FILLER_SLUGS)
+                           + ["All", "random_filler"])
+    default = frozenset(["All"])
+
+    def names(self):
+        """The item names this option stands for."""
+        if not self.value or {"All", "random_filler"} & set(self.value):
+            return list(FILLER_NAMES)
+        return sorted({FILLER_SLUGS.get(v, v) for v in self.value})
 
     def chosen(self, random):
-        """The item name this option stands for."""
-        if self.value >= len(FILLER_NAMES):
-            return random.choice(FILLER_NAMES)
-        return FILLER_NAMES[self.value]
+        """One filler, drawn from the list."""
+        return random.choice(self.names())
 
 
 class YokaiStatusRandomizer(OptionSet):
@@ -43,13 +44,14 @@ class YokaiStatusRandomizer(OptionSet):
     Tribe: each Yo-kai draws one of the eight tribes.
     Rarity: the rare flag, swapped around 1:1.
 
-    Pick any of them, e.g. [Rank, Tribe]; an empty list turns YStR off. On
-    its own this changes what the Yo-kai you already know ARE. With the
-    spawn randomizer as well, it changes who you meet and what they are.
+    Pick any of them, e.g. [Rank, Tribe], or [All] for the four; an empty
+    list turns YStR off. On its own this changes what the Yo-kai you
+    already know ARE. With the spawn randomizer as well, it changes who you
+    meet and what they are.
     """
 
     display_name = "Yo-kai Status Randomizer"
-    valid_keys = frozenset(["Rank", "Befriend Rate", "Tribe", "Rarity"])
+    valid_keys = frozenset(["Rank", "Befriend Rate", "Tribe", "Rarity", "All"])
     default = frozenset()
 
 
@@ -85,6 +87,40 @@ class LegendaryRandomizer(Toggle):
     """
 
     display_name = "Legendary Randomizer"
+
+
+class EvolutionRandomization(Choice):
+    """Change which Yo-kai evolve, and into what.
+
+    off: the base game's evolutions.
+    random_targets: the Yo-kai that evolve in the base game still evolve, at
+    the same level, but each into a Yo-kai drawn at random.
+    pairs_at_level_30: the base game's evolutions are gone; the Yo-kai are
+    paired up, and in each pair the lower rank one evolves into the other at
+    level 30 (two of the same rank: either way round).
+
+    With Medallium Sanity an evolved Yo-kai's entry is in logic as soon as its
+    base form's is.
+    """
+
+    display_name = "Evolution Randomization"
+    option_off = 0
+    option_random_targets = 1
+    option_pairs_at_level_30 = 2
+    default = 0
+
+
+class FusionRandomization(Toggle):
+    """The fusions that give a Yo-kai keep their ingredients (a Yo-kai and a
+    Yo-kai, or a Yo-kai and an item) but give another Yo-kai, drawn among the
+    results of those fusions.
+
+    With Medallium Sanity a fused Yo-kai's entry is in logic once both
+    ingredients are (a Yo-kai through its own entry, an item once you have
+    it) and fusing is open ("Fusion Time!", Shoten Temple).
+    """
+
+    display_name = "Fusion Randomization"
 
 
 class BefriendRate(Range):
@@ -128,12 +164,50 @@ class MoneyRate(Range):
     default = 100
 
 
+class AllBefriendingPossibilities(Toggle):
+    """Every Yo-kai that wants to befriend you after a battle does.
+
+    In the base game only one of them may: of all those whose roll
+    succeeds, the game keeps one of the hardest to befriend and drops the
+    others. With this on the game still gives its one after the battle, and
+    the others follow one by one once you walk again, each with a bubble
+    and the game's own "joined" message. Needs the client running. With
+    Befriend Guarantee, every Yo-kai of the battle joins.
+    """
+
+    display_name = "All Befriending Possibilities"
+
+
+class BefriendGuarantee(Toggle):
+    """Every Yo-kai you beat wants to befriend you (bosses and legendaries
+    excepted, as in the base game). Befriending Rate no longer matters.
+
+    The game still lets only ONE of them join after a battle: turning on All
+    Befriending Possibilities as well is recommended, so the others of the
+    battle join too.
+    """
+
+    display_name = "Befriend Guarantee"
+
+
 class InfiniteStamina(Toggle):
     """Never run out of stamina in the field: the client keeps the running
     gauge full, so you can run for as long as you like.
     """
 
     display_name = "Infinite Stamina"
+
+
+class MirapoFirstVisit(Toggle):
+    """The Mirapo stand on their maps from the start of the game (in the
+    base game they come with chapter 8), the one in your room is awake from
+    the start, and each other one wakes up the first time you set foot on
+    the map it takes you to: no need to find it and
+    talk to it, it is in the warp menu from then on. Nothing changes in the
+    logic.
+    """
+
+    display_name = "Mirapo on First Visit"
 
 
 class MedalliumSanity(Toggle):
@@ -143,12 +217,13 @@ class MedalliumSanity(Toggle):
     out). The check is sent the moment the entry fills, whether the client
     was running or not - an entry already filled in the save counts too.
 
-    The logic is strict. An entry is only trusted with an item a run needs if
-    its Yo-kai can be dated: met in the wild in the base game, or handed over
-    by the story. Every other entry (evolutions, fusions, legendaries, ...) only
-    ever holds filler. And an entry that ends up holding a progression or
-    useful item makes the Yo-kai randomizers leave that Yo-kai exactly where,
-    and what, the base game had it, so it can be had as early as promised.
+    The logic reads this seed's own world, after the Yo-kai randomizers: a
+    Yo-kai that wanders a map counts whatever its rank, one that hides (trees,
+    cars...) wants the Watch at its rank, and one that only hides at night
+    wants night. Gifts of the story and of quests count, an evolution counts
+    once its base form does, a legendary once all eight Yo-kai of its seal
+    do. Inspirited people, fusions and the Crank-a-kai do not count: an entry
+    only reachable that way only ever holds filler.
     """
 
     display_name = "Medallium Sanity"
@@ -174,17 +249,46 @@ class MedalliumFillerPercentage(Range):
     already hold filler only and count towards it; the rest of the share is
     drawn at random among the others. 100 makes every entry filler.
 
-    100 by default, and lowering it is at your own risk: the logic that lets
-    an entry carry an item a run needs (its Yo-kai kept where the base game
-    has it, dated from the base game's zones and Watch ranks) is checked by
-    tools but NOT yet confirmed in play. Below 100 a seed may ask for a
-    Yo-kai later or harder to find than the logic believes.
+    100 by default. Lower, entries hold items a run needs; the logic behind
+    them reads the seed's own world and is checked by tools against the
+    real game tables, but is not yet confirmed in play.
     """
 
     display_name = "Medallium Filler Percentage"
     range_start = 0
     range_end = 100
     default = 100
+
+
+class MedalliumMinimumChance(Range):
+    """With Medallium Sanity, an entry whose Yo-kai shows up less often than
+    this, in percent, only ever holds filler.
+
+    The chance is the best one over the seed's world: one search of a hiding
+    place (tree, car...) at the best time and weather, or 100 for a Yo-kai
+    that wanders a map or is handed over. 0 keeps every entry.
+    """
+
+    display_name = "Medallium Minimum Chance"
+    range_start = 0
+    range_end = 100
+    default = 5
+
+
+class MedalliumMinimumBefriendChance(Range):
+    """With Medallium Sanity and the "befriended" trigger, an entry whose
+    Yo-kai is harder to befriend than this, in percent, only ever holds filler.
+
+    The chance of the first copy, fed the best food of the kind it likes,
+    with Befriending Rate applied: from 4.6 for the hardest class to 50 for
+    the easiest. A Yo-kai that is handed over needs no befriending. 0 keeps
+    every entry.
+    """
+
+    display_name = "Medallium Minimum Befriend Chance"
+    range_start = 0
+    range_end = 100
+    default = 0
 
 
 class ChestSanity(DefaultOnToggle):
@@ -205,29 +309,56 @@ class ShopSanity(DefaultOnToggle):
     display_name = "Shop Sanity"
 
 
-class GoalMcKraken(DefaultOnToggle):
-    """A goal condition: beat McKraken (chapter 11).
+class GoalBoss(Choice):
+    """The boss you must beat to win: McKraken or Wobblewok (chapter 11).
 
-    Read from the game's own Medallium: a boss page fills when the boss is
-    beaten, whether the client was running or not.
+    Always required. Goal: Medallium and Goal Items are extra conditions on
+    top of it (2026-12-03). Read from the game's own Medallium: a boss page
+    fills when the boss is beaten, whether the client was running or not.
     """
 
-    display_name = "Goal: McKraken"
-
-
-class GoalWobblewok(Toggle):
-    """A goal condition: beat Wobblewok, the final boss (chapter 11)."""
-
-    display_name = "Goal: Wobblewok"
+    display_name = "Goal Boss"
+    option_mckraken = 0
+    option_wobblewok = 1
+    default = 0
 
 
 class GoalMedallium(Toggle):
-    """A goal condition: befriend a number of Yo-kai (see Goal Medallium Count).
-
-    Counts the Yo-kai pages of the Medallium, not the boss pages.
+    """An extra goal condition: befriend a number of Yo-kai (see Goal
+    Medallium Count). Counts the Yo-kai pages of the Medallium, not the boss
+    pages.
     """
 
     display_name = "Goal: Medallium"
+
+
+class GoalItems(DefaultOnToggle):
+    """An extra goal condition: collect a number of the boss's own tokens -
+    Blossoming Petals for McKraken, Torn Ofuda for Wobblewok - shuffled into
+    the multiworld (Goal Items Placed, Goal Items Required). In game they are
+    the Excitement Coin, renamed and redrawn; they count when received, so
+    spending one in the Crank-a-kai loses nothing.
+    """
+
+    display_name = "Goal: Items"
+
+
+class GoalItemsPlaced(Range):
+    """How many of the boss's tokens are shuffled into the multiworld."""
+
+    display_name = "Goal Items Placed"
+    range_start = 1
+    range_end = 100
+    default = 50
+
+
+class GoalItemsRequired(Range):
+    """How many of them the goal asks for (at most Goal Items Placed)."""
+
+    display_name = "Goal Items Required"
+    range_start = 1
+    range_end = 100
+    default = 30
 
 
 class GoalMedalliumCount(Range):
@@ -237,18 +368,6 @@ class GoalMedalliumCount(Range):
     range_start = 1
     range_end = 223
     default = 100
-
-
-class GoalsRequired(Range):
-    """How many of the goal conditions that are on must be met to finish.
-
-    Capped at how many are on; with every condition off, McKraken is the goal.
-    """
-
-    display_name = "Goals Required"
-    range_start = 1
-    range_end = 3
-    default = 1
 
 
 class QuestSanity(DefaultOnToggle):
@@ -276,11 +395,24 @@ class StartWithBicycle(Toggle):
     display_name = "Start with Bicycle"
 
 
+class PopTrackerYokaiNames(DefaultOnToggle):
+    """With Medallium Sanity, generating also writes a PopTracker pack of
+    your own beside your .apyw1 (..._PopTracker.zip): the Yo-kai spots carry
+    the names of this seed's Yo-kai and what they hide in ("Dulluma - cars,
+    trash cans - Rank E (12%)"). Put the zip in PopTracker's packs folder
+    and open "Yo-kai Watch 1 - <your name> (<seed>)". Off, no zip: use the
+    plain pack.
+    """
+
+    display_name = "PopTracker Seed Pack"
+
+
 class BugSanity(Toggle):
     """Every unique bug and fish is a check: the first of each species you
     catch, its rare (star) form counting as a species of its own - 60 checks
-    in all. Bugs are in logic from chapter 2, fish from chapter 5 with the
-    Fishing Rod. Hard: some of them are rare.
+    in all. Bugs are in logic from chapter 2 (the night-only ones, the
+    Dorcus Stag and the Firefly, from chapter 5, when night opens), fish
+    from chapter 5 with the Fishing Rod. Hard: some of them are rare.
     """
 
     display_name = "Bug Sanity"
@@ -364,13 +496,21 @@ class YokaiWatchOptions(PerGameCommonOptions):
     yokai_status_randomizer: YokaiStatusRandomizer
     yokai_spawn_randomizer: YokaiSpawnRandomizer
     legendary_randomizer: LegendaryRandomizer
+    evolution_randomization: EvolutionRandomization
+    fusion_randomization: FusionRandomization
     befriend_rate: BefriendRate
+    medallium_minimum_chance: MedalliumMinimumChance
+    medallium_minimum_befriend_chance: MedalliumMinimumBefriendChance
     experience_rate: ExperienceRate
     money_rate: MoneyRate
+    all_befriending_possibilities: AllBefriendingPossibilities
+    befriend_guarantee: BefriendGuarantee
     infinite_stamina: InfiniteStamina
+    mirapo_first_visit: MirapoFirstVisit
     medallium_sanity: MedalliumSanity
     medallium_trigger: MedalliumTrigger
     medallium_filler_percentage: MedalliumFillerPercentage
+    poptracker_yokai_names: PopTrackerYokaiNames
     chest_sanity: ChestSanity
     shop_sanity: ShopSanity
     quest_sanity: QuestSanity
@@ -380,11 +520,12 @@ class YokaiWatchOptions(PerGameCommonOptions):
     trap_percentage: TrapPercentage
     terror_time_trap_weight: TerrorTimeTrapWeight
     change_time_trap_weight: ChangeTimeTrapWeight
-    goal_mckraken: GoalMcKraken
-    goal_wobblewok: GoalWobblewok
+    goal_boss: GoalBoss
     goal_medallium: GoalMedallium
     goal_medallium_count: GoalMedalliumCount
+    goal_items: GoalItems
+    goal_items_placed: GoalItemsPlaced
+    goal_items_required: GoalItemsRequired
     start_with_bicycle: StartWithBicycle
     item_notifications: ItemNotifications
     death_link: DeathLink
-    goals_required: GoalsRequired

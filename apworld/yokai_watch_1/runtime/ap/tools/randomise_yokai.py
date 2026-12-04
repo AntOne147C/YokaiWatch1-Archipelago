@@ -454,6 +454,29 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     # script ids that may be replaced or replace (YKW's wild pool); None = all
     pool_ok = kwargs.get("pool")
     repopulate = kwargs.get("repopulate", True)
+    # WHAT a hiding place is made of (2026-12-02, ANT: "Negatibuzz only in
+    # trees, Dulluma never in trees"): a search shows a table when the
+    # Yo-kai at its head hides in the object searched (watchmap_common's
+    # masks, medallium_logic.hiding_extra). So a Yo-kai put at the head of a
+    # hiding table must hide in one of the objects of that zone, or the
+    # whole table is never met there - 223 of 840 in a seed before this.
+    # kwargs "hiding": (model extra, {(area, script): zones it heads in}).
+    hiding = kwargs.get("hiding")
+
+    def hide_ok(taker, area, held):
+        if not hiding or not shared_of:
+            return True
+        import medallium_logic as ml
+        extra, heads = hiding
+        s = shared_of.get(taker)
+        if s is None:
+            return True
+        for zone in heads.get((area, held), ()):
+            scenes = ml.zone_scenes(extra, area, zone)
+            if scenes and not any(ml.hides(extra, s, sc) for sc in scenes):
+                return False
+        return True
+
     files = encounter_names(raw)
     if not files:
         report("   YSpR: no encounter table given")
@@ -528,7 +551,8 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
                             and rank_of.get(shared_of.get(i)) == rank
                             and shared_of.get(i) not in by_shared
                             and want <= {"hide" if t.startswith("w") else t
-                                         for t in caps.get(i, ())})
+                                         for t in caps.get(i, ())}
+                            and hide_ok(i, area, held))
                         choice[held] = rng.choice(fitting) if fitting else target
                         redrawn += bool(fitting)
                     target = choice[held]
@@ -592,6 +616,8 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
         return {"hide" if t.startswith("w") else t for t in tagset}
 
     def fits(taker, area, held):
+        if not hide_ok(taker, area, held):
+            return False
         if kinds is None:
             return True
         return broad(need.get((area, held), set())) <= broad(
@@ -675,6 +701,60 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             replacement[area][held] = pick
             used[area].add(pick)
 
+    # NOBODY ONLY IN RARE PLACES, as far as it goes (ANT, 2026-11-30): a
+    # Yo-kai drawn only onto places where it shows rarely (under RARE_SPOT
+    # percent a search, kwargs "chance": (zone, base-game Yo-kai) -> chance)
+    # takes a common place from a Yo-kai of its rank that has two, under the
+    # same rules as the draw: same rank, one Yo-kai per zone, and only where
+    # it can be met that way.
+    chance = kwargs.get("chance")
+    rescued = 0
+    if chance:
+        def good(place):
+            return chance.get(place, 0.0) >= RARE_SPOT
+
+        def owners():
+            out = {}
+            for area, rows in rows_of.items():
+                for held in sorted({e.values[YOKAI_IN_ENC] for e in rows}):
+                    taker = replacement[area].get(held, held)
+                    out.setdefault(taker, []).append((area, held))
+            return out
+
+        places_now = owners()
+        rare_only = [t for t in sorted(places_now) if t in known
+                     and not any(good(p) for p in places_now[t])
+                     and any(chance.get(p, 0.0) > 0 for p in places_now[t])]
+        rng.shuffle(rare_only)
+        for taker in rare_only:
+            rank = rank_now.get(shared_of.get(taker))
+            options = []
+            for other, places in sorted(places_now.items()):
+                if other == taker or other not in known or \
+                        rank_now.get(shared_of.get(other)) != rank:
+                    continue
+                common = [p for p in places if good(p)]
+                if len(common) < 2:
+                    continue          # it keeps a common place of its own
+                for area, held in common:
+                    if replacement[area].get(held) != other:
+                        continue      # a place left as it was, not drawn
+                    if taker in used[area] or \
+                            shared_of.get(taker) in held_shared[area] or \
+                            not fits(taker, area, held):
+                        continue
+                    options.append((area, held))
+            if not options:
+                continue
+            area, held = rng.choice(options)
+            other = replacement[area][held]
+            replacement[area][held] = taker
+            used[area].add(taker)
+            if other not in replacement[area].values():
+                used[area].discard(other)
+            rescued += 1
+            places_now = owners()
+
     moved_rows = 0
     for area, rows in rows_of.items():
         for entry in rows:
@@ -695,6 +775,9 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
            f"placed at least once in the wild"
            + ("" if reach is not None else
               " (no encounter_reach.json: every table counted)"))
+    if rescued:
+        report(f"      {rescued} Yo-kai given a common place besides their "
+               f"rare ones")
     if stuck:
         report(f"      {len(stuck)} place(s) left as they are for lack of "
                f"candidates of the right rank: {stuck[:4]}")
@@ -702,6 +785,9 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
         report(f"      {len(missed)} Yo-kai with no place at all: {missed[:6]}")
     return {t.name: bytes(t.data) for t in tables.values()
             if t.data != t.config.raw}
+
+
+RARE_SPOT = 10.0      # percent a search: under it, a place is a rare one
 
 
 def _by_rank(ids, shared_of, vanilla_rank):
@@ -742,6 +828,59 @@ def encounter_names(names):
     return dict(sorted(best.items()))
 
 
+def encounter_versions(names):
+    """area -> the OLDER encounter tables of a map (encounter_names keeps the
+    newest, the one the game reads): 25 maps ship 0.01 and 0.02l beside
+    0.02m, leftovers of the editor."""
+    newest = encounter_names(names)
+    out = {}
+    for name in names:
+        if not name.endswith(".cfg.bin") or ENC_MARK not in name \
+                or ENC_SKIP in name:
+            continue
+        area = name.split(ENC_MARK)[0]
+        if area in newest and name != newest[area]:
+            out.setdefault(area, []).append(name)
+    return {a: sorted(v) for a, v in sorted(out.items())}
+
+
+def follow_versions(raw, changed):
+    """The older tables of each map given the same Yo-kai as its newest one.
+
+    ANT, 2026-11-30: whichever table the game reads, the same Yo-kai. The
+    newest table's changes are read as a map, original -> replacement, per
+    zone, and applied to every row of the older ones that names an original;
+    a Yo-kai only the older tables know stays as it is.
+    """
+    out = {}
+    newest = encounter_names(raw)
+    for area, older in encounter_versions(raw).items():
+        name = newest[area]
+        if name not in changed:
+            continue
+        before = _enc_rows(raw, name)
+        after = _enc_rows(changed, name)
+        mapping = {}
+        for a, b in zip(before, after):
+            held, now = a.values[YOKAI_IN_ENC], b.values[YOKAI_IN_ENC]
+            if held != now:
+                mapping.setdefault(held, now)
+        if not mapping:
+            continue
+        for old in older:
+            try:
+                table = Table(old, ENC_TABLE, raw=raw[old])
+            except SystemExit:
+                continue
+            for e in table.rows:
+                held = e.values[YOKAI_IN_ENC]
+                if held in mapping:
+                    table.set(e, YOKAI_IN_ENC, mapping[held])
+            if table.data != table.config.raw:
+                out[old] = bytes(table.data)
+    return out
+
+
 def cycle(items, rng):
     """A permutation in ONE cycle: nobody keeps their own place."""
     order = list(items)
@@ -763,7 +902,8 @@ def status_parts(status):
 
 
 def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
-            seed=0, report=print, forced=(), exp=1.0, money=1.0):
+            seed=0, report=print, forced=(), exp=1.0, money=1.0,
+            chances=None, guarantee=False, hiding=None):
     """Randomise the Yo-kai in tables handed over AS BYTES.
 
     Two independent things, which is ANT's design:
@@ -969,7 +1109,8 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
                                on_spots=on_spot,
                                reach=encounter_reach.load(),
                                kinds=encounter_reach.load_kinds(),
-                               keep_in=keep_in, pool=pool_ok))
+                               keep_in=keep_in, pool=pool_ok,
+                               chance=chances, hiding=hiding))
 
     # ---- The legendary Yo-kai and their seals, LAST, over whatever the spawn
     # work left. That is safe for the rank rule because the swap exchanges the
@@ -1022,7 +1163,7 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
             wild.update(encounters(current, rank_now, vanilla_rank, rng,
                                    report, shared_of=shared_of, swap=swap,
                                    repopulate=False, pool=pool_ok,
-                                   kinds=kinds))
+                                   kinds=kinds, hiding=hiding))
 
     # the befriending table, multiplied. The BASE chance is 1/N with N in
     #    column 0, so multiplying the chance by x divides N by x - this is
@@ -1042,6 +1183,15 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
                 if i < len(e.values) and e.values[i] > 0:
                     param.set(e, i,
                               min(cap, int(round(e.values[i] * friend))))
+    # Befriend Guarantee (ANT, 2026-11-30): every befriendable Yo-kai says
+    # yes. N = 1 makes the base chance 1/1; class 0 (never befriendable:
+    # bosses, legendaries) has no row of its own and stays out. The game
+    # still gives only one per battle unless All Befriending Possibilities
+    # is on.
+    if guarantee:
+        for e in friend_rows:
+            if e.values[BASE_IN_FRIEND] > 0:
+                param.set(e, BASE_IN_FRIEND, 1)
 
     # The EXP a defeated Yo-kai gives (ANT, 2026-11-29: "an experience
     # multiplier"). chara_param[30] is its BASE, B (Komasan 18, Walkappa
@@ -1072,6 +1222,8 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
                if t.data != t.config.raw}
     written.update(wild)
     written.update(legend_files)
+    # the older versions of each map's table, the same Yo-kai as the newest
+    written.update(follow_versions(raw, written))
     return written
 
 
@@ -1102,13 +1254,190 @@ def vanilla_tables():
         if os.path.isdir(here):
             for name in os.listdir(here):
                 everywhere[name] = os.path.join(here, name)
-    for name in encounter_names(everywhere).values():
+    names = list(encounter_names(everywhere).values())
+    names += [n for v in encounter_versions(everywhere).values() for n in v]
+    for name in names:
         with open(everywhere[name], "rb") as f:
             out[name] = f.read()
     return out
 
 
+# ---- The shuffle decided at GENERATION (2026-11-30).
+#
+# Medallium Sanity's logic has to know where every Yo-kai is and what rank it
+# has AFTER YSpR and YStR, and the generator has no game files. It does not
+# need them: shuffle() only reads ids, ranks, classes and the encounter
+# tables' wiring, which are the same in every USA copy. So:
+#
+#   model_from_raw  those values (and only those), taken once from the romfs
+#                   into research/yokai_model.json, which the apworld carries
+#   make_plan       the generator rebuilds stand-in tables from the model,
+#                   runs the very same shuffle() on them and keeps every value
+#                   it changed: (file, key, row, field, value). That is the
+#                   plan, and it travels in the .apyw1
+#   apply_plan      the installer writes the plan into the player's own
+#                   tables - no shuffle runs there any more
+#
+# The multipliers (befriending, EXP, money) are not decisions and stay the
+# installer's. test_fixes.py proves apply_plan(make_plan(...)) gives the exact
+# bytes shuffle() gives, option by option, seed by seed.
+MODEL = os.path.join(ROOT, "research", "yokai_model.json")
+PLAN_FORMAT = 1
+ENC_KEYS = {ENC_TABLE: {0, 1}, "ENCOUNT_TABLE": None}
+
+
+def model_keep(name):
+    """key -> the fields the shuffle reads (None: all) for one table file."""
+    if name == os.path.basename(PARAM[0]):
+        return {PARAM[1]: {0, SHARED_IN_PARAM, TRIBE_IN_PARAM, SCOUT_IN_PARAM,
+                           49, SHOWN_IN_PARAM},
+                "CHARA_FRIEND_RATE_INFO": set()}
+    if name == os.path.basename(BASE[0]):
+        return {BASE[1]: {SHARED_IN_BASE, 4, RANK_IN_BASE, RARE_IN_BASE,
+                          LEGEND_IN_BASE}}
+    if name == os.path.basename(SPOT[0]):
+        return {SPOT[1]: {SHARED_IN_SPOT, RATE_IN_SPOT}}
+    if name == os.path.basename(LEGEND[0]):
+        return {LEGEND[1]: None}
+    if ENC_MARK in name:
+        return ENC_KEYS
+    return {}
+
+
+def model_from_raw(raw):
+    """The values the shuffle reads, from the game's own tables."""
+    names = [os.path.basename(rel) for rel, _key in (PARAM, BASE, SPOT, LEGEND)]
+    names += list(encounter_names(raw).values())
+    names += [n for v in encounter_versions(raw).values() for n in v]
+    files = {}
+    for name in names:
+        if name not in raw:
+            continue
+        keep = model_keep(name)
+        keys = {}
+        for e in CfgBin(None, raw[name]).entries:
+            if e.key not in keep:
+                continue
+            fields = keep[e.key]
+            keys.setdefault(e.key, []).append([
+                "".join(str(t) for t in e.types),
+                {str(i): v for i, v in enumerate(e.values)
+                 if fields is None or i in fields}])
+        files[name] = keys
+    return {"format": PLAN_FORMAT, "files": files}
+
+
+def raw_from_model(model):
+    """Stand-in tables: the model's values, zero everywhere else, in a
+    cfg.bin the shuffle reads like the real one."""
+    from cfgbin_edit import encode_entry
+    import zlib
+    out = {}
+    for name, keys in model["files"].items():
+        body, count = bytearray(), 0
+        for key, rows in keys.items():
+            crc = zlib.crc32(key.encode())
+            for types, values in rows:
+                kinds = [int(c) for c in types]
+                full = [0.0 if k == 2 else 0 for k in kinds]
+                for i, v in values.items():
+                    full[int(i)] = v
+                body += encode_entry(crc, kinds, full)
+                count += 1
+        tail = b"".join(k.encode() + b"\0" for k in keys) + b"\x01t2b"
+        out[name] = (struct.pack("<4I", count, 0x10 + len(body), 0, 0)
+                     + bytes(body) + tail)
+    return out
+
+
+def _rows_by_key(blob):
+    out = {}
+    for e in CfgBin(None, blob).entries:
+        out.setdefault(e.key, []).append(e)
+    return out
+
+
+def make_plan(model, status=False, spawns=False, legendary=False, seed=0,
+              forced=(), report=print, rare=True):
+    """Run the shuffle on the model; the values it changed, as a plan.
+    `rare`: keep Yo-kai out of rare-only places (off only to measure it)."""
+    before = raw_from_model(model)
+    # how often each place shows its Yo-kai, for "nobody only in rare
+    # places" (encounters) - read off the model's watchmaps
+    chances, hiding = None, None
+    if "extra" in model:
+        import medallium_logic
+        chances = medallium_logic.place_chances(model) if rare else None
+        # who heads which hiding table, for "a hiding Yo-kai hides in the
+        # zone's objects" (encounters, 2026-12-02)
+        if model["extra"].get("hiding"):
+            hiding = (model["extra"], medallium_logic.heads(before,
+                                                            model["extra"]))
+    after = shuffle(before, status=status, spawns=spawns, legendary=legendary,
+                    seed=seed, forced=forced, report=report, chances=chances,
+                    hiding=hiding)
+    tables = {}
+    for name, blob in sorted(after.items()):
+        old, new = _rows_by_key(before[name]), _rows_by_key(blob)
+        for key in new:
+            for n, (a, b) in enumerate(zip(old.get(key, ()), new[key])):
+                for f, (x, y) in enumerate(zip(a.values, b.values)):
+                    if x != y:
+                        tables.setdefault(name, {}).setdefault(key, []).append(
+                            [n, f, y])
+    return {"format": PLAN_FORMAT, "seed": seed, "tables": tables}
+
+
+def apply_plan(raw, plan, structural=True):
+    """The player's own tables with the plan written in: {name: bytes} for
+    the files it changes. `structural`: also the evolutions and fusions
+    (evolutions.py) - not on the model's stand-in tables, which have
+    neither."""
+    if plan.get("format") != PLAN_FORMAT:
+        raise SystemExit(f"Yo-kai plan format {plan.get('format')} unknown: "
+                         f"update the apworld")
+    out = {}
+    for name, keys in plan["tables"].items():
+        data = bytearray(raw[name])
+        rows = _rows_by_key(raw[name])
+        for key, writes in keys.items():
+            for n, f, value in writes:
+                struct.pack_into("<I", data, rows[key][n].values_offset + f * 4,
+                                 int(value) & 0xFFFFFFFF)
+        if data != raw[name]:
+            out[name] = bytes(data)
+    if structural and (plan.get("evolve") is not None or plan.get("fusion")):
+        import evolutions
+        if plan.get("evolve") is not None:
+            name = os.path.basename(PARAM[0])
+            out[name] = evolutions.apply_evolve(out.get(name, raw[name]),
+                                                plan["evolve"])
+        if plan.get("fusion"):
+            name = evolutions.COMBINE_NAME
+            out[name] = evolutions.apply_fusion(out.get(name, raw[name]),
+                                                plan["fusion"])
+    return out
+
+
+def load_model(blob=None):
+    """research/yokai_model.json, or the bytes of it (the apworld's copy)."""
+    if blob is None:
+        with open(MODEL, "rb") as f:
+            blob = f.read()
+    return json.loads(blob)
+
+
 def main(argv):
+    if argv[:1] == ["--model"]:
+        model = model_from_raw(vanilla_tables())
+        # and what the Medallium logic reads besides (medallium_logic.py)
+        import medallium_logic
+        model["extra"] = medallium_logic.model_extra()
+        with open(MODEL, "w", encoding="utf-8") as f:
+            json.dump(model, f, separators=(",", ":"))
+        rows = sum(len(r) for k in model["files"].values() for r in k.values())
+        print(f"{len(model['files'])} table(s), {rows} row(s) -> {MODEL}")
+        return 0
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ask.add_argument("--status", default="",
                      help="YStR parts, comma separated: rank, befriend, "

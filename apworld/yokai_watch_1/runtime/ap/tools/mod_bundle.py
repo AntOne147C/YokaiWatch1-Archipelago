@@ -116,7 +116,7 @@ def build(source, out, report=print):
     with open(os.path.join(out, INDEX), "w", encoding="utf-8") as f:
         json.dump(index, f, indent=1, sort_keys=True)
 
-    report(f"{len(index['files'])} diff(s), {total / 1024:.0f} Kio au total")
+    report(f"{len(index['files'])} diff(s), {total / 1024:.0f} KiB in all")
     if unchanged:
         report(f"{len(unchanged)} file(s) identical to the game, skipped: "
                f"{', '.join(unchanged[:4])}"

@@ -23,12 +23,15 @@ import uuid
 import zlib
 
 sys.path.insert(0, os.path.dirname(__file__))
+import befriend  # noqa: E402
+import fieldpoll  # noqa: E402
 import flags  # noqa: E402
 import game  # noqa: E402
 import install  # noqa: E402
 import journal  # noqa: E402
 import inventory  # noqa: E402
 import medallium  # noqa: E402
+import scriptheap  # noqa: E402
 import state  # noqa: E402
 import whereami  # noqa: E402
 
@@ -286,6 +289,24 @@ DEATH_MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                           "research", "death_maps.json")
 CHECK_CLASSES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                              "research", "check_classes.json")
+# Mirapo on First Visit (ANT, 2026-12-04): a Mirapo's "awake" bit, set the
+# first time the player is on the map it takes you to. The bits sit at
+# containers + 0x2A4F (the byte flags - 0x8D), bit i in byte i // 8, and
+# follow warp_config's WARP_INFO rows - except rows 14 and 18, swapped:
+# waking the Shopper's Row Mirapo (row 14, t105g00) set bit 18 and Rolling
+# Waves Park (row 18, t104g00) is bit 14 (RAM diffs with ANT, 2026-12-04;
+# Piggleston Bank, row 5, set bit 5). Row 1, Forester House 2F, is Katie's
+# room: not here, the run plays Nate.
+MIRAPO_OFFSET = 0x2A4F
+MIRAPO_BITS = {
+    "t101i02": 0, "t101i23": 2, "t101i51": 3, "t101i29": 4, "t101i27": 5,
+    "t101i31": 6, "t103i21": 7, "t103i25": 8, "t103i31": 9, "t103d31": 10,
+    "t103d41": 11, "t105i25": 12, "t105i35": 13, "t104g00": 14,
+    "t105d41": 15, "t104i33": 16, "t104i61": 17, "t105g00": 18,
+    "t104d31": 19, "t106i21": 20, "t106d31": 21, "t106g00": 22,
+    "t102g00": 23, "t102d31": 24,
+}
+MIRAPO_ALWAYS = 0          # Adams House 2F, Nate's room: awake from the start
 _CLASS_FLAGS = None
 
 
@@ -379,6 +400,39 @@ POSITION = 0xB0
 WARP_JUMP = 60.0
 RETURN_POINT = 0x6D4
 PULSE_FLAG = 17
+# 2026-12-01: a request (death, bubble, trap) is first raised alone - the
+# hook in WatchUpdateAura takes it wherever the watch is shown; #17 is
+# pulsed only if it is still waiting after this long.
+PASSIVE_TAKE = 1.0
+# 2026-12-04: #17 is "in_orge_time" (crc32 0x0B87DB54) - the game's own
+# Terror Time flag. Pulsing it to make the engine recompute the buttons put
+# the game half in Terror Time: the Oni marker, the 0/0 orb counter and
+# "Get to the exit!" in the Old Mansion attic, Watch Locks missing or open
+# (a beta tester, before chapter 5). The requests are taken passively now
+# (WatchUpdateAura outdoors, the native field poll -> AP_Poll everywhere),
+# so the client never writes it: pulse_on/pulse_off do nothing unless this
+# is turned back on.
+PULSE_ALLOWED = False
+# 2026-12-04 (ANT): a second Terror Time Trap cut the first short - taken a
+# second after it (journal 20:52:27/28), during its intro, before the game
+# raises in_orge_time. So after a Terror Time Trap (or the intro map
+# e101g005, which every Terror Time warps through) the traps wait: until
+# in_orge_time has been seen on and then off, or the warp home (t101i02 /
+# t101i04, the caught ends); TERROR_START if it never comes on,
+# TERROR_HOLD at most. The warp home alone was not enough: escaping put ANT
+# back in Uptown (21:00, Test70).
+TERROR_INTRO = zlib.crc32(b"e101g005")
+TERROR_ENDS = {zlib.crc32(m.encode()) for m in ("t101i02", "t101i04")}
+TERROR_START = 90.0
+TERROR_HOLD = 900.0
+# fix_terror_start: the client's reading replaces the game's only this close
+# (units, horizontally) and this much higher
+TERROR_FIX_APART = 4.0
+TERROR_FIX_LIFT = 8.0
+# scriptheap.py: warn when the scripts' heap has less than this in one piece.
+# 2026-12-05, ANT's first session with it: 530-560 KB free on the field maps,
+# ~440 KB in shops, 206 KB on a Death Link, 62 KB at the lowest in a battle.
+HEAP_LOW = 40 * 1024
 # An Archipelago location id is this plus the location's game id.
 LOCATION_BASE = 95710000
 # Bug Sanity: creatures the story itself hands you, checks from the start.
@@ -396,7 +450,6 @@ NOTICE_GATHER = 0.5              # a burst is over once quiet this long...
 NOTICE_WAIT = 3.0                # ... or this long after its first item
 NOTICE_TAKE = 1.0                # not taken this long after #17 on: later
 NOTICE_RETRY = 3.0               # shown nothing: the next try after this
-NOTICE_WALKED = 1.5              # the player moved this recently: field
 NOTICE_NAME = 34                 # characters of a name, then "..."
 # Archipelago's own colours for an item's importance and for player names.
 ITEM_COLOURS = {"progression": "AF99EF", "useful": "6D8BE8",
@@ -426,6 +479,15 @@ EXP_LITERAL = 0x00403DC0
 TRAP_LABELS = {"terror": "Terror Time Trap", "time": "Change Time Trap"}
 TRAP_RETRY = 20.0                # not taken: the next try after this
 TRAP_WAIT = "_wait"              # bubble kind suffix: the trap waits
+# The player walks this long, a step at every poll, before a bubble, a trap
+# or a befriend is armed (player_walking).
+WALK_STEADY = 0.8
+# A step between two reads: at most this fast (units/s, running in the
+# Abandoned Tunnel measured ~250), and never more than WALK_STEP_MAX.
+WALK_SPEED_MAX = 600.0
+WALK_STEP_MAX = 400.0
+# All Befriending Possibilities: not taken, tried again after this.
+BEFRIEND_RETRY = 10.0
 
 
 def notice_label(text, limit=NOTICE_NAME):
@@ -716,6 +778,8 @@ class Client:
         # The goal: boss pages and a Yo-kai count, read in the Medallium.
         self.goal = data.get("goal")
         self.goal_sent = False
+        self.goal_items_got = set()     # history indexes of the Goal Items
+        self.goal_line_said = False
         self.goal_said = None
         watch = data.get("progressive_watch") or {}
         self.watch_item = int(watch["item"], 16) if watch.get("item") else None
@@ -725,8 +789,20 @@ class Client:
         self.death_link = bool(data.get("death_link"))
         self.death_pending = None
         self.infinite_stamina = bool(data.get("infinite_stamina"))
+        self.mirapo_first_visit = bool(data.get("mirapo_first_visit"))
+        self.mirapo_map = None
+        self.mirapo_base = None
         self.experience_rate = float(data.get("experience_rate") or 1.0)
         self.exp_checked = False
+        # The Yo-kai spots of each map (Medallium Sanity): /spots lists them.
+        self.yokai_spots = data.get("yokai_spots") or {}
+        # The PopTracker spawn panel with this seed's Yo-kai names (ANT,
+        # 2026-12-02), through PopTracker's user-override folder.
+        self.poptracker_override(data)
+        # All Befriending Possibilities: the game does it all (befriend.py);
+        # the client notes each battle's extra Yo-kai (watch_befriends).
+        self.befriend_all = bool(data.get("befriend_all"))
+        self.befriend_seq = None
         # The YAML's item_notifications (on unless the seed says off).
         self.item_notifications = bool(data.get("item_notifications", True))
         self.goal_item_ids = set(data.get("goal_item_ids") or ())
@@ -788,10 +864,12 @@ class Client:
                 "friend": float(data.get("befriend_rate") or 1.0),
                 "exp": float(data.get("experience_rate") or 1.0),
                 "money": float(data.get("money_rate") or 1.0),
+                "guarantee": bool(data.get("befriend_guarantee")),
                 "seed": int(data.get("yokai_seed") or 0)}
         has = dict(done.get("yokai") or {})
         has.setdefault("exp", 1.0)       # installed before Experience Rate
         has.setdefault("money", 1.0)     # installed before Money Rate
+        has.setdefault("guarantee", False)   # before Befriend Guarantee
         has["status"] = status_list(has.get("status"))
         # Medallium Sanity: the Yo-kai the mod had to leave alone. A mod
         # built without them would let the randomiser move a Yo-kai whose
@@ -808,6 +886,12 @@ class Client:
                   f"the mod has {has_vanilla}.\n"
                   f"    reinstall this room's .apyw1.")
             return
+        # All Befriending Possibilities lives in the code patch: a mod
+        # installed without it keeps one befriend per battle.
+        if bool(data.get("befriend_all")) and not has.get("befriend_all"):
+            print("  WARNING the seed keeps every befriend, the installed mod\n"
+                  "    does not (installed before that option?).\n"
+                  "    reinstall this room's .apyw1.")
         want_forced = sorted(int(s) for s in data.get("medallium_forced") or ())
         if sorted(has.get("forced") or []) != want_forced:
             print(f"  WARNING the mod does not keep the Yo-kai the Medallium\n"
@@ -892,6 +976,22 @@ class Client:
         older save puts back, so what the player is owed has to be known from
         the whole history and not only from what is still pending.
         """
+        # the Goal Items too (Torn Ofuda / Blossoming Petals, 2026-12-03):
+        # counted from the server's history, so a coin spent in the
+        # Crank-a-kai still counts
+        token = ((getattr(self, "goal", None) or {}).get("items") or {}).get("id")
+        if token is not None:
+            got = self.__dict__.setdefault("goal_items_got", set())
+            before = len(got)
+            for n, ap_item in enumerate(ap_items):
+                if ap_item == int(token):
+                    got.add(start + n)
+            # ANT, 2026-12-04: "on ne sait pas combien on en a" - said in the
+            # log whenever the count moves (and once on connecting)
+            if len(got) != before or not getattr(self, "goal_line_said",
+                                                  False):
+                self.goal_line_said = True
+                print(f"<- {self.goal_items_line()}")
         if self.watch_item is None:
             return
         for n, ap_item in enumerate(ap_items):
@@ -1062,13 +1162,103 @@ class Client:
         raw = self.rpc.read(at, 20)
         return raw[0:12] + raw[16:20]
 
-    def current_map(self):
+    def map_crc(self):
+        """crc32 of the loaded map's name, whatever map it is."""
         root = int.from_bytes(self.rpc.read(0x5C69C8, 4), "little")
         index = int.from_bytes(self.rpc.read(root + 0x4AC20, 2), "little")
-        crc = int.from_bytes(self.rpc.read(root + 4 + index * 4136, 4),
-                             "little")
+        return int.from_bytes(self.rpc.read(root + 4 + index * 4136, 4),
+                              "little")
+
+    def current_map(self):
+        crc = self.map_crc()
         by_crc = {zlib.crc32(m.encode()): m for m in self.death_maps()}
         return by_crc.get(crc)
+
+    def watch_terror(self, now=None):
+        """Is a Terror Time running? Started by its intro map, ended by the
+        warp home (see TERROR_INTRO). Traps wait for the end."""
+        now = time.monotonic() if now is None else now
+        try:
+            crc = self.map_crc()
+        except Exception:
+            return
+        try:
+            running = self.story is not None and self.story.flag(PULSE_FLAG)
+        except Exception:
+            running = False
+        since = getattr(self, "terror_since", None)
+        if crc == TERROR_INTRO and getattr(self, "terror_spot", None):
+            self.fix_terror_start()
+        if crc == TERROR_INTRO or running:
+            if since is None:
+                print("   Terror Time: the traps wait for its end")
+                self.terror_since = since = now
+            if running and not getattr(self, "terror_seen", False):
+                self.terror_seen = True
+                journal.note(f"Terror Time running (in_orge_time on, "
+                             f"{now - since:.0f} s after it began)")
+            return
+        if since is None:
+            return
+        # Over: in_orge_time seen on and now off, or the warp home; never
+        # seen on within TERROR_START (it did not start), or TERROR_HOLD.
+        seen = getattr(self, "terror_seen", False)
+        if seen or crc in TERROR_ENDS \
+                or (not seen and now - since > TERROR_START) \
+                or now - since > TERROR_HOLD:
+            why = ("in_orge_time off" if seen else "warp home"
+                   if crc in TERROR_ENDS else "in_orge_time never seen on"
+                   if now - since <= TERROR_HOLD else "time limit")
+            self.terror_since, self.terror_seen = None, False
+            self.terror_spot = None
+            print("   Terror Time over: the traps can come again")
+            journal.note(f"Terror Time over ({why}, {now - since:.0f} s)")
+
+    def fix_terror_start(self):
+        """Put the Terror Time's start back on the ground, during its intro.
+
+        2026-12-04 (ANT: "I start a little under the map, then I am teleported
+        onto it"). AP_Trap's sub13615 stores where the player stands as the
+        return point, and sub14062(1) starts Terror Time there. The trap is
+        taken from the field update (fieldpoll), before the ground has been
+        applied that frame, so the stored height is a little low. The client's
+        own readings come between frames: the last one taken while the trap
+        waited replaces the game's, if the return point is still that map's.
+        """
+        trap_map, spot = self.terror_spot
+        self.terror_spot = None
+        if not trap_map or not spot or not self.may_write():
+            return
+        try:
+            block = self.player_block()
+            stored = self.rpc.read(block + RETURN_POINT, 20)
+            if int.from_bytes(stored[:4], "little") != zlib.crc32(
+                    trap_map.encode()):
+                journal.note("Terror Time start left alone: the return point "
+                             "is another map's")
+                return
+            game_x, game_y, game_z = struct.unpack_from("<3f", stored, 4)
+            client_x, client_y, client_z = struct.unpack_from("<3f", spot, 0)
+            # 2026-12-05 (ANT: "the client teleported me under the map"):
+            # armed just out of a dungeon, the client's reading was still the
+            # one from before the warp (see track_entry) - game 100.30, client
+            # -7.00. Only a small lift at the same spot is a fix.
+            apart = math.hypot(client_x - game_x, client_z - game_z)
+            lift = client_y - game_y
+            if apart > TERROR_FIX_APART or not 0 < lift <= TERROR_FIX_LIFT:
+                journal.note(
+                    f"Terror Time start left alone: game ({game_x:.1f}, "
+                    f"{game_y:.2f}, {game_z:.1f}), client's ({client_x:.1f}, "
+                    f"{client_y:.2f}, {client_z:.1f}) - {apart:.1f} apart")
+                return
+            self.rpc.write(block + RETURN_POINT + 4, spot)
+            print(f"   Terror Time start put on the ground (height "
+                  f"{game_y:.2f} -> {client_y:.2f})")
+            journal.note(f"Terror Time start: game height {game_y:.2f}, "
+                         f"client's {client_y:.2f} written ({apart:.1f} "
+                         f"apart)")
+        except Exception as error:
+            print(f"   Terror Time start not fixed: {error}")
 
     def track_entry(self):
         """Mark where the player arrives after every warp: the defeat's "safe
@@ -1106,6 +1296,18 @@ class Client:
                 self.entry_points[here] = raw
                 self.entry_waiting = False
         self.entry_last = (x, y, z)
+
+    def pulse_on(self):
+        """#17 (in_orge_time) on - only if PULSE_ALLOWED; remembered, so
+        pulse_off never puts out a Terror Time the game started itself."""
+        if PULSE_ALLOWED:
+            self.story.set_flag(PULSE_FLAG, True)
+            self.pulsed = True
+
+    def pulse_off(self):
+        if getattr(self, "pulsed", False):
+            self.pulsed = False
+            self.story.set_flag(PULSE_FLAG, False)
 
     def suffer_death(self):
         """Play the lost-battle event in the field. True once it has run.
@@ -1145,13 +1347,28 @@ class Client:
                 for bit, flag in enumerate(index_flags):
                     self.story.set_flag(flag, bool(number >> bit & 1))
                 self.story.set_flag(death_flag, True)
-                self.story.set_flag(PULSE_FLAG, True)
-                self.death_step, self.death_at = 1, now
+                # 2026-12-01: the hook now also runs in WatchUpdateAura, which
+                # the game calls on its own in the field (dungeons too): the
+                # flag alone, and #17 only if it is not taken (PASSIVE_TAKE).
+                self.death_step, self.death_at = 0, now
+                if PASSIVE_TAKE <= 0:
+                    self.pulse_on()
+                    self.death_step = 1
                 print(f"-> Death Link: back to the entrance of "
                       f"{here or 'this map'}")
                 return False
+            if step == 0:
+                if not self.story.flag(death_flag):
+                    self.death_step = None
+                    journal.note("death link played: You lost..., back "
+                                 "to the zone's entrance")
+                    return True
+                if now - self.death_at > PASSIVE_TAKE:
+                    self.pulse_on()
+                    self.death_step, self.death_at = 1, now
+                return False
             if step == 1 and now - self.death_at > 0.6:
-                self.story.set_flag(PULSE_FLAG, False)
+                self.pulse_off()
                 self.death_step, self.death_at = 2, now
                 return False
             if step == 2:
@@ -1170,7 +1387,7 @@ class Client:
             print(f"  Death Link not applied: {error}")
             self.death_step = None
             try:
-                self.story.set_flag(PULSE_FLAG, False)
+                self.pulse_off()
             except Exception:
                 pass
             return False
@@ -1304,12 +1521,30 @@ class Client:
                 self.write_notice(queue)
                 self.story.set_flag(busy, False)
                 self.story.set_flag(flag, True)
-                self.story.set_flag(PULSE_FLAG, True)
+                # 2026-12-01 (ANT: "the bubbles only come where I can take my
+                # bicycle: ten minutes in the Abandoned Tunnel, the bubbles
+                # once out"): #17 reached the hook through the BICYCLE
+                # button's CycleBtn_Reset only. The hook now also runs in
+                # WatchUpdateAura, which the game calls on its own in the
+                # field, dungeons too: the flag alone first, #17 only if it
+                # is not taken within PASSIVE_TAKE.
                 self.notice_step = 1
                 self.notice_at = self.notice_armed = now
-                self.notice_pulse = True
+                self.notice_pulse = False
+                if getattr(self, "notice_force_pulse", False) \
+                        or PASSIVE_TAKE <= 0:
+                    # taken there last time but nothing shown: the old way
+                    self.notice_force_pulse = False
+                    self.pulse_on()
+                    self.notice_pulse = True
                 return False
             if step == 1:                         # armed, not taken yet
+                if self.story.flag(flag) and not self.notice_pulse:
+                    if now - self.notice_armed > PASSIVE_TAKE:
+                        self.pulse_on()
+                        self.notice_pulse = True
+                        self.notice_armed = now
+                    return False
                 if self.story.flag(flag):
                     # Not shown yet, so the text can still grow. The game may
                     # take it between the check and the write, so the larger
@@ -1326,21 +1561,26 @@ class Client:
                         # (a menu after all). Put it all down; next time the
                         # player walks.
                         self.story.set_flag(flag, False)
-                        self.story.set_flag(PULSE_FLAG, False)
+                        self.pulse_off()
                         self.notice_step, self.notice_done_at = None, now
-                        self.notice_moved_at = 0
+                        self.walk_since = None
                     return False
                 # Taken: keep the buttons greyed for as long as it is open.
-                self.notice_edge = "allumage"
+                self.notice_edge = ("rising edge of #17" if self.notice_pulse
+                                    else "game's own update")
                 self.notice_step, self.notice_at = 3, now
                 # The hook raises 'open' in the same breath as it takes the
                 # flag; already down means CreateSpeech came straight back -
                 # nothing was shown (a menu in the way). Those items stay
                 # queued for the next try.
                 if not self.story.flag(busy):
-                    self.story.set_flag(PULSE_FLAG, False)
+                    self.pulse_off()
                     self.notice_step = None
                     self.notice_done_at = now + NOTICE_RETRY
+                    self.notice_force_pulse = not self.notice_pulse
+                    journal.note(f"bubble taken on the {self.notice_edge} "
+                                 f"in {self.map_said()} but not shown: "
+                                 f"tried again")
                     if not getattr(self, "notice_refused_said", False):
                         self.notice_refused_said = True
                         print("   bubble not shown by the game (a menu?): "
@@ -1351,37 +1591,71 @@ class Client:
             # without the hook's last line, so give up then.
             if self.story.flag(busy) and now - self.notice_at < 600:
                 return False
-            self.story.set_flag(PULSE_FLAG, False)
+            self.pulse_off()
             self.story.set_flag(busy, False)
             del queue[:getattr(self, "notice_count", 1)]
             self.notice_step, self.notice_done_at = None, now
+            # 2026-12-01: every bubble, where and how it came (ANT: "only
+            # once out of the tunnel")
+            journal.note(f"bubble shown in {self.map_said()}, taken on the "
+                         f"{self.notice_edge}")
             if getattr(self, "notice_edge_said", None) != self.notice_edge:
                 self.notice_edge_said = self.notice_edge
-                print(f"   bubble taken on the {self.notice_edge} of #17")
+                print(f"   bubble taken on the {self.notice_edge}")
             return True
         except Exception as error:
             print(f"  bubble not shown: {error}")
             self.notice_step = None
             try:
-                self.story.set_flag(PULSE_FLAG, False)
+                self.pulse_off()
             except Exception:
                 pass
             return False
 
-    def player_walking(self, now):
-        """Has the player moved in the last NOTICE_WALKED seconds?"""
+    # 2026-11-30 (ANT, Test44): "when I left the battle I was still in that
+    # in-between of Terror Time ... and these remarks hold for the check
+    # notifications too". "Moved in the last 1.5 s" was fooled by the jump of
+    # the position when a battle ends: the bubble of the check the battle had
+    # just filled was armed during the result screens, and greyed the buttons
+    # (#17) in the middle of them. Bubbles, traps and befriends now all wait
+    # for the player to WALK: a small step at every poll for WALK_STEADY s.
+    # The result screens do not move, and the jump back onto the map is one
+    # step, not a walk.
+
+    def track_walk(self, now):
+        """Read the position (once a tick): since when has the player been
+        walking, step after step? Called at every tick, so the time adds up
+        whatever is waiting."""
+        if now - getattr(self, "walk_read_at", -1.0) < 0.05:
+            return
+        self.walk_read_at = now
         try:
-            raw = self.live_position()
-            here = struct.unpack("<3f", raw[:12])
+            here = struct.unpack("<3f", self.live_position()[:12])
         except Exception:
-            return True                       # cannot tell: do not hold back
-        last = getattr(self, "notice_last_pos", None)
-        self.notice_last_pos = here
-        if not all(abs(v) < 20000 for v in here):
-            return False
-        if last is not None and math.dist(last, here) > 0.05:
-            self.notice_moved_at = now
-        return now - getattr(self, "notice_moved_at", 0) < NOTICE_WALKED
+            self.walk_since = None
+            return
+        last = getattr(self, "walk_last_pos", None)
+        dt = now - getattr(self, "walk_last_at", now)
+        self.walk_last_pos, self.walk_last_at = here, now
+        # 2026-12-01 (ANT, the Abandoned Tunnel): running there covers 50-75
+        # units between two reads 0.3 s apart, and a fixed limit of
+        # WARP_JUMP (60) took every other step for a warp - never 0.8 s of
+        # walking, so no bubble until he was out. A step's limit now grows
+        # with the time since the last read; a warp is still far beyond it.
+        limit = min(WALK_STEP_MAX, max(WARP_JUMP, WALK_SPEED_MAX * dt))
+        if last is None or not all(abs(v) < 20000 for v in here) \
+                or not 0.05 < math.dist(last, here) < limit:
+            self.walk_since = None
+            return
+        if getattr(self, "walk_since", None) is None:
+            self.walk_since = now
+        self.notice_moved_at = now
+
+    def player_walking(self, now):
+        """Has the player been walking for WALK_STEADY seconds?"""
+        self.track_walk(now)
+        since = getattr(self, "walk_since", None)
+        return since is not None and now - since >= WALK_STEADY
 
     def write_notice(self, queue):
         """Write the bubble for the head of the queue over ap_notice."""
@@ -1421,12 +1695,24 @@ class Client:
                 return False
             if self.story.flag(PULSE_FLAG):
                 return False
+            if getattr(self, "terror_since", None) is not None:
+                return False              # a Terror Time is running
             if kind == "terror" and self.current_map() not in \
                     getattr(self, "_terror_maps", set()):
                 return False
         except Exception:
             return False
         return self.player_walking(now)
+
+    def sample_trap_spot(self, kind):
+        """While a Terror Time Trap waits: where the player stands, read
+        between frames (see fix_terror_start)."""
+        if kind != "terror":
+            return
+        try:
+            self.trap_spot = self.live_position()
+        except Exception:
+            pass
 
     def run_trap(self):
         """Play the trap at the head of the queue. True once one has run.
@@ -1468,11 +1754,43 @@ class Client:
                     return False
                 self.story.set_flag(kind_flag, kind == "terror")
                 self.story.set_flag(flag, True)
-                self.story.set_flag(PULSE_FLAG, True)
-                self.trap_step, self.trap_at = 1, now
+                # the flag alone first (WatchUpdateAura), #17 if not taken
+                self.trap_step, self.trap_at = 0, now
+                try:
+                    self.trap_map = self.current_map()
+                except Exception:
+                    self.trap_map = None
+                self.sample_trap_spot(kind)
+                if PASSIVE_TAKE <= 0:
+                    self.pulse_on()
+                    self.trap_step = 1
                 return False
+            if step in (0, 1, 2):
+                # 2026-12-04: AP_Trap starts Terror Time on whatever map the
+                # player is on when the game takes it - through a door before
+                # that, it would start in a house. Map changed: put it down.
+                if self.story.flag(flag) and kind == "terror" \
+                        and getattr(self, "trap_map", None) is not None \
+                        and self.current_map() != self.trap_map:
+                    self.story.set_flag(flag, False)
+                    self.story.set_flag(kind_flag, False)
+                    self.trap_step = None
+                    self.trap_retry_at = now + TRAP_RETRY
+                    print("   trap put down: the map changed before the game "
+                          "took it")
+                    return False
+                if self.story.flag(flag):
+                    self.sample_trap_spot(kind)
+            if step == 0:
+                if self.story.flag(flag):
+                    if now - self.trap_at > PASSIVE_TAKE:
+                        self.pulse_on()
+                        self.trap_step, self.trap_at = 1, now
+                    return False
+                self.trap_step = 2               # taken: say it below
+                step = 2
             if step == 1 and now - self.trap_at > 0.6:
-                self.story.set_flag(PULSE_FLAG, False)
+                self.pulse_off()
                 self.trap_step, self.trap_at = 2, now
                 return False
             if step == 2:
@@ -1480,6 +1798,12 @@ class Client:
                     self.trap_step = None
                     self.story.set_flag(kind_flag, False)
                     label = TRAP_LABELS.get(kind, kind)
+                    if kind == "terror":
+                        # held from now, even if a poll misses the intro map
+                        self.terror_since, self.terror_seen = now, False
+                        self.terror_spot = (getattr(self, "trap_map", None),
+                                            getattr(self, "trap_spot", None))
+                    self.trap_spot = None
                     queue.pop(0)
                     self.save_traps()
                     print(f"-> trap played: {label} ({len(queue)} waiting)")
@@ -1497,10 +1821,163 @@ class Client:
             print(f"  trap not played: {error}")
             self.trap_step = None
             try:
-                self.story.set_flag(PULSE_FLAG, False)
+                self.pulse_off()
             except Exception:
                 pass
             return False
+
+    # -- All Befriending Possibilities (2026-11-30, 2026-12-01) ---------------
+    #
+    # ANT: "not the three Yo-kai in the same screen but the three one by one",
+    # then "the way battles give them: the animation, and being able to refuse
+    # the friendship". All of it happens in the game now (befriend.py): the
+    # code patch keeps every Yo-kai that wanted to befriend, and the mod's
+    # AddMember menu plays the battle's own scene for each, one after the
+    # other, before the field comes back. The client only says so in the
+    # journal.
+
+    def watch_befriends(self):
+        """Note each battle's extra Yo-kai in the journal."""
+        if not getattr(self, "befriend_all", False):
+            return
+        try:
+            raw = self.rpc.read(befriend.BUFFER, befriend.BUFFER_SIZE)
+        except Exception:
+            return
+        got = befriend.extras(raw)
+        last = getattr(self, "befriend_seq", None)
+        if got is None:
+            if last is None:
+                self.befriend_seq = 0      # no battle yet since the game began
+            return
+        seq, _result, extra = got
+        if last is None or seq == last:
+            self.befriend_seq = seq        # a battle from before this client
+            return
+        self.befriend_seq = seq
+        if not extra:
+            return
+        names = self.befriend_names()
+        said = ", ".join(f"{names.get(y, hex(y))} (lv {lv})"
+                         for y, lv, _s in extra)
+        print(f"-> also wanted to be friends: {said}")
+        journal.note(f"befriend: also wanted {said}")
+
+    def poptracker_override(self, data):
+        """Take back the PopTracker override an earlier client wrote.
+
+        2026-12-02: the client used to write the seed's Yo-kai names into
+        PopTracker's user-override folder; PopTracker took the script and
+        not the locations, so the names never showed and nothing greyed
+        (ANT). Each player now gets a whole pack of their own at generation
+        (..._PopTracker.zip), and the client only removes its old pair -
+        which would otherwise sit over the plain pack. Never fatal."""
+        try:
+            import poptracker_names
+            _done, changed = poptracker_names.apply(False, {}, {})
+        except Exception:
+            return
+        if changed:
+            print("  PopTracker: the old Yo-kai names override was removed - "
+                  "use this seed's own pack (..._PopTracker.zip)")
+
+    def spots_report(self, names=None):
+        """/spots (ANT, 2026-12-01): the Yo-kai spots of the map the player
+        is on, the Medallium check each one's Yo-kai holds in this seed, and
+        whether it is done. `names`: location id -> name, when the room's
+        data package is at hand."""
+        spots = getattr(self, "yokai_spots", None) or {}
+        if not spots:
+            return ["no Yo-kai spots in this seed (Medallium Sanity off, or a "
+                    "seed from before them)"]
+        here = self.map_said()
+        rows = spots.get(here)
+        if not rows:
+            return [f"no Yo-kai spot on this map ({here})"]
+        out = [f"Yo-kai spots here ({here}):"]
+        for name, loc in rows:
+            loc = int(loc or 0)
+            if not loc:
+                out.append(f"  {name}: holds no check")
+                continue
+            who = (names(loc) if names else None) or self.location_name(loc)
+            mark = "done" if loc in getattr(self, "checked", ()) else "TO DO"
+            out.append(f"  {name}: {who} - {mark}")
+        return out
+
+    def map_said(self):
+        try:
+            return self.current_map() or "?"
+        except Exception:
+            return "?"
+
+    def note_field_poll(self):
+        """2026-12-01, diagnostic: on each map change, the field poll's
+        counters for the map just left (fieldpoll.COUNTERS) in the journal
+        - which way the hook was reached there, or where it stopped."""
+        try:
+            here = self.current_map()
+        except Exception:
+            return
+        if here == getattr(self, "poll_map", None):
+            return
+        try:
+            now = fieldpoll.counters(self.rpc.read(fieldpoll.COUNTERS, 24))
+        except Exception:
+            return
+        last = getattr(self, "poll_counts", None)
+        left = getattr(self, "poll_map", None)
+        self.poll_map, self.poll_counts = here, now
+        if last is None or left is None:
+            return
+        delta = {k: (v - last[k]) & 0xFFFFFFFF for k, v in now.items()
+                 if not k.startswith("plus")}
+        journal.note(f"field poll in {left}: " + ", ".join(
+            f"{k} {v}" for k, v in delta.items())
+            + f" (menu +0x174 {now['plus174']:#x}, "
+              f"+0x1DC {now['plus1dc']:#x})")
+
+    def watch_script_heap(self):
+        """2026-12-05, measuring prog_common's real limit: the free space of
+        the heap the scripts live in (scriptheap.py), its lowest per map in
+        the journal when the map is left, and a warning under HEAP_LOW."""
+        if self.ticks % 10:
+            return
+        try:
+            got = scriptheap.free_space(self.rpc)
+            here = self.current_map() or "?"
+        except Exception:
+            return
+        if got is None:
+            if not getattr(self, "heap_missing_said", False):
+                self.heap_missing_said = True
+                journal.note("script heap not where it was measured: "
+                             "not watched")
+            return
+        free, largest, blocks = got
+        at = getattr(self, "heap_map", None)
+        if at is not None and at != here:
+            low = self.heap_low
+            journal.note(f"script heap in {at}: lowest free {low[0] // 1024}"
+                         f" KB, largest run {low[1] // 1024} KB, "
+                         f"{low[2]} blocks")
+            self.heap_low = None
+        self.heap_map = here
+        if getattr(self, "heap_low", None) is None or free < self.heap_low[0]:
+            self.heap_low = (free, largest, blocks)
+        least = getattr(self, "heap_least", None)
+        if least is None or largest < least:
+            self.heap_least = largest
+            if largest < HEAP_LOW:
+                print(f"  WARNING script heap: only {largest // 1024} KB "
+                      f"in one piece in {here}")
+                journal.note(f"script heap LOW in {here}: largest run "
+                             f"{largest // 1024} KB")
+
+    def befriend_names(self):
+        if getattr(self, "_befriend_names", None) is None:
+            self._befriend_names = befriend.names()
+        return self._befriend_names
 
     # -- Infinite Stamina (2026-11-29) ---------------------------------------
 
@@ -1556,6 +2033,44 @@ class Client:
                           f"{value:.2f})")
         except Exception:
             self._stamina_at = None
+
+    def wake_mirapo(self):
+        """Mirapo on First Visit: on each new map, if a Mirapo takes you to
+        it and its bit is still off, turn the bit on - the Mirapo is then in
+        the warp menu, as if woken by talking to it. One byte, read then
+        written with that bit only, once per map change."""
+        if not getattr(self, "mirapo_first_visit", False):
+            return
+        try:
+            here = self.current_map()
+        except Exception:
+            return
+        if here is None or here == getattr(self, "mirapo_map", None):
+            return
+        if not self.may_write():
+            return
+        # Adams House's (Nate's room) is awake from the start (ANT,
+        # 2026-12-04): checked on every map change, so a reload keeps it.
+        wake = {MIRAPO_ALWAYS: "from the start"}
+        if here in MIRAPO_BITS:
+            wake[MIRAPO_BITS[here]] = "first visit"
+        try:
+            if getattr(self, "mirapo_base", None) is None:
+                self.mirapo_base = min(
+                    c.address for c in inventory.find_containers(self.rpc)) \
+                    + MIRAPO_OFFSET
+            for bit, why in sorted(wake.items()):
+                at = self.mirapo_base + bit // 8
+                value = self.rpc.read(at, 1)[0]
+                if not value >> (bit % 8) & 1:
+                    self.rpc.write(at, bytes([value | 1 << (bit % 8)]))
+                    name = next(m for m, b in MIRAPO_BITS.items()
+                                if b == bit)
+                    print(f"   Mirapo awake: {name} ({why})")
+            self.mirapo_map = here
+        except Exception as error:
+            self.mirapo_base = None
+            print(f"  Mirapo not woken: {error}")
 
     def check_exp_code(self):
         """Once per session: is the Experience Rate in the game's code? The
@@ -1806,6 +2321,42 @@ class Client:
             container.add(item_id, 1)
             print(f"   restored {names.get(item_id, hex(item_id))} "
                   f"(lost to a reload)")
+
+    def restore_goal_tokens(self):
+        """Goal Items lost to a reload (ANT, 2026-12-04: "they should be
+        among the progression items"): the bag tops up to the tokens the
+        server has given, less those still waiting to be handed over. They
+        stack, so it is one quantity word. A token spent in the Crank-a-kai
+        comes back too: the goal counts the server's, not the bag's."""
+        token = ((getattr(self, "goal", None) or {}).get("items")
+                 or {}).get("id")
+        if token is None or getattr(self, "inventory_base", None) is None:
+            return
+        in_game = self.item_by_ap_id.get(int(token))
+        if in_game is None:
+            return
+        waiting = sum(1 for p in self.pending
+                      if p is not None and int(p) == int(token))
+        owed = len(getattr(self, "goal_items_got", ()) or ()) - waiting
+        have = sum(q for item, _n, q in game.read_inventory(
+            self.rpc, self.inventory_base) if item == in_game)
+        if have < owed:
+            self.grant(in_game, owed - have)
+            print(f"   restored {owed - have} {self.goal_token_name()} "
+                  f"(lost to a reload)")
+
+    def goal_token_name(self):
+        items = (getattr(self, "goal", None) or {}).get("items") or {}
+        return items.get("name") or "Goal Item"
+
+    def goal_items_line(self):
+        """'Torn Ofuda - Collected: 16/30', or None without Goal Items."""
+        items = (getattr(self, "goal", None) or {}).get("items") or {}
+        if not items:
+            return None
+        have = len(getattr(self, "goal_items_got", ()) or ())
+        return (f"{items.get('name') or 'Goal Items'} - Collected: "
+                f"{have}/{int(items.get('required') or 0)}")
 
     def location_name(self, ap_location):
         """An Archipelago location id, named the way a player would know it."""
@@ -2297,6 +2848,46 @@ class Client:
         except Exception:
             return None
 
+    def adopt_loaded_save(self):
+        """/actual_save (ANT, 2026-12-01: "a command that takes the current
+        save as the base one"): the loaded save becomes this seed's, whatever
+        stamp it carries - what a seed does by itself with the first save it
+        sees. What the save has already done is inherited (not reported as
+        this seed's checks), it is stamped, and the binding is rewritten.
+        Returns what to tell the player."""
+        if self.seed in (None, "?") or self.slot_number is None:
+            return "not connected to a room yet"
+        if self.rpc is None:
+            return "the game is not attached (/game)"
+        try:
+            if self.story is None:
+                self.story = state.locate(
+                    self.rpc, inventory.find_containers(self.rpc))
+            if self.story is None:
+                return "no save loaded"
+            chapter = self.native_chapter_safe() or 0
+            if not chapter or chapter >= BICYCLE_HANDS_OFF:
+                return "no save loaded (no chapter yet)"
+            before = self.read_stamp()
+            inherited = self.foreign_progress(known_too=True)
+            if inherited is None:
+                return "the save cannot be read yet, try again in a moment"
+            ours = seed_stamp(self.seed)
+            self.inherited = set(inherited)
+            self.write_stamp(ours)
+            self.save_binding({"stamp": ours, "chapter": chapter,
+                               "inherited": sorted(self.inherited)})
+        except Exception as error:
+            return f"not done: {error}"
+        # judged again on the next tick: the seed's stamp, so accepted
+        self.stamp_seen, self.stamp_candidate = -1, None
+        self.save_ok = None
+        said = (f"the loaded save (chapter {chapter}, stamp {before:#06x}) is "
+                f"now this seed's; {len(inherited)} quest(s)/purchase(s) "
+                f"already done in it do not count. Save in game to keep it.")
+        journal.note(f"/actual_save: {said}")
+        return said
+
     def judge_save(self, stamp):
         ours = seed_stamp(self.seed)
         if stamp == ours:
@@ -2540,6 +3131,12 @@ class Client:
             have = len(friends & pages)
             met += have >= want
             said.append(f"Medallium {have}/{want}")
+        items = goal.get("items") or {}
+        if items:
+            have = len(getattr(self, "goal_items_got", ()) or ())
+            want = int(items.get("required") or 0)
+            met += have >= want
+            said.append(f"{items.get('name', 'Goal items')} {have}/{want}")
         return met, int(goal.get("required") or 1), ", ".join(said)
 
     async def watch_goal(self):
@@ -2602,9 +3199,15 @@ class Client:
         await self.watch_medallium()
         await self.watch_goal()
         await self.watch_death()
+        self.track_walk(time.monotonic())
         self.show_notice()
+        self.watch_terror()
         self.run_trap()
+        self.watch_befriends()
+        self.note_field_poll()
+        self.watch_script_heap()
         self.keep_stamina()
+        self.wake_mirapo()
         self.check_exp_code()
 
         try:
@@ -2772,6 +3375,7 @@ class Client:
         if self.ticks % 40 == 0 and self.may_write():
             try:
                 self.restore_missing_key_items()
+                self.restore_goal_tokens()
             except Exception as error:
                 print(f"  reconciliation failed: {error}")
 

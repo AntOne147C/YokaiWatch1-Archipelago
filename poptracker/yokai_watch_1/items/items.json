@@ -145,6 +145,13 @@
     "img": "images/items/quest_sanity.png"
   },
   {
+    "name": "Medallium Sanity",
+    "codes": "medallium_sanity",
+    "type": "toggle",
+    "initial_active_state": false,
+    "img": "images/items/medallium_sanity.png"
+  },
+  {
     "name": "Photo of Amy (chapter 2)",
     "codes": "photo_of_amy",
     "type": "toggle",

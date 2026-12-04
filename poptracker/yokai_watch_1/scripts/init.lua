@@ -2,5 +2,7 @@
 Tracker:AddItems("items/items.json")
 Tracker:AddMaps("maps/maps.json")
 Tracker:AddLocations("locations/locations.json")
+Tracker:AddLocations("locations/yokai_spots.json")
 Tracker:AddLayouts("layouts/tracker.json")
+ScriptHost:LoadScript("scripts/yokai_slots.lua")
 ScriptHost:LoadScript("scripts/autotracking.lua")

@@ -1,0 +1,412 @@
+[
+  {
+    "name": "Chapter",
+    "type": "progressive",
+    "allow_disabled": false,
+    "initial_stage_idx": 0,
+    "stages": [
+      {
+        "name": "Chapter 2",
+        "codes": "chapter_2",
+        "img": "images/items/chapter_2.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 3",
+        "codes": "chapter_3",
+        "img": "images/items/chapter_3.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 4",
+        "codes": "chapter_4",
+        "img": "images/items/chapter_4.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 5",
+        "codes": "chapter_5",
+        "img": "images/items/chapter_5.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 6",
+        "codes": "chapter_6",
+        "img": "images/items/chapter_6.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 7",
+        "codes": "chapter_7",
+        "img": "images/items/chapter_7.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 8",
+        "codes": "chapter_8",
+        "img": "images/items/chapter_8.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 9",
+        "codes": "chapter_9",
+        "img": "images/items/chapter_9.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 10",
+        "codes": "chapter_10",
+        "img": "images/items/chapter_10.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Chapter 11",
+        "codes": "chapter_11",
+        "img": "images/items/chapter_11.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "After the ending",
+        "codes": "chapter_12",
+        "img": "images/items/chapter_post.png",
+        "inherit_codes": true
+      }
+    ]
+  },
+  {
+    "name": "Yo-kai Watch",
+    "type": "progressive",
+    "allow_disabled": false,
+    "initial_stage_idx": 0,
+    "stages": [
+      {
+        "name": "Watch rank E",
+        "codes": "rank_e",
+        "img": "images/items/rank_e.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Watch rank D",
+        "codes": "rank_d",
+        "img": "images/items/rank_d.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Watch rank C",
+        "codes": "rank_c",
+        "img": "images/items/rank_c.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Watch rank B",
+        "codes": "rank_b",
+        "img": "images/items/rank_b.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Watch rank A",
+        "codes": "rank_a",
+        "img": "images/items/rank_a.png",
+        "inherit_codes": true
+      },
+      {
+        "name": "Watch rank S",
+        "codes": "rank_s",
+        "img": "images/items/rank_s.png",
+        "inherit_codes": true
+      }
+    ]
+  },
+  {
+    "name": "Night unlocked",
+    "codes": "night",
+    "type": "toggle",
+    "img": "images/items/night.png"
+  },
+  {
+    "name": "Chest Sanity",
+    "codes": "chest_sanity",
+    "type": "toggle",
+    "initial_active_state": true,
+    "img": "images/items/chest_sanity.png"
+  },
+  {
+    "name": "Shop Sanity",
+    "codes": "shop_sanity",
+    "type": "toggle",
+    "initial_active_state": true,
+    "img": "images/items/shop_sanity.png"
+  },
+  {
+    "name": "Quest Sanity",
+    "codes": "quest_sanity",
+    "type": "toggle",
+    "initial_active_state": true,
+    "img": "images/items/quest_sanity.png"
+  },
+  {
+    "name": "Medallium Sanity",
+    "codes": "medallium_sanity",
+    "type": "toggle",
+    "initial_active_state": false,
+    "img": "images/items/medallium_sanity.png"
+  },
+  {
+    "name": "Photo of Amy (chapter 2)",
+    "codes": "photo_of_amy",
+    "type": "toggle",
+    "img": "images/items/photo_of_amy.png"
+  },
+  {
+    "name": "Watch Cog (chapter 4)",
+    "codes": "watch_cog",
+    "type": "toggle",
+    "img": "images/items/watch_cog.png"
+  },
+  {
+    "name": "Watch Screw (chapter 4)",
+    "codes": "watch_screw",
+    "type": "toggle",
+    "img": "images/items/watch_screw.png"
+  },
+  {
+    "name": "Watch Spring (chapter 4)",
+    "codes": "watch_spring",
+    "type": "toggle",
+    "img": "images/items/watch_spring.png"
+  },
+  {
+    "name": "Old Man Undies (chapter 4)",
+    "codes": "old_man_undies",
+    "type": "toggle",
+    "img": "images/items/old_man_undies.png"
+  },
+  {
+    "name": "Old Mansion Key (chapter 4)",
+    "codes": "old_mansion_key",
+    "type": "toggle",
+    "img": "images/items/old_mansion_key.png"
+  },
+  {
+    "name": "Fishing Rod (chapter 5)",
+    "codes": "fishing_rod",
+    "type": "toggle",
+    "img": "images/items/fishing_rod.png"
+  },
+  {
+    "name": "Special Ring (chapter 5)",
+    "codes": "special_ring",
+    "type": "toggle",
+    "img": "images/items/special_ring.png"
+  },
+  {
+    "name": "Dad's Papers (chapter 6)",
+    "codes": "dad_s_papers",
+    "type": "toggle",
+    "img": "images/items/dad_s_papers.png"
+  },
+  {
+    "name": "Vault Key (chapter 8)",
+    "codes": "vault_key",
+    "type": "toggle",
+    "img": "images/items/vault_key.png"
+  },
+  {
+    "name": "Museum Ticket (chapter 8)",
+    "codes": "museum_ticket",
+    "type": "toggle",
+    "img": "images/items/museum_ticket.png"
+  },
+  {
+    "name": "School Keys (chapter 9)",
+    "codes": "school_keys",
+    "type": "toggle",
+    "img": "images/items/school_keys.png"
+  },
+  {
+    "name": "Sheet Music (chapter 9)",
+    "codes": "sheet_music",
+    "type": "toggle",
+    "img": "images/items/sheet_music.png"
+  },
+  {
+    "name": "Pretty Rib (chapter 9)",
+    "codes": "pretty_rib",
+    "type": "toggle",
+    "img": "images/items/pretty_rib.png"
+  },
+  {
+    "name": "Blossoming Powder (chapter 11)",
+    "codes": "blossoming_powder",
+    "type": "toggle",
+    "img": "images/items/blossoming_powder.png"
+  },
+  {
+    "name": "Shack Key (chapter 12)",
+    "codes": "shack_key",
+    "type": "toggle",
+    "img": "images/items/shack_key.png"
+  },
+  {
+    "name": "Composer Portrait",
+    "codes": "composer_portrait",
+    "type": "toggle",
+    "img": "images/items/composer_portrait.png"
+  },
+  {
+    "name": "Frog Anatomy",
+    "codes": "frog_anatomy",
+    "type": "toggle",
+    "img": "images/items/frog_anatomy.png"
+  },
+  {
+    "name": "Thermometer",
+    "codes": "thermometer",
+    "type": "toggle",
+    "img": "images/items/thermometer.png"
+  },
+  {
+    "name": "Yo-kai Guide",
+    "codes": "yo_kai_guide",
+    "type": "toggle",
+    "img": "images/items/yo_kai_guide.png"
+  },
+  {
+    "name": "Detective Badge",
+    "codes": "detective_badge",
+    "type": "toggle",
+    "img": "images/items/detective_badge.png"
+  },
+  {
+    "name": "Noko Dirt",
+    "codes": "noko_dirt",
+    "type": "toggle",
+    "img": "images/items/noko_dirt.png"
+  },
+  {
+    "name": "Noko Skin",
+    "codes": "noko_skin",
+    "type": "toggle",
+    "img": "images/items/noko_skin.png"
+  },
+  {
+    "name": "Detective Badge+",
+    "codes": "detective_badge_plus",
+    "type": "toggle",
+    "img": "images/items/detective_badge_plus.png"
+  },
+  {
+    "name": "Comic Book",
+    "codes": "comic_book",
+    "type": "toggle",
+    "img": "images/items/comic_book.png"
+  },
+  {
+    "name": "Toy Missile",
+    "codes": "toy_missile",
+    "type": "toggle",
+    "img": "images/items/toy_missile.png"
+  },
+  {
+    "name": "Detective Badge EX",
+    "codes": "detective_badge_ex",
+    "type": "toggle",
+    "img": "images/items/detective_badge_ex.png"
+  },
+  {
+    "name": "Super Badge",
+    "codes": "super_badge",
+    "type": "toggle",
+    "img": "images/items/super_badge.png"
+  },
+  {
+    "name": "Ultra Det. Badge",
+    "codes": "ultra_det_badge",
+    "type": "toggle",
+    "img": "images/items/ultra_det_badge.png"
+  },
+  {
+    "name": "Bulletin Note",
+    "codes": "bulletin_note",
+    "type": "toggle",
+    "img": "images/items/bulletin_note.png"
+  },
+  {
+    "name": "Faded Idol Pic",
+    "codes": "faded_idol_pic",
+    "type": "toggle",
+    "img": "images/items/faded_idol_pic.png"
+  },
+  {
+    "name": "Idol Poster",
+    "codes": "idol_poster",
+    "type": "toggle",
+    "img": "images/items/idol_poster.png"
+  },
+  {
+    "name": "KD Note",
+    "codes": "kd_note",
+    "type": "toggle",
+    "img": "images/items/kd_note.png"
+  },
+  {
+    "name": "Love Poetry",
+    "codes": "love_poetry",
+    "type": "toggle",
+    "img": "images/items/love_poetry.png"
+  },
+  {
+    "name": "Refreshing Herbs",
+    "codes": "refreshing_herbs",
+    "type": "toggle",
+    "img": "images/items/refreshing_herbs.png"
+  },
+  {
+    "name": "Shiny Idol Pic",
+    "codes": "shiny_idol_pic",
+    "type": "toggle",
+    "img": "images/items/shiny_idol_pic.png"
+  },
+  {
+    "name": "Soccer Ball",
+    "codes": "soccer_ball",
+    "type": "toggle",
+    "img": "images/items/soccer_ball.png"
+  },
+  {
+    "name": "Battered Boots",
+    "codes": "battered_boots",
+    "type": "toggle",
+    "img": "images/items/battered_boots.png"
+  },
+  {
+    "name": "Empty Bottle",
+    "codes": "empty_bottle",
+    "type": "toggle",
+    "img": "images/items/empty_bottle.png"
+  },
+  {
+    "name": "Empty Can",
+    "codes": "empty_can",
+    "type": "toggle",
+    "img": "images/items/empty_can.png"
+  },
+  {
+    "name": "Precious Earring",
+    "codes": "precious_earring",
+    "type": "toggle",
+    "img": "images/items/precious_earring.png"
+  },
+  {
+    "name": "Used Firework",
+    "codes": "used_firework",
+    "type": "toggle",
+    "img": "images/items/used_firework.png"
+  },
+  {
+    "name": "Illusion Blade",
+    "codes": "illusion_blade",
+    "type": "toggle",
+    "img": "images/items/illusion_blade.png"
+  }
+]

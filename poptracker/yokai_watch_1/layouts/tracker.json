@@ -141,6 +141,33 @@
               "type": "tabbed",
               "tabs": [
                 {
+                  "title": "Desolate Lane",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101d05"
+                    ]
+                  }
+                },
+                {
+                  "title": "Lonely Waterway",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101d02"
+                    ]
+                  }
+                },
+                {
+                  "title": "Shady Back Alley",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101d01"
+                    ]
+                  }
+                },
+                {
                   "title": "Springdale Elementary - 1F North",
                   "content": {
                     "type": "map",
@@ -182,6 +209,15 @@
                     "type": "map",
                     "maps": [
                       "t101i58"
+                    ]
+                  }
+                },
+                {
+                  "title": "The Catwalk",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101d03"
                     ]
                   }
                 },
@@ -243,6 +279,15 @@
                     "type": "map",
                     "maps": [
                       "t103g00"
+                    ]
+                  }
+                },
+                {
+                  "title": "Hidden Side Street",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d03"
                     ]
                   }
                 },
@@ -326,6 +371,24 @@
                       "t103d35"
                     ]
                   }
+                },
+                {
+                  "title": "Secret Byway",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d11"
+                    ]
+                  }
+                },
+                {
+                  "title": "Tucked Away Lot",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d01"
+                    ]
+                  }
                 }
               ]
             }
@@ -335,6 +398,24 @@
             "content": {
               "type": "tabbed",
               "tabs": [
+                {
+                  "title": "Academy Shortcut",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d01"
+                    ]
+                  }
+                },
+                {
+                  "title": "Behind Frostia's Place",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d03"
+                    ]
+                  }
+                },
                 {
                   "title": "Construction Site - 1F",
                   "content": {
@@ -363,6 +444,15 @@
                   }
                 },
                 {
+                  "title": "Delivery Bay",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104d05"
+                    ]
+                  }
+                },
+                {
                   "title": "Downtown Springdale",
                   "content": {
                     "type": "map",
@@ -377,6 +467,15 @@
                     "type": "map",
                     "maps": [
                       "t104d13"
+                    ]
+                  }
+                },
+                {
+                  "title": "Springdale Business Tower - 1F",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104i51"
                     ]
                   }
                 },
@@ -434,11 +533,56 @@
                   }
                 },
                 {
+                  "title": "Shopping Street Narrows",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d01"
+                    ]
+                  }
+                },
+                {
                   "title": "Springdale Flower Road",
                   "content": {
                     "type": "map",
                     "maps": [
                       "t105i20"
+                    ]
+                  }
+                },
+                {
+                  "title": "Tranquility Apts. - A-204",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d12"
+                    ]
+                  }
+                },
+                {
+                  "title": "Tranquility Apts. - B-201",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d15"
+                    ]
+                  }
+                },
+                {
+                  "title": "Tranquility Apts. - B-203",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d16"
+                    ]
+                  }
+                },
+                {
+                  "title": "Tranquility Apts. - C-303",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105d22"
                     ]
                   }
                 }
@@ -474,6 +618,15 @@
                     "type": "map",
                     "maps": [
                       "t106d32"
+                    ]
+                  }
+                },
+                {
+                  "title": "Rugged Path",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t106d11"
                     ]
                   }
                 },

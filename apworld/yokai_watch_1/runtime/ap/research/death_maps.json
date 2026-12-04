@@ -10,10 +10,10 @@
   1538,
   1539
  ],
- "notice_flag": 1102,
- "notice_busy_flag": 1101,
+ "notice_flag": 1552,
+ "notice_busy_flag": 1551,
  "notice_message": "ap_notice",
- "trap_flag": 1100,
+ "trap_flag": 1550,
  "trap_kind_flag": 1532,
  "terror_maps": [
   "t101g00",

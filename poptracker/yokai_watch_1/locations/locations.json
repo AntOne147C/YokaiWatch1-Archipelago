@@ -346,6 +346,14 @@
     ]
   },
   {
+    "name": "Academy Shortcut",
+    "children": []
+  },
+  {
+    "name": "Behind Frostia's Place",
+    "children": []
+  },
+  {
     "name": "Blossom Heights",
     "children": [
       {
@@ -801,7 +809,7 @@
             "name": "Quest Completed - \"Phony Phoning\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -809,7 +817,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -1063,48 +1071,6 @@
         ],
         "sections": [
           {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 2",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 3",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 4",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 5",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Hidden Side Street) 6",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ]
-          },
-          {
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
@@ -1114,6 +1080,9 @@
               "chest_sanity"
             ]
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
         ]
       },
       {
@@ -1360,52 +1329,10 @@
         ],
         "sections": [
           {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 2",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ]
-          },
-          {
             "name": "Item from Q-\"Detective Quest 2\" (Roughraff)",
             "item_count": 1,
             "access_rules": [
               "chapter_5,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,detective_badge"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 3",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 4",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 5",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ]
-          },
-          {
-            "name": "Item from Spot-\"Stuck in a Dark Place\" (Tucked Away Lot) 6",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
             ]
           },
           {
@@ -2623,6 +2550,14 @@
     ]
   },
   {
+    "name": "Delivery Bay",
+    "children": []
+  },
+  {
+    "name": "Desolate Lane",
+    "children": []
+  },
+  {
     "name": "Downtown Springdale",
     "children": [
       {
@@ -3478,7 +3413,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3486,7 +3421,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3506,7 +3441,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3514,7 +3449,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3534,7 +3469,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3542,7 +3477,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3562,7 +3497,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3570,7 +3505,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3695,7 +3630,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3703,7 +3638,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3723,7 +3658,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3731,7 +3666,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3751,7 +3686,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3759,7 +3694,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3779,7 +3714,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3787,7 +3722,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3829,6 +3764,10 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Hidden Side Street",
+    "children": []
   },
   {
     "name": "Infinite Inferno - 1st Circle",
@@ -4424,6 +4363,10 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Lonely Waterway",
+    "children": []
   },
   {
     "name": "Mount Wildwood",
@@ -6063,6 +6006,18 @@
     ]
   },
   {
+    "name": "Rugged Path",
+    "children": []
+  },
+  {
+    "name": "Secret Byway",
+    "children": []
+  },
+  {
+    "name": "Shady Back Alley",
+    "children": []
+  },
+  {
     "name": "Shopper's Row",
     "children": [
       {
@@ -6762,6 +6717,10 @@
     ]
   },
   {
+    "name": "Shopping Street Narrows",
+    "children": []
+  },
+  {
     "name": "Springdale Business Tower - 13F",
     "children": [
       {
@@ -6849,6 +6808,10 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Springdale Business Tower - 1F",
+    "children": []
   },
   {
     "name": "Springdale Business Tower - 4F",
@@ -8629,6 +8592,30 @@
         ]
       }
     ]
+  },
+  {
+    "name": "The Catwalk",
+    "children": []
+  },
+  {
+    "name": "Tranquility Apts. - A-204",
+    "children": []
+  },
+  {
+    "name": "Tranquility Apts. - B-201",
+    "children": []
+  },
+  {
+    "name": "Tranquility Apts. - B-203",
+    "children": []
+  },
+  {
+    "name": "Tranquility Apts. - C-303",
+    "children": []
+  },
+  {
+    "name": "Tucked Away Lot",
+    "children": []
   },
   {
     "name": "Uptown Springdale",

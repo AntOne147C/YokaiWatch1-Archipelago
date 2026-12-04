@@ -12,8 +12,27 @@ send you. Each item shows up in an in-game speech bubble.
 
 ---
 
+## ⚠️ Read this first
+
+This randomizer is in **beta**. Please read these points before you play:
+
+- **Archipelago only starts at chapter 2.** Chapter 1 is played as in the base game: the client
+  connects to your game only once you have talked to the **School Janitor** in chapter 1. Before
+  that, nothing is sent or received. This is normal.
+- **Some options are still buggy.** Avoid them when you have another way to do the same thing. In
+  particular, the **in-game notifications** (`item_notifications`, the speech bubbles) can
+  misbehave. Prefer following your items in the **client** window, and set
+  `item_notifications: false`.
+- **All the other [Quality of life](#quality-of-life) options are recommended.**
+- **The logic is not foolproof**, especially with **Medallium Sanity**. Finding where it fails is
+  exactly why we are beta testing.
+- **At the slightest problem, contact me on Discord: `@AntOne147`.**
+
+---
+
 ## Contents
 
+- [Read this first](#️-read-this-first)
 - [Features](#features)
 - [What you need](#what-you-need)
 - [Installation](#installation)
@@ -96,9 +115,10 @@ Yo-kai Watch 1:
   quest_sanity: true
   medallium_sanity: false
   bug_sanity: false
-  goal_mckraken: true
-  goal_wobblewok: false
-  goals_required: 1
+  goal_boss: mckraken
+  goal_items: true
+  goal_items_placed: 50
+  goal_items_required: 30
   yokai_status_randomizer: ['Rank', 'Tribe']
   yokai_spawn_randomizer: false
   legendary_randomizer: false
@@ -106,6 +126,7 @@ Yo-kai Watch 1:
   experience_rate: 200
   money_rate: 200
   infinite_stamina: true
+  mirapo_first_visit: true
   start_with_bicycle: true
   trap_percentage: 5
   death_link: false
@@ -178,6 +199,20 @@ it was.
   Fishing Rod.
 - **Shops**: a shop is in logic as soon as you can reach its district.
 
+### The Medallium
+
+With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-kai randomizers:
+
+- a Yo-kai that **wanders** a map counts whatever its rank;
+- one that **hides** (trees, cars, ...) needs the Watch at its rank, after the Status Randomizer;
+- one that only hides **at night** needs night;
+- **gifts** count: the Yo-kai the story's chapters and the quests always hand over;
+- an **evolution** counts once its base form does, a **legendary** once all eight Yo-kai of its seal do;
+- inspirited people, fusions and the Crank-a-kai do not count: an entry only reachable that way only
+  holds filler.
+
+With Quest Sanity, a quest that asks for a Yo-kai is only in logic once that Yo-kai can be met.
+
 ### Goal
 
 Turn on one or more goal conditions, and set **Goals Required** to how many of them must be met:
@@ -205,31 +240,36 @@ own patch gives you the right game.
 | `chest_sanity` | on | The yellow treasure chests are checks. Off: they hold their vanilla items. |
 | `shop_sanity` | on | The shop and vending-machine lines are checks. Off: they sell their vanilla items. |
 | `quest_sanity` | on | Each "Quest completed" reward is a check. These only ever hold filler. |
-| `medallium_sanity` | off | Each Yo-kai page of the Medallium is a check, sent when the entry fills. |
+| `medallium_sanity` | off | Each Yo-kai page of the Medallium is a check, sent when the entry fills. A hint on one of these checks also says where that Yo-kai appears in your seed: every map and spot (zone, chance, night), or the evolution, fusion or gift it comes from. |
 | `medallium_trigger` | `befriended` | What fills an entry: `befriended` (it joined you) or `seen` (you met it in battle). |
-| `medallium_filler_percentage` | 100 | 0–100. How much of the Medallium is forced to hold filler. **Below 100 is experimental.** |
+| `medallium_filler_percentage` | 100 | 0–100. How much of the Medallium is forced to hold filler. Lower, entries can hold items a run needs. |
+| `medallium_minimum_chance` | 5 | 0–100. An entry whose Yo-kai shows up less often than this (one search of a hiding place, at the best time and weather) only holds filler. Wanderers and gifts count as 100. |
+| `medallium_minimum_befriend_chance` | 0 | 0–100. With the `befriended` trigger, an entry whose Yo-kai is harder to befriend than this (first copy, best liked food, Befriending Rate applied: 4.6 to 50) only holds filler. |
 | `bug_sanity` | off | The first catch of each bug and fish species is a check (60 in all). |
 | `rare_forms_filler` | on | With Bug Sanity, the rare (star) forms only ever hold filler. |
 | `bug_filler_percentage` | 0 | 0–100. How much of Bug Sanity is forced to hold filler. |
-| `filler_item` | `black_syrup` | The filler used when the pool needs more items: a specific item, or `random_filler`. |
+| `filler_item` | `['All']` | The fillers used when the pool needs more items: a list of item names, each filler drawn at random among them, or `['All']` for all of them (Black Syrup, A Serious Life, Medium Exporb, Getaway Plush, Bronze Doll, Hidden Hits, Silver Doll, Staminum Alpha). A single name such as `a_serious_life` still works. |
 
 ### Goal
 
 | Option | Default | Description |
 |---|---|---|
-| `goal_mckraken` | on | Beat McKraken. |
-| `goal_wobblewok` | off | Beat Wobblewok, the final boss. |
-| `goal_medallium` | off | Befriend `goal_medallium_count` Yo-kai. |
+| `goal_boss` | `mckraken` | The boss you must beat: `mckraken` or `wobblewok`. Always required; the two below are extra conditions on top of it. |
+| `goal_medallium` | off | Also befriend `goal_medallium_count` Yo-kai. |
 | `goal_medallium_count` | 100 | 1–223. |
-| `goals_required` | 1 | 1–3. How many of the goals that are on must be met. With every goal off, McKraken is the goal. |
+| `goal_items` | on | Also collect the boss's own tokens: **Blossoming Petals** for McKraken, **Torn Ofuda** for Wobblewok. In game they are the Excitement Coin, renamed and redrawn; they count when you receive them, so spending one in the Crank-a-kai loses nothing. The client shows "Collected: n/m" in its window title (and `/goal`), and puts back in your bag any lost to loading an older save. |
+| `goal_items_placed` | 50 | 1–100. How many tokens are shuffled into the multiworld. |
+| `goal_items_required` | 30 | 1–100. How many the goal asks for (at most `goal_items_placed`). |
 
 ### Yo-kai
 
 | Option | Default | Description |
 |---|---|---|
-| `yokai_status_randomizer` | `[]` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`. Rank, befriend rate and rarity are swapped 1:1, so the game keeps as many rank S Yo-kai, for example. Each tribe is drawn freely among the eight. An empty list turns YStR off. |
+| `yokai_status_randomizer` | `[]` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are swapped 1:1, so the game keeps as many rank S Yo-kai, for example. Each tribe is drawn freely among the eight. An empty list turns YStR off. |
 | `yokai_spawn_randomizer` | off | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place. |
 | `legendary_randomizer` | off | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
+| `evolution_randomization` | off | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_30`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 30. With Medallium Sanity an evolved Yo-kai is in logic as soon as its base form is. |
+| `fusion_randomization` | off | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
 
 ### Quality of life
 
@@ -240,7 +280,10 @@ own patch gives you the right game.
 | `befriend_rate` | 100 | 10–1000, in % of vanilla. Multiplies every befriending chance. |
 | `experience_rate` | 100 | 10–1000, in % of vanilla. Multiplies the EXP from battles and from Exporbs. |
 | `money_rate` | 100 | 10–1000, in % of vanilla. Multiplies the money from battles and the sale price of the Bronze, Silver and Golden Dolls. |
+| `all_befriending_possibilities` | off | In the base game only one Yo-kai can befriend you after a battle, even when several want to. With this on, the game gives its one and the others follow one by one when you walk again, each with a bubble and the game's "joined" message. A small patch to the game's code; needs the client running. |
+| `befriend_guarantee` | off | Every Yo-kai you beat wants to befriend you (bosses and legendaries excepted); Befriending Rate no longer matters. The game still keeps only one per battle, so turning on `all_befriending_possibilities` too is recommended. |
 | `infinite_stamina` | off | The running gauge never empties. |
+| `mirapo_first_visit` | off | The Mirapo stand on their maps from the start (chapter 8 in the base game), the one in your room is awake from the start, and each other one wakes up the first time you set foot on the map it takes you to, so it is in the warp menu without talking to it. Needs the client running. |
 
 The Exporb and Doll descriptions in the menus show the real amounts for your seed.
 
@@ -271,6 +314,19 @@ maps of Springdale and follows by itself:
 - the items you have;
 - the chapter, the Watch rank and whether night is open, so it can show what is in logic.
 
+With Medallium Sanity, the Yo-kai spots are on the maps too. Each search zone of a map ("Zone 5 -
+south (near Piggleston Bank)") has a small Medallium dot on every group of its search points, so you
+can see where it is; the wandering Yo-kai are in the big dot in the top-left corner. Each line is one
+Yo-kai of the zone, with its rank and its chance: "Rank D 1 (41.7%)". A line goes grey when the
+Medallium entry of the Yo-kai standing there is done.
+
+With `poptracker_yokai_names` on (the default), generating also writes **a PopTracker pack of
+your own** beside your `.apyw1`: `AP_<seed>_P<n>_<name>_PopTracker.zip`. In it, each spot carries
+the Yo-kai standing there in your seed and what it hides in ("Dulluma - cars, cardboard boxes -
+Rank E (50%)"; "with a group" when it only comes along with the one hiding). Drop the zip in
+PopTracker's `packs` folder and open "Yo-kai Watch 1 - <your name> (<seed>)"; it has a name of its
+own, so it sits beside the plain pack.
+
 The checks your seed does not have are hidden: with Chest Sanity, Shop Sanity or Quest Sanity off,
 those checks leave the board as soon as the pack connects to the room.
 
@@ -284,6 +340,8 @@ Type these in the client window's input box:
 | `/patch <file>` | Install a `.apyw1`. Without an argument, opens a file dialog. |
 | `/game` | Attach again to Azahar and the save that is loaded. |
 | `/installed` | Show which patch is installed and where the game and the mod are. |
+| `/spots` | With Medallium Sanity: list the Yo-kai spots of the map you are on (trees, cars, wandering...), the Medallium check each one's Yo-kai holds in this seed, and which are done. PopTracker shows the same as a big "Yo-kai" dot in the top-left corner of each map. |
+| `/actual_save` | Make the save loaded in the game this seed's save, even one played with another seed (the client otherwise refuses it). What that save has already done does not count as checks. Save in game afterwards to keep it. |
 
 ## Troubleshooting
 
@@ -313,7 +371,8 @@ choose `yw1_a.fa` inside the folder Azahar dumped to.
 
 - **USA version only**, played on Azahar.
 - **`medallium_filler_percentage` below 100** lets Medallium entries hold items a run needs. The
-  logic behind that is checked by tools, but not yet confirmed in play.
+  logic behind that reads the seed's own world and is checked against the real game tables, but is
+  not yet confirmed in play.
 - **Quest rewards only ever hold filler.** What a quest really waits on is not modelled.
 - **Savestates** can leave the game and the client out of step. Use the game's own saves.
 
