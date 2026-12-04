@@ -227,7 +227,7 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - one that only hides **at night** needs night;
 - **gifts** count: the Yo-kai the story's chapters and the quests always hand over;
 - an **evolution** counts once its base form does, a **legendary** once all eight Yo-kai of its seal do;
-- inspirited people, fusions and the Crank-a-kai do not count: an entry only reachable that way only
+- Yokai spots, fusions and the Crank-a-kai do not count: an entry only reachable that way only
   holds filler.
 
 With Quest Sanity, a quest that asks for a Yo-kai is only in logic once that Yo-kai can be met.
