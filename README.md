@@ -394,6 +394,7 @@ choose `yw1_a.fa` inside the folder Azahar dumped to.
   not yet confirmed in play.
 - **Quest rewards only ever hold filler.** What a quest really waits on is not modelled.
 - **Savestates** can leave the game and the client out of step. Use the game's own saves.
+- **Only Nate** is available in this Archipelago mod, a "Play as Katie" option will be later introduce
 
 ## Source code
 
