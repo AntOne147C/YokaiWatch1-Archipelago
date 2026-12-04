@@ -27,6 +27,7 @@ This randomizer is in **beta**. Please read these points before you play:
 - **The logic is not foolproof**, especially with **Medallium Sanity**. Finding where it fails is
   exactly why we are beta testing.
 - **At the slightest problem, contact me on Discord: `@AntOne147`.**
+- **Use /actual_save** to connect the client to the save you're playing in case of any problems
 
 ---
 
