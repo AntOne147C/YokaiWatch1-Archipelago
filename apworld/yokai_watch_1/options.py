@@ -52,10 +52,10 @@ class YokaiStatusRandomizer(OptionSet):
 
     display_name = "Yo-kai Status Randomizer"
     valid_keys = frozenset(["Rank", "Befriend Rate", "Tribe", "Rarity", "All"])
-    default = frozenset()
+    default = frozenset(["All"])
 
 
-class YokaiSpawnRandomizer(Toggle):
+class YokaiSpawnRandomizer(DefaultOnToggle):
     """YSpR: repopulate the wild encounters, zone by zone and rank by rank.
 
     The Yo-kai that wander and the ones that hide in trees and the like, as
@@ -71,7 +71,7 @@ class YokaiSpawnRandomizer(Toggle):
     display_name = "Yo-kai Spawn Randomizer"
 
 
-class LegendaryRandomizer(Toggle):
+class LegendaryRandomizer(DefaultOnToggle):
     """Choose five other Legendary Yo-kai, and new Medallium seals for them.
 
     Each legendary is unlocked by befriending the eight Yo-kai of its seal.
@@ -107,10 +107,10 @@ class EvolutionRandomization(Choice):
     option_off = 0
     option_random_targets = 1
     option_pairs_at_level_30 = 2
-    default = 0
+    default = 2
 
 
-class FusionRandomization(Toggle):
+class FusionRandomization(DefaultOnToggle):
     """The fusions that give a Yo-kai keep their ingredients (a Yo-kai and a
     Yo-kai, or a Yo-kai and an item) but give another Yo-kai, drawn among the
     results of those fusions.
@@ -137,7 +137,7 @@ class BefriendRate(Range):
     display_name = "Befriending Rate"
     range_start = 10
     range_end = 1000
-    default = 100
+    default = 750
 
 
 class ExperienceRate(Range):
@@ -149,7 +149,7 @@ class ExperienceRate(Range):
     display_name = "Experience Rate"
     range_start = 10
     range_end = 1000
-    default = 100
+    default = 350
 
 
 class MoneyRate(Range):
@@ -161,10 +161,10 @@ class MoneyRate(Range):
     display_name = "Money Rate"
     range_start = 10
     range_end = 1000
-    default = 100
+    default = 350
 
 
-class AllBefriendingPossibilities(Toggle):
+class AllBefriendingPossibilities(DefaultOnToggle):
     """Every Yo-kai that wants to befriend you after a battle does.
 
     In the base game only one of them may: of all those whose roll
@@ -190,7 +190,7 @@ class BefriendGuarantee(Toggle):
     display_name = "Befriend Guarantee"
 
 
-class InfiniteStamina(Toggle):
+class InfiniteStamina(DefaultOnToggle):
     """Never run out of stamina in the field: the client keeps the running
     gauge full, so you can run for as long as you like.
     """
@@ -198,7 +198,7 @@ class InfiniteStamina(Toggle):
     display_name = "Infinite Stamina"
 
 
-class MirapoFirstVisit(Toggle):
+class MirapoFirstVisit(DefaultOnToggle):
     """The Mirapo stand on their maps from the start of the game (in the
     base game they come with chapter 8), the one in your room is awake from
     the start, and each other one wakes up the first time you set foot on
@@ -210,7 +210,7 @@ class MirapoFirstVisit(Toggle):
     display_name = "Mirapo on First Visit"
 
 
-class MedalliumSanity(Toggle):
+class MedalliumSanity(DefaultOnToggle):
     """Every Medallium entry becomes a check.
 
     One location per Yo-kai page of the Medallium (the boss pages are left
@@ -249,7 +249,7 @@ class MedalliumFillerPercentage(Range):
     already hold filler only and count towards it; the rest of the share is
     drawn at random among the others. 100 makes every entry filler.
 
-    100 by default. Lower, entries hold items a run needs; the logic behind
+    30 by default. Lower, more entries hold items a run needs; the logic behind
     them reads the seed's own world and is checked by tools against the
     real game tables, but is not yet confirmed in play.
     """
@@ -257,7 +257,7 @@ class MedalliumFillerPercentage(Range):
     display_name = "Medallium Filler Percentage"
     range_start = 0
     range_end = 100
-    default = 100
+    default = 30
 
 
 class MedalliumMinimumChance(Range):
@@ -272,7 +272,7 @@ class MedalliumMinimumChance(Range):
     display_name = "Medallium Minimum Chance"
     range_start = 0
     range_end = 100
-    default = 5
+    default = 15
 
 
 class MedalliumMinimumBefriendChance(Range):
@@ -288,7 +288,7 @@ class MedalliumMinimumBefriendChance(Range):
     display_name = "Medallium Minimum Befriend Chance"
     range_start = 0
     range_end = 100
-    default = 0
+    default = 15
 
 
 class ChestSanity(DefaultOnToggle):
@@ -320,10 +320,10 @@ class GoalBoss(Choice):
     display_name = "Goal Boss"
     option_mckraken = 0
     option_wobblewok = 1
-    default = 0
+    default = 1
 
 
-class GoalMedallium(Toggle):
+class GoalMedallium(DefaultOnToggle):
     """An extra goal condition: befriend a number of Yo-kai (see Goal
     Medallium Count). Counts the Yo-kai pages of the Medallium, not the boss
     pages.
@@ -383,7 +383,7 @@ class QuestSanity(DefaultOnToggle):
     display_name = "Quest Sanity"
 
 
-class StartWithBicycle(Toggle):
+class StartWithBicycle(DefaultOnToggle):
     """Start the game with the Bicycle in your bag, so you can ride from the
     first minute.
 
@@ -407,7 +407,7 @@ class PopTrackerYokaiNames(DefaultOnToggle):
     display_name = "PopTracker Seed Pack"
 
 
-class BugSanity(Toggle):
+class BugSanity(DefaultOnToggle):
     """Every unique bug and fish is a check: the first of each species you
     catch, its rare (star) form counting as a species of its own - 60 checks
     in all. Bugs are in logic from chapter 2 (the night-only ones, the
@@ -439,7 +439,7 @@ class BugFillerPercentage(Range):
     display_name = "Bug Filler Percentage"
     range_start = 0
     range_end = 100
-    default = 0
+    default = 40
 
 
 class TrapPercentage(Range):
@@ -466,7 +466,7 @@ class TerrorTimeTrapWeight(Range):
     display_name = "Terror Time Trap Weight"
     range_start = 0
     range_end = 100
-    default = 50
+    default = 30
 
 
 class ChangeTimeTrapWeight(Range):
@@ -477,10 +477,10 @@ class ChangeTimeTrapWeight(Range):
     display_name = "Change Time Trap Weight"
     range_start = 0
     range_end = 100
-    default = 50
+    default = 70
 
 
-class ItemNotifications(DefaultOnToggle):
+class ItemNotifications(Toggle):
     """Show a speech bubble in the game for every item you receive and every
     item you find for another player, its name in the colour of its
     importance (progression, useful, filler, trap) and the other player's
@@ -488,6 +488,13 @@ class ItemNotifications(DefaultOnToggle):
     """
 
     display_name = "Item Notifications"
+
+
+class YW1DeathLink(DeathLink):
+    """When you die, everyone who enabled death link dies. Of course, the
+    reverse is true too. On by default here (2026-12-05, ANT's YAML)."""
+
+    default = 1
 
 
 @dataclass
@@ -528,4 +535,4 @@ class YokaiWatchOptions(PerGameCommonOptions):
     goal_items_required: GoalItemsRequired
     start_with_bicycle: StartWithBicycle
     item_notifications: ItemNotifications
-    death_link: DeathLink
+    death_link: YW1DeathLink

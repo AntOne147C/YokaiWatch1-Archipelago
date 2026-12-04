@@ -1137,6 +1137,9 @@ class Client:
                 self._trap_flags = (data.get("trap_flag"),
                                     data.get("trap_kind_flag"))
                 self._terror_maps = set(data.get("terror_maps") or ())
+                # None: a death_maps.json from before 2026-12-05, no limit
+                self._time_maps = (set(data["time_maps"])
+                                   if "time_maps" in data else None)
             except Exception:
                 self._death_maps, self._death_flags = [], (None, [])
                 self._notice_flag = self._notice_busy = None
@@ -1699,6 +1702,12 @@ class Client:
                 return False              # a Terror Time is running
             if kind == "terror" and self.current_map() not in \
                     getattr(self, "_terror_maps", set()):
+                return False
+            # 2026-12-05: not where the game never changes the time (the
+            # school's classrooms, the museum, the dungeons...): it waits
+            time_maps = getattr(self, "_time_maps", None)
+            if kind == "time" and time_maps is not None \
+                    and self.current_map() not in time_maps:
                 return False
         except Exception:
             return False

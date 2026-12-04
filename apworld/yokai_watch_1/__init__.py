@@ -37,6 +37,7 @@ from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
 from .data import SCENE_OBJECTS
 from .data import EXCITEMENT_COIN, GOAL_TOKENS
 from .data import NIGHT_CREATURES
+from .options import YW1DeathLink
 from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
                       MoneyRate,
@@ -371,7 +372,7 @@ class YokaiWatchWeb(WebWorld):
                                         MirapoFirstVisit]),
         OptionGroup("Traps", [TrapPercentage, TerrorTimeTrapWeight,
                               ChangeTimeTrapWeight]),
-        OptionGroup("Death Link", [DeathLink]),
+        OptionGroup("Death Link", [YW1DeathLink]),
     ]
     tutorials = [Tutorial(
         "Multiworld Setup Guide",
