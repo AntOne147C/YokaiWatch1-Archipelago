@@ -1886,7 +1886,7 @@
    "rank": "D",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -1896,7 +1896,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -4515,7 +4516,7 @@
    "gifts": [],
    "kind": "wild",
    "chapter": 6,
-   "map": "t100d00",
+   "map": "t104g00",
    "items": [
     "Photo of Amy",
     "Watch Cog",
@@ -4524,7 +4525,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00",
@@ -4769,7 +4771,7 @@
    "rank": "B",
    "gifts": [],
    "kind": "wild",
-   "chapter": 7,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -4797,7 +4799,7 @@
    "rank": "E",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -4807,7 +4809,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -4824,7 +4827,7 @@
    "rank": "B",
    "gifts": [],
    "kind": "wild",
-   "chapter": 7,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -4852,7 +4855,7 @@
    "rank": "D",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -4862,7 +4865,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -5378,7 +5382,7 @@
    "gifts": [],
    "kind": "wild",
    "chapter": 6,
-   "map": "t100d00",
+   "map": "t104g00",
    "items": [
     "Photo of Amy",
     "Watch Cog",
@@ -5387,7 +5391,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00",
@@ -5408,7 +5413,7 @@
    "gifts": [],
    "kind": "wild",
    "chapter": 7,
-   "map": "t100d00",
+   "map": "t104g00",
    "items": [
     "Photo of Amy",
     "Watch Cog",
@@ -5629,7 +5634,7 @@
    "rank": "C",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -5639,7 +5644,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -8206,7 +8212,7 @@
    "rank": "D",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -8216,7 +8222,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -10835,7 +10842,7 @@
    "gifts": [],
    "kind": "wild",
    "chapter": 6,
-   "map": "t100d00",
+   "map": "t104g00",
    "items": [
     "Photo of Amy",
     "Watch Cog",
@@ -10844,7 +10851,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00",
@@ -11089,7 +11097,7 @@
    "rank": "B",
    "gifts": [],
    "kind": "wild",
-   "chapter": 7,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -11117,7 +11125,7 @@
    "rank": "E",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -11127,7 +11135,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -11144,7 +11153,7 @@
    "rank": "B",
    "gifts": [],
    "kind": "wild",
-   "chapter": 7,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -11172,7 +11181,7 @@
    "rank": "D",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -11182,7 +11191,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -11698,7 +11708,7 @@
    "gifts": [],
    "kind": "wild",
    "chapter": 6,
-   "map": "t100d00",
+   "map": "t104g00",
    "items": [
     "Photo of Amy",
     "Watch Cog",
@@ -11707,7 +11717,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00",
@@ -11728,7 +11739,7 @@
    "gifts": [],
    "kind": "wild",
    "chapter": 7,
-   "map": "t100d00",
+   "map": "t104g00",
    "items": [
     "Photo of Amy",
     "Watch Cog",
@@ -11949,7 +11960,7 @@
    "rank": "C",
    "gifts": [],
    "kind": "wild",
-   "chapter": 6,
+   "chapter": 8,
    "map": "t100d00",
    "items": [
     "Photo of Amy",
@@ -11959,7 +11970,8 @@
     "Old Man Undies",
     "Old Mansion Key",
     "Fishing Rod",
-    "Special Ring"
+    "Special Ring",
+    "Dad's Papers"
    ],
    "wild_maps": [
     "t100d00"
@@ -12642,11 +12654,7 @@
  "map_costs": {
   "t100d00": [
    [
-    2,
-    2
-   ],
-   [
-    6,
+    8,
     0
    ]
   ],
@@ -12664,19 +12672,19 @@
   ],
   "t100d00@north": [
    [
-    2,
+    8,
     0
    ]
   ],
   "t100d00@north_junction": [
    [
-    2,
+    4,
     0
    ]
   ],
   "t100d00@northeast": [
    [
-    2,
+    8,
     0
    ]
   ],
@@ -12694,25 +12702,17 @@
    [
     6,
     0
-   ],
-   [
-    2,
-    2
    ]
   ],
   "t100d00@southwest": [
    [
-    2,
-    2
-   ],
-   [
-    6,
+    7,
     0
    ]
   ],
   "t100d00@west": [
    [
-    2,
+    4,
     0
    ]
   ],

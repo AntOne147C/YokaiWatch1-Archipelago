@@ -8037,8 +8037,9 @@
        "item_count": 1,
        "access_rules": [
         "chapter_2",
-        "chapter_2,rank_c",
-        "chapter_6"
+        "chapter_4",
+        "chapter_6",
+        "chapter_8"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8049,8 +8050,9 @@
        "item_count": 1,
        "access_rules": [
         "chapter_2",
-        "chapter_2,rank_c",
-        "chapter_6"
+        "chapter_4",
+        "chapter_6",
+        "chapter_8"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8060,9 +8062,10 @@
        "name": "Rank D 1 (100%)",
        "item_count": 1,
        "access_rules": [
-        "chapter_2",
         "chapter_2,rank_c",
-        "chapter_6"
+        "chapter_4",
+        "chapter_6",
+        "chapter_7"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8073,7 +8076,6 @@
        "item_count": 1,
        "access_rules": [
         "chapter_2",
-        "chapter_2,rank_c",
         "chapter_6"
        ],
        "visibility_rules": [
@@ -8085,7 +8087,6 @@
        "item_count": 1,
        "access_rules": [
         "chapter_2",
-        "chapter_2,rank_c",
         "chapter_6"
        ],
        "visibility_rules": [
@@ -8096,9 +8097,10 @@
        "name": "Rank C 1 (100%)",
        "item_count": 1,
        "access_rules": [
-        "chapter_2",
         "chapter_2,rank_c",
-        "chapter_6"
+        "chapter_4",
+        "chapter_6",
+        "chapter_7"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8108,7 +8110,8 @@
        "name": "Rank B 1 (100%)",
        "item_count": 1,
        "access_rules": [
-        "chapter_2"
+        "chapter_4",
+        "chapter_8"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8118,7 +8121,8 @@
        "name": "Rank B 2 (100%)",
        "item_count": 1,
        "access_rules": [
-        "chapter_2"
+        "chapter_4",
+        "chapter_8"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8128,7 +8132,8 @@
        "name": "Rank B 3 (100%)",
        "item_count": 1,
        "access_rules": [
-        "chapter_2"
+        "chapter_4",
+        "chapter_8"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8192,7 +8197,10 @@
        "access_rules": [
         "chapter_2",
         "chapter_2,rank_c",
-        "chapter_6"
+        "chapter_4",
+        "chapter_6",
+        "chapter_7",
+        "chapter_8"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8204,7 +8212,10 @@
        "access_rules": [
         "chapter_2,rank_c",
         "chapter_2,rank_d",
-        "chapter_6,rank_d"
+        "chapter_4,rank_d",
+        "chapter_6,rank_d",
+        "chapter_7,rank_d",
+        "chapter_8,rank_d"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8216,7 +8227,10 @@
        "access_rules": [
         "chapter_2,rank_c",
         "chapter_2,rank_d",
-        "chapter_6,rank_d"
+        "chapter_4,rank_d",
+        "chapter_6,rank_d",
+        "chapter_7,rank_d",
+        "chapter_8,rank_d"
        ],
        "visibility_rules": [
         "medallium_sanity"
@@ -8227,7 +8241,10 @@
        "item_count": 1,
        "access_rules": [
         "chapter_2,rank_b",
-        "chapter_6,rank_b"
+        "chapter_4,rank_b",
+        "chapter_6,rank_b",
+        "chapter_7,rank_b",
+        "chapter_8,rank_b"
        ],
        "visibility_rules": [
         "medallium_sanity"
