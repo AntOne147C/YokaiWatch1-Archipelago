@@ -27,6 +27,7 @@ This randomizer is in **beta**. Please read these points before you play:
 - **The logic is not foolproof**, especially with **Medallium Sanity**. Finding where it fails is
   exactly why we are beta testing.
 - **At the slightest problem, contact me on Discord: `@AntOne147`.**
+- **Use /actual_save** to connect the client to the save you're playing in case of any problems
 
 ---
 
@@ -229,8 +230,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
 - the **crosswalk fight** counts from chapter 8: cross on a red light ten times (without pressing the
   button) and its Yo-kai attacks - Snartle in the base game, another Yo-kai with the Spawn Randomizer;
-- inspirited people and the Crank-a-kai do not count: an entry only reachable that way only
-  holds filler.
+- Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
+  holds filler (Yokai spots and Crank-a-kai aren't randomized at all).
 
 With Quest Sanity, a quest that asks for a Yo-kai is only in logic once that Yo-kai can be met.
 
@@ -396,6 +397,7 @@ choose `yw1_a.fa` inside the folder Azahar dumped to.
   not yet confirmed in play.
 - **Quest rewards only ever hold filler.** What a quest really waits on is not modelled.
 - **Savestates** can leave the game and the client out of step. Use the game's own saves.
+- **Only Nate** is available in this Archipelago mod; a "Play as Katie" option will be introduced later.
 
 ## Source code
 
