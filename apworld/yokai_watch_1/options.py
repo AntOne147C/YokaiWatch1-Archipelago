@@ -340,11 +340,25 @@ class GoalMedalliumCount(Range):
 
 class QuestSanity(DefaultOnToggle):
     """Every reward of the "Quest completed" screen is a check (some quests
-    give up to five). These checks only hold filler: what a quest needs is
-    not in the logic. Off, quests give their own rewards.
+    give up to five). The logic knows each quest's chapter, Watch rank, the
+    quests before it, the items it takes back and the Yo-kai it asks for.
+    Off, quests give their own rewards.
     """
 
     display_name = "Quest Sanity"
+
+
+class QuestFillerPercentage(Range):
+    """The share of the quest checks (in percent) that only hold filler: the
+    "Quest completed" rewards and the items a quest hands over on the way.
+    The others can hold anything, progression included. 100: no quest holds
+    anything you need.
+    """
+
+    display_name = "Quest Filler Percentage"
+    range_start = 0
+    range_end = 100
+    default = 30
 
 
 class StartWithBicycle(DefaultOnToggle):
@@ -481,6 +495,7 @@ class YokaiWatchOptions(PerGameCommonOptions):
     chest_sanity: ChestSanity
     shop_sanity: ShopSanity
     quest_sanity: QuestSanity
+    quest_filler_percentage: QuestFillerPercentage
     bug_sanity: BugSanity
     rare_forms_filler: RareFormsFiller
     bug_filler_percentage: BugFillerPercentage

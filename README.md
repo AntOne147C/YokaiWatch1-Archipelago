@@ -130,6 +130,7 @@ Yo-kai Watch 1:
   chest_sanity: true
   shop_sanity: true
   quest_sanity: true
+  quest_filler_percentage: 30
   bug_sanity: true
   rare_forms_filler: true
   bug_filler_percentage: 40
@@ -239,7 +240,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
   holds filler (Yokai spots and Crank-a-kai aren't randomized at all).
 
-With Quest Sanity, a quest that asks for a Yo-kai is only in logic once that Yo-kai can be met.
+A quest that asks for a Yo-kai is only in logic once that Yo-kai can be met (all of its checks, its
+steps as well as its end).
 
 ### Goal
 
@@ -267,7 +269,8 @@ own patch gives you the right game.
 |---|---|---|
 | `chest_sanity` | on | The yellow treasure chests are checks. Off: they hold their vanilla items. |
 | `shop_sanity` | on | The shop and vending-machine lines are checks. Off: they sell their vanilla items. |
-| `quest_sanity` | on | Each "Quest completed" reward is a check. These only ever hold filler. |
+| `quest_sanity` | on | Each "Quest completed" reward is a check. |
+| `quest_filler_percentage` | 30 | 0–100. How much of the quest checks (the "Quest completed" rewards and the items a quest hands over on the way) only hold filler. The others can hold anything, progression included: the logic knows each quest's chapter, Watch rank, the quests before it, the items it takes back and the Yo-kai it asks for. |
 | `medallium_sanity` | on | Each Yo-kai page of the Medallium is a check, sent when the entry fills. A hint on one of these checks also says where that Yo-kai appears in your seed: every map and spot (zone, chance, night), or the evolution, fusion or gift it comes from. |
 | `medallium_trigger` | `befriended` | What fills an entry: `befriended` (it joined you) or `seen` (you met it in battle). |
 | `medallium_filler_percentage` | 30 | 0–100. How much of the Medallium is forced to hold filler. Lower, entries can hold items a run needs. |

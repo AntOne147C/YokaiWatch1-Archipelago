@@ -33,6 +33,7 @@ from .data import (CHAPTERS, CHESTS, CREATURES, EXCLUDED, FILLER_NAMES,
                    WATCH_ITEM, WATCH_RULES)
 from .data import TRAPS
 from .data import MAP_COSTS, MAP_NEEDS, MEDAL_GIFTS, QUEST_YOKAI
+from .data import QUEST_LOCATIONS
 from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
 from .data import SCENE_OBJECTS
 from .data import EXCITEMENT_COIN, GOAL_TOKENS
@@ -431,6 +432,16 @@ class YokaiWatchWorld(World):
             self.vanilla_places.update(SHOPS)
         if not self.options.quest_sanity.value:
             self.vanilla_places.update(QUESTS)
+        # Quest Filler Percentage (ANT, 2026-12-05: "the logic of most quests
+        # is very good, no reason to keep them apart"): the quest checks hold
+        # anything, but this share of them, drawn, holds filler only.
+        quests = sorted(n for n in QUEST_LOCATIONS
+                        if n in LOCATIONS and n not in self.vanilla_places)
+        want = -(-len(quests) * self.options.quest_filler_percentage.value
+                 // 100)
+        self.quest_filler = set(self.random.sample(quests,
+                                                   min(len(quests), want)))
+        excluded = (excluded - set(quests)) | self.quest_filler
         self.vanilla_events = {}
         for name, (code, _game_id, chapter) in LOCATIONS.items():
             region = regions[chapter]
@@ -912,7 +923,9 @@ class YokaiWatchWorld(World):
         # in logic once that Yo-kai can be met in this seed's world - before
         # the quest or at the same time. A Yo-kai with no path at all is left
         # out rather than making the quest unreachable.
-        if self.options.quest_sanity.value and self.medal_info is not None:
+        # 2026-12-05: every check of such a quest (its steps too), whether
+        # or not Quest Sanity is on - quests hold progression now
+        if self.medal_info is not None:
             for name, indexes in QUEST_YOKAI.items():
                 if name in self.vanilla_places:
                     continue
