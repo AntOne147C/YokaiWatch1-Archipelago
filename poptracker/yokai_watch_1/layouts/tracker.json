@@ -292,69 +292,6 @@
                   }
                 },
                 {
-                  "title": "Infinite Inferno - 1st Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d41"
-                    ]
-                  }
-                },
-                {
-                  "title": "Infinite Inferno - 2nd Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d42"
-                    ]
-                  }
-                },
-                {
-                  "title": "Infinite Inferno - 3rd Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d43"
-                    ]
-                  }
-                },
-                {
-                  "title": "Infinite Inferno - 4th Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d44"
-                    ]
-                  }
-                },
-                {
-                  "title": "Infinite Inferno - 5th Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d45"
-                    ]
-                  }
-                },
-                {
-                  "title": "Infinite Inferno - 6th Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d46"
-                    ]
-                  }
-                },
-                {
-                  "title": "Infinite Inferno - 7th Circle",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t103d47"
-                    ]
-                  }
-                },
-                {
                   "title": "Old Mansion - Main House",
                   "content": {
                     "type": "map",
@@ -629,7 +566,86 @@
                       "t106d11"
                     ]
                   }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Infinite Inferno",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
+                {
+                  "title": "Infinite Inferno - 1st Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d41"
+                    ]
+                  }
                 },
+                {
+                  "title": "Infinite Inferno - 2nd Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d42"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 3rd Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d43"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 4th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d44"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 5th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d45"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 6th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d46"
+                    ]
+                  }
+                },
+                {
+                  "title": "Infinite Inferno - 7th Circle",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103d47"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": "Yo-kai World",
+            "content": {
+              "type": "tabbed",
+              "tabs": [
                 {
                   "title": "Yo-kai World - Entry Hall",
                   "content": {

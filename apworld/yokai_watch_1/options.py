@@ -56,6 +56,9 @@ class YokaiSpawnRandomizer(DefaultOnToggle):
     The fixed spots of the base game (one given Yo-kai under one given car)
     stay as they are, every wild Yo-kai can still be found somewhere, and
     the Yo-kai the story needs (Buhu, Dulluma, Mochismo) keep their places.
+
+    The crosswalk fight (cross on a red light ten times) also puts up
+    another Yo-kai than Snartle.
     """
 
     display_name = "Yo-kai Spawn Randomizer"
@@ -185,7 +188,8 @@ class MedalliumSanity(DefaultOnToggle):
     The logic follows your seed's own Yo-kai: a Yo-kai that wanders a map is
     in logic once you can reach that map, one that hides needs the Watch at
     its rank, one that only appears at night needs night. Story and quest
-    gifts, evolutions, fusions and legendary seals count. Inspirited people
+    gifts, evolutions, fusions and legendary seals count, and the crosswalk
+    fight (ten red lights crossed) from chapter 8. Inspirited people
     and the Crank-a-kai do not: an entry only reachable that way only holds
     filler.
     """

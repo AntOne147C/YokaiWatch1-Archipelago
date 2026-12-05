@@ -27,7 +27,6 @@ This randomizer is in **beta**. Please read these points before you play:
 - **The logic is not foolproof**, especially with **Medallium Sanity**. Finding where it fails is
   exactly why we are beta testing.
 - **At the slightest problem, contact me on Discord: `@AntOne147`.**
-- **Use /actual_save** to connect the client to the save you're playing in case of any problems
 
 ---
 
@@ -227,14 +226,11 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - one that only hides **at night** needs night;
 - **gifts** count: the Yo-kai the story's chapters and the quests always hand over;
 - an **evolution** counts once its base form does, a **legendary** once all eight Yo-kai of its seal do;
-<<<<<<< HEAD
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
+- the **crosswalk fight** counts from chapter 8: cross on a red light ten times (without pressing the
+  button) and its Yo-kai attacks - Snartle in the base game, another Yo-kai with the Spawn Randomizer;
 - inspirited people and the Crank-a-kai do not count: an entry only reachable that way only
   holds filler.
-=======
-- Fusions, Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
-  holds filler (Yokai spots and Crank-a-kai aren't randomized at all).
->>>>>>> 94c50ce6d95b1ffbc9cc2fc4e59e7f3a57317059
 
 With Quest Sanity, a quest that asks for a Yo-kai is only in logic once that Yo-kai can be met.
 
@@ -291,7 +287,7 @@ own patch gives you the right game.
 | Option | Default | Description |
 |---|---|---|
 | `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are swapped 1:1, so the game keeps as many rank S Yo-kai, for example. Each tribe is drawn freely among the eight. An empty list turns YStR off. |
-| `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place. |
+| `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place. The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
 | `evolution_randomization` | `pairs_at_level_30` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_30`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 30. With Medallium Sanity an evolved Yo-kai is in logic as soon as its base form is. |
 | `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
@@ -400,7 +396,6 @@ choose `yw1_a.fa` inside the folder Azahar dumped to.
   not yet confirmed in play.
 - **Quest rewards only ever hold filler.** What a quest really waits on is not modelled.
 - **Savestates** can leave the game and the client out of step. Use the game's own saves.
-- **Only Nate** is available in this Archipelago mod, a "Play as Katie" option will be later introduce
 
 ## Source code
 

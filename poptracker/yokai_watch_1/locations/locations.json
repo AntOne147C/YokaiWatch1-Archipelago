@@ -351,7 +351,28 @@
   },
   {
     "name": "Behind Frostia's Place",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t104d03",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Downtown Springdale/Behind Frostia's Place/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Blossom Heights",
@@ -2551,11 +2572,56 @@
   },
   {
     "name": "Delivery Bay",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t104d05",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Downtown Springdale/Delivery Bay/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Desolate Lane",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t101d05",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Uptown Springdale/Desolate Lane/Item from Q-\"Superfandom\" 1"
+          },
+          {
+            "ref": "Uptown Springdale/Desolate Lane/Chest 1"
+          },
+          {
+            "ref": "Uptown Springdale/Desolate Lane/Chest 2"
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "Downtown Springdale",
@@ -3767,7 +3833,28 @@
   },
   {
     "name": "Hidden Side Street",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t103d03",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Blossom Heights/Hidden Side Street/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Infinite Inferno - 1st Circle",
@@ -4366,7 +4453,31 @@
   },
   {
     "name": "Lonely Waterway",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t101d02",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Uptown Springdale/Shady Back Alley & Loenely Waterway/Lonely Waterway : Chest 1"
+          },
+          {
+            "ref": "Uptown Springdale/Shady Back Alley & Loenely Waterway/Lonely Waterway : Chest 2"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Mount Wildwood",
@@ -6007,15 +6118,78 @@
   },
   {
     "name": "Rugged Path",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t106d11",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Breezy Hills/Rugged Path/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Secret Byway",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t103d11",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Blossom Heights/Secret Byway/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Shady Back Alley",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t101d01",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Uptown Springdale/Shady Back Alley & Loenely Waterway/Shady Back Alley : Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Shopper's Row",
@@ -6718,7 +6892,28 @@
   },
   {
     "name": "Shopping Street Narrows",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t105d01",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Shopper's Row/Shopping Street Narrows/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Springdale Business Tower - 13F",
@@ -6811,7 +7006,31 @@
   },
   {
     "name": "Springdale Business Tower - 1F",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t104i51",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Downtown Springdale/Business Tower/Quest Completed - \"Working Hard...ly\""
+          },
+          {
+            "ref": "Downtown Springdale/Business Tower/Quest Completed - \"Two Only Live Once\""
+          }
+        ],
+        "visibility_rules": [
+          "quest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Springdale Business Tower - 4F",
@@ -8595,7 +8814,28 @@
   },
   {
     "name": "The Catwalk",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t101d03",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Uptown Springdale/The Catwalk/Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Tranquility Apts. - A-204",
@@ -8603,19 +8843,106 @@
   },
   {
     "name": "Tranquility Apts. - B-201",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t105d15",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - B-201 : Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Tranquility Apts. - B-203",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t105d16",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - B-203 : Chest 1"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Tranquility Apts. - C-303",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t105d22",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - C-303 : Chest 1"
+          },
+          {
+            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - C-303 : Chest 2"
+          }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
+        ]
+      }
+    ]
   },
   {
     "name": "Tucked Away Lot",
-    "children": []
+    "children": [
+      {
+        "name": "Checks",
+        "map_locations": [
+          {
+            "map": "t103d01",
+            "x": 124,
+            "y": 44,
+            "size": 40,
+            "border_thickness": 3
+          }
+        ],
+        "sections": [
+          {
+            "ref": "Blossom Heights/Tucked Away Lot/Item from Q-\"Detective Quest 2\" (Roughraff)"
+          },
+          {
+            "ref": "Blossom Heights/Tucked Away Lot/Chest 1"
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "Uptown Springdale",

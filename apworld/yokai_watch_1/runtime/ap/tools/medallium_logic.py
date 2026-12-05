@@ -41,6 +41,7 @@ from cfgbin import CfgBin  # noqa: E402
 import randomise_yokai as yr  # noqa: E402
 
 NIGHT = 3                       # WM_YOKAI_PRESET_CONFIG time of the night
+CROSSWALK = "crosswalk"         # the route of the crosswalk fight's Yo-kai
 EVOLVE_IN_PARAM, MEDAL_IN_PARAM = 48, 49
 NONE = 0xFFFFFFFF
 
@@ -416,6 +417,14 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
     for r in param:
         if r[yr.SHARED_IN_PARAM] in medal:
             by_script.setdefault(r[0], medal[r[yr.SHARED_IN_PARAM]])
+    # the crosswalk fight (ANT, 2026-12-05): ten red lights crossed and this
+    # Yo-kai attacks - Snartle, or the plan's pick with YSpR. A route of its
+    # own, "crosswalk", which the apworld opens at chapter 8 (before, the
+    # fight is out of reach of the player's team)
+    cross = by_script.get((plan or {}).get("crosswalk")
+                          or yr.CROSSWALK_VANILLA)
+    if cross is not None:
+        add(cross, (CROSSWALK, 0, False, 100.0))
     evolve = (plan or {}).get("evolve")
     for base_script, _level, target in (extra["evolve"] if evolve is None
                                         else evolve):

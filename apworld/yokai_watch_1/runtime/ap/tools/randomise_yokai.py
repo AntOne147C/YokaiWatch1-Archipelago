@@ -1357,6 +1357,63 @@ def _rows_by_key(blob):
     return out
 
 
+# The crosswalk fight (ANT, 2026-12-05): jaywalk ten times (cross on red
+# without pressing the button) and Snartle attacks - battle/common_enc,
+# ENCOUNT_TABLE 0x04529721, three slots on one ENCOUNT_CHARA row, launched by
+# the game's code (no file names the table). With YSpR another Yo-kai stands
+# there, drawn at generation (plan "crosswalk": its script id).
+CROSSWALK_TABLE = 0x04529721
+CROSSWALK_VANILLA = 0xFCF8E405            # Snartle's script id
+COMMON_ENC = "common_enc_"
+
+
+def crosswalk_pick(raw, seed):
+    """The script id of the Yo-kai the crosswalk fight puts up this seed:
+    one that can be befriended and shows in the Medallium, never a
+    legendary (after the shuffle, so the new legendaries are left out)."""
+    param = [e.values for e in CfgBin(None, raw[os.path.basename(PARAM[0])])
+             .by_key(PARAM[1])]
+    base = {e.values[SHARED_IN_BASE]: e.values for e in
+            CfgBin(None, raw[os.path.basename(BASE[0])]).by_key(BASE[1])}
+    legends = set()
+    name = os.path.basename(LEGEND[0])
+    if name in raw:
+        for e in CfgBin(None, raw[name]).by_key(LEGEND[1]):
+            legends.add(e.values[YOKAI_IN_LEGEND])
+    pool, seen = [], set()
+    for r in param:
+        shared = r[SHARED_IN_PARAM]
+        if shared in seen or not r[SHOWN_IN_PARAM] or not r[SCOUT_IN_PARAM]:
+            continue
+        seen.add(shared)
+        if r[0] in legends or base.get(shared, [0] * 14)[LEGEND_IN_BASE]:
+            continue
+        pool.append(r[0])
+    return random.Random(f"{seed}-crosswalk").choice(sorted(pool))
+
+
+def apply_crosswalk(raw, script):
+    """{name: bytes}: every common_enc version in `raw` with the crosswalk
+    table's Yo-kai turned into `script`."""
+    out = {}
+    for name in sorted(raw):
+        if not (name.startswith(COMMON_ENC) and name.endswith(".cfg.bin")):
+            continue
+        c = CfgBin(None, raw[name])
+        chara = c.by_key("ENCOUNT_CHARA")
+        data = bytearray(raw[name])
+        for t in c.by_key("ENCOUNT_TABLE"):
+            if t.values[0] != CROSSWALK_TABLE:
+                continue
+            for i in set(t.values[1:5]):
+                if i < len(chara) and chara[i].values[0] == CROSSWALK_VANILLA:
+                    struct.pack_into("<I", data, chara[i].values_offset,
+                                     script & 0xFFFFFFFF)
+        if data != raw[name]:
+            out[name] = bytes(data)
+    return out
+
+
 def make_plan(model, status=False, spawns=False, legendary=False, seed=0,
               forced=(), report=print, rare=True):
     """Run the shuffle on the model; the values it changed, as a plan.
@@ -1385,7 +1442,10 @@ def make_plan(model, status=False, spawns=False, legendary=False, seed=0,
                     if x != y:
                         tables.setdefault(name, {}).setdefault(key, []).append(
                             [n, f, y])
-    return {"format": PLAN_FORMAT, "seed": seed, "tables": tables}
+    plan = {"format": PLAN_FORMAT, "seed": seed, "tables": tables}
+    if spawns:
+        plan["crosswalk"] = crosswalk_pick({**before, **after}, seed)
+    return plan
 
 
 def apply_plan(raw, plan, structural=True):
@@ -1406,6 +1466,8 @@ def apply_plan(raw, plan, structural=True):
                                  int(value) & 0xFFFFFFFF)
         if data != raw[name]:
             out[name] = bytes(data)
+    if plan.get("crosswalk"):
+        out.update(apply_crosswalk(raw, plan["crosswalk"]))
     if structural and (plan.get("evolve") is not None or plan.get("fusion")):
         import evolutions
         if plan.get("evolve") is not None:

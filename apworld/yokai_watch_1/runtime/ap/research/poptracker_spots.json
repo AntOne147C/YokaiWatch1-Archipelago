@@ -340,6 +340,38 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Behind Frostia's Place (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t104g00",
+       "x": 392,
+       "y": 366,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Behind Frostia's Place - Yo-kai/Wandering/Rank D 1 (100%)"
+      },
+      {
+       "ref": "Behind Frostia's Place - Yo-kai/Wandering/Rank D 2 (100%)"
+      },
+      {
+       "ref": "Behind Frostia's Place - Yo-kai/Wandering/Rank D 3 (100%)"
+      },
+      {
+       "ref": "Behind Frostia's Place - Yo-kai/Wandering/Rank D 4 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -2570,6 +2602,38 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Delivery Bay (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t104g00",
+       "x": 657,
+       "y": 532,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Delivery Bay - Yo-kai/Wandering/Rank D 1 (100%)"
+      },
+      {
+       "ref": "Delivery Bay - Yo-kai/Wandering/Rank D 2 (100%)"
+      },
+      {
+       "ref": "Delivery Bay - Yo-kai/Wandering/Rank D 3 (100%)"
+      },
+      {
+       "ref": "Delivery Bay - Yo-kai/Wandering/Rank D 4 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -2626,6 +2690,35 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Desolate Lane (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t101g00",
+       "x": 522,
+       "y": 168,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Desolate Lane - Yo-kai/Wandering/Rank E 1 (100%)"
+      },
+      {
+       "ref": "Desolate Lane - Yo-kai/Wandering/Rank E 2 (100%)"
+      },
+      {
+       "ref": "Desolate Lane - Yo-kai/Wandering/Rank E 3 (100%)"
       }
      ]
     }
@@ -4080,6 +4173,35 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Hidden Side Street (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t103g00",
+       "x": 531,
+       "y": 629,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Hidden Side Street - Yo-kai/Wandering/Rank E 1 (100%)"
+      },
+      {
+       "ref": "Hidden Side Street - Yo-kai/Wandering/Rank E 2 (100%)"
+      },
+      {
+       "ref": "Hidden Side Street - Yo-kai/Wandering/Rank E 3 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -4832,6 +4954,32 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Lonely Waterway (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t101g00",
+       "x": 711,
+       "y": 733,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Lonely Waterway - Yo-kai/Wandering - behind rank C door/Rank E 1 (100%)"
+      },
+      {
+       "ref": "Lonely Waterway - Yo-kai/Wandering - behind rank C door/Rank E 2 (100%)"
       }
      ]
     }
@@ -6160,6 +6308,35 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Rugged Path (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t106g00",
+       "x": 313,
+       "y": 296,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Rugged Path - Yo-kai/Wandering/Rank C 1 (100%)"
+      },
+      {
+       "ref": "Rugged Path - Yo-kai/Wandering/Rank B 1 (100%)"
+      },
+      {
+       "ref": "Rugged Path - Yo-kai/Wandering/Rank B 2 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -6228,6 +6405,38 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Secret Byway (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t103g00",
+       "x": 428,
+       "y": 530,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Secret Byway - Yo-kai/Wandering/Rank E 1 (100%)"
+      },
+      {
+       "ref": "Secret Byway - Yo-kai/Wandering/Rank E 2 (100%)"
+      },
+      {
+       "ref": "Secret Byway - Yo-kai/Wandering/Rank E 3 (100%)"
+      },
+      {
+       "ref": "Secret Byway - Yo-kai/Wandering/Rank D 1 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -6274,6 +6483,32 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Shady Back Alley (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t101g00",
+       "x": 685,
+       "y": 733,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Shady Back Alley - Yo-kai/Wandering/Rank E 1 (100%)"
+      },
+      {
+       "ref": "Shady Back Alley - Yo-kai/Wandering/Rank E 2 (100%)"
       }
      ]
     }
@@ -7032,6 +7267,32 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Shopping Street Narrows (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t105g00",
+       "x": 440,
+       "y": 532,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Shopping Street Narrows - Yo-kai/Wandering/Rank C 1 (100%)"
+      },
+      {
+       "ref": "Shopping Street Narrows - Yo-kai/Wandering/Rank C 2 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -7136,6 +7397,29 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Springdale Business Tower - 1F (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t104g00",
+       "x": 476,
+       "y": 571,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Springdale Business Tower - 1F - Yo-kai/Wandering/Rank E 1 (100%)"
       }
      ]
     }
@@ -7885,6 +8169,35 @@
        ]
       }
      ]
+    },
+    {
+     "name": "The Catwalk (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t101g00",
+       "x": 518,
+       "y": 433,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "The Catwalk - Yo-kai/Wandering/Rank E 1 (100%)"
+      },
+      {
+       "ref": "The Catwalk - Yo-kai/Wandering/Rank E 2 (100%)"
+      },
+      {
+       "ref": "The Catwalk - Yo-kai/Wandering/Rank E 3 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -7921,6 +8234,29 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Tranquility Apts. - A-204 (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t105g00",
+       "x": 389,
+       "y": 649,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Tranquility Apts. - A-204 - Yo-kai/Wandering/Rank C 1 (100%)"
       }
      ]
     }
@@ -7971,6 +8307,32 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Tranquility Apts. - B-201 (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t105g00",
+       "x": 415,
+       "y": 649,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Tranquility Apts. - B-201 - Yo-kai/Wandering/Rank C 1 (100%)"
+      },
+      {
+       "ref": "Tranquility Apts. - B-201 - Yo-kai/Wandering/Rank C 2 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -8009,6 +8371,29 @@
        ]
       }
      ]
+    },
+    {
+     "name": "Tranquility Apts. - B-203 (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t105g00",
+       "x": 441,
+       "y": 649,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Tranquility Apts. - B-203 - Yo-kai/Wandering/Rank C 1 (100%)"
+      }
+     ]
     }
    ]
   },
@@ -8045,6 +8430,29 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Tranquility Apts. - C-303 (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t105g00",
+       "x": 467,
+       "y": 649,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Tranquility Apts. - C-303 - Yo-kai/Wandering/Rank C 1 (100%)"
       }
      ]
     }
@@ -8103,6 +8511,35 @@
        "visibility_rules": [
         "medallium_sanity"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Tucked Away Lot (Yo-kai)",
+     "map_locations": [
+      {
+       "map": "t103g00",
+       "x": 669,
+       "y": 518,
+       "size": 22,
+       "border_thickness": 2,
+       "shape": "diamond"
+      }
+     ],
+     "chest_unopened_img": "images/items/medallium_sanity.png",
+     "chest_opened_img": "images/items/medallium_done.png",
+     "visibility_rules": [
+      "medallium_sanity"
+     ],
+     "sections": [
+      {
+       "ref": "Tucked Away Lot - Yo-kai/Wandering/Rank E 1 (100%)"
+      },
+      {
+       "ref": "Tucked Away Lot - Yo-kai/Wandering/Rank E 2 (100%)"
+      },
+      {
+       "ref": "Tucked Away Lot - Yo-kai/Wandering/Rank E 3 (100%)"
       }
      ]
     }

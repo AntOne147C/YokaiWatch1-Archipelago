@@ -800,6 +800,11 @@ def install(patch_path, report=print):
         # and the older versions of those tables, which get the same Yo-kai
         names += [n for v in randomise_yokai.encounter_versions(
             archive.where).values() for n in v]
+        # the crosswalk fight's Yo-kai (2026-12-05): battle/common_enc
+        if (yokai.get("plan") or {}).get("crosswalk"):
+            names += sorted(n for n in archive.where
+                            if n.startswith(randomise_yokai.COMMON_ENC)
+                            and n.endswith(".cfg.bin"))
         clash = sorted(set(names) & set(files))
         if clash:
             raise SystemExit(f"the bundle already holds {clash}: it was "
@@ -821,7 +826,9 @@ def install(patch_path, report=print):
                    + (f", {len(plan['evolve'])} evolution(s)"
                       if plan.get("evolve") is not None else "")
                    + (f", {len(plan['fusion'])} fusion(s)"
-                      if plan.get("fusion") else ""))
+                      if plan.get("fusion") else "")
+                   + (f", crosswalk fight 0x{plan['crosswalk']:08X}"
+                      if plan.get("crosswalk") else ""))
         else:
             # A patch from before the plan: the shuffle runs here, as it did.
             shuffled = randomise_yokai.shuffle(

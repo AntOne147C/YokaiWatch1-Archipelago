@@ -66,8 +66,9 @@ def build(held, name_of_location, info=None):
     for top in tree:
         for zone in top.get("children", ()):
             for section in zone.get("sections", ()):
-                index[(top["name"], zone["name"], section["name"])] = section
-    paths = {}
+                if "ref" not in section:
+                    index[(top["name"], zone["name"], section["name"])] = section
+    paths, renamed = {}, {}
     for key, (top, zone, short) in panel["slots"].items():
         section = index.get((top, zone, short))
         if section is None:
@@ -83,7 +84,15 @@ def build(held, name_of_location, info=None):
                 name = (f"{who} - {objects} - Rank {rank} ({chance:g}%"
                         f"{', night' if night else ''})")
             section["name"] = name
+            renamed[f"{top}/{zone}/{short}"] = f"{top}/{zone}/{name}"
         paths[key] = f"@{top}/{zone}/{name}"
+    # a small map's badge on the street refers to its sections by name
+    # (make_poptracker.py, 2026-12-05): follow the new names
+    for top in tree:
+        for zone in top.get("children", ()):
+            for section in zone.get("sections", ()):
+                if section.get("ref") in renamed:
+                    section["ref"] = renamed[section["ref"]]
     lines = [MARK, "-- this seed's spawn panel: slot key -> its section",
              "SLOT = {"]
     for key in sorted(paths):
