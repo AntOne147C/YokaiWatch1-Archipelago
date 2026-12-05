@@ -226,7 +226,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - one that only hides **at night** needs night;
 - **gifts** count: the Yo-kai the story's chapters and the quests always hand over;
 - an **evolution** counts once its base form does, a **legendary** once all eight Yo-kai of its seal do;
-- inspirited people, fusions and the Crank-a-kai do not count: an entry only reachable that way only
+- a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
+- inspirited people and the Crank-a-kai do not count: an entry only reachable that way only
   holds filler.
 
 With Quest Sanity, a quest that asks for a Yo-kai is only in logic once that Yo-kai can be met.
@@ -275,7 +276,7 @@ own patch gives you the right game.
 | `goal_boss` | `wobblewok` | The boss you must beat: `mckraken` or `wobblewok`. Always required; the two below are extra conditions on top of it. |
 | `goal_medallium` | on | Also befriend `goal_medallium_count` Yo-kai. |
 | `goal_medallium_count` | 100 | 1–223. |
-| `goal_items` | on | Also collect the boss's own tokens: **Blossoming Petals** for McKraken, **Torn Ofuda** for Wobblewok. In game they are the Excitement Coin, renamed and redrawn; they count when you receive them, so spending one in the Crank-a-kai loses nothing. The client shows "Collected: n/m" in its window title (and `/goal`), and puts back in your bag any lost to loading an older save. |
+| `goal_items` | on | Also collect the boss's own tokens: **Blossoming Petals** for McKraken, **Torn Ofuda** for Wobblewok. In game they are the Excitement Coin, renamed and redrawn; they count as soon as you receive them, and the Crank-a-kai does not take them. The client shows "Collected: n/m" in its window title (and `/goal`), and puts back in your bag any lost to loading an older save. |
 | `goal_items_placed` | 50 | 1–100. How many tokens are shuffled into the multiworld. |
 | `goal_items_required` | 30 | 1–100. How many the goal asks for (at most `goal_items_placed`). |
 

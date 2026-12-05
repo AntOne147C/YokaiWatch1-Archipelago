@@ -12,11 +12,10 @@ FILLER_SLUGS = {'black_syrup': 'Black Syrup', 'a_serious_life': 'A Serious Life'
 
 
 class FillerItem(OptionSet):
-    """The items that fill a location Archipelago has nothing else to put in
-    (Medallium and bug entries, and the like): each one is drawn at random
-    from this list. List item names, or [All] for every filler offered
-    (the commonest non-progression items of the game). An older YAML
-    naming one item (a_serious_life) still works.
+    """The filler items used when the multiworld needs more items, each drawn
+    at random from this list. Name the ones you want, or [All] for all of
+    them: Black Syrup, A Serious Life, Medium Exporb, Getaway Plush, Bronze
+    Doll, Hidden Hits, Silver Doll, Staminum Alpha.
     """
 
     display_name = "Filler Items"
@@ -36,18 +35,12 @@ class FillerItem(OptionSet):
 
 
 class YokaiStatusRandomizer(OptionSet):
-    """YStR: give every Yo-kai another one's attributes - the ones listed.
+    """Shuffle these stats between Yo-kai: any of Rank, Befriend Rate, Tribe
+    and Rarity, or [All] for the four. An empty list [] turns it off.
 
-    Rank: swapped around 1:1, so the modded game has exactly as many rank S
-      Yo-kai as the base game.
-    Befriend Rate: the befriending tier, swapped around 1:1 the same way.
-    Tribe: each Yo-kai draws one of the eight tribes.
-    Rarity: the rare flag, swapped around 1:1.
-
-    Pick any of them, e.g. [Rank, Tribe], or [All] for the four; an empty
-    list turns YStR off. On its own this changes what the Yo-kai you
-    already know ARE. With the spawn randomizer as well, it changes who you
-    meet and what they are.
+    Rank, Befriend Rate and Rarity are swapped between Yo-kai, so the game
+    keeps as many of each (as many rank S Yo-kai, for example). Tribe is
+    drawn freely among the eight tribes.
     """
 
     display_name = "Yo-kai Status Randomizer"
@@ -56,51 +49,42 @@ class YokaiStatusRandomizer(OptionSet):
 
 
 class YokaiSpawnRandomizer(DefaultOnToggle):
-    """YSpR: repopulate the wild encounters, zone by zone and rank by rank.
+    """Change which Yo-kai you meet in the wild. In each zone, every Yo-kai
+    that wanders or hides (in trees, under cars...) is replaced by another
+    one of the same rank.
 
-    The Yo-kai that wander and the ones that hide in trees and the like, as
-    YKWrandomizer does it: in a zone, each Yo-kai becomes one other, of the
-    same rank in the mod, and only one that hides (or wanders) in the base
-    game too, since a Yo-kai with no hiding animation never shows. The fixed
-    spots of the base game - a given Yo-kai under a given car or vending
-    machine - are left as they are, like YKWrandomizer leaves them. Every
-    wild Yo-kai keeps at least one place, and the story's Buhu, Dulluma and
-    Mochismo keep theirs.
+    The fixed spots of the base game (one given Yo-kai under one given car)
+    stay as they are, every wild Yo-kai can still be found somewhere, and
+    the Yo-kai the story needs (Buhu, Dulluma, Mochismo) keep their places.
     """
 
     display_name = "Yo-kai Spawn Randomizer"
 
 
 class LegendaryRandomizer(DefaultOnToggle):
-    """Choose five other Legendary Yo-kai, and new Medallium seals for them.
+    """Five other Yo-kai become the Legendary Yo-kai, each with a new Medallium
+    seal: eight Yo-kai to befriend, all shown in the Medallium from the
+    start.
 
-    Each legendary is unlocked by befriending the eight Yo-kai of its seal.
-    With this on, five other Yo-kai become legendary, and every seal asks for
-    eight new Yo-kai - all eight revealed in the Medallium from the start.
-
-    Everything stays obtainable, and that is checked rather than hoped for.
-    A new legendary swaps identities with the one it replaces: it leaves the
-    wild and comes only from its seal, while the former legendary becomes
-    catchable and stands exactly where the new one used to, at its rank. The
-    forty seal Yo-kai are all different, none is legendary, and every one of
-    them can be met somewhere in the world.
+    A new legendary only comes from its seal; the legendary it replaces
+    becomes a normal Yo-kai, found where the new one used to be. Every seal
+    can be completed.
     """
 
     display_name = "Legendary Randomizer"
 
 
 class EvolutionRandomization(Choice):
-    """Change which Yo-kai evolve, and into what.
+    """Which Yo-kai evolve, and into what.
 
     off: the base game's evolutions.
-    random_targets: the Yo-kai that evolve in the base game still evolve, at
-    the same level, but each into a Yo-kai drawn at random.
-    pairs_at_level_30: the base game's evolutions are gone; the Yo-kai are
-    paired up, and in each pair the lower rank one evolves into the other at
-    level 30 (two of the same rank: either way round).
+    random_targets: the same Yo-kai evolve at the same level, each into a
+    random Yo-kai.
+    pairs_at_level_30: new evolutions - the Yo-kai are paired up, and in
+    each pair the lower rank one evolves into the other at level 30.
 
-    With Medallium Sanity an evolved Yo-kai's entry is in logic as soon as its
-    base form's is.
+    With Medallium Sanity, an evolved Yo-kai is in logic once its base form
+    is.
     """
 
     display_name = "Evolution Randomization"
@@ -111,27 +95,21 @@ class EvolutionRandomization(Choice):
 
 
 class FusionRandomization(DefaultOnToggle):
-    """The fusions that give a Yo-kai keep their ingredients (a Yo-kai and a
-    Yo-kai, or a Yo-kai and an item) but give another Yo-kai, drawn among the
-    results of those fusions.
+    """Fusions keep their ingredients but give a different Yo-kai, drawn among
+    the Yo-kai that fusions give.
 
-    With Medallium Sanity a fused Yo-kai's entry is in logic once both
-    ingredients are (a Yo-kai through its own entry, an item once you have
-    it) and fusing is open ("Fusion Time!", Shoten Temple).
+    Fusing opens with the quest "Fusion Time!" at the Shoten Temple. With
+    Medallium Sanity, a fused Yo-kai is in logic once both its ingredients
+    are and fusing is open.
     """
 
     display_name = "Fusion Randomization"
 
 
 class BefriendRate(Range):
-    """Multiply every befriending chance, as a percentage of vanilla.
-
-    Yo-kai Watch 1 befriends with a chance of 1/N, N set by the Yo-kai's
-    class (1/8 for the easiest, 1/1024 for the hardest, and harder for each
-    further copy you own), plus a bonus for food and for Popularity. This
-    multiplies all of it: 1000 turns 1/128 into 1/13 and makes the easiest
-    class certain. 100 leaves the game alone, 50 halves every chance. A
-    Yo-kai that can never be befriended stays that way.
+    """Multiply every befriending chance, in percent. 100 is the base game, 200
+    doubles every chance, 1000 multiplies it by ten (1/128 becomes about
+    1/13). A Yo-kai that can never be befriended stays that way.
     """
 
     display_name = "Befriending Rate"
@@ -141,9 +119,8 @@ class BefriendRate(Range):
 
 
 class ExperienceRate(Range):
-    """Multiply the EXP every Yo-kai gives when defeated, as a percentage of
-    vanilla. 100 leaves the game alone, 200 doubles it, 1000 gives ten
-    times as much. Bosses included.
+    """Multiply the EXP that Yo-kai give in battle, and the EXP of the Exporbs,
+    in percent. 100 is the base game, 200 doubles it.
     """
 
     display_name = "Experience Rate"
@@ -153,9 +130,9 @@ class ExperienceRate(Range):
 
 
 class MoneyRate(Range):
-    """Multiply the money every Yo-kai gives when defeated, as a percentage
-    of vanilla, and what the Bronze, Silver and Golden Dolls sell for. 100
-    leaves the game alone, 200 doubles it.
+    """Multiply the money that Yo-kai give in battle, and the sale price of the
+    Bronze, Silver and Golden Dolls, in percent. 100 is the base game, 200
+    doubles it.
     """
 
     display_name = "Money Rate"
@@ -165,14 +142,10 @@ class MoneyRate(Range):
 
 
 class AllBefriendingPossibilities(DefaultOnToggle):
-    """Every Yo-kai that wants to befriend you after a battle does.
-
-    In the base game only one of them may: of all those whose roll
-    succeeds, the game keeps one of the hardest to befriend and drops the
-    others. With this on the game still gives its one after the battle, and
-    the others follow one by one once you walk again, each with a bubble
-    and the game's own "joined" message. Needs the client running. With
-    Befriend Guarantee, every Yo-kai of the battle joins.
+    """In the base game only one Yo-kai can befriend you after a battle, even
+    when several want to. With this on, the others join too: one by one once
+    you walk again, each with the game's own befriending scene. Needs the
+    client running.
     """
 
     display_name = "All Befriending Possibilities"
@@ -180,60 +153,51 @@ class AllBefriendingPossibilities(DefaultOnToggle):
 
 class BefriendGuarantee(Toggle):
     """Every Yo-kai you beat wants to befriend you (bosses and legendaries
-    excepted, as in the base game). Befriending Rate no longer matters.
-
-    The game still lets only ONE of them join after a battle: turning on All
-    Befriending Possibilities as well is recommended, so the others of the
-    battle join too.
+    excepted); Befriending Rate no longer matters. The game still keeps only
+    one per battle, so turn on All Befriending Possibilities too.
     """
 
     display_name = "Befriend Guarantee"
 
 
 class InfiniteStamina(DefaultOnToggle):
-    """Never run out of stamina in the field: the client keeps the running
-    gauge full, so you can run for as long as you like.
+    """Your running stamina never runs out. Needs the client running.
     """
 
     display_name = "Infinite Stamina"
 
 
 class MirapoFirstVisit(DefaultOnToggle):
-    """The Mirapo stand on their maps from the start of the game (in the
-    base game they come with chapter 8), the one in your room is awake from
-    the start, and each other one wakes up the first time you set foot on
-    the map it takes you to: no need to find it and
-    talk to it, it is in the warp menu from then on. Nothing changes in the
-    logic.
+    """The Mirapo are on their maps from the start of the game (in the base
+    game they come in chapter 8). The one in your room is awake from the
+    start, and every other one wakes up the first time you enter the map it
+    leads to, so you can warp there without finding it first. Needs the
+    client running. Does not change the logic.
     """
 
     display_name = "Mirapo on First Visit"
 
 
 class MedalliumSanity(DefaultOnToggle):
-    """Every Medallium entry becomes a check.
+    """Every Yo-kai page of the Medallium is a check (223 checks), sent when
+    its entry fills. An entry already filled in your save counts too.
 
-    One location per Yo-kai page of the Medallium (the boss pages are left
-    out). The check is sent the moment the entry fills, whether the client
-    was running or not - an entry already filled in the save counts too.
-
-    The logic reads this seed's own world, after the Yo-kai randomizers: a
-    Yo-kai that wanders a map counts whatever its rank, one that hides (trees,
-    cars...) wants the Watch at its rank, and one that only hides at night
-    wants night. Gifts of the story and of quests count, an evolution counts
-    once its base form does, a legendary once all eight Yo-kai of its seal
-    do. Inspirited people, fusions and the Crank-a-kai do not count: an entry
-    only reachable that way only ever holds filler.
+    The logic follows your seed's own Yo-kai: a Yo-kai that wanders a map is
+    in logic once you can reach that map, one that hides needs the Watch at
+    its rank, one that only appears at night needs night. Story and quest
+    gifts, evolutions, fusions and legendary seals count. Inspirited people
+    and the Crank-a-kai do not: an entry only reachable that way only holds
+    filler.
     """
 
     display_name = "Medallium Sanity"
 
 
 class MedalliumTrigger(Choice):
-    """What fills a Medallium entry, as far as the check is concerned.
+    """What counts as filling a Medallium entry for its check.
 
     befriended: the Yo-kai has joined you at least once.
-    seen: you have met it in a battle, befriended or not.
+    seen: you have met it in a battle.
     """
 
     display_name = "Medallium Trigger"
@@ -243,15 +207,13 @@ class MedalliumTrigger(Choice):
 
 
 class MedalliumFillerPercentage(Range):
-    """How much of the Medallium is forced to hold filler, in percent.
+    """With Medallium Sanity, the share of the Medallium checks (in percent)
+    that only hold filler.
 
-    Counted over all the Medallium locations. The entries that cannot be dated
-    already hold filler only and count towards it; the rest of the share is
-    drawn at random among the others. 100 makes every entry filler.
-
-    30 by default. Lower, more entries hold items a run needs; the logic behind
-    them reads the seed's own world and is checked by tools against the
-    real game tables, but is not yet confirmed in play.
+    The entries that cannot be reached reliably already only hold filler and
+    count towards it; the rest is drawn at random. 100: the Medallium never
+    holds anything you need. Lower: more of what you need hides in the
+    Medallium.
     """
 
     display_name = "Medallium Filler Percentage"
@@ -261,12 +223,12 @@ class MedalliumFillerPercentage(Range):
 
 
 class MedalliumMinimumChance(Range):
-    """With Medallium Sanity, an entry whose Yo-kai shows up less often than
-    this, in percent, only ever holds filler.
+    """With Medallium Sanity, an entry whose Yo-kai is rarer than this (in
+    percent) only holds filler.
 
-    The chance is the best one over the seed's world: one search of a hiding
-    place (tree, car...) at the best time and weather, or 100 for a Yo-kai
-    that wanders a map or is handed over. 0 keeps every entry.
+    The chance is the best one in your seed: one search of a hiding place,
+    at the best time and weather. A Yo-kai that wanders a map or is given to
+    you counts as 100. 0 keeps every entry.
     """
 
     display_name = "Medallium Minimum Chance"
@@ -276,13 +238,12 @@ class MedalliumMinimumChance(Range):
 
 
 class MedalliumMinimumBefriendChance(Range):
-    """With Medallium Sanity and the "befriended" trigger, an entry whose
-    Yo-kai is harder to befriend than this, in percent, only ever holds filler.
+    """With Medallium Sanity and the befriended trigger, an entry whose Yo-kai
+    is harder to befriend than this (in percent) only holds filler.
 
-    The chance of the first copy, fed the best food of the kind it likes,
-    with Befriending Rate applied: from 4.6 for the hardest class to 50 for
-    the easiest. A Yo-kai that is handed over needs no befriending. 0 keeps
-    every entry.
+    The chance is that of your first one, fed the food it likes best, with
+    Befriending Rate applied. A Yo-kai that is given to you needs no
+    befriending. 0 keeps every entry.
     """
 
     display_name = "Medallium Minimum Befriend Chance"
@@ -292,29 +253,25 @@ class MedalliumMinimumBefriendChance(Range):
 
 
 class ChestSanity(DefaultOnToggle):
-    """The yellow treasure chests are locations that hold anything.
-
-    Off, every chest keeps what it holds in the base game.
+    """Every yellow treasure chest is a check (214 checks). Off, the chests
+    keep what they hold in the base game.
     """
 
     display_name = "Chest Sanity"
 
 
 class ShopSanity(DefaultOnToggle):
-    """The shop and vending machine lines are locations that hold anything.
-
-    Off, every line sells what it sells in the base game.
+    """Every shop and vending machine line is a check (111 checks): buying it
+    sends the check. Off, the shops sell what they sell in the base game.
     """
 
     display_name = "Shop Sanity"
 
 
 class GoalBoss(Choice):
-    """The boss you must beat to win: McKraken or Wobblewok (chapter 11).
-
-    Always required. Goal: Medallium and Goal Items are extra conditions on
-    top of it (2026-12-03). Read from the game's own Medallium: a boss page
-    fills when the boss is beaten, whether the client was running or not.
+    """The boss you must beat to win: McKraken, or Wobblewok (the final boss,
+    chapter 11). Always required; Goal: Medallium and Goal: Items add
+    conditions on top of it.
     """
 
     display_name = "Goal Boss"
@@ -324,27 +281,28 @@ class GoalBoss(Choice):
 
 
 class GoalMedallium(DefaultOnToggle):
-    """An extra goal condition: befriend a number of Yo-kai (see Goal
-    Medallium Count). Counts the Yo-kai pages of the Medallium, not the boss
-    pages.
+    """To win, also befriend a number of Yo-kai (Goal Medallium Count). Counts
+    the Yo-kai pages of the Medallium, not the bosses.
     """
 
     display_name = "Goal: Medallium"
 
 
 class GoalItems(DefaultOnToggle):
-    """An extra goal condition: collect a number of the boss's own tokens -
-    Blossoming Petals for McKraken, Torn Ofuda for Wobblewok - shuffled into
-    the multiworld (Goal Items Placed, Goal Items Required). In game they are
-    the Excitement Coin, renamed and redrawn; they count when received, so
-    spending one in the Crank-a-kai loses nothing.
+    """To win, also collect a number of the boss's tokens, shuffled into the
+    multiworld: Blossoming Petals for McKraken, Torn Ofuda for Wobblewok.
+
+    A token counts as soon as you receive it. The client shows "Collected:
+    n/m" and puts back any token lost by loading an older save. Tokens
+    cannot be spent in the Crank-a-kai.
     """
 
     display_name = "Goal: Items"
 
 
 class GoalItemsPlaced(Range):
-    """How many of the boss's tokens are shuffled into the multiworld."""
+    """How many tokens are shuffled into the multiworld.
+    """
 
     display_name = "Goal Items Placed"
     range_start = 1
@@ -353,7 +311,8 @@ class GoalItemsPlaced(Range):
 
 
 class GoalItemsRequired(Range):
-    """How many of them the goal asks for (at most Goal Items Placed)."""
+    """How many tokens you need (at most Goal Items Placed).
+    """
 
     display_name = "Goal Items Required"
     range_start = 1
@@ -362,7 +321,8 @@ class GoalItemsRequired(Range):
 
 
 class GoalMedalliumCount(Range):
-    """How many Yo-kai the Medallium goal asks for."""
+    """How many Yo-kai Goal: Medallium asks for.
+    """
 
     display_name = "Goal Medallium Count"
     range_start = 1
@@ -371,69 +331,57 @@ class GoalMedalliumCount(Range):
 
 
 class QuestSanity(DefaultOnToggle):
-    """Every reward of the "Quest completed" screen is a check: the quest
-    hands over an Archipelago item instead, one per reward (some quests give
-    up to five).
-
-    These rewards only ever hold filler, like every quest reward: what a
-    quest really waits on is not modelled. Off, quests give their own
-    rewards.
+    """Every reward of the "Quest completed" screen is a check (some quests
+    give up to five). These checks only hold filler: what a quest needs is
+    not in the logic. Off, quests give their own rewards.
     """
 
     display_name = "Quest Sanity"
 
 
 class StartWithBicycle(DefaultOnToggle):
-    """Start the game with the Bicycle in your bag, so you can ride from the
-    first minute.
-
-    The bicycle answers to the item and not to the chapter: the client lets
-    you ride whenever a Bicycle is in the bag, and stops you when there is
-    none. With this on, the Bicycle is not placed anywhere in the multiworld.
+    """Start with the Bicycle in your bag; it is then not placed in the
+    multiworld. Off, you can ride once you receive the Bicycle, whatever the
+    chapter.
     """
 
     display_name = "Start with Bicycle"
 
 
 class PopTrackerYokaiNames(DefaultOnToggle):
-    """With Medallium Sanity, generating also writes a PopTracker pack of
-    your own beside your .apyw1 (..._PopTracker.zip): the Yo-kai spots carry
-    the names of this seed's Yo-kai and what they hide in ("Dulluma - cars,
-    trash cans - Rank E (12%)"). Put the zip in PopTracker's packs folder
-    and open "Yo-kai Watch 1 - <your name> (<seed>)". Off, no zip: use the
-    plain pack.
+    """With Medallium Sanity, generating also writes a PopTracker pack of your
+    own beside your .apyw1 (..._PopTracker.zip). Its Yo-kai spots show your
+    seed's Yo-kai and where they hide ("Dulluma - cars, trash cans - Rank E
+    (12%)"). Put the zip in PopTracker's packs folder. Off: use the plain
+    pack.
     """
 
     display_name = "PopTracker Seed Pack"
 
 
 class BugSanity(DefaultOnToggle):
-    """Every unique bug and fish is a check: the first of each species you
-    catch, its rare (star) form counting as a species of its own - 60 checks
-    in all. Bugs are in logic from chapter 2 (the night-only ones, the
-    Dorcus Stag and the Firefly, from chapter 5, when night opens), fish
-    from chapter 5 with the Fishing Rod. Hard: some of them are rare.
+    """The first catch of every bug and fish species is a check, a rare (star)
+    form counting as a species of its own: 60 checks.
+
+    Bugs are in logic from chapter 2 (the night-only ones once night is
+    open, from chapter 5), fish from chapter 5 with the Fishing Rod.
     """
 
     display_name = "Bug Sanity"
 
 
 class RareFormsFiller(DefaultOnToggle):
-    """With Bug Sanity, the rare (star) form of every bug and fish only ever
-    holds filler, so nothing a run needs waits on a rare catch. The checks
-    stay; they just never block the seed.
+    """With Bug Sanity, the rare (star) forms only hold filler, so nothing you
+    need waits on a rare catch.
     """
 
     display_name = "Rare Forms Filler"
 
 
 class BugFillerPercentage(Range):
-    """With Bug Sanity, how much of the bugs and fish is forced to hold
-    filler, in percent.
-
-    Counted over all 60 Bug Sanity locations. The rare forms already held
-    to filler by Rare Forms Filler count towards it; the rest of the share
-    is drawn at random among the others. 100 makes every catch filler.
+    """With Bug Sanity, the share of the 60 bug and fish checks (in percent)
+    that only hold filler. The rare forms held by Rare Forms Filler count
+    towards it. 100: no bug or fish holds anything you need.
     """
 
     display_name = "Bug Filler Percentage"
@@ -443,11 +391,10 @@ class BugFillerPercentage(Range):
 
 
 class TrapPercentage(Range):
-    """How much of this world's filler is replaced by traps, in percent.
+    """The share of your filler (in percent) that becomes traps. 0: no traps.
 
-    The traps wait until night is open (chapter 4 finished, the Lucky Undies),
-    and play when you walk in the field, never in a battle, a cutscene or a
-    menu. 0 means no traps.
+    Traps wait until night is open (after chapter 4), and only go off while
+    you walk in the field: never in a battle, a cutscene or a menu.
     """
 
     display_name = "Trap Percentage"
@@ -458,9 +405,9 @@ class TrapPercentage(Range):
 
 class TerrorTimeTrapWeight(Range):
     """How often a trap is a Terror Time Trap: Terror Time starts where you
-    stand. It only starts on the five maps where the game has a Terror Time
-    (Uptown Springdale, Blossom Heights, Downtown Springdale, Shopper's Row
-    and Breezy Hills, outdoors); elsewhere it waits for you to get there.
+    stand, with the Oni your save is at. It only starts outdoors in Uptown
+    Springdale, Blossom Heights, Downtown Springdale, Shopper's Row or
+    Breezy Hills; elsewhere it waits until you get there.
     """
 
     display_name = "Terror Time Trap Weight"
@@ -471,7 +418,11 @@ class TerrorTimeTrapWeight(Range):
 
 class ChangeTimeTrapWeight(Range):
     """How often a trap is a Change Time Trap: day turns to night (22:00) and
-    night to day (10:00).
+    night to day (10:00), with the game's day/night animation.
+
+    It waits while you are somewhere the base game never changes the time:
+    the school's classrooms, the Gourd Pond Museum, the dungeons, the back
+    alleys and the Waterway.
     """
 
     display_name = "Change Time Trap Weight"
@@ -481,18 +432,19 @@ class ChangeTimeTrapWeight(Range):
 
 
 class ItemNotifications(Toggle):
-    """Show a speech bubble in the game for every item you receive and every
-    item you find for another player, its name in the colour of its
-    importance (progression, useful, filler, trap) and the other player's
-    name in yellow. Items bought together share one bubble.
+    """Show a speech bubble in the game for every item you receive or send,
+    coloured by importance. Not recommended for now: the bubbles can
+    misbehave. Follow your items in the client instead.
     """
 
     display_name = "Item Notifications"
 
 
 class YW1DeathLink(DeathLink):
-    """When you die, everyone who enabled death link dies. Of course, the
-    reverse is true too. On by default here (2026-12-05, ANT's YAML)."""
+    """When your team is defeated, everyone with Death Link on is defeated too,
+    and the other way round. A Death Link sends you back to where you
+    entered the map.
+    """
 
     default = 1
 
@@ -506,8 +458,6 @@ class YokaiWatchOptions(PerGameCommonOptions):
     evolution_randomization: EvolutionRandomization
     fusion_randomization: FusionRandomization
     befriend_rate: BefriendRate
-    medallium_minimum_chance: MedalliumMinimumChance
-    medallium_minimum_befriend_chance: MedalliumMinimumBefriendChance
     experience_rate: ExperienceRate
     money_rate: MoneyRate
     all_befriending_possibilities: AllBefriendingPossibilities
@@ -517,6 +467,8 @@ class YokaiWatchOptions(PerGameCommonOptions):
     medallium_sanity: MedalliumSanity
     medallium_trigger: MedalliumTrigger
     medallium_filler_percentage: MedalliumFillerPercentage
+    medallium_minimum_chance: MedalliumMinimumChance
+    medallium_minimum_befriend_chance: MedalliumMinimumBefriendChance
     poptracker_yokai_names: PopTrackerYokaiNames
     chest_sanity: ChestSanity
     shop_sanity: ShopSanity

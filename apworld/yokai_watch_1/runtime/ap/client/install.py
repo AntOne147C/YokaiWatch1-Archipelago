@@ -341,6 +341,75 @@ GOAL_TOKEN_LOOK = {
 }
 
 
+# 2026-12-05 (ANT: "the Excitement Coin can still be used in the
+# Crank-a-kai"). item_config ITEM_CONSUME field 3 is the item's category - 70
+# for every coin, 0 for the dolls and blades, which are only kept or sold -
+# and capsule_config keys one prize list per coin (CAPSULE_RATE_DATA_BEGIN,
+# field 0). The token stops being a coin, and its prize list is keyed to the
+# Dancing Star, which the client takes out of the bag the moment it appears:
+# whichever of the two the machine goes by, the token is not offered. Same
+# lengths, nothing moves.
+CATEGORY_FIELD, COIN_CATEGORY, KEPT_CATEGORY = 3, 70, 0
+CAPSULE_CONFIG = "capsule_config.cfg.bin"
+SENTINEL_ITEM, SENTINEL_STAND_IN = 0xAC952579, 0x345E1EF4  # Dancing Star, Black Syrup
+
+
+def token_not_a_coin(raw):
+    """item_config bytes with the Excitement Coin out of the coin category."""
+    from cfgbin import CfgBin
+    out = bytearray(raw)
+    for row in CfgBin(None, raw).by_key("ITEM_CONSUME"):
+        if row.values[0] & 0xFFFFFFFF == EXCITEMENT_COIN \
+                and row.values[CATEGORY_FIELD] == COIN_CATEGORY:
+            struct.pack_into("<i", out, row.values_offset + CATEGORY_FIELD * 4,
+                             KEPT_CATEGORY)
+    return bytes(out)
+
+
+def capsule_without_token(raw):
+    """capsule_config bytes with the Excitement Coin's prize list keyed to
+    the Dancing Star instead."""
+    from cfgbin import CfgBin
+    out = bytearray(raw)
+    for row in CfgBin(None, raw).by_key("CAPSULE_RATE_DATA_BEGIN"):
+        if row.values[0] & 0xFFFFFFFF == EXCITEMENT_COIN:
+            struct.pack_into("<I", out, row.values_offset, SENTINEL_ITEM)
+    return bytes(out)
+
+
+# 2026-12-05 (ANT: "Dancing Stars on the ground and in the search points").
+# The Dancing Star is the filler checks' marker, and the base game hands it
+# out by itself: a search point's item list (<map>_watchmap_*.cfg.bin,
+# WM_ITEM_PRESET_DATA, field 0, in 20 maps) and one Yo-kai's rare battle drop
+# (chara_base CHARA_BASE_YOKAI_INFO, fields 18 and 19: the common and rare
+# drop). The purple chests were already scrubbed (patch_chests.py); these
+# get the same Black Syrup. Read from the tables the game will use, after the
+# Yo-kai shuffle, since those tables are not in the bundle.
+DROP_FIELDS = {"WM_ITEM_PRESET_DATA": (0,), "CHARA_BASE_YOKAI_INFO": (18, 19)}
+
+
+def drop_tables(names):
+    """The tables that can hand out the Dancing Star by themselves."""
+    return sorted(n for n in names if n.endswith(".cfg.bin")
+                  and ("_watchmap_" in n or n.startswith("chara_base_")))
+
+
+def without_marker_drops(raw):
+    """(bytes with every Dancing Star drop made Black Syrup, rows changed)."""
+    from cfgbin import CfgBin
+    out, changed = bytearray(raw), 0
+    table = CfgBin(None, raw)
+    for key, fields in DROP_FIELDS.items():
+        for row in table.by_key(key):
+            for field in fields:
+                if field < len(row.values) \
+                        and row.values[field] & 0xFFFFFFFF == SENTINEL_ITEM:
+                    struct.pack_into("<I", out, row.values_offset + field * 4,
+                                     SENTINEL_STAND_IN)
+                    changed += 1
+    return bytes(out), changed
+
+
 def token_icons(token, sheet):
     """{file name: bytes}: the token's 64x64 picture and the 32x32 sheet
     (`sheet`, the bytes the game would read) with its cell redrawn; {} when
@@ -794,6 +863,11 @@ def install(patch_path, report=print):
         files.update(drawn)
         report(f"  the Excitement Coin is now the {token}"
                + ("" if drawn else " (its drawing is missing: old icon)"))
+        # ... and no longer a coin the Crank-a-kai takes
+        items = token_not_a_coin(items)
+        files[ITEM_CONFIG] = items
+        files[CAPSULE_CONFIG] = capsule_without_token(own(CAPSULE_CONFIG))
+        report(f"  the {token} cannot be spent in the Crank-a-kai")
     # What the menus say, from the table the game will really use: the three
     # Archipelago items by class, the Exporbs' EXP and the dolls' price.
     files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items, token)
@@ -809,6 +883,17 @@ def install(patch_path, report=print):
                 files[name] = new
                 lifted += 1
         report(f"  Mirapo there from the start ({lifted} map(s))")
+    # The filler marker (Dancing Star) out of the search points and drops
+    if archive is None:
+        archive = mod_bundle.Archive(game)
+    scrubbed = tables = 0
+    for name in drop_tables(set(archive.where) | set(files)):
+        new, changed = without_marker_drops(own(name))
+        if changed:
+            files[name] = new
+            scrubbed, tables = scrubbed + changed, tables + 1
+    report(f"  Dancing Star out of the search points and drops "
+           f"({scrubbed} row(s) in {tables} table(s))")
 
     target = mods_folder(config["emulator"])
     os.makedirs(target, exist_ok=True)
