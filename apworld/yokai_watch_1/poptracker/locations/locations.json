@@ -365,7 +365,7 @@
         ],
         "sections": [
           {
-            "ref": "Downtown Springdale/Behind Frostia's Place/Chest 1"
+            "ref": "Behind Frostia's Place - Yo-kai/Behind Frostia's Place/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -1082,31 +1082,6 @@
         ]
       },
       {
-        "name": "Hidden Side Street",
-        "map_locations": [
-          {
-            "map": "t103g00",
-            "x": 507,
-            "y": 629
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
-        ]
-      },
-      {
         "name": "Hot Spring",
         "map_locations": [
           {
@@ -1134,7 +1109,7 @@
             "name": "Reward for Beating Sproink (Ch.4)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,night"
+              "chapter_4,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,night"
             ]
           },
           {
@@ -1207,31 +1182,6 @@
               "quest_sanity"
             ]
           }
-        ]
-      },
-      {
-        "name": "Secret Byway",
-        "map_locations": [
-          {
-            "map": "t103g00",
-            "x": 404,
-            "y": 530
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
         ]
       },
       {
@@ -1335,35 +1285,6 @@
             ],
             "visibility_rules": [
               "quest_sanity"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Tucked Away Lot",
-        "map_locations": [
-          {
-            "map": "t103g00",
-            "x": 645,
-            "y": 518
-          }
-        ],
-        "sections": [
-          {
-            "name": "Item from Q-\"Detective Quest 2\" (Roughraff)",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_5,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,detective_badge"
-            ]
-          },
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_4,photo_of_amy"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
             ]
           }
         ]
@@ -1778,31 +1699,6 @@
         ],
         "visibility_rules": [
           "shop_sanity"
-        ]
-      },
-      {
-        "name": "Rugged Path",
-        "map_locations": [
-          {
-            "map": "t106g00",
-            "x": 289,
-            "y": 296
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
         ]
       },
       {
@@ -2586,7 +2482,7 @@
         ],
         "sections": [
           {
-            "ref": "Downtown Springdale/Delivery Bay/Chest 1"
+            "ref": "Delivery Bay - Yo-kai/Delivery Bay/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -2611,13 +2507,13 @@
         ],
         "sections": [
           {
-            "ref": "Uptown Springdale/Desolate Lane/Item from Q-\"Superfandom\" 1"
+            "ref": "Desolate Lane - Yo-kai/Desolate Lane/Item from Q-\"Superfandom\" 1"
           },
           {
-            "ref": "Uptown Springdale/Desolate Lane/Chest 1"
+            "ref": "Desolate Lane - Yo-kai/Desolate Lane/Chest 1"
           },
           {
-            "ref": "Uptown Springdale/Desolate Lane/Chest 2"
+            "ref": "Desolate Lane - Yo-kai/Desolate Lane/Chest 2"
           }
         ]
       }
@@ -3051,76 +2947,6 @@
         ]
       },
       {
-        "name": "Behind Frostia's Place",
-        "map_locations": [
-          {
-            "map": "t104g00",
-            "x": 368,
-            "y": 366
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
-        ]
-      },
-      {
-        "name": "Business Tower",
-        "map_locations": [
-          {
-            "map": "t104g00",
-            "x": 452,
-            "y": 571
-          }
-        ],
-        "sections": [
-          {
-            "name": "Quest Completed - \"Working Hard...ly\"",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "quest_sanity"
-            ]
-          },
-          {
-            "name": "Quest Completed - \"Two Only Live Once\"",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
-            ],
-            "visibility_rules": [
-              "quest_sanity"
-            ]
-          },
-          {
-            "name": "Quest Completed - \"That Meeting Mood\"",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "quest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "quest_sanity"
-        ]
-      },
-      {
         "name": "Central Station",
         "map_locations": [
           {
@@ -3143,31 +2969,6 @@
         ],
         "visibility_rules": [
           "quest_sanity"
-        ]
-      },
-      {
-        "name": "Delivery Bay",
-        "map_locations": [
-          {
-            "map": "t104g00",
-            "x": 633,
-            "y": 532
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
         ]
       },
       {
@@ -3847,7 +3648,7 @@
         ],
         "sections": [
           {
-            "ref": "Blossom Heights/Hidden Side Street/Chest 1"
+            "ref": "Hidden Side Street - Yo-kai/Hidden Side Street/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -4467,10 +4268,10 @@
         ],
         "sections": [
           {
-            "ref": "Uptown Springdale/Shady Back Alley & Loenely Waterway/Lonely Waterway : Chest 1"
+            "ref": "Shady Back Alley - Yo-kai/Shady Back Alley & Loenely Waterway/Lonely Waterway : Chest 1"
           },
           {
-            "ref": "Uptown Springdale/Shady Back Alley & Loenely Waterway/Lonely Waterway : Chest 2"
+            "ref": "Shady Back Alley - Yo-kai/Shady Back Alley & Loenely Waterway/Lonely Waterway : Chest 2"
           }
         ],
         "visibility_rules": [
@@ -5981,7 +5782,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d,photo_of_amy"
+              "chapter_4,rank_d,photo_of_amy,old_mansion_key"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -5989,7 +5790,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,rank_d,photo_of_amy"
+          "chapter_4,rank_d,photo_of_amy,old_mansion_key"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -6009,7 +5810,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,photo_of_amy"
+              "chapter_4,photo_of_amy,old_mansion_key"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -6017,7 +5818,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,photo_of_amy"
+          "chapter_4,photo_of_amy,old_mansion_key"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -6037,7 +5838,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,photo_of_amy"
+              "chapter_4,photo_of_amy,old_mansion_key"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -6045,7 +5846,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,photo_of_amy"
+          "chapter_4,photo_of_amy,old_mansion_key"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -6065,7 +5866,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d,photo_of_amy"
+              "chapter_4,rank_d,photo_of_amy,old_mansion_key"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -6073,7 +5874,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,rank_d,photo_of_amy"
+          "chapter_4,rank_d,photo_of_amy,old_mansion_key"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -6093,7 +5894,7 @@
             "name": "Chest 5",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d,photo_of_amy"
+              "chapter_4,rank_d,photo_of_amy,old_mansion_key"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -6101,7 +5902,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,rank_d,photo_of_amy"
+          "chapter_4,rank_d,photo_of_amy,old_mansion_key"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -6132,7 +5933,7 @@
         ],
         "sections": [
           {
-            "ref": "Breezy Hills/Rugged Path/Chest 1"
+            "ref": "Rugged Path - Yo-kai/Rugged Path/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -6157,7 +5958,7 @@
         ],
         "sections": [
           {
-            "ref": "Blossom Heights/Secret Byway/Chest 1"
+            "ref": "Secret Byway - Yo-kai/Secret Byway/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -6182,7 +5983,7 @@
         ],
         "sections": [
           {
-            "ref": "Uptown Springdale/Shady Back Alley & Loenely Waterway/Shady Back Alley : Chest 1"
+            "ref": "Shady Back Alley - Yo-kai/Shady Back Alley & Loenely Waterway/Shady Back Alley : Chest 1"
           }
         ],
         "visibility_rules": [
@@ -6570,143 +6371,6 @@
         ]
       },
       {
-        "name": "Shopping Street Narrows",
-        "map_locations": [
-          {
-            "map": "t105g00",
-            "x": 416,
-            "y": 532
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
-        ]
-      },
-      {
-        "name": "Tranquility Apartements",
-        "map_locations": [
-          {
-            "map": "t105g00",
-            "x": 365,
-            "y": 649
-          }
-        ],
-        "sections": [
-          {
-            "name": "Tranquility Apts. - A-103 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - A-301 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - B-102 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - B-201 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - B-203 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - B-301 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - C-303 : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Tranquility Apts. - C-303 : Chest 2",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Quest Completed - \"Unlucky Family\"",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "quest_sanity"
-            ]
-          },
-          {
-            "name": "Quest Completed - \"The Peon's Poems\"",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,love_poetry"
-            ],
-            "visibility_rules": [
-              "quest_sanity"
-            ]
-          }
-        ]
-      },
-      {
         "name": "Whatta Find",
         "map_locations": [
           {
@@ -6906,7 +6570,7 @@
         ],
         "sections": [
           {
-            "ref": "Shopper's Row/Shopping Street Narrows/Chest 1"
+            "ref": "Shopping Street Narrows - Yo-kai/Shopping Street Narrows/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -7020,10 +6684,10 @@
         ],
         "sections": [
           {
-            "ref": "Downtown Springdale/Business Tower/Quest Completed - \"Working Hard...ly\""
+            "ref": "Springdale Business Tower - 1F - Yo-kai/Business Tower/Quest Completed - \"Working Hard...ly\""
           },
           {
-            "ref": "Downtown Springdale/Business Tower/Quest Completed - \"Two Only Live Once\""
+            "ref": "Springdale Business Tower - 1F - Yo-kai/Business Tower/Quest Completed - \"Two Only Live Once\""
           }
         ],
         "visibility_rules": [
@@ -8828,7 +8492,7 @@
         ],
         "sections": [
           {
-            "ref": "Uptown Springdale/The Catwalk/Chest 1"
+            "ref": "The Catwalk - Yo-kai/The Catwalk/Chest 1"
           }
         ],
         "visibility_rules": [
@@ -8857,7 +8521,7 @@
         ],
         "sections": [
           {
-            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - B-201 : Chest 1"
+            "ref": "Tranquility Apts. - A-204 - Yo-kai/Tranquility Apartements/Tranquility Apts. - B-201 : Chest 1"
           }
         ],
         "visibility_rules": [
@@ -8882,7 +8546,7 @@
         ],
         "sections": [
           {
-            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - B-203 : Chest 1"
+            "ref": "Tranquility Apts. - A-204 - Yo-kai/Tranquility Apartements/Tranquility Apts. - B-203 : Chest 1"
           }
         ],
         "visibility_rules": [
@@ -8907,10 +8571,10 @@
         ],
         "sections": [
           {
-            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - C-303 : Chest 1"
+            "ref": "Tranquility Apts. - A-204 - Yo-kai/Tranquility Apartements/Tranquility Apts. - C-303 : Chest 1"
           },
           {
-            "ref": "Shopper's Row/Tranquility Apartements/Tranquility Apts. - C-303 : Chest 2"
+            "ref": "Tranquility Apts. - A-204 - Yo-kai/Tranquility Apartements/Tranquility Apts. - C-303 : Chest 2"
           }
         ],
         "visibility_rules": [
@@ -8935,10 +8599,10 @@
         ],
         "sections": [
           {
-            "ref": "Blossom Heights/Tucked Away Lot/Item from Q-\"Detective Quest 2\" (Roughraff)"
+            "ref": "Tucked Away Lot - Yo-kai/Tucked Away Lot/Item from Q-\"Detective Quest 2\" (Roughraff)"
           },
           {
-            "ref": "Blossom Heights/Tucked Away Lot/Chest 1"
+            "ref": "Tucked Away Lot - Yo-kai/Tucked Away Lot/Chest 1"
           }
         ]
       }
@@ -9732,45 +9396,6 @@
         ]
       },
       {
-        "name": "Desolate Lane",
-        "map_locations": [
-          {
-            "map": "t101g00",
-            "x": 498,
-            "y": 168
-          }
-        ],
-        "sections": [
-          {
-            "name": "Item from Q-\"Superfandom\" 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,night"
-            ]
-          },
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Chest 2",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2,rank_a,[chapter_8],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ]
-      },
-      {
         "name": "Everymart Uptown Springdale (1)",
         "map_locations": [
           {
@@ -10024,80 +9649,6 @@
         ],
         "visibility_rules": [
           "quest_sanity"
-        ]
-      },
-      {
-        "name": "Shady Back Alley & Loenely Waterway",
-        "map_locations": [
-          {
-            "map": "t101g00",
-            "x": 661,
-            "y": 733
-          }
-        ],
-        "sections": [
-          {
-            "name": "Reward for Beating Roughraff (Ch.2)",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2"
-            ]
-          },
-          {
-            "name": "Shady Back Alley : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Lonely Waterway : Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2,rank_c,[chapter_6],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          },
-          {
-            "name": "Lonely Waterway : Chest 2",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2,rank_c,[chapter_6],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "The Catwalk",
-        "map_locations": [
-          {
-            "map": "t101g00",
-            "x": 494,
-            "y": 433
-          }
-        ],
-        "sections": [
-          {
-            "name": "Chest 1",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_2"
-            ],
-            "visibility_rules": [
-              "chest_sanity"
-            ]
-          }
-        ],
-        "visibility_rules": [
-          "chest_sanity"
         ]
       }
     ]

@@ -2875,14 +2875,17 @@
     [
      4,
      0,
-     []
+     [
+      "Old Mansion Key"
+     ]
     ]
    ],
    "kind": "given",
    "chapter": 4,
    "map": null,
    "items": [
-    "Photo of Amy"
+    "Photo of Amy",
+    "Old Mansion Key"
    ],
    "wild_maps": [
     "t103g00"
@@ -9192,14 +9195,17 @@
     [
      4,
      0,
-     []
+     [
+      "Old Mansion Key"
+     ]
     ]
    ],
    "kind": "given",
    "chapter": 4,
    "map": null,
    "items": [
-    "Photo of Amy"
+    "Photo of Amy",
+    "Old Mansion Key"
    ],
    "wild_maps": [
     "t103g00"
@@ -13488,6 +13494,9 @@
   ],
   "t101i58": [
    "School Keys"
+  ],
+  "t103d35": [
+   "Old Mansion Key"
   ],
   "t104d03": [
    "Dad's Papers"

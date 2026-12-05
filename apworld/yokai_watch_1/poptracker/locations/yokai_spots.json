@@ -276,6 +276,7 @@
   {
     "name": "Behind Frostia's Place - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -340,23 +341,25 @@
         ]
       },
       {
-        "name": "Behind Frostia's Place (Yo-kai)",
+        "name": "Behind Frostia's Place",
         "map_locations": [
           {
             "map": "t104g00",
-            "x": 392,
-            "y": 366,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 368,
+            "y": 366
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Behind Frostia's Place - Yo-kai/Wandering/Rank D 1 (100%)"
           },
@@ -369,6 +372,10 @@
           {
             "ref": "Behind Frostia's Place - Yo-kai/Wandering/Rank D 4 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
@@ -2538,6 +2545,7 @@
   {
     "name": "Delivery Bay - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -2602,23 +2610,25 @@
         ]
       },
       {
-        "name": "Delivery Bay (Yo-kai)",
+        "name": "Delivery Bay",
         "map_locations": [
           {
             "map": "t104g00",
-            "x": 657,
-            "y": 532,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 633,
+            "y": 532
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Delivery Bay - Yo-kai/Wandering/Rank D 1 (100%)"
           },
@@ -2631,15 +2641,16 @@
           {
             "ref": "Delivery Bay - Yo-kai/Wandering/Rank D 4 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
   },
   {
     "name": "Desolate Lane - Yo-kai",
-    "visibility_rules": [
-      "medallium_sanity"
-    ],
     "children": [
       {
         "name": "Wandering",
@@ -2692,23 +2703,42 @@
         ]
       },
       {
-        "name": "Desolate Lane (Yo-kai)",
+        "name": "Desolate Lane",
         "map_locations": [
           {
             "map": "t101g00",
-            "x": 522,
-            "y": 168,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 498,
+            "y": 168
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Item from Q-\"Superfandom\" 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,night"
+            ]
+          },
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Chest 2",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2,rank_a,[chapter_8],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Desolate Lane - Yo-kai/Wandering/Rank E 1 (100%)"
           },
@@ -4119,6 +4149,7 @@
   {
     "name": "Hidden Side Street - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -4173,23 +4204,25 @@
         ]
       },
       {
-        "name": "Hidden Side Street (Yo-kai)",
+        "name": "Hidden Side Street",
         "map_locations": [
           {
             "map": "t103g00",
-            "x": 531,
-            "y": 629,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 507,
+            "y": 629
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_4,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Hidden Side Street - Yo-kai/Wandering/Rank E 1 (100%)"
           },
@@ -4199,6 +4232,10 @@
           {
             "ref": "Hidden Side Street - Yo-kai/Wandering/Rank E 3 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
@@ -4952,32 +4989,6 @@
             "visibility_rules": [
               "medallium_sanity"
             ]
-          }
-        ]
-      },
-      {
-        "name": "Lonely Waterway (Yo-kai)",
-        "map_locations": [
-          {
-            "map": "t101g00",
-            "x": 711,
-            "y": 733,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
-          }
-        ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
-        "sections": [
-          {
-            "ref": "Lonely Waterway - Yo-kai/Wandering - behind rank C door/Rank E 1 (100%)"
-          },
-          {
-            "ref": "Lonely Waterway - Yo-kai/Wandering - behind rank C door/Rank E 2 (100%)"
           }
         ]
       }
@@ -6151,7 +6162,7 @@
             "name": "Rank E 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4"
+              "chapter_4,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6161,7 +6172,7 @@
             "name": "Rank E 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4"
+              "chapter_4,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6171,7 +6182,7 @@
             "name": "Rank E 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4"
+              "chapter_4,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6181,7 +6192,7 @@
             "name": "Rank E 4 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4"
+              "chapter_4,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6211,7 +6222,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d"
+              "chapter_4,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6221,7 +6232,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d"
+              "chapter_4,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6231,7 +6242,7 @@
             "name": "Rank D 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d"
+              "chapter_4,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6241,7 +6252,7 @@
             "name": "Rank D 4 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d"
+              "chapter_4,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6254,6 +6265,7 @@
   {
     "name": "Rugged Path - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -6308,23 +6320,25 @@
         ]
       },
       {
-        "name": "Rugged Path (Yo-kai)",
+        "name": "Rugged Path",
         "map_locations": [
           {
             "map": "t106g00",
-            "x": 313,
-            "y": 296,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 289,
+            "y": 296
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Rugged Path - Yo-kai/Wandering/Rank C 1 (100%)"
           },
@@ -6334,6 +6348,10 @@
           {
             "ref": "Rugged Path - Yo-kai/Wandering/Rank B 2 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
@@ -6341,6 +6359,7 @@
   {
     "name": "Secret Byway - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -6405,23 +6424,25 @@
         ]
       },
       {
-        "name": "Secret Byway (Yo-kai)",
+        "name": "Secret Byway",
         "map_locations": [
           {
             "map": "t103g00",
-            "x": 428,
-            "y": 530,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 404,
+            "y": 530
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_4,photo_of_amy"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Secret Byway - Yo-kai/Wandering/Rank E 1 (100%)"
           },
@@ -6434,15 +6455,16 @@
           {
             "ref": "Secret Byway - Yo-kai/Wandering/Rank D 1 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
   },
   {
     "name": "Shady Back Alley - Yo-kai",
-    "visibility_rules": [
-      "medallium_sanity"
-    ],
     "children": [
       {
         "name": "Wandering",
@@ -6485,28 +6507,63 @@
         ]
       },
       {
-        "name": "Shady Back Alley (Yo-kai)",
+        "name": "Shady Back Alley & Loenely Waterway",
         "map_locations": [
           {
             "map": "t101g00",
-            "x": 685,
-            "y": 733,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 661,
+            "y": 733
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Reward for Beating Roughraff (Ch.2)",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2"
+            ]
+          },
+          {
+            "name": "Shady Back Alley : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Lonely Waterway : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2,rank_c,[chapter_6],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Lonely Waterway : Chest 2",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2,rank_c,[chapter_6],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Shady Back Alley - Yo-kai/Wandering/Rank E 1 (100%)"
           },
           {
             "ref": "Shady Back Alley - Yo-kai/Wandering/Rank E 2 (100%)"
+          },
+          {
+            "ref": "Lonely Waterway - Yo-kai/Wandering - behind rank C door/Rank E 1 (100%)"
+          },
+          {
+            "ref": "Lonely Waterway - Yo-kai/Wandering - behind rank C door/Rank E 2 (100%)"
           }
         ]
       }
@@ -7223,6 +7280,7 @@
   {
     "name": "Shopping Street Narrows - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -7267,29 +7325,35 @@
         ]
       },
       {
-        "name": "Shopping Street Narrows (Yo-kai)",
+        "name": "Shopping Street Narrows",
         "map_locations": [
           {
             "map": "t105g00",
-            "x": 440,
-            "y": 532,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 416,
+            "y": 532
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Shopping Street Narrows - Yo-kai/Wandering/Rank C 1 (100%)"
           },
           {
             "ref": "Shopping Street Narrows - Yo-kai/Wandering/Rank C 2 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
@@ -7365,7 +7429,8 @@
   {
     "name": "Springdale Business Tower - 1F - Yo-kai",
     "visibility_rules": [
-      "medallium_sanity"
+      "medallium_sanity",
+      "quest_sanity"
     ],
     "children": [
       {
@@ -7399,26 +7464,52 @@
         ]
       },
       {
-        "name": "Springdale Business Tower - 1F (Yo-kai)",
+        "name": "Business Tower",
         "map_locations": [
           {
             "map": "t104g00",
-            "x": 476,
-            "y": 571,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 452,
+            "y": 571
           }
-        ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
         ],
         "sections": [
           {
+            "name": "Quest Completed - \"Working Hard...ly\"",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "quest_sanity"
+            ]
+          },
+          {
+            "name": "Quest Completed - \"Two Only Live Once\"",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+            ],
+            "visibility_rules": [
+              "quest_sanity"
+            ]
+          },
+          {
+            "name": "Quest Completed - \"That Meeting Mood\"",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "quest_sanity"
+            ]
+          },
+          {
             "ref": "Springdale Business Tower - 1F - Yo-kai/Wandering/Rank E 1 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "medallium_sanity",
+          "quest_sanity"
         ]
       }
     ]
@@ -8115,6 +8206,7 @@
   {
     "name": "The Catwalk - Yo-kai",
     "visibility_rules": [
+      "chest_sanity",
       "medallium_sanity"
     ],
     "children": [
@@ -8169,23 +8261,25 @@
         ]
       },
       {
-        "name": "The Catwalk (Yo-kai)",
+        "name": "The Catwalk",
         "map_locations": [
           {
             "map": "t101g00",
-            "x": 518,
-            "y": 433,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 494,
+            "y": 433
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "The Catwalk - Yo-kai/Wandering/Rank E 1 (100%)"
           },
@@ -8195,15 +8289,16 @@
           {
             "ref": "The Catwalk - Yo-kai/Wandering/Rank E 3 (100%)"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity",
+          "medallium_sanity"
         ]
       }
     ]
   },
   {
     "name": "Tranquility Apts. - A-204 - Yo-kai",
-    "visibility_rules": [
-      "medallium_sanity"
-    ],
     "children": [
       {
         "name": "Wandering",
@@ -8236,25 +8331,129 @@
         ]
       },
       {
-        "name": "Tranquility Apts. - A-204 (Yo-kai)",
+        "name": "Tranquility Apartements",
         "map_locations": [
           {
             "map": "t105g00",
-            "x": 389,
-            "y": 649,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 365,
+            "y": 649
           }
-        ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
         ],
         "sections": [
           {
+            "name": "Tranquility Apts. - A-103 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - A-301 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - B-102 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - B-201 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - B-203 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - B-301 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - C-303 : Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Tranquility Apts. - C-303 : Chest 2",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
+          {
+            "name": "Quest Completed - \"Unlucky Family\"",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+            ],
+            "visibility_rules": [
+              "quest_sanity"
+            ]
+          },
+          {
+            "name": "Quest Completed - \"The Peon's Poems\"",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,love_poetry"
+            ],
+            "visibility_rules": [
+              "quest_sanity"
+            ]
+          },
+          {
             "ref": "Tranquility Apts. - A-204 - Yo-kai/Wandering/Rank C 1 (100%)"
+          },
+          {
+            "ref": "Tranquility Apts. - B-201 - Yo-kai/Wandering/Rank C 1 (100%)"
+          },
+          {
+            "ref": "Tranquility Apts. - B-201 - Yo-kai/Wandering/Rank C 2 (100%)"
+          },
+          {
+            "ref": "Tranquility Apts. - B-203 - Yo-kai/Wandering/Rank C 1 (100%)"
+          },
+          {
+            "ref": "Tranquility Apts. - C-303 - Yo-kai/Wandering/Rank C 1 (100%)"
           }
         ]
       }
@@ -8305,32 +8504,6 @@
             ]
           }
         ]
-      },
-      {
-        "name": "Tranquility Apts. - B-201 (Yo-kai)",
-        "map_locations": [
-          {
-            "map": "t105g00",
-            "x": 415,
-            "y": 649,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
-          }
-        ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
-        "sections": [
-          {
-            "ref": "Tranquility Apts. - B-201 - Yo-kai/Wandering/Rank C 1 (100%)"
-          },
-          {
-            "ref": "Tranquility Apts. - B-201 - Yo-kai/Wandering/Rank C 2 (100%)"
-          }
-        ]
       }
     ]
   },
@@ -8367,29 +8540,6 @@
             "visibility_rules": [
               "medallium_sanity"
             ]
-          }
-        ]
-      },
-      {
-        "name": "Tranquility Apts. - B-203 (Yo-kai)",
-        "map_locations": [
-          {
-            "map": "t105g00",
-            "x": 441,
-            "y": 649,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
-          }
-        ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
-        "sections": [
-          {
-            "ref": "Tranquility Apts. - B-203 - Yo-kai/Wandering/Rank C 1 (100%)"
           }
         ]
       }
@@ -8430,37 +8580,11 @@
             ]
           }
         ]
-      },
-      {
-        "name": "Tranquility Apts. - C-303 (Yo-kai)",
-        "map_locations": [
-          {
-            "map": "t105g00",
-            "x": 467,
-            "y": 649,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
-          }
-        ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
-        "sections": [
-          {
-            "ref": "Tranquility Apts. - C-303 - Yo-kai/Wandering/Rank C 1 (100%)"
-          }
-        ]
       }
     ]
   },
   {
     "name": "Tucked Away Lot - Yo-kai",
-    "visibility_rules": [
-      "medallium_sanity"
-    ],
     "children": [
       {
         "name": "Wandering",
@@ -8513,23 +8637,32 @@
         ]
       },
       {
-        "name": "Tucked Away Lot (Yo-kai)",
+        "name": "Tucked Away Lot",
         "map_locations": [
           {
             "map": "t103g00",
-            "x": 669,
-            "y": 518,
-            "size": 22,
-            "border_thickness": 2,
-            "shape": "diamond"
+            "x": 645,
+            "y": 518
           }
         ],
-        "chest_unopened_img": "images/items/medallium_sanity.png",
-        "chest_opened_img": "images/items/medallium_done.png",
-        "visibility_rules": [
-          "medallium_sanity"
-        ],
         "sections": [
+          {
+            "name": "Item from Q-\"Detective Quest 2\" (Roughraff)",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_5,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,detective_badge"
+            ]
+          },
+          {
+            "name": "Chest 1",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_4,photo_of_amy"
+            ],
+            "visibility_rules": [
+              "chest_sanity"
+            ]
+          },
           {
             "ref": "Tucked Away Lot - Yo-kai/Wandering/Rank E 1 (100%)"
           },

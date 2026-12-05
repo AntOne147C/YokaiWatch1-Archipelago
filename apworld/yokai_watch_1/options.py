@@ -83,17 +83,21 @@ class EvolutionRandomization(Choice):
     off: the base game's evolutions.
     random_targets: the same Yo-kai evolve at the same level, each into a
     random Yo-kai.
-    pairs_at_level_30: new evolutions - the Yo-kai are paired up, and in
-    each pair the lower rank one evolves into the other at level 30.
+    pairs_at_level_20: new evolutions - the Yo-kai are paired up, and in
+    each pair the lower rank one evolves into the other at level 20.
 
     With Medallium Sanity, an evolved Yo-kai is in logic once its base form
-    is.
+    is and the story is far enough for a team of that level: level 15 from
+    chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher
+    from 10.
     """
 
     display_name = "Evolution Randomization"
     option_off = 0
     option_random_targets = 1
-    option_pairs_at_level_30 = 2
+    option_pairs_at_level_20 = 2
+    # YAMLs written before 2026-12-05 still name it so
+    alias_pairs_at_level_30 = 2
     default = 2
 
 

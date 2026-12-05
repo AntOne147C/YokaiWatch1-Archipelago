@@ -639,7 +639,8 @@ class YokaiWatchWorld(World):
         """Every way to fill each Medallium entry in THIS seed's world.
 
         A path is ("route", map, Watch count, night), ("gift", chapter, Watch
-        count, items), ("from", base entry) for an evolution, or ("seals",
+        count, items), ("from", base entry, chapter of its level) for an
+        evolution, or ("seals",
         entries) for a legendary. `medal_paths` keeps only the paths that
         clear the YAML's two minimums (Medallium Minimum Chance / Befriend
         Chance); `medal_paths_all` keeps every one.
@@ -654,6 +655,8 @@ class YokaiWatchWorld(World):
                       if self.medallium_trigger() == "befriended" else 0)
         item_names = {int(str(game_id), 16): name
                       for name, (_code, game_id) in ITEMS.items()}
+        import importlib
+        evo = importlib.import_module("evolutions")
         for index, e in info.items():
             every, kept = [], []
             for area, watch, night, chance in e["routes"]:
@@ -667,9 +670,14 @@ class YokaiWatchWorld(World):
                 path = ("gift", chapter, watch, tuple(items))
                 every.append(path)
                 kept.append(path)
+            # an evolution: its base form, and the chapter at which a team
+            # is at its level (ANT, 2026-12-05: Sapphinyan, a level-30
+            # evolution, was in sphere 1 of a tester's seed)
             for base in e["from"]:
-                every.append(("from", base))
-                kept.append(("from", base))
+                chapter = evo.chapter_for_level(
+                    (e.get("levels") or {}).get(base))
+                every.append(("from", base, chapter))
+                kept.append(("from", base, chapter))
             if e["seals"]:
                 every.append(("seals", tuple(e["seals"])))
                 kept.append(("seals", tuple(e["seals"])))
@@ -733,7 +741,7 @@ class YokaiWatchWorld(World):
                 if state.has_all(items, player) and                         state.has(WATCH_ITEM, player, watch) and                         self.chapter_reached(state, chapter):
                     return True
             elif depth < 6 and kind == "from":
-                if self.medal_ok(state, path[1], every, depth + 1):
+                if self.chapter_reached(state, path[2]) and                         self.medal_ok(state, path[1], every, depth + 1):
                     return True
             elif depth < 6 and kind == "seals":
                 if all(self.medal_ok(state, s, every, depth + 1)
@@ -1248,7 +1256,9 @@ class YokaiWatchWorld(World):
                      sorted(by_index.get(index, {}).items())]
             e = (self.medal_info or {}).get(index) or {}
             for base in e.get("from") or ():
-                parts.append(f"evolves from {name_of.get(base, base)}")
+                level = (e.get("levels") or {}).get(base)
+                parts.append(f"evolves from {name_of.get(base, base)}"
+                             + (f" at level {level}" if level else ""))
             for a, b, item in e.get("fused") or ():
                 other = name_of.get(b, b) if b is not None else "an item"
                 parts.append(f"fusion of {name_of.get(a, a)} + {other}")

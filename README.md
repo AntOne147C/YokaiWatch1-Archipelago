@@ -119,7 +119,7 @@ Yo-kai Watch 1:
   yokai_status_randomizer: ['All']
   yokai_spawn_randomizer: true
   legendary_randomizer: true
-  evolution_randomization: pairs_at_level_30
+  evolution_randomization: pairs_at_level_20
   fusion_randomization: true
   medallium_sanity: true
   medallium_trigger: befriended
@@ -229,7 +229,10 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - one that **hides** (trees, cars, ...) needs the Watch at its rank, after the Status Randomizer;
 - one that only hides **at night** needs night;
 - **gifts** count: the Yo-kai the story's chapters and the quests always hand over;
-- an **evolution** counts once its base form does, a **legendary** once all eight Yo-kai of its seal do;
+- an **evolution** counts once its base form does and the story is far enough for its level (level 20:
+  chapter 6, see `evolution_randomization`), a **legendary** once all eight Yo-kai of its seal do;
+- **Baku** (and the Old Mansion attic, and the Sproink fight after him) needs the **Old Mansion Key**:
+  Watch rank D opens his door too, but that way is out of logic;
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
 - the **crosswalk fight** counts from chapter 8: cross on a red light ten times (without pressing the
   button) and its Yo-kai attacks - Snartle in the base game, another Yo-kai with the Spawn Randomizer;
@@ -293,7 +296,7 @@ own patch gives you the right game.
 | `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are swapped 1:1, so the game keeps as many rank S Yo-kai, for example. Each tribe is drawn freely among the eight. An empty list turns YStR off. |
 | `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place. The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
-| `evolution_randomization` | `pairs_at_level_30` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_30`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 30. With Medallium Sanity an evolved Yo-kai is in logic as soon as its base form is. |
+| `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
 | `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
 
 ### Quality of life

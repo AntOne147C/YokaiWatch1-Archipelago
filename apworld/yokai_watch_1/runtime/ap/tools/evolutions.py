@@ -28,8 +28,9 @@ written by the installer (apply). In the Yo-kai plan as
     "evolve": [[base script, level, evolved script], ...]   the whole list
     "fusion": [[COMBINE_INFO row, result script], ...]
 and read by the Medallium logic: an evolution is in logic once its base
-form is, a fusion's result once both its ingredients are (a Yo-kai through
-its own entry, an item when the player has it) and fusing is open.
+form is AND the chapter of its level is reached (chapter_for_level, since
+2026-12-05), a fusion's result once both its ingredients are (a Yo-kai
+through its own entry, an item when the player has it) and fusing is open.
 """
 
 import os
@@ -44,7 +45,20 @@ COMBINE = ("shop/combine_config.cfg.bin", "COMBINE_INFO")
 COMBINE_NAME = os.path.basename(COMBINE[0])
 YOKAI, ITEM = 0, 1
 RESULT_KIND, RESULT_IN_COMBINE = 4, 5
-PAIR_LEVEL = 30
+PAIR_LEVEL = 20          # ANT, 2026-12-05 (30 before)
+# The logic (ANT, 2026-12-05: a tester got Sapphinyan, Jibanyan's level-30
+# evolution, in sphere 1): an evolution waits for the chapter at which a team
+# is that level, at the base game's pace - level -> chapter, the first row
+# whose level is at or above it. Level 20 is chapter 6.
+EVOLVE_CHAPTERS = ((15, 5), (20, 6), (25, 7), (30, 8), (35, 9), (999, 10))
+
+
+def chapter_for_level(level):
+    """The chapter from which an evolution at this level is in logic."""
+    for top, chapter in EVOLVE_CHAPTERS:
+        if (level or 0) <= top:
+            return chapter
+    return EVOLVE_CHAPTERS[-1][1]
 # Dulluma and Mochismo (their chara_base scripts): the "Fusion Time!" recipe
 FUSION_TIME_PAIR = {0xAEACEBD9, 0x86056C74}
 MODES = ("off", "random", "pairs")

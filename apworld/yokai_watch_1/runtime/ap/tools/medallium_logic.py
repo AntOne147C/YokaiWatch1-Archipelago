@@ -277,6 +277,7 @@ def entries(model, plan=None, trigger="befriended", friend_rate=1.0):
 
     {"shared", "routes": [(area, watch, night, chance%)], "catchable",
      "befriend": first-copy chance %, "from": [index] (evolutions),
+     "levels": {base index: level it evolves at},
      "seals": [index] (a legendary)}
 
     `watch` is the Progressive Watch count the route itself asks (the
@@ -426,11 +427,15 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
     if cross is not None:
         add(cross, (CROSSWALK, 0, False, 100.0))
     evolve = (plan or {}).get("evolve")
-    for base_script, _level, target in (extra["evolve"] if evolve is None
-                                        else evolve):
+    for base_script, level, target in (extra["evolve"] if evolve is None
+                                       else evolve):
         a, b = by_script.get(base_script), by_script.get(target)
         if a is not None and b is not None and a != b:
             out[b]["from"].append(a)
+            # the level it evolves at: the apworld waits for its chapter
+            # (evolutions.chapter_for_level, 2026-12-05)
+            levels = out[b].setdefault("levels", {})
+            levels[a] = min(levels.get(a, level), level)
     if (plan or {}).get("fusion"):
         import evolutions
         for ka, a, kb, b, result in evolutions.fusions(extra, plan):
