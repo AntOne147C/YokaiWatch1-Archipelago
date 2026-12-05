@@ -269,6 +269,15 @@ SETTLE = 10.0
 # open" — the two at +832 and +896 that move on every purchase and reset
 # afterwards are the obvious candidates. Until then, long enough to leave.
 MENU_GRACE = 45.0
+# 2026-12-05 (ANT: "the Archipelago items stay in my bag", then a crash after
+# seven purchases at Mr. Fischer's): the byte now exists. fieldpoll's counter
+# "ran" counts each run of the field's player update, which stops while a shop
+# or the bag is open (Everymart: half the visit's frames with four purchases).
+# After a purchase a coin is taken out only once "ran" moves over FIELD_LIVE
+# seconds - the player is walking, no menu is up - instead of waiting
+# MENU_GRACE blind. The blind wait stays for a game without the counters.
+FIELD_LIVE = 0.1
+PURCHASE_WATCH = 600.0          # how long after a purchase removals ask it
 
 # The bicycle: the two items (Nate's, Katie's) and the two global flags that
 # are the whole of its unlock - #40 the button exists, #39 it can be pressed.
@@ -2625,8 +2634,44 @@ class Client:
         came up empty, so it stays open for now rather than being papered over
         with another guess about the player's position.
         """
-        return self.may_write() and (
-            time.monotonic() - self.last_purchase >= MENU_GRACE)
+        if not self.may_write():
+            return False
+        since = time.monotonic() - self.last_purchase
+        if since >= PURCHASE_WATCH:
+            return True                 # no shop about: as before
+        live = self.field_live()
+        if live is None:                # no counters: the blind wait
+            return since >= MENU_GRACE
+        if not live and not getattr(self, "remove_wait_said", False):
+            self.remove_wait_said = True
+            journal.note("Archipelago coin kept in the bag until the field "
+                         "runs again (a menu is open)")
+        if live and getattr(self, "remove_wait_said", False):
+            self.remove_wait_said = False
+            journal.note("field running again: the Archipelago coins are "
+                         "taken out")
+        return live
+
+    def field_live(self):
+        """Is the field's player update running right now (no menu open)?
+        True / False, or None when the counters cannot be read (a code
+        patch without them). Read once per tick at most."""
+        now = time.monotonic()
+        cached = getattr(self, "_live_cache", None)
+        if cached is not None and now - cached[0] < 0.25:
+            return cached[1]
+        try:
+            first = fieldpoll.counters(self.rpc.read(fieldpoll.COUNTERS, 24))
+            time.sleep(FIELD_LIVE)
+            second = fieldpoll.counters(self.rpc.read(fieldpoll.COUNTERS, 24))
+        except Exception:
+            return None
+        if not first["ran"] and not second["ran"]:
+            live = None                 # never ran at all: no counters
+        else:
+            live = second["ran"] != first["ran"]
+        self._live_cache = (time.monotonic(), live)
+        return live
 
     def drop(self, item_id):
         """Take a reporting item back out of the stackable container."""

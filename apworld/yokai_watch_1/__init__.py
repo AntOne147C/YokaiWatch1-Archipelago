@@ -122,6 +122,16 @@ def runtime_home():
     return os.path.join(base, "YokaiWatch1Archipelago")
 
 
+def runtime_version():
+    """The version of the client this apworld carries (runtime/manifest.json),
+    or None."""
+    try:
+        raw = pkgutil.get_data(__name__, "runtime/manifest.json")
+        return json.loads(raw)["version"] if raw else None
+    except Exception:
+        return None
+
+
 def bundled_client():
     """The client carried inside the apworld (runtime/), unpacked.
 
@@ -1309,6 +1319,10 @@ class YokaiWatchWorld(World):
                 # Which coin each check shows (check_classes).
                 "classes": self.check_classes(),
                 "quest_codes": {str(k): v for k, v in QUEST_CODES.items()},
+                # The apworld that made this patch (its client's version):
+                # a player whose apworld differs is warned at install
+                # (2026-12-05, a tester's Torn Ofuda never drawn).
+                "apworld_version": runtime_version(),
                 # The client checks this against the mod it installed, so a
                 # patch from another seed cannot be mistaken for this one.
                 "title_id": "0004000000167700",

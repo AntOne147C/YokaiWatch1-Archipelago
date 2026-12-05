@@ -28,6 +28,9 @@ This randomizer is in **beta**. Please read these points before you play:
   exactly why we are beta testing.
 - **At the slightest problem, contact me on Discord: `@AntOne147`.**
 - **Use /actual_save** to connect the client to the save you're playing in case of any problems
+- **Everyone uses the apworld the seed was generated with.** An older one installs the patch without
+  what it does not know (the goal tokens stay Excitement Coins, for example); the client now warns
+  when the two differ.
 
 ---
 

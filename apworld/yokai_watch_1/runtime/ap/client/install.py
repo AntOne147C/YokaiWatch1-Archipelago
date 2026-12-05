@@ -720,6 +720,17 @@ def setup(config, report=print):
     return config
 
 
+def own_version():
+    """The version of the apworld this client was unpacked from (version.txt
+    two levels up, beside ap/), or None when run from the project."""
+    try:
+        with open(os.path.join(HERE, "..", "..", "version.txt"),
+                  encoding="utf-8") as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
 def install(patch_path, report=print):
     """Apply a .apyw1 and deploy the result where the emulator will load it."""
     arc0_pack, mod_bundle, randomise_yokai = tools()
@@ -732,6 +743,14 @@ def install(patch_path, report=print):
         data = json.loads(patch.read("yw1.json"))
         report(f"patch {os.path.basename(patch_path)}")
         report(f"  seed {data.get('seed_name')}, slot {data.get('slot')}")
+        # 2026-12-05: a tester's Torn Ofuda stayed an Excitement Coin - a
+        # patch read by an installer that did not know what it asked for.
+        theirs, mine = data.get("apworld_version"), own_version()
+        if theirs and mine and theirs != mine:
+            report(f"  WARNING this patch was made by another apworld "
+                   f"({theirs}) than yours ({mine}): install the apworld "
+                   f"the seed was generated with, or some options will "
+                   f"be missing from your game")
 
         config = setup(read_json(SETUP), report=report)
         game = config["game"]

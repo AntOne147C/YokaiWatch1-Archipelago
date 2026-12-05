@@ -1,5 +1,5 @@
 {
- "version": "935a654e2a26270b",
+ "version": "66b08f949ffc8cbf",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
