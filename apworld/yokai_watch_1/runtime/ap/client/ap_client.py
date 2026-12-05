@@ -112,6 +112,14 @@ HELD_CATEGORIES = set()
 HELD_SUBSTITUTE = 0x345E1EF4            # Black Syrup
 HELD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                     "research", "held_items.json")
+# 2026-12-05 (a tester: a Progression Item that gave Li'l Angel Heals, another
+# Black Syrup): the coins a shop line or a quest reward put in the bag, which
+# are no check, were only counted in memory. A client restarted with one still
+# in the bag read its x1 as script check 1 ("Superfandom" 1), or added it to
+# the next script coin's code. Kept per seed on disk now.
+PENDING = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                       "research", "shop_pending.json")
+PENDING_STALE = 30.0     # a counted coin absent this long has left the bag
 def name_console(text):
     """Say what this window is.
 
@@ -828,7 +836,7 @@ class Client:
                               in (data.get("quest_codes") or {}).items()}
         self.classes = {int(gid): kind for gid, kind
                         in (data.get("classes") or {}).items()}
-        self.shop_pending = {}
+        self.shop_pending = self.load_pending()
         self.classes_set = False
         # Quest Sanity: each quest reports through a flag of its own, and its
         # reward screen hands over one coin of its class, x1, which is no
@@ -2599,6 +2607,58 @@ class Client:
               f"({len(mine)} still waiting)")
         journal.received(name)
 
+    # -- coins that are no check (shop lines, quest rewards) ----------------
+
+    def load_pending(self):
+        """This seed's counted coins from disk: {coin id: count}."""
+        try:
+            with open(PENDING, encoding="utf-8") as f:
+                mine = json.load(f).get(str(self.seed)) or {}
+            return {int(k, 0): int(v) for k, v in mine.items() if int(v) > 0}
+        except Exception:
+            return {}
+
+    def save_pending(self):
+        try:
+            try:
+                with open(PENDING, encoding="utf-8") as f:
+                    every = json.load(f)
+            except Exception:
+                every = {}
+            mine = {f"{k:#010x}": v for k, v in self.shop_pending.items() if v}
+            if mine:
+                every[str(self.seed)] = mine
+            else:
+                every.pop(str(self.seed), None)
+            with open(PENDING, "w", encoding="utf-8") as f:
+                json.dump(every, f, indent=1)
+        except Exception as error:
+            print(f"  cannot write {PENDING}: {error}")
+
+    def add_pending(self, coin):
+        """A shop line or a quest reward put this coin in the bag: one of
+        its count is not a check's code."""
+        self.shop_pending[coin] = self.shop_pending.get(coin, 0) + 1
+        self.pending_at = time.monotonic()
+        self.save_pending()
+
+    def clear_pending(self, coin):
+        if self.shop_pending.pop(coin, None) is not None:
+            self.save_pending()
+
+    def forget_gone_pending(self, inventory):
+        """A counted coin no longer in the bag (taken out, spent) is no
+        longer owed: forgotten once it has been absent PENDING_STALE."""
+        if not self.shop_pending:
+            return
+        if time.monotonic() - getattr(self, "pending_at", 0.0) < PENDING_STALE:
+            return
+        held = {item for item, _n, _q in inventory}
+        for coin in [c for c in self.shop_pending if c not in held]:
+            journal.note(f"counted coin {coin:#010x} no longer in the bag: "
+                         f"forgotten")
+            self.clear_pending(coin)
+
     def may_write(self):
         """Is it safe to add to the inventory?
 
@@ -3036,7 +3096,7 @@ class Client:
         if self.location_by_game_id.get(game_id) not in self.checked:
             coin = self.coin_of_class.get(self.classes.get(game_id, "f"))
             if coin is not None:
-                self.shop_pending[coin] = self.shop_pending.get(coin, 0) + 1
+                self.add_pending(coin)
         await self.report(game_id, "quest")
 
     async def watch_flags(self):
@@ -3089,13 +3149,21 @@ class Client:
             sight = getattr(self, "first_sight", None)
             if first and (sight is None or game_id in sight):
                 already.append(game_id)
+                # bought while the client was off and not yet known to the
+                # server: its coin is most likely still in the bag
+                # (2026-12-05) - counted, or its x1 reads as script check 1
+                if self.location_by_game_id.get(game_id) not in self.checked:
+                    coin = self.coin_of_class.get(
+                        self.classes.get(game_id, "f"))
+                    if coin is not None:
+                        self.add_pending(coin)
             else:
                 self.last_purchase = time.monotonic()
                 # The line handed over its coin as well, which is no check:
                 # remember it so the inventory scan does not read it as one.
                 coin = self.coin_of_class.get(self.classes.get(game_id, "f"))
                 if coin is not None:
-                    self.shop_pending[coin] = self.shop_pending.get(coin, 0) + 1
+                    self.add_pending(coin)
             await self.report(game_id, "shop")
         if already:
             print(f"  {len(already)} shop line(s) were already bought "
@@ -3270,6 +3338,7 @@ class Client:
             print(f"  memory read failed: {error}")
             return
         await self.watch_creatures(inventory)
+        self.forget_gone_pending(inventory)
 
         # Always take the reporting item back out, even for a location the
         # server already knows about: after a reload the game hands it over
@@ -3309,7 +3378,7 @@ class Client:
                 if self.may_remove() and self.drop(item):
                     # the bought ones went out with it
                     if hasattr(self, "shop_pending"):
-                        self.shop_pending.pop(item, None)
+                        self.clear_pending(item)
             elif item in self.location_by_marker:
                 await self.report(self.location_by_marker[item], "marker")
                 # Same rule. A marker left in the bag can be *looked at*,
