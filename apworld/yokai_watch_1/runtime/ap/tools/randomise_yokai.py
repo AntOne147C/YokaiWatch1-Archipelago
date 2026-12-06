@@ -64,6 +64,7 @@ import os
 import random
 import struct
 import sys
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfgbin import CfgBin  # noqa: E402
@@ -1358,12 +1359,24 @@ def _rows_by_key(blob):
 
 
 # The crosswalk fight (ANT, 2026-12-05): jaywalk ten times (cross on red
-# without pressing the button) and Snartle attacks - battle/common_enc,
-# ENCOUNT_TABLE 0x04529721, three slots on one ENCOUNT_CHARA row, launched by
-# the game's code (no file names the table). With YSpR another Yo-kai stands
-# there, drawn at generation (plan "crosswalk": its script id).
-CROSSWALK_TABLE = 0x04529721
-CROSSWALK_VANILLA = 0xFCF8E405            # Snartle's script id
+# without pressing the button) and Snartle attacks. With YSpR another Yo-kai
+# stands there, drawn at generation (plan "crosswalk": its script id).
+#
+# Where it lives, corrected 2026-12-06 (ANT: "pour Snartle, ca ne marche
+# toujours pas"). The first guess was ENCOUNT_TABLE 0x04529721, which no
+# script names - but it is one of a run of tables holding a single Yo-kai
+# three times at level 0, one table per Yo-kai, and not this fight. The fight
+# is named in the map scripts: every crosswalk of t101g00, t104g00, t105g00
+# and t106g00 shows "sysmes_fail_cross_walk" then calls
+# sub13612("ev51_btl00NN", "t100b52"), a battle whose table id is the CRC32
+# of that name (as for every ev*/eys* battle). Four of them, one Snartle each
+# at level 9, 20, 41 and 85, and each a Snartle of its own: script ids that
+# share Snartle's Medallium id but carry boss stats.
+CROSSWALK_BATTLES = ("ev51_btl0030", "ev51_btl0035", "ev51_btl0040",
+                     "ev51_btl0045")
+CROSSWALK_TABLES = {zlib.crc32(n.encode()) for n in CROSSWALK_BATTLES}
+CROSSWALK_SNARTLES = {0x99860887, 0x008F593D, 0x778869AB, 0xE9ECFC08}
+CROSSWALK_VANILLA = 0xFCF8E405            # Snartle's own script id
 COMMON_ENC = "common_enc_"
 
 
@@ -1394,7 +1407,7 @@ def crosswalk_pick(raw, seed):
 
 def apply_crosswalk(raw, script):
     """{name: bytes}: every common_enc version in `raw` with the crosswalk
-    table's Yo-kai turned into `script`."""
+    battles' Snartle turned into `script`, at the level each battle had."""
     out = {}
     for name in sorted(raw):
         if not (name.startswith(COMMON_ENC) and name.endswith(".cfg.bin")):
@@ -1403,10 +1416,10 @@ def apply_crosswalk(raw, script):
         chara = c.by_key("ENCOUNT_CHARA")
         data = bytearray(raw[name])
         for t in c.by_key("ENCOUNT_TABLE"):
-            if t.values[0] != CROSSWALK_TABLE:
+            if t.values[0] not in CROSSWALK_TABLES:
                 continue
             for i in set(t.values[1:5]):
-                if i < len(chara) and chara[i].values[0] == CROSSWALK_VANILLA:
+                if i < len(chara) and chara[i].values[0] in CROSSWALK_SNARTLES:
                     struct.pack_into("<I", data, chara[i].values_offset,
                                      script & 0xFFFFFFFF)
         if data != raw[name]:

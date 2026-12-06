@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06 14:17",
+ "built": "2026-12-06 14:54",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -537,14 +537,14 @@
   },
   "t102g00.xq": {
    "base": "5f3b0e6138e7bd6f413fdf6ec3a6ca0489bbf9aa3fb9e14d8a181d81cda7805d",
-   "delta": 5750,
-   "result": "c1dcabc4b7116520c30ada7c4a6c5f62991a8bcc8d12e86e4836fe056c5f27e8",
-   "size": 5568
+   "delta": 5175,
+   "result": "d99c8f5774cf1c19f2486a7baabc2db828dc4dc3c9896572b74c458b39e782d6",
+   "size": 4940
   },
   "t102g00_tbox.cfg.bin": {
    "base": "3f16374bb563556f90149828d6985b5ab464314a1955ebb21d7e97141ee95fa5",
-   "delta": 247,
-   "result": "34468622c2341c9579fe445f1c1d37414634f579db0096c8a22f7d5cf841055d",
+   "delta": 252,
+   "result": "d8ecc12a0757bfa2064c5ae034377056308975776c95b299274e1bc80f7bc6c8",
    "size": 3936
   },
   "t102i21.xq": {
@@ -855,14 +855,14 @@
   },
   "t104g00.xq": {
    "base": "4c81bf5a9580784bffaf498f994baeb1905f4e0241995f6afad4900f726a3949",
-   "delta": 7647,
-   "result": "568efecf0d97c368a51aaa940ac7c1c53143e6059f861a8d2010814b998c7e45",
-   "size": 7620
+   "delta": 6724,
+   "result": "36bb20a06c0b79b20ec446050410ec4b383fe4120b4b5323a7b971cddebaa44d",
+   "size": 6576
   },
   "t104g00_tbox.cfg.bin": {
    "base": "66b7e739a3af437d8cf0d6447ba25cf2a5e2a3507f77b4fd630a2962e152afa9",
-   "delta": 269,
-   "result": "e3fd115a3e1c2302e00bc7e7233e61b344b2c4e02ebb7de58d8e547b99c1e4da",
+   "delta": 275,
+   "result": "a2062dbecbfc232e364af5f479302ec9c7d53b4f44b4059b2e781ad31f2ebaa1",
    "size": 7584
   },
   "t104i21.xq": {

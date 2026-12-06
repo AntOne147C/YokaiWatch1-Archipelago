@@ -165,21 +165,35 @@ def scrub_tbox(blob, name=None):
     for row in more:
         if row.values[0] == SENTINEL:
             struct.pack_into("<I", data, row.values_offset, SENTINEL_STAND_IN)
-    # Quest items lying on the ground (Noko Hunt!, Beach Cleanup): their
-    # trigger script is the check, so the loot would be a second, real copy
-    # of the item - which is how a quest gate was walked through. Black Syrup
-    # here as in the randomised table (patch_chests.ground_quest_items).
-    # And the sparkles that are checks of their own (Cracked Plate, Time
-    # Capsule...) keep their coin x code: they are locations whatever Chest
-    # Sanity says.
+    # Quest items lying on the ground. Every sparkle that is a check hands
+    # over the coin x its code, whatever Chest Sanity says: the Noko Hunt! and
+    # Beach Cleanup ones (their location's own id; the trigger script beside
+    # them no longer grants anything, rewrite_ids.py) and the checks of their
+    # own (Cracked Plate, Time Capsule...: a code from 193).
     for key, first, ground in _ground_rows(cfg, name):
+        code = ground_code(ground)
         struct.pack_into("<2I", data, more[first].values_offset,
-                         *((SENTINEL, ground["code"]) if "code" in ground
-                           else (SENTINEL_STAND_IN, 1)))
+                         *((SENTINEL, code) if code else (SENTINEL_STAND_IN, 1)))
     return bytes(data)
 
 
 GROUND = os.path.join(ROOT, "research", "ground_quest_items.json")
+
+
+def ground_code(g):
+    """The quantity a ground sparkle's coin carries, or None.
+
+    ANT, 2026-12-06: the Noko and Beach Cleanup sparkles gave a Black Syrup
+    "au lieu des Archipelago Items du rang correspondant". The check went out
+    through the trigger script's silent grant; what the player saw was the
+    loot. So the loot is the check now, under the location's own id (< 256,
+    and a script code already, so no quest takes it)."""
+    return g.get("code") or g.get("location")
+
+
+def ground_id(g):
+    """The location a ground sparkle reports, for its class."""
+    return g.get("id") or g.get("location")
 
 
 def _ground_rows(cfg, name):
@@ -269,16 +283,16 @@ def apply_classes(files, classes, quest_codes, report=print):
                 changed["quests"] += 1
         files[QUEST_CONFIG] = bytes(raw)
 
-    # The sparkles that are checks (ground_quest_items.json, "code"): their
-    # loot row is the Dancing Star x the code; the coin follows the class.
+    # The sparkles that are checks (ground_quest_items.json): their loot row
+    # is the Dancing Star x the code; the coin follows the class.
     changed["ground"] = 0
     for name in [n for n in files if n.endswith("_tbox.cfg.bin")]:
         raw = bytearray(files[name])
         cfg = CfgBin(None, bytes(raw))
         more = cfg.by_key("ITABLE_DATA_MORE")
         for _key, first, ground in _ground_rows(cfg, name):
-            kind = cls.get(ground.get("id"), "f")
-            if "code" in ground and kind in ("p", "u") \
+            kind = cls.get(ground_id(ground), "f")
+            if ground_code(ground) and kind in ("p", "u") \
                     and more[first].values[0] == SENTINEL:
                 struct.pack_into("<I", raw, more[first].values_offset,
                                  COIN_OF[kind])
