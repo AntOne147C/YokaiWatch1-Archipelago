@@ -2765,7 +2765,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4249,7 +4249,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_b,[chapter_7],photo_of_amy,[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_4,rank_b,[chapter_7],photo_of_amy"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -6569,7 +6569,7 @@
             "name": "Lonely Waterway : Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+              "chapter_2,rank_c,[chapter_6]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -6579,7 +6579,7 @@
             "name": "Lonely Waterway : Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+              "chapter_2,rank_c,[chapter_6]"
             ],
             "visibility_rules": [
               "chest_sanity"

@@ -9,7 +9,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -17,7 +17,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -37,7 +37,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -45,7 +45,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -65,7 +65,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -73,7 +73,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -93,7 +93,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -101,7 +101,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -121,7 +121,7 @@
             "name": "Chest 5",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -129,7 +129,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -149,7 +149,7 @@
             "name": "Chest 6",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -157,7 +157,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -177,12 +177,12 @@
             "name": "Payn Oil - Abandoned Tunnel East",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ]
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "map_locations": [
           {
@@ -260,7 +260,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+              "chapter_2,rank_c,[chapter_6]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -268,7 +268,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+          "chapter_2,rank_c,[chapter_6]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -288,7 +288,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+              "chapter_2,rank_c,[chapter_6]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -296,7 +296,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+          "chapter_2,rank_c,[chapter_6]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -344,7 +344,7 @@
             "name": "Chest 6",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -352,7 +352,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+          "chapter_2,rank_a,[chapter_8]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -428,12 +428,12 @@
             "name": "Item from Papa Bolt (Night & Rain)",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_a,[chapter_8],photo_of_amy,[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],night"
+              "chapter_4,rank_a,[chapter_8],photo_of_amy,night"
             ]
           }
         ],
         "access_rules": [
-          "chapter_4,rank_a,[chapter_8],photo_of_amy,[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],night"
+          "chapter_4,rank_a,[chapter_8],photo_of_amy,night"
         ],
         "map_locations": [
           {
@@ -915,7 +915,7 @@
             "name": "Item from Quaken - 3F",
             "item_count": 1,
             "access_rules": [
-              "chapter_5,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_5,rank_b,[chapter_7],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key"
             ]
           },
           {
@@ -961,7 +961,7 @@
             "name": "Item from Negatibuzz",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_c,[chapter_6],photo_of_amy,[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]"
+              "chapter_4,rank_c,[chapter_6],photo_of_amy"
             ]
           },
           {
@@ -1901,7 +1901,7 @@
             "name": "Chest 5",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -1909,7 +1909,7 @@
           }
         ],
         "access_rules": [
-          "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -2152,7 +2152,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -2160,7 +2160,7 @@
           }
         ],
         "access_rules": [
-          "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3324,12 +3324,12 @@
             "name": "Item from Nul (Day)",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],museum_ticket,[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
             ]
           }
         ],
         "access_rules": [
-          "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],museum_ticket,[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket"
         ],
         "map_locations": [
           {
@@ -3519,12 +3519,12 @@
             "name": "Item from Mama Aura (Night)",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],museum_ticket,[school_keys],[sheet_music],[pretty_rib],[blossoming_powder],night"
+              "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket,night"
             ]
           }
         ],
         "access_rules": [
-          "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,[vault_key],museum_ticket,[school_keys],[sheet_music],[pretty_rib],[blossoming_powder],night"
+          "chapter_8,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,museum_ticket,night"
         ],
         "map_locations": [
           {
@@ -8069,7 +8069,7 @@
             "name": "Chest 5",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_d,[chapter_4],[photo_of_amy]",
+              "chapter_2,rank_d,[chapter_4]",
               "chapter_8,photo_of_amy"
             ],
             "visibility_rules": [
@@ -8078,7 +8078,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_d,[chapter_4],[photo_of_amy]",
+          "chapter_2,rank_d,[chapter_4]",
           "chapter_8,photo_of_amy"
         ],
         "visibility_rules": [
@@ -8099,7 +8099,7 @@
             "name": "Chest 6",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_2,rank_s,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -8107,7 +8107,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_2,rank_s,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -8127,7 +8127,7 @@
             "name": "Chest 7",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_2,rank_s,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -8135,7 +8135,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_2,rank_s,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -8155,7 +8155,7 @@
             "name": "Chest 8",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]",
+              "chapter_2,rank_c,[chapter_6]",
               "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
             ],
             "visibility_rules": [
@@ -8164,7 +8164,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]",
+          "chapter_2,rank_c,[chapter_6]",
           "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
         ],
         "visibility_rules": [
@@ -8213,7 +8213,7 @@
             "name": "Chest 10",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]",
+              "chapter_2,rank_c,[chapter_6]",
               "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
             ],
             "visibility_rules": [
@@ -8222,7 +8222,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_c,[chapter_6],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring]",
+          "chapter_2,rank_c,[chapter_6]",
           "chapter_7,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
         ],
         "visibility_rules": [
@@ -8299,7 +8299,7 @@
             "name": "Chest 13",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_2,rank_s,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -8307,7 +8307,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_2,rank_s,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -8327,7 +8327,7 @@
             "name": "Chest 14",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+              "chapter_2,rank_s,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -8335,7 +8335,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_s,[chapter_12],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers],[vault_key],[museum_ticket],[school_keys],[sheet_music],[pretty_rib],[blossoming_powder]"
+          "chapter_2,rank_s,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -9823,7 +9823,7 @@
             "name": "Item from Castelius II",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+              "chapter_2,rank_a,[chapter_8]"
             ]
           }
         ]
@@ -10317,7 +10317,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,[blossoming_powder]"
+              "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -10325,7 +10325,7 @@
           }
         ],
         "access_rules": [
-          "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,[blossoming_powder]"
+          "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -10345,7 +10345,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,[blossoming_powder]"
+              "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -10353,7 +10353,7 @@
           }
         ],
         "access_rules": [
-          "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,[blossoming_powder]"
+          "chapter_11,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
         ],
         "visibility_rules": [
           "chest_sanity"
