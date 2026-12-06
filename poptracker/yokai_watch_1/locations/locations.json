@@ -169,6 +169,28 @@
             "y": 660
           }
         ]
+      },
+      {
+        "name": "Payn Oil - Abandoned Tunnel East",
+        "sections": [
+          {
+            "name": "Payn Oil - Abandoned Tunnel East",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_2,rank_a,[chapter_8],[photo_of_amy],[watch_cog],[watch_screw],[watch_spring],[old_man_undies],[old_mansion_key],[fishing_rod],[special_ring],[dad_s_papers]"
+        ],
+        "map_locations": [
+          {
+            "map": "t102d32",
+            "x": 589,
+            "y": 181
+          }
+        ]
       }
     ]
   },
@@ -746,7 +768,7 @@
             "name": "Quest Completed - \"Walkappa's Bottle\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,walkappa_s_bottle"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -754,7 +776,7 @@
           }
         ],
         "access_rules": [
-          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,walkappa_s_bottle"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -1485,7 +1507,7 @@
             "name": "Quest Completed - \"Yo-kai Abduction?\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,cracked_plate,walkappa_s_bottle"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -1493,7 +1515,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,cracked_plate,walkappa_s_bottle"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -1513,7 +1535,7 @@
             "name": "Quest Completed - \"Get a Rare Model Kit\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_10,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+              "chapter_10,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,rare_model_kit"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -1521,7 +1543,7 @@
           }
         ],
         "access_rules": [
-          "chapter_10,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+          "chapter_10,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,rare_model_kit"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -2897,6 +2919,50 @@
             "map": "t104g00",
             "x": 731,
             "y": 646
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Save Walkappa Again!\" - Plastic Bottle",
+        "sections": [
+          {
+            "name": "Item from Q-\"Save Walkappa Again!\" - Plastic Bottle",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+        ],
+        "map_locations": [
+          {
+            "map": "t104g00",
+            "x": 453,
+            "y": 596
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Save Walkappa Again!\" - Old Magazine",
+        "sections": [
+          {
+            "name": "Item from Q-\"Save Walkappa Again!\" - Old Magazine",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+        ],
+        "map_locations": [
+          {
+            "map": "t104g00",
+            "x": 712,
+            "y": 617
           }
         ]
       },
@@ -4584,6 +4650,50 @@
         ]
       },
       {
+        "name": "Item from Q-\"Walkappa's Bottle\" - Walkappa's Bottle",
+        "sections": [
+          {
+            "name": "Item from Q-\"Walkappa's Bottle\" - Walkappa's Bottle",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate"
+        ],
+        "map_locations": [
+          {
+            "map": "t102g00",
+            "x": 526,
+            "y": 462
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Now with Mushrooms\" - Tasty Mushroom",
+        "sections": [
+          {
+            "name": "Item from Q-\"Now with Mushrooms\" - Tasty Mushroom",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_4,rank_d,photo_of_amy"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_4,rank_d,photo_of_amy"
+        ],
+        "map_locations": [
+          {
+            "map": "t102g00",
+            "x": 635,
+            "y": 391
+          }
+        ]
+      },
+      {
         "name": "Bakery Stand (Festival)",
         "map_locations": [
           {
@@ -6220,7 +6330,7 @@
             "name": "Quest Completed - \"The Time Capsule\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+              "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,time_capsule"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -6228,7 +6338,7 @@
           }
         ],
         "access_rules": [
-          "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+          "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,time_capsule"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -6266,6 +6376,28 @@
             "map": "t105g00",
             "x": 555,
             "y": 698
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Save Walkappa Again!\" - Busted Bucket",
+        "sections": [
+          {
+            "name": "Item from Q-\"Save Walkappa Again!\" - Busted Bucket",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+        ],
+        "map_locations": [
+          {
+            "map": "t105g00",
+            "x": 665,
+            "y": 608
           }
         ]
       },
@@ -6352,7 +6484,7 @@
             "name": "Quest Completed - \"Save Walkappa Again!\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers"
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,cracked_plate,walkappa_s_bottle"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -6808,6 +6940,28 @@
             "map": "t104d11",
             "x": 670,
             "y": 189
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Get a Rare Model Kit\" - Rare Model Kit",
+        "sections": [
+          {
+            "name": "Item from Q-\"Get a Rare Model Kit\" - Rare Model Kit",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_10,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_10,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+        ],
+        "map_locations": [
+          {
+            "map": "t104d11",
+            "x": 498,
+            "y": 215
           }
         ]
       }
@@ -9024,7 +9178,7 @@
             "name": "Quest Completed - \"Now with Mushrooms\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_4,rank_d,photo_of_amy"
+              "chapter_4,rank_d,photo_of_amy,tasty_mushroom"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -9032,7 +9186,7 @@
           }
         ],
         "access_rules": [
-          "chapter_4,rank_d,photo_of_amy"
+          "chapter_4,rank_d,photo_of_amy,tasty_mushroom"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -9210,6 +9364,94 @@
             "map": "t101g00",
             "x": 584,
             "y": 637
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Walkappa's Bottle\" - Cracked Plate",
+        "sections": [
+          {
+            "name": "Item from Q-\"Walkappa's Bottle\" - Cracked Plate",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+        ],
+        "map_locations": [
+          {
+            "map": "t101g00",
+            "x": 296,
+            "y": 413
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Walkappa's Bottle\" - Munched Cucumber",
+        "sections": [
+          {
+            "name": "Item from Q-\"Walkappa's Bottle\" - Munched Cucumber",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+        ],
+        "map_locations": [
+          {
+            "map": "t101g00",
+            "x": 324,
+            "y": 607
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"Walkappa's Bottle\" - Dusty Charm",
+        "sections": [
+          {
+            "name": "Item from Q-\"Walkappa's Bottle\" - Dusty Charm",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring"
+        ],
+        "map_locations": [
+          {
+            "map": "t101g00",
+            "x": 799,
+            "y": 674
+          }
+        ]
+      },
+      {
+        "name": "Item from Q-\"The Time Capsule\" - Time Capsule",
+        "sections": [
+          {
+            "name": "Item from Q-\"The Time Capsule\" - Time Capsule",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+        ],
+        "map_locations": [
+          {
+            "map": "t101g00",
+            "x": 537,
+            "y": 328
           }
         ]
       },

@@ -290,6 +290,12 @@
     "img": "images/items/noko_skin.png"
   },
   {
+    "name": "Tasty Mushroom",
+    "codes": "tasty_mushroom",
+    "type": "toggle",
+    "img": "images/items/tasty_mushroom.png"
+  },
+  {
     "name": "Detective Badge+",
     "codes": "detective_badge_plus",
     "type": "toggle",
@@ -302,16 +308,34 @@
     "img": "images/items/comic_book.png"
   },
   {
+    "name": "Cracked Plate",
+    "codes": "cracked_plate",
+    "type": "toggle",
+    "img": "images/items/cracked_plate.png"
+  },
+  {
     "name": "Toy Missile",
     "codes": "toy_missile",
     "type": "toggle",
     "img": "images/items/toy_missile.png"
   },
   {
+    "name": "Walkappa's Bottle",
+    "codes": "walkappa_s_bottle",
+    "type": "toggle",
+    "img": "images/items/walkappa_s_bottle.png"
+  },
+  {
     "name": "Detective Badge EX",
     "codes": "detective_badge_ex",
     "type": "toggle",
     "img": "images/items/detective_badge_ex.png"
+  },
+  {
+    "name": "Busted Bucket",
+    "codes": "busted_bucket",
+    "type": "toggle",
+    "img": "images/items/busted_bucket.png"
   },
   {
     "name": "Super Badge",
@@ -396,6 +420,18 @@
     "codes": "precious_earring",
     "type": "toggle",
     "img": "images/items/precious_earring.png"
+  },
+  {
+    "name": "Rare Model Kit",
+    "codes": "rare_model_kit",
+    "type": "toggle",
+    "img": "images/items/rare_model_kit.png"
+  },
+  {
+    "name": "Time Capsule",
+    "codes": "time_capsule",
+    "type": "toggle",
+    "img": "images/items/time_capsule.png"
   },
   {
     "name": "Used Firework",

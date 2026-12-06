@@ -62,5 +62,172 @@
   "item": "0xb58b71ff",
   "name": "Empty Bottle",
   "location": 98
+ },
+ {
+  "map": "t101g00",
+  "object": "0x74f73070",
+  "loot_key": "0xd1003749",
+  "item": "0x99cbe625",
+  "name": "Cracked Plate",
+  "id": 901,
+  "code": 193,
+  "quest": "Walkappa's Bottle",
+  "needs": [],
+  "pos": [
+   -744.69,
+   -604.54
+  ]
+ },
+ {
+  "map": "t101g00",
+  "object": "0xedfe61ca",
+  "loot_key": "0x480966f3",
+  "item": "0xeeccd6b3",
+  "name": "Munched Cucumber",
+  "id": 902,
+  "code": 194,
+  "quest": "Walkappa's Bottle",
+  "needs": [],
+  "pos": [
+   -631.12,
+   171.26
+  ]
+ },
+ {
+  "map": "t101g00",
+  "object": "0x9af9515c",
+  "loot_key": "0x3f0e5665",
+  "item": "0x77c58709",
+  "name": "Dusty Charm",
+  "id": 903,
+  "code": 195,
+  "quest": "Walkappa's Bottle",
+  "needs": [],
+  "pos": [
+   1268.0,
+   438.21
+  ]
+ },
+ {
+  "map": "t102g00",
+  "object": "0x049dc4ff",
+  "loot_key": "0xa16ac3c6",
+  "item": "0x1341e3c2",
+  "name": "Walkappa's Bottle",
+  "id": 904,
+  "code": 196,
+  "quest": "Walkappa's Bottle",
+  "needs": [
+   "Cracked Plate"
+  ],
+  "pos": [
+   49.69,
+   -168.08
+  ]
+ },
+ {
+  "map": "t101g00",
+  "object": "0x6c9ae105",
+  "loot_key": "0xc96de63c",
+  "item": "0xc50924bf",
+  "name": "Time Capsule",
+  "id": 905,
+  "code": 197,
+  "quest": "The Time Capsule",
+  "needs": [],
+  "pos": [
+   222.26,
+   -943.07
+  ]
+ },
+ {
+  "map": "t102g00",
+  "object": "0xc13d927d",
+  "loot_key": "0x64ca9544",
+  "item": "0x04815ab1",
+  "name": "Tasty Mushroom",
+  "id": 906,
+  "code": 198,
+  "quest": "Now with Mushrooms",
+  "needs": [],
+  "pos": [
+   487.2,
+   -454.19
+  ]
+ },
+ {
+  "map": "t104g00",
+  "object": "0xbf01cae9",
+  "loot_key": "0x1af6cdd0",
+  "item": "0x70a84310",
+  "name": "Plastic Bottle",
+  "id": 907,
+  "code": 199,
+  "quest": "Save Walkappa Again!",
+  "needs": [],
+  "pos": [
+   -240.0,
+   335.0
+  ]
+ },
+ {
+  "map": "t104g00",
+  "object": "0xc806fa7f",
+  "loot_key": "0x6df1fd46",
+  "item": "0x07af7386",
+  "name": "Old Magazine",
+  "id": 908,
+  "code": 200,
+  "quest": "Save Walkappa Again!",
+  "needs": [],
+  "pos": [
+   797.0,
+   420.0
+  ]
+ },
+ {
+  "map": "t105g00",
+  "object": "0x26089b53",
+  "loot_key": "0x83ff9c6a",
+  "item": "0xe9a112aa",
+  "name": "Busted Bucket",
+  "id": 909,
+  "code": 201,
+  "quest": "Save Walkappa Again!",
+  "needs": [],
+  "pos": [
+   608.89,
+   372.95
+  ]
+ },
+ {
+  "map": "t104d11",
+  "object": "0x9e419f46",
+  "loot_key": "0x3bb6987f",
+  "item": "0x2b074593",
+  "name": "Rare Model Kit",
+  "id": 910,
+  "code": 202,
+  "quest": "Get a Rare Model Kit",
+  "needs": [],
+  "pos": [
+   -14.3,
+   -45.02
+  ]
+ },
+ {
+  "map": "t102d32",
+  "object": "0xc1859659",
+  "loot_key": "0xed2f82f7",
+  "item": "0x0d37169a",
+  "name": "Payn Oil",
+  "id": 911,
+  "code": 203,
+  "quest": null,
+  "needs": [],
+  "pos": [
+   70.73,
+   -372.54
+  ]
  }
 ]

@@ -190,6 +190,7 @@ Things to know:
 | Chests | Chest Sanity | Each of the 214 yellow treasure chests. |
 | Shops | Shop Sanity | Each line of the shops and vending machines: buying it sends the check. |
 | Story and characters | always on | Key items and rewards the story and characters hand over. |
+| Quest items on the ground | always on | The 11 key items a quest has you pick up off the ground (Cracked Plate, Walkappa's Bottle, Tasty Mushroom, Time Capsule, Rare Model Kit...) and the Payn Oil. The quest asks for its item before it goes on. |
 | Quests | Quest Sanity | Each reward of the "Quest completed" screen (some quests give up to five). |
 | Medallium | Medallium Sanity | Each of the 223 Yo-kai pages (boss pages excluded). |
 | Bugs and fish | Bug Sanity | The first catch of each of the 60 species, rare (star) forms included. |

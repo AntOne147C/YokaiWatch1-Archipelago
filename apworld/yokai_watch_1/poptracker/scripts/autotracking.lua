@@ -511,6 +511,17 @@ LOCATION = {
     [95710814] = "@Springdale Elementary - Roof/Quest Completed - \"The Legendary Kyubi\"/Quest Completed - \"The Legendary Kyubi\"",
     [95710815] = "@Gourd Pond Museum - 1F/Quest Completed - \"Flower for the Shrine\"/Quest Completed - \"Flower for the Shrine\"",
     [95710819] = "@Uptown Springdale/Quest Completed - \"Y-Cola to the Rescue!\"/Quest Completed - \"Y-Cola to the Rescue!\"",
+    [95710901] = "@Uptown Springdale/Item from Q-\"Walkappa's Bottle\" - Cracked Plate/Item from Q-\"Walkappa's Bottle\" - Cracked Plate",
+    [95710902] = "@Uptown Springdale/Item from Q-\"Walkappa's Bottle\" - Munched Cucumber/Item from Q-\"Walkappa's Bottle\" - Munched Cucumber",
+    [95710903] = "@Uptown Springdale/Item from Q-\"Walkappa's Bottle\" - Dusty Charm/Item from Q-\"Walkappa's Bottle\" - Dusty Charm",
+    [95710904] = "@Mount Wildwood/Item from Q-\"Walkappa's Bottle\" - Walkappa's Bottle/Item from Q-\"Walkappa's Bottle\" - Walkappa's Bottle",
+    [95710905] = "@Uptown Springdale/Item from Q-\"The Time Capsule\" - Time Capsule/Item from Q-\"The Time Capsule\" - Time Capsule",
+    [95710906] = "@Mount Wildwood/Item from Q-\"Now with Mushrooms\" - Tasty Mushroom/Item from Q-\"Now with Mushrooms\" - Tasty Mushroom",
+    [95710907] = "@Downtown Springdale/Item from Q-\"Save Walkappa Again!\" - Plastic Bottle/Item from Q-\"Save Walkappa Again!\" - Plastic Bottle",
+    [95710908] = "@Downtown Springdale/Item from Q-\"Save Walkappa Again!\" - Old Magazine/Item from Q-\"Save Walkappa Again!\" - Old Magazine",
+    [95710909] = "@Shopper's Row/Item from Q-\"Save Walkappa Again!\" - Busted Bucket/Item from Q-\"Save Walkappa Again!\" - Busted Bucket",
+    [95710910] = "@Springdale Business Tower - 4F/Item from Q-\"Get a Rare Model Kit\" - Rare Model Kit/Item from Q-\"Get a Rare Model Kit\" - Rare Model Kit",
+    [95710911] = "@Abandoned Tunnel East/Payn Oil - Abandoned Tunnel East/Payn Oil - Abandoned Tunnel East",
 }
 
 ITEM = {
@@ -557,6 +568,12 @@ ITEM = {
     [95711065] = "blossoming_powder",
     [95711066] = "shack_key",
     [95711105] = "old_mansion_key",
+    [95711218] = "cracked_plate",
+    [95711221] = "walkappa_s_bottle",
+    [95711222] = "time_capsule",
+    [95711223] = "tasty_mushroom",
+    [95711226] = "busted_bucket",
+    [95711227] = "rare_model_kit",
 }
 
 -- where to send the board when the player moves

@@ -512,6 +512,17 @@ LOCATIONS = {
     'Quest Completed - "The Legendary Kyubi"': (95710814, 814, 12),
     'Quest Completed - "Flower for the Shrine"': (95710815, 815, 12),
     'Quest Completed - "Y-Cola to the Rescue!"': (95710819, 819, 3),
+    'Item from Q-"Walkappa\'s Bottle" - Cracked Plate': (95710901, 901, 6),
+    'Item from Q-"Walkappa\'s Bottle" - Munched Cucumber': (95710902, 902, 6),
+    'Item from Q-"Walkappa\'s Bottle" - Dusty Charm': (95710903, 903, 6),
+    'Item from Q-"Walkappa\'s Bottle" - Walkappa\'s Bottle': (95710904, 904, 6),
+    'Item from Q-"The Time Capsule" - Time Capsule': (95710905, 905, 10),
+    'Item from Q-"Now with Mushrooms" - Tasty Mushroom': (95710906, 906, 4),
+    'Item from Q-"Save Walkappa Again!" - Plastic Bottle': (95710907, 907, 7),
+    'Item from Q-"Save Walkappa Again!" - Old Magazine': (95710908, 908, 7),
+    'Item from Q-"Save Walkappa Again!" - Busted Bucket': (95710909, 909, 7),
+    'Item from Q-"Get a Rare Model Kit" - Rare Model Kit': (95710910, 910, 10),
+    'Payn Oil - Abandoned Tunnel East': (95710911, 911, 8),
 }
 
 # leaving a chapter needs whatever its gates test for
@@ -598,6 +609,10 @@ NEEDS = {
     'Quest Completed - "Hyper Hide-and-Seek"': ["Dad's Papers"],
     'Quest Completed - "Crane-Game Mania"': ["Dad's Papers"],
     'Quest Completed - "Biggest. Crisis. EVER."': ['Museum Ticket'],
+    'Item from Q-"Walkappa\'s Bottle" - Walkappa\'s Bottle': ['Cracked Plate'],
+    'Item from Q-"Save Walkappa Again!" - Plastic Bottle': ['Cracked Plate', "Walkappa's Bottle"],
+    'Item from Q-"Save Walkappa Again!" - Old Magazine': ['Cracked Plate', "Walkappa's Bottle"],
+    'Item from Q-"Save Walkappa Again!" - Busted Bucket': ['Cracked Plate', "Walkappa's Bottle"],
 }
 # Progressive Watch: the n-th copy is rank D, C, B, A, S
 WATCH_ITEM = 'Progressive Watch'
@@ -825,6 +840,17 @@ WATCH_RULES = {
     'Quest Completed - "Take Out Tengu!"': [(12, 5)],
     'Quest Completed - "The Legendary Kyubi"': [(12, 5)],
     'Quest Completed - "Flower for the Shrine"': [(12, 5)],
+    'Item from Q-"Walkappa\'s Bottle" - Cracked Plate': [(6, 1)],
+    'Item from Q-"Walkappa\'s Bottle" - Munched Cucumber': [(6, 1)],
+    'Item from Q-"Walkappa\'s Bottle" - Dusty Charm': [(6, 1)],
+    'Item from Q-"Walkappa\'s Bottle" - Walkappa\'s Bottle': [(6, 1)],
+    'Item from Q-"The Time Capsule" - Time Capsule': [(10, 4)],
+    'Item from Q-"Now with Mushrooms" - Tasty Mushroom': [(4, 1)],
+    'Item from Q-"Save Walkappa Again!" - Plastic Bottle': [(7, 2)],
+    'Item from Q-"Save Walkappa Again!" - Old Magazine': [(7, 2)],
+    'Item from Q-"Save Walkappa Again!" - Busted Bucket': [(7, 2)],
+    'Item from Q-"Get a Rare Model Kit" - Rare Model Kit': [(10, 3)],
+    'Payn Oil - Abandoned Tunnel East': [(8, 4)],
 }
 # chapter -> watch count needed to leave it (the story walks
 # through a lock)
@@ -1051,11 +1077,22 @@ ITEMS = {
     'Tengu Fan': (95711215, '0xab7ba7cf'),
     'Beefy Bell': (95711216, '0xdb115340'),
     'Dingy Scale': (95711217, '0x7afd9a41'),
+    'Cracked Plate': (95711218, '0x99cbe625'),
+    'Munched Cucumber': (95711219, '0xeeccd6b3'),
+    'Dusty Charm': (95711220, '0x77c58709'),
+    "Walkappa's Bottle": (95711221, '0x1341e3c2'),
+    'Time Capsule': (95711222, '0xc50924bf'),
+    'Tasty Mushroom': (95711223, '0x04815ab1'),
+    'Plastic Bottle': (95711224, '0x70a84310'),
+    'Old Magazine': (95711225, '0x07af7386'),
+    'Busted Bucket': (95711226, '0xe9a112aa'),
+    'Rare Model Kit': (95711227, '0x2b074593'),
+    'Payn Oil': (95711228, '0x0d37169a'),
     'Blossoming Petals': (95710980, '0xbc514dba'),
     'Torn Ofuda': (95710981, '0xbc514dba'),
-    'Bug Net': (95711220, '0x4806448e'),
-    'Yo-kai Watch': (95711221, '0x4f6b8097'),
-    'Yo-kai Medallium': (95711222, '0xa165e1bb'),
+    'Bug Net': (95711231, '0x4806448e'),
+    'Yo-kai Watch': (95711232, '0x4f6b8097'),
+    'Yo-kai Medallium': (95711233, '0xa165e1bb'),
 }
 
 # how many of each the vanilla game hands out
@@ -1086,6 +1123,7 @@ POOL = {
     'Bronze Doll': 7,
     'Brute Bracer': 4,
     'Bulletin Note': 1,
+    'Busted Bucket': 1,
     "Bye, Li'l Angel": 2,
     'Candy Apple': 1,
     'Carrot': 2,
@@ -1101,6 +1139,7 @@ POOL = {
     'Composer Portrait': 1,
     'Crab Omelet': 2,
     'Cracked Crystal': 1,
+    'Cracked Plate': 1,
     'Crystal Shard': 1,
     'Cucumber': 2,
     'Curry Bread': 4,
@@ -1116,6 +1155,7 @@ POOL = {
     'Double Burger': 3,
     'Dragon Orb': 1,
     'Dried Mackerel': 1,
+    'Dusty Charm': 1,
     'Earth Ring': 2,
     'Emerald': 1,
     'Empty Bottle': 1,
@@ -1170,6 +1210,7 @@ POOL = {
     'Mighty Medicine': 4,
     'Milk': 2,
     'Monkey Circlet': 1,
+    'Munched Cucumber': 1,
     'Museum Ticket': 1,
     'Nail Bat': 1,
     'Nasty Medicine': 6,
@@ -1177,14 +1218,17 @@ POOL = {
     'Noko Dung': 1,
     'Noko Skin': 1,
     'Nom Burger': 1,
+    'Old Magazine': 1,
     'Old Man Undies': 1,
     'Old Mansion Key': 1,
     'Opal': 1,
     'Orange Coin': 4,
+    'Payn Oil': 1,
     'Photo of Amy': 1,
     'Pink Coin': 4,
     'Plain Ring': 5,
     'Plastic Bag': 1,
+    'Plastic Bottle': 1,
     'Plum Rice Ball': 6,
     'Pork Ramen': 2,
     'Pot Stickers': 2,
@@ -1196,6 +1240,7 @@ POOL = {
     'Purple Coin': 5,
     'Quake Charm': 1,
     'Ramen Cup': 1,
+    'Rare Model Kit': 1,
     'Red Coin': 4,
     'Red Snapper': 1,
     'Reflector': 2,
@@ -1247,6 +1292,7 @@ POOL = {
     'Support Life #7': 4,
     'Support Special': 3,
     'Sweetfish': 1,
+    'Tasty Mushroom': 1,
     'Tattered Gauntlet': 1,
     'Tengu Fan': 1,
     'The Perfect Pest': 3,
@@ -1254,6 +1300,7 @@ POOL = {
     'Thermometer': 1,
     'Thick Specs': 2,
     'Think Karate': 6,
+    'Time Capsule': 1,
     'Top Techniques': 6,
     'Topaz': 1,
     'Tough Bell': 1,
@@ -1267,6 +1314,7 @@ POOL = {
     'Vault Key': 1,
     'Venoct Aura': 1,
     'VoltXtreme': 4,
+    "Walkappa's Bottle": 1,
     'Watch Cog': 1,
     'Watch Screw': 1,
     'Watch Spring': 1,
@@ -1280,7 +1328,7 @@ POOL = {
     'Yo-kai Guide': 1,
 }
 
-PROGRESSION = ['Blossoming Powder', 'Bug Net', "Dad's Papers", 'Detective Badge', 'Detective Badge EX', 'Detective Badge+', 'Faded Idol Pic', 'Fishing Rod', 'Illusion Blade', 'KD Note', 'Museum Ticket', 'Old Man Undies', 'Old Mansion Key', 'Photo of Amy', 'Pretty Rib', 'Progressive Watch', 'School Keys', 'Shack Key', 'Sheet Music', 'Special Ring', 'Super Badge', 'Ultra Det. Badge', 'Vault Key', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Yo-kai Medallium', 'Yo-kai Watch']
+PROGRESSION = ['Blossoming Powder', 'Bug Net', 'Cracked Plate', "Dad's Papers", 'Detective Badge', 'Detective Badge EX', 'Detective Badge+', 'Faded Idol Pic', 'Fishing Rod', 'Illusion Blade', 'KD Note', 'Museum Ticket', 'Old Man Undies', 'Old Mansion Key', 'Photo of Amy', 'Pretty Rib', 'Progressive Watch', 'School Keys', 'Shack Key', 'Sheet Music', 'Special Ring', 'Super Badge', 'Ultra Det. Badge', 'Vault Key', "Walkappa's Bottle", 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Yo-kai Medallium', 'Yo-kai Watch']
 
 # what the end of the game needs: these show the Five-Star Coin
 GOAL_ITEMS = ['Blossoming Powder', "Dad's Papers", 'Fishing Rod', 'Museum Ticket', 'Old Man Undies', 'Old Mansion Key', 'Photo of Amy', 'Pretty Rib', 'Progressive Watch', 'School Keys', 'Shack Key', 'Sheet Music', 'Special Ring', 'Vault Key', 'Watch Cog', 'Watch Screw', 'Watch Spring']
@@ -1289,28 +1337,34 @@ GOAL_ITEMS = ['Blossoming Powder', "Dad's Papers", 'Fishing Rod', 'Museum Ticket
 # a condition only with Quest Sanity on
 QUEST_NEEDS = {
     'Quest Completed - "School Pranks"': ['Composer Portrait', 'Frog Anatomy', 'Yo-kai Guide', 'Thermometer'],
+    'Quest Completed - "Now with Mushrooms"': ['Tasty Mushroom'],
     'Quest Completed - "Noko Hunt!"': ['Noko Skin', 'Noko Dirt'],
     'Quest Completed - "Detective Quest ①"': ['Detective Badge'],
     'Quest Completed - "Comic-Book Caper"': ['Comic Book'],
+    'Quest Completed - "Walkappa\'s Bottle"': ['Cracked Plate', "Walkappa's Bottle"],
     'Quest Completed - "Detective Quest ②"': ['Detective Badge+', 'Detective Badge'],
     'Quest Completed - "Toy Nabber"': ['Toy Missile'],
     'Quest Completed - "Detective Quest ④"': ['Super Badge', 'Detective Badge EX', 'Detective Badge+', 'Detective Badge'],
+    'Quest Completed - "Save Walkappa Again!"': ['Busted Bucket', 'Cracked Plate', "Walkappa's Bottle"],
     'Quest Completed - "Detective Quest ③"': ['Detective Badge EX', 'Detective Badge+', 'Detective Badge'],
     'Quest Completed - "Get the Ball Back!"': ['Soccer Ball'],
     'Quest Completed - "The Peon\'s Poems"': ['Love Poetry'],
     'Quest Completed - "Ms. Frost\'s Favor"': ['Refreshing Herbs'],
+    'Quest Completed - "Yo-kai Abduction?"': ['Busted Bucket', 'Cracked Plate', "Walkappa's Bottle"],
     'Quest Completed - "Detective Quest ⑤"': ['KD Note', 'Ultra Det. Badge', 'Super Badge', 'Detective Badge EX', 'Detective Badge+', 'Detective Badge'],
     'Quest Completed - "Bird Collection 1"': ['Soccer Ball'],
     'Quest Completed - "Haunted Homes"': ['Love Poetry'],
     'Quest Completed - "Superfandom"': ['Bulletin Note', 'Idol Poster', 'Faded Idol Pic', 'Shiny Idol Pic'],
     'Quest Completed - "Beach Cleanup"': ['Empty Can', 'Empty Bottle', 'Battered Boots', 'Used Firework'],
+    'Quest Completed - "Get a Rare Model Kit"': ['Rare Model Kit'],
     'Quest Completed - "Ultra Hide-and-Seek"': ['KD Note', 'Ultra Det. Badge', 'Super Badge', 'Detective Badge EX', 'Detective Badge+', 'Detective Badge'],
     'Quest Completed - "The Lost Earring"': ['Precious Earring'],
+    'Quest Completed - "The Time Capsule"': ['Time Capsule'],
     'Quest Completed - "Precious Illusion"': ['Illusion Blade'],
     'Quest Completed - "Bird Collection 2"': ['Soccer Ball'],
 }
 # progression only with Quest Sanity on
-QUEST_ITEMS = ['Battered Boots', 'Bulletin Note', 'Comic Book', 'Composer Portrait', 'Empty Bottle', 'Empty Can', 'Frog Anatomy', 'Idol Poster', 'Love Poetry', 'Noko Dirt', 'Noko Skin', 'Precious Earring', 'Refreshing Herbs', 'Shiny Idol Pic', 'Soccer Ball', 'Thermometer', 'Toy Missile', 'Used Firework', 'Yo-kai Guide']
+QUEST_ITEMS = ['Battered Boots', 'Bulletin Note', 'Busted Bucket', 'Comic Book', 'Composer Portrait', 'Empty Bottle', 'Empty Can', 'Frog Anatomy', 'Idol Poster', 'Love Poetry', 'Noko Dirt', 'Noko Skin', 'Precious Earring', 'Rare Model Kit', 'Refreshing Herbs', 'Shiny Idol Pic', 'Soccer Ball', 'Tasty Mushroom', 'Thermometer', 'Time Capsule', 'Toy Missile', 'Used Firework', 'Yo-kai Guide']
 
 # chapter 1 hands these over itself, so the player starts with
 # them and nothing is placed where they belong
@@ -1321,13 +1375,13 @@ STARTER = ['Black Syrup', 'Bug Net', 'Yo-kai Medallium', 'Yo-kai Watch']
 STARTER_GRANTS = {164: ['0x4806448e', 1, 'Bug Net'], 165: ['0x345e1ef4', 3, 'Black Syrup'], 166: ['0x4f6b8097', 1, 'Yo-kai Watch'], 167: ['0x4806448e', 1, 'Bug Net'], 168: ['0xd662d12d', 1, 'Yo-kai Watch'], 169: ['0xa165e1bb', 1, 'Yo-kai Medallium']}
 
 # ITEM_IMPORTANT ids: quest turn-ins worth marking useful
-KEY_ITEM_IDS = ['0x00c2b79f', '0x0a5ad283', '0x142c27db', '0x19d986de', '0x1eb442c7', '0x21778140', '0x261a4559', '0x2befe45c', '0x2c822045', '0x2fac0972', '0x36b73833', '0x3f017418', '0x41b008a5', '0x4806448e', '0x4f6b8097', '0x511d75cf', '0x5670b1d6', '0x58ab39e4', '0x5b6db11c', '0x5b8510d3', '0x5c007505', '0x5ce8d4ca', '0x632b174d', '0x69b37251', '0x6a9d5b66', '0x6edeb648', '0x73866a27', '0x7d5de215', '0x87bd137d', '0x8d257661', '0x8e0b5f56', '0x97106e17', '0x9ea6223c', '0xa165e1bb', '0xa60825a2', '0xb20e1429', '0xb2e6b5e6', '0xb58b71ff', '0xb87ed0fa', '0xbf1314e3', '0xc28c4169', '0xc5e18570', '0xc8142475', '0xd10f1534', '0xe0175e81', '0xe454b3af', '0xf0ba23eb', '0xf7d7e7f2', '0xf90c6fc0', '0xfa2246f7']
+KEY_ITEM_IDS = ['0x00c2b79f', '0x04815ab1', '0x07af7386', '0x0a5ad283', '0x0d37169a', '0x1341e3c2', '0x142c27db', '0x19d986de', '0x1eb442c7', '0x21778140', '0x261a4559', '0x2b074593', '0x2befe45c', '0x2c822045', '0x2fac0972', '0x36b73833', '0x3f017418', '0x41b008a5', '0x4806448e', '0x4f6b8097', '0x511d75cf', '0x5670b1d6', '0x58ab39e4', '0x5b6db11c', '0x5b8510d3', '0x5c007505', '0x5ce8d4ca', '0x632b174d', '0x69b37251', '0x6a9d5b66', '0x6edeb648', '0x70a84310', '0x73866a27', '0x77c58709', '0x7d5de215', '0x87bd137d', '0x8d257661', '0x8e0b5f56', '0x97106e17', '0x99cbe625', '0x9ea6223c', '0xa165e1bb', '0xa60825a2', '0xb20e1429', '0xb2e6b5e6', '0xb58b71ff', '0xb87ed0fa', '0xbf1314e3', '0xc28c4169', '0xc50924bf', '0xc5e18570', '0xc8142475', '0xd10f1534', '0xe0175e81', '0xe454b3af', '0xe9a112aa', '0xeeccd6b3', '0xf0ba23eb', '0xf7d7e7f2', '0xf90c6fc0', '0xfa2246f7']
 
 # what the YAML may pick from for spare locations
 FILLER_NAMES = ['Black Syrup', 'A Serious Life', 'Medium Exporb', 'Getaway Plush', 'Bronze Doll', 'Hidden Hits', 'Silver Doll', 'Staminum Alpha']
 
 # script locations: conditions not modelled, so filler only
-EXCLUDED = ['Item from Q-"Superfandom" 1', 'Item from Q-"Detective Quest 1"', 'Item from Q-"Comic-Book Caper"', 'Item from Q-"Detective Quest 5" 2', 'Item from Castelius II', 'Item from Q-"School Pranks" 1', 'Item from Q-"School Pranks" 2', 'Item from Q-"School Pranks" 3', 'Item from Q-"School Pranks" 4', 'Item from Q-"School Pranks" 5', 'Reward from Q-"Talisman Man, Man"', 'Item from Q-"Noko Hunt!" 1', 'Item from Q-"Noko Hunt!" 2', 'Item from Q-"Noko Hunt!" 3', 'Item from Q-"Ms. Frost\'s Favor"', 'Item from Q-"Detective Quest 2" (Roughraff)', 'Item from Q-"Precious Illusion" 1', 'Reward from Q-"Precious Illusion"', 'Item from Papa Bolt (Night & Rain)', 'Item from Quaken - 3F', 'Item from Q-"Superfandom" 2', 'Item from Chatalie (Day)', 'Item from Q-"Get the Ball Back!"', 'Item from Negatibuzz', 'Item from Q-"The Peon\'s Poems"', 'Item from Q-"Toy Nabber" Cheeksqueek', 'Item from Q-"Superfandom" 4', 'Item from Q-"Beach Cleanup" 1', 'Item from Q-"Beach Cleanup" 2', 'Item from Q-"Beach Cleanup" 3', 'Item from Q-"Beach Cleanup" 4', 'Item from Q-"Beach Cleanup" 5', 'Item from Q-"Detective Quest 4"', 'Item from Q-"Superfandom" 3', 'Item from Tantroni', 'Item from Chummer', 'Item from Blips', 'Item from Blazion', 'Item from Q-"Detective Quest 3"', 'Item from Sushiyama (Night)', 'Item from Casanono', 'Item from Nul (Day)', 'Item from Mama Aura (Night)', 'Item from Q-"Insulting the Egg"', 'Item from Q-"The Bold Beelzebold!"', 'Item from Q-"A Whole New Draggie"', 'Item from Q-"Snowy Accessory"', 'Item from Q-"Powder of Youth"', 'Item from Q-"Detective Quest 5" 1', 'Item from Q-"The Lost Earring"', 'Item from Casanuva (Night)', 'Reward for Beating Roughraff (Ch.2)', 'Gift from Whisper (Ch.2)', 'Reward for Beating Baku (Ch.4)', 'Gift from Bike Seller (Ch.4)', 'Gift from Landlord (Ch.4)', 'Reward for Beating Sproink (Ch.4)', 'Gift from Walkappa (Ch.5)', 'Reward for Beating SV Snaggerjag (Ch.5)', 'Gift from Station Staff (Ch.6)', 'Gift from Dad (Ch.7)', 'Item found in Flower Pot (Ch.8)', 'Gift from Matt (Ch.8)', 'Item Found in a Shelf 3F (Ch.9)', 'Item found on Wall Board exposing keys (Ch.9)', 'Item Found in a Desk 2F (Ch.9)', 'Reward for Beating Slimamander the second time (Ch.11)', 'Key to the Stone House (End Game)', 'Mr. Goodwatch - Rank C Challenge!', 'Mr. Goodwatch - Rank B Challenge!', 'Mr. Goodwatch - Rank A Challenge!', 'Mr. Goodwatch - Rank S Challenge!', 'Springdale Business Tower - 4F : Chest 1', 'Springdale Business Tower - 4F : Chest 2', 'Springdale Business Tower - 4F : Chest 3', 'Springdale Business Tower - 4F : Chest 4', 'Springdale Business Tower - 13F : Chest 1', 'Springdale Business Tower - 13F : Chest 2', 'Springdale Business Tower - 13F : Chest 3', 'Quest Completed - "The Buzzkill Baker"', 'Quest Completed - "The Invisible Girl"', 'Quest Completed - "The Too-Visible Girl"', 'Quest Completed - "Sneeze School"', 'Quest Completed - "Battle Beetle"', 'Quest Completed - "Hungry Lulu"', 'Quest Completed - "Chickens Take Flight!"', 'Quest Completed - "School Pranks"', 'Quest Completed - "Talisman Man, Man"', 'Quest Completed - "Groovalicious Dance"', 'Quest Completed - "Too Hot to Work"', 'Quest Completed - "But I PROMISED"', 'Quest Completed - "Nat\'s Pop-Star Mania"', 'Quest Completed - "Trying to Laugh"', 'Quest Completed - "Now with Mushrooms"', 'Quest Completed - "Mixed-Up Drinks"', 'Quest Completed - "Noko Hunt!"', 'Quest Completed - "Detective Quest ①"', 'Quest Completed - "Lock It Down"', 'Quest Completed - "Comic-Book Caper"', 'Quest Completed - "Sneaking Suspicion"', 'Quest Completed - "Ramen Roundup"', 'Quest Completed - "Out of Step"', 'Quest Completed - "The Lost Family"', 'Quest Completed - "Hide-and-Seek"', 'Quest Completed - "The Giant Huchen"', 'Quest Completed - "Walkappa\'s Bottle"', 'Quest Completed - "Detective Quest ②"', 'Quest Completed - "Fusion Time!"', 'Quest Completed - "Grades of Gloom"', 'Quest Completed - "Officer Slacker"', 'Quest Completed - "Song Sung Long"', 'Quest Completed - "Just Say NO"', 'Quest Completed - "Working Hard...ly"', 'Quest Completed - "Toy Nabber"', 'Quest Completed - "Hyper Hide-and-Seek"', 'Quest Completed - "Rank C Challenge!"', 'Quest Completed - "Two Only Live Once"', 'Quest Completed - "Crane-Game Mania"', 'Quest Completed - "Detective Quest ④"', 'Quest Completed - "Re-Mom-Bear Me"', 'Quest Completed - "Energyummy"', 'Quest Completed - "Home, Sweetie, Home"', 'Quest Completed - "Suddenly Selective"', 'Quest Completed - "Pressurized"', 'Quest Completed - "That Meeting Mood"', 'Quest Completed - "No More Mr. Nice Kid"', 'Quest Completed - "Super Style!"', 'Quest Completed - "A Little Mixed Up"', 'Quest Completed - "PUUUMPED UUUUP!"', 'Quest Completed - "Mega Hide-and-Seek"', 'Quest Completed - "Rank B Challenge!"', 'Quest Completed - "Save Walkappa Again!"', 'Quest Completed - "Detective Quest ③"', 'Quest Completed - "Get the Ball Back!"', 'Quest Completed - "Rank A Challenge!"', 'Quest Completed - "Unlucky Family"', 'Quest Completed - "The Floating Helmet"', 'Quest Completed - "Shopping Spree"', 'Quest Completed - "More Like Bombedy..."', 'Quest Completed - "Inside Blues"', 'Quest Completed - "The Wimpy Worker"', 'Quest Completed - "The Peon\'s Poems"', 'Quest Completed - "Marry Me Someday?"', 'Quest Completed - "Super Hide-and-Seek"', 'Quest Completed - "Ms. Frost\'s Favor"', 'Quest Completed - "Yo-kai Abduction?"', 'Quest Completed - "Detective Quest ⑤"', 'Quest Completed - "Yo-kai Aren\'t Real!"', 'Quest Completed - "Bird Collection 1"', 'Quest Completed - "Haunted Homes"', 'Quest Completed - "Fishy Business"', 'Quest Completed - "Phony Phoning"', 'Quest Completed - "Sweet Old Man"', 'Quest Completed - "Superfandom"', 'Quest Completed - "Biggest. Crisis. EVER."', 'Quest Completed - "The Sleepy Student"', 'Quest Completed - "Beach Cleanup"', 'Quest Completed - "Get a Rare Model Kit"', 'Quest Completed - "Ultra Hide-and-Seek"', 'Quest Completed - "Voice in the Darkness"', 'Quest Completed - "The Test Fraud"', 'Quest Completed - "The Indecisive Man"', 'Quest Completed - "Keep the Park Clean!"', 'Quest Completed - "The Hot Salesman!"', 'Quest Completed - "The Lost Earring"', 'Quest Completed - "The Time Capsule"', 'Quest Completed - "The Leg Puller"', 'Quest Completed - "The Terrifying Kashima"', 'Quest Completed - "Head Juggling"', 'Quest Completed - "Troublesome Yo-kai!"', 'Quest Completed - "Need Ingredients!"', 'Quest Completed - "Start the Yo-kai Party!"', 'Quest Completed - "Yo-kai Banquet"', 'Quest Completed - "Big Boss Cat"', 'Quest Completed - "Precious Illusion"', 'Quest Completed - "Talk Like the Wind"', 'Quest Completed - "No Escape"', 'Quest Completed - "Bird Collection 2"', 'Quest Completed - "Rank S Challenge!"', 'Quest Completed - "Insulting the Egg"', 'Quest Completed - "A Whole New Draggie"', 'Quest Completed - "Snowy Accessory"', 'Quest Completed - "Powder of Youth"', 'Quest Completed - "The Bold Beelzebold!"', 'Quest Completed - "Sleepless Salaryman"', 'Quest Completed - "An Offered Sword"', 'Quest Completed - "Take Out Tengu!"', 'Quest Completed - "The Legendary Kyubi"', 'Quest Completed - "Flower for the Shrine"', 'Quest Completed - "Y-Cola to the Rescue!"']
+EXCLUDED = ['Item from Q-"Superfandom" 1', 'Item from Q-"Detective Quest 1"', 'Item from Q-"Comic-Book Caper"', 'Item from Q-"Detective Quest 5" 2', 'Item from Castelius II', 'Item from Q-"School Pranks" 1', 'Item from Q-"School Pranks" 2', 'Item from Q-"School Pranks" 3', 'Item from Q-"School Pranks" 4', 'Item from Q-"School Pranks" 5', 'Reward from Q-"Talisman Man, Man"', 'Item from Q-"Noko Hunt!" 1', 'Item from Q-"Noko Hunt!" 2', 'Item from Q-"Noko Hunt!" 3', 'Item from Q-"Ms. Frost\'s Favor"', 'Item from Q-"Detective Quest 2" (Roughraff)', 'Item from Q-"Precious Illusion" 1', 'Reward from Q-"Precious Illusion"', 'Item from Papa Bolt (Night & Rain)', 'Item from Quaken - 3F', 'Item from Q-"Superfandom" 2', 'Item from Chatalie (Day)', 'Item from Q-"Get the Ball Back!"', 'Item from Negatibuzz', 'Item from Q-"The Peon\'s Poems"', 'Item from Q-"Toy Nabber" Cheeksqueek', 'Item from Q-"Superfandom" 4', 'Item from Q-"Beach Cleanup" 1', 'Item from Q-"Beach Cleanup" 2', 'Item from Q-"Beach Cleanup" 3', 'Item from Q-"Beach Cleanup" 4', 'Item from Q-"Beach Cleanup" 5', 'Item from Q-"Detective Quest 4"', 'Item from Q-"Superfandom" 3', 'Item from Tantroni', 'Item from Chummer', 'Item from Blips', 'Item from Blazion', 'Item from Q-"Detective Quest 3"', 'Item from Sushiyama (Night)', 'Item from Casanono', 'Item from Nul (Day)', 'Item from Mama Aura (Night)', 'Item from Q-"Insulting the Egg"', 'Item from Q-"The Bold Beelzebold!"', 'Item from Q-"A Whole New Draggie"', 'Item from Q-"Snowy Accessory"', 'Item from Q-"Powder of Youth"', 'Item from Q-"Detective Quest 5" 1', 'Item from Q-"The Lost Earring"', 'Item from Casanuva (Night)', 'Reward for Beating Roughraff (Ch.2)', 'Gift from Whisper (Ch.2)', 'Reward for Beating Baku (Ch.4)', 'Gift from Bike Seller (Ch.4)', 'Gift from Landlord (Ch.4)', 'Reward for Beating Sproink (Ch.4)', 'Gift from Walkappa (Ch.5)', 'Reward for Beating SV Snaggerjag (Ch.5)', 'Gift from Station Staff (Ch.6)', 'Gift from Dad (Ch.7)', 'Item found in Flower Pot (Ch.8)', 'Gift from Matt (Ch.8)', 'Item Found in a Shelf 3F (Ch.9)', 'Item found on Wall Board exposing keys (Ch.9)', 'Item Found in a Desk 2F (Ch.9)', 'Reward for Beating Slimamander the second time (Ch.11)', 'Key to the Stone House (End Game)', 'Mr. Goodwatch - Rank C Challenge!', 'Mr. Goodwatch - Rank B Challenge!', 'Mr. Goodwatch - Rank A Challenge!', 'Mr. Goodwatch - Rank S Challenge!', 'Springdale Business Tower - 4F : Chest 1', 'Springdale Business Tower - 4F : Chest 2', 'Springdale Business Tower - 4F : Chest 3', 'Springdale Business Tower - 4F : Chest 4', 'Springdale Business Tower - 13F : Chest 1', 'Springdale Business Tower - 13F : Chest 2', 'Springdale Business Tower - 13F : Chest 3', 'Quest Completed - "The Buzzkill Baker"', 'Quest Completed - "The Invisible Girl"', 'Quest Completed - "The Too-Visible Girl"', 'Quest Completed - "Sneeze School"', 'Quest Completed - "Battle Beetle"', 'Quest Completed - "Hungry Lulu"', 'Quest Completed - "Chickens Take Flight!"', 'Quest Completed - "School Pranks"', 'Quest Completed - "Talisman Man, Man"', 'Quest Completed - "Groovalicious Dance"', 'Quest Completed - "Too Hot to Work"', 'Quest Completed - "But I PROMISED"', 'Quest Completed - "Nat\'s Pop-Star Mania"', 'Quest Completed - "Trying to Laugh"', 'Quest Completed - "Now with Mushrooms"', 'Quest Completed - "Mixed-Up Drinks"', 'Quest Completed - "Noko Hunt!"', 'Quest Completed - "Detective Quest ①"', 'Quest Completed - "Lock It Down"', 'Quest Completed - "Comic-Book Caper"', 'Quest Completed - "Sneaking Suspicion"', 'Quest Completed - "Ramen Roundup"', 'Quest Completed - "Out of Step"', 'Quest Completed - "The Lost Family"', 'Quest Completed - "Hide-and-Seek"', 'Quest Completed - "The Giant Huchen"', 'Quest Completed - "Walkappa\'s Bottle"', 'Quest Completed - "Detective Quest ②"', 'Quest Completed - "Fusion Time!"', 'Quest Completed - "Grades of Gloom"', 'Quest Completed - "Officer Slacker"', 'Quest Completed - "Song Sung Long"', 'Quest Completed - "Just Say NO"', 'Quest Completed - "Working Hard...ly"', 'Quest Completed - "Toy Nabber"', 'Quest Completed - "Hyper Hide-and-Seek"', 'Quest Completed - "Rank C Challenge!"', 'Quest Completed - "Two Only Live Once"', 'Quest Completed - "Crane-Game Mania"', 'Quest Completed - "Detective Quest ④"', 'Quest Completed - "Re-Mom-Bear Me"', 'Quest Completed - "Energyummy"', 'Quest Completed - "Home, Sweetie, Home"', 'Quest Completed - "Suddenly Selective"', 'Quest Completed - "Pressurized"', 'Quest Completed - "That Meeting Mood"', 'Quest Completed - "No More Mr. Nice Kid"', 'Quest Completed - "Super Style!"', 'Quest Completed - "A Little Mixed Up"', 'Quest Completed - "PUUUMPED UUUUP!"', 'Quest Completed - "Mega Hide-and-Seek"', 'Quest Completed - "Rank B Challenge!"', 'Quest Completed - "Save Walkappa Again!"', 'Quest Completed - "Detective Quest ③"', 'Quest Completed - "Get the Ball Back!"', 'Quest Completed - "Rank A Challenge!"', 'Quest Completed - "Unlucky Family"', 'Quest Completed - "The Floating Helmet"', 'Quest Completed - "Shopping Spree"', 'Quest Completed - "More Like Bombedy..."', 'Quest Completed - "Inside Blues"', 'Quest Completed - "The Wimpy Worker"', 'Quest Completed - "The Peon\'s Poems"', 'Quest Completed - "Marry Me Someday?"', 'Quest Completed - "Super Hide-and-Seek"', 'Quest Completed - "Ms. Frost\'s Favor"', 'Quest Completed - "Yo-kai Abduction?"', 'Quest Completed - "Detective Quest ⑤"', 'Quest Completed - "Yo-kai Aren\'t Real!"', 'Quest Completed - "Bird Collection 1"', 'Quest Completed - "Haunted Homes"', 'Quest Completed - "Fishy Business"', 'Quest Completed - "Phony Phoning"', 'Quest Completed - "Sweet Old Man"', 'Quest Completed - "Superfandom"', 'Quest Completed - "Biggest. Crisis. EVER."', 'Quest Completed - "The Sleepy Student"', 'Quest Completed - "Beach Cleanup"', 'Quest Completed - "Get a Rare Model Kit"', 'Quest Completed - "Ultra Hide-and-Seek"', 'Quest Completed - "Voice in the Darkness"', 'Quest Completed - "The Test Fraud"', 'Quest Completed - "The Indecisive Man"', 'Quest Completed - "Keep the Park Clean!"', 'Quest Completed - "The Hot Salesman!"', 'Quest Completed - "The Lost Earring"', 'Quest Completed - "The Time Capsule"', 'Quest Completed - "The Leg Puller"', 'Quest Completed - "The Terrifying Kashima"', 'Quest Completed - "Head Juggling"', 'Quest Completed - "Troublesome Yo-kai!"', 'Quest Completed - "Need Ingredients!"', 'Quest Completed - "Start the Yo-kai Party!"', 'Quest Completed - "Yo-kai Banquet"', 'Quest Completed - "Big Boss Cat"', 'Quest Completed - "Precious Illusion"', 'Quest Completed - "Talk Like the Wind"', 'Quest Completed - "No Escape"', 'Quest Completed - "Bird Collection 2"', 'Quest Completed - "Rank S Challenge!"', 'Quest Completed - "Insulting the Egg"', 'Quest Completed - "A Whole New Draggie"', 'Quest Completed - "Snowy Accessory"', 'Quest Completed - "Powder of Youth"', 'Quest Completed - "The Bold Beelzebold!"', 'Quest Completed - "Sleepless Salaryman"', 'Quest Completed - "An Offered Sword"', 'Quest Completed - "Take Out Tengu!"', 'Quest Completed - "The Legendary Kyubi"', 'Quest Completed - "Flower for the Shrine"', 'Quest Completed - "Y-Cola to the Rescue!"', 'Item from Q-"Walkappa\'s Bottle" - Cracked Plate', 'Item from Q-"Walkappa\'s Bottle" - Munched Cucumber', 'Item from Q-"Walkappa\'s Bottle" - Dusty Charm', 'Item from Q-"Walkappa\'s Bottle" - Walkappa\'s Bottle', 'Item from Q-"The Time Capsule" - Time Capsule', 'Item from Q-"Now with Mushrooms" - Tasty Mushroom', 'Item from Q-"Save Walkappa Again!" - Plastic Bottle', 'Item from Q-"Save Walkappa Again!" - Old Magazine', 'Item from Q-"Save Walkappa Again!" - Busted Bucket', 'Item from Q-"Get a Rare Model Kit" - Rare Model Kit']
 
 # chests report through an item of their own, not through a
 # quantity: the game totals stacks in 8 bits. marker -> game id
@@ -2426,7 +2480,7 @@ MEDAL_GIFTS = {15: [(6, 2, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch S
 # Yo-kai its quest (or one before it) asks for
 QUEST_YOKAI = {'Quest Completed - "Ramen Roundup"': [15], 'Quest Completed - "Out of Step"': [121], 'Quest Completed - "Fusion Time!"': [7, 57], 'Quest Completed - "Just Say NO"': [60], 'Quest Completed - "Working Hard...ly"': [4], 'Quest Completed - "That Meeting Mood"': [125], 'Quest Completed - "No More Mr. Nice Kid"': [70], 'Quest Completed - "Super Style!"': [84], 'Quest Completed - "The Floating Helmet"': [96], 'Quest Completed - "Inside Blues"': [30], 'Quest Completed - "The Wimpy Worker"': [7], 'Quest Completed - "Bird Collection 1"': [28, 164, 167], 'Quest Completed - "Fishy Business"': [96], 'Quest Completed - "Phony Phoning"': [43], 'Quest Completed - "Sweet Old Man"': [153], 'Quest Completed - "Voice in the Darkness"': [96], 'Quest Completed - "The Indecisive Man"': [128], 'Quest Completed - "Keep the Park Clean!"': [12], 'Quest Completed - "The Hot Salesman!"': [41], 'Quest Completed - "Bird Collection 2"': [28, 29, 164, 165, 167]}
 
-QUEST_LOCATIONS = ['Item from Q-"A Whole New Draggie"', 'Item from Q-"Beach Cleanup" 1', 'Item from Q-"Beach Cleanup" 2', 'Item from Q-"Beach Cleanup" 3', 'Item from Q-"Beach Cleanup" 4', 'Item from Q-"Beach Cleanup" 5', 'Item from Q-"Comic-Book Caper"', 'Item from Q-"Detective Quest 1"', 'Item from Q-"Detective Quest 2" (Roughraff)', 'Item from Q-"Detective Quest 3"', 'Item from Q-"Detective Quest 4"', 'Item from Q-"Detective Quest 5" 1', 'Item from Q-"Detective Quest 5" 2', 'Item from Q-"Get the Ball Back!"', 'Item from Q-"Insulting the Egg"', 'Item from Q-"Ms. Frost\'s Favor"', 'Item from Q-"Noko Hunt!" 1', 'Item from Q-"Noko Hunt!" 2', 'Item from Q-"Noko Hunt!" 3', 'Item from Q-"Powder of Youth"', 'Item from Q-"Precious Illusion" 1', 'Item from Q-"School Pranks" 1', 'Item from Q-"School Pranks" 2', 'Item from Q-"School Pranks" 3', 'Item from Q-"School Pranks" 4', 'Item from Q-"School Pranks" 5', 'Item from Q-"Snowy Accessory"', 'Item from Q-"Superfandom" 1', 'Item from Q-"Superfandom" 2', 'Item from Q-"Superfandom" 3', 'Item from Q-"Superfandom" 4', 'Item from Q-"The Bold Beelzebold!"', 'Item from Q-"The Lost Earring"', 'Item from Q-"The Peon\'s Poems"', 'Item from Q-"Toy Nabber" Cheeksqueek', 'Mr. Goodwatch - Rank A Challenge!', 'Mr. Goodwatch - Rank B Challenge!', 'Mr. Goodwatch - Rank C Challenge!', 'Mr. Goodwatch - Rank S Challenge!', 'Quest Completed - "A Little Mixed Up"', 'Quest Completed - "A Whole New Draggie"', 'Quest Completed - "An Offered Sword"', 'Quest Completed - "Battle Beetle"', 'Quest Completed - "Beach Cleanup"', 'Quest Completed - "Big Boss Cat"', 'Quest Completed - "Biggest. Crisis. EVER."', 'Quest Completed - "Bird Collection 1"', 'Quest Completed - "Bird Collection 2"', 'Quest Completed - "But I PROMISED"', 'Quest Completed - "Chickens Take Flight!"', 'Quest Completed - "Comic-Book Caper"', 'Quest Completed - "Crane-Game Mania"', 'Quest Completed - "Detective Quest ①"', 'Quest Completed - "Detective Quest ②"', 'Quest Completed - "Detective Quest ③"', 'Quest Completed - "Detective Quest ④"', 'Quest Completed - "Detective Quest ⑤"', 'Quest Completed - "Energyummy"', 'Quest Completed - "Fishy Business"', 'Quest Completed - "Flower for the Shrine"', 'Quest Completed - "Fusion Time!"', 'Quest Completed - "Get a Rare Model Kit"', 'Quest Completed - "Get the Ball Back!"', 'Quest Completed - "Grades of Gloom"', 'Quest Completed - "Groovalicious Dance"', 'Quest Completed - "Haunted Homes"', 'Quest Completed - "Head Juggling"', 'Quest Completed - "Hide-and-Seek"', 'Quest Completed - "Home, Sweetie, Home"', 'Quest Completed - "Hungry Lulu"', 'Quest Completed - "Hyper Hide-and-Seek"', 'Quest Completed - "Inside Blues"', 'Quest Completed - "Insulting the Egg"', 'Quest Completed - "Just Say NO"', 'Quest Completed - "Keep the Park Clean!"', 'Quest Completed - "Lock It Down"', 'Quest Completed - "Marry Me Someday?"', 'Quest Completed - "Mega Hide-and-Seek"', 'Quest Completed - "Mixed-Up Drinks"', 'Quest Completed - "More Like Bombedy..."', 'Quest Completed - "Ms. Frost\'s Favor"', 'Quest Completed - "Nat\'s Pop-Star Mania"', 'Quest Completed - "Need Ingredients!"', 'Quest Completed - "No Escape"', 'Quest Completed - "No More Mr. Nice Kid"', 'Quest Completed - "Noko Hunt!"', 'Quest Completed - "Now with Mushrooms"', 'Quest Completed - "Officer Slacker"', 'Quest Completed - "Out of Step"', 'Quest Completed - "PUUUMPED UUUUP!"', 'Quest Completed - "Phony Phoning"', 'Quest Completed - "Powder of Youth"', 'Quest Completed - "Precious Illusion"', 'Quest Completed - "Pressurized"', 'Quest Completed - "Ramen Roundup"', 'Quest Completed - "Rank A Challenge!"', 'Quest Completed - "Rank B Challenge!"', 'Quest Completed - "Rank C Challenge!"', 'Quest Completed - "Rank S Challenge!"', 'Quest Completed - "Re-Mom-Bear Me"', 'Quest Completed - "Save Walkappa Again!"', 'Quest Completed - "School Pranks"', 'Quest Completed - "Shopping Spree"', 'Quest Completed - "Sleepless Salaryman"', 'Quest Completed - "Sneaking Suspicion"', 'Quest Completed - "Sneeze School"', 'Quest Completed - "Snowy Accessory"', 'Quest Completed - "Song Sung Long"', 'Quest Completed - "Start the Yo-kai Party!"', 'Quest Completed - "Suddenly Selective"', 'Quest Completed - "Super Hide-and-Seek"', 'Quest Completed - "Super Style!"', 'Quest Completed - "Superfandom"', 'Quest Completed - "Sweet Old Man"', 'Quest Completed - "Take Out Tengu!"', 'Quest Completed - "Talisman Man, Man"', 'Quest Completed - "Talk Like the Wind"', 'Quest Completed - "That Meeting Mood"', 'Quest Completed - "The Bold Beelzebold!"', 'Quest Completed - "The Buzzkill Baker"', 'Quest Completed - "The Floating Helmet"', 'Quest Completed - "The Giant Huchen"', 'Quest Completed - "The Hot Salesman!"', 'Quest Completed - "The Indecisive Man"', 'Quest Completed - "The Invisible Girl"', 'Quest Completed - "The Leg Puller"', 'Quest Completed - "The Legendary Kyubi"', 'Quest Completed - "The Lost Earring"', 'Quest Completed - "The Lost Family"', 'Quest Completed - "The Peon\'s Poems"', 'Quest Completed - "The Sleepy Student"', 'Quest Completed - "The Terrifying Kashima"', 'Quest Completed - "The Test Fraud"', 'Quest Completed - "The Time Capsule"', 'Quest Completed - "The Too-Visible Girl"', 'Quest Completed - "The Wimpy Worker"', 'Quest Completed - "Too Hot to Work"', 'Quest Completed - "Toy Nabber"', 'Quest Completed - "Troublesome Yo-kai!"', 'Quest Completed - "Trying to Laugh"', 'Quest Completed - "Two Only Live Once"', 'Quest Completed - "Ultra Hide-and-Seek"', 'Quest Completed - "Unlucky Family"', 'Quest Completed - "Voice in the Darkness"', 'Quest Completed - "Walkappa\'s Bottle"', 'Quest Completed - "Working Hard...ly"', 'Quest Completed - "Y-Cola to the Rescue!"', 'Quest Completed - "Yo-kai Abduction?"', 'Quest Completed - "Yo-kai Aren\'t Real!"', 'Quest Completed - "Yo-kai Banquet"', 'Reward from Q-"Precious Illusion"', 'Reward from Q-"Talisman Man, Man"']
+QUEST_LOCATIONS = ['Item from Q-"A Whole New Draggie"', 'Item from Q-"Beach Cleanup" 1', 'Item from Q-"Beach Cleanup" 2', 'Item from Q-"Beach Cleanup" 3', 'Item from Q-"Beach Cleanup" 4', 'Item from Q-"Beach Cleanup" 5', 'Item from Q-"Comic-Book Caper"', 'Item from Q-"Detective Quest 1"', 'Item from Q-"Detective Quest 2" (Roughraff)', 'Item from Q-"Detective Quest 3"', 'Item from Q-"Detective Quest 4"', 'Item from Q-"Detective Quest 5" 1', 'Item from Q-"Detective Quest 5" 2', 'Item from Q-"Get a Rare Model Kit" - Rare Model Kit', 'Item from Q-"Get the Ball Back!"', 'Item from Q-"Insulting the Egg"', 'Item from Q-"Ms. Frost\'s Favor"', 'Item from Q-"Noko Hunt!" 1', 'Item from Q-"Noko Hunt!" 2', 'Item from Q-"Noko Hunt!" 3', 'Item from Q-"Now with Mushrooms" - Tasty Mushroom', 'Item from Q-"Powder of Youth"', 'Item from Q-"Precious Illusion" 1', 'Item from Q-"Save Walkappa Again!" - Busted Bucket', 'Item from Q-"Save Walkappa Again!" - Old Magazine', 'Item from Q-"Save Walkappa Again!" - Plastic Bottle', 'Item from Q-"School Pranks" 1', 'Item from Q-"School Pranks" 2', 'Item from Q-"School Pranks" 3', 'Item from Q-"School Pranks" 4', 'Item from Q-"School Pranks" 5', 'Item from Q-"Snowy Accessory"', 'Item from Q-"Superfandom" 1', 'Item from Q-"Superfandom" 2', 'Item from Q-"Superfandom" 3', 'Item from Q-"Superfandom" 4', 'Item from Q-"The Bold Beelzebold!"', 'Item from Q-"The Lost Earring"', 'Item from Q-"The Peon\'s Poems"', 'Item from Q-"The Time Capsule" - Time Capsule', 'Item from Q-"Toy Nabber" Cheeksqueek', 'Item from Q-"Walkappa\'s Bottle" - Cracked Plate', 'Item from Q-"Walkappa\'s Bottle" - Dusty Charm', 'Item from Q-"Walkappa\'s Bottle" - Munched Cucumber', 'Item from Q-"Walkappa\'s Bottle" - Walkappa\'s Bottle', 'Mr. Goodwatch - Rank A Challenge!', 'Mr. Goodwatch - Rank B Challenge!', 'Mr. Goodwatch - Rank C Challenge!', 'Mr. Goodwatch - Rank S Challenge!', 'Quest Completed - "A Little Mixed Up"', 'Quest Completed - "A Whole New Draggie"', 'Quest Completed - "An Offered Sword"', 'Quest Completed - "Battle Beetle"', 'Quest Completed - "Beach Cleanup"', 'Quest Completed - "Big Boss Cat"', 'Quest Completed - "Biggest. Crisis. EVER."', 'Quest Completed - "Bird Collection 1"', 'Quest Completed - "Bird Collection 2"', 'Quest Completed - "But I PROMISED"', 'Quest Completed - "Chickens Take Flight!"', 'Quest Completed - "Comic-Book Caper"', 'Quest Completed - "Crane-Game Mania"', 'Quest Completed - "Detective Quest ①"', 'Quest Completed - "Detective Quest ②"', 'Quest Completed - "Detective Quest ③"', 'Quest Completed - "Detective Quest ④"', 'Quest Completed - "Detective Quest ⑤"', 'Quest Completed - "Energyummy"', 'Quest Completed - "Fishy Business"', 'Quest Completed - "Flower for the Shrine"', 'Quest Completed - "Fusion Time!"', 'Quest Completed - "Get a Rare Model Kit"', 'Quest Completed - "Get the Ball Back!"', 'Quest Completed - "Grades of Gloom"', 'Quest Completed - "Groovalicious Dance"', 'Quest Completed - "Haunted Homes"', 'Quest Completed - "Head Juggling"', 'Quest Completed - "Hide-and-Seek"', 'Quest Completed - "Home, Sweetie, Home"', 'Quest Completed - "Hungry Lulu"', 'Quest Completed - "Hyper Hide-and-Seek"', 'Quest Completed - "Inside Blues"', 'Quest Completed - "Insulting the Egg"', 'Quest Completed - "Just Say NO"', 'Quest Completed - "Keep the Park Clean!"', 'Quest Completed - "Lock It Down"', 'Quest Completed - "Marry Me Someday?"', 'Quest Completed - "Mega Hide-and-Seek"', 'Quest Completed - "Mixed-Up Drinks"', 'Quest Completed - "More Like Bombedy..."', 'Quest Completed - "Ms. Frost\'s Favor"', 'Quest Completed - "Nat\'s Pop-Star Mania"', 'Quest Completed - "Need Ingredients!"', 'Quest Completed - "No Escape"', 'Quest Completed - "No More Mr. Nice Kid"', 'Quest Completed - "Noko Hunt!"', 'Quest Completed - "Now with Mushrooms"', 'Quest Completed - "Officer Slacker"', 'Quest Completed - "Out of Step"', 'Quest Completed - "PUUUMPED UUUUP!"', 'Quest Completed - "Phony Phoning"', 'Quest Completed - "Powder of Youth"', 'Quest Completed - "Precious Illusion"', 'Quest Completed - "Pressurized"', 'Quest Completed - "Ramen Roundup"', 'Quest Completed - "Rank A Challenge!"', 'Quest Completed - "Rank B Challenge!"', 'Quest Completed - "Rank C Challenge!"', 'Quest Completed - "Rank S Challenge!"', 'Quest Completed - "Re-Mom-Bear Me"', 'Quest Completed - "Save Walkappa Again!"', 'Quest Completed - "School Pranks"', 'Quest Completed - "Shopping Spree"', 'Quest Completed - "Sleepless Salaryman"', 'Quest Completed - "Sneaking Suspicion"', 'Quest Completed - "Sneeze School"', 'Quest Completed - "Snowy Accessory"', 'Quest Completed - "Song Sung Long"', 'Quest Completed - "Start the Yo-kai Party!"', 'Quest Completed - "Suddenly Selective"', 'Quest Completed - "Super Hide-and-Seek"', 'Quest Completed - "Super Style!"', 'Quest Completed - "Superfandom"', 'Quest Completed - "Sweet Old Man"', 'Quest Completed - "Take Out Tengu!"', 'Quest Completed - "Talisman Man, Man"', 'Quest Completed - "Talk Like the Wind"', 'Quest Completed - "That Meeting Mood"', 'Quest Completed - "The Bold Beelzebold!"', 'Quest Completed - "The Buzzkill Baker"', 'Quest Completed - "The Floating Helmet"', 'Quest Completed - "The Giant Huchen"', 'Quest Completed - "The Hot Salesman!"', 'Quest Completed - "The Indecisive Man"', 'Quest Completed - "The Invisible Girl"', 'Quest Completed - "The Leg Puller"', 'Quest Completed - "The Legendary Kyubi"', 'Quest Completed - "The Lost Earring"', 'Quest Completed - "The Lost Family"', 'Quest Completed - "The Peon\'s Poems"', 'Quest Completed - "The Sleepy Student"', 'Quest Completed - "The Terrifying Kashima"', 'Quest Completed - "The Test Fraud"', 'Quest Completed - "The Time Capsule"', 'Quest Completed - "The Too-Visible Girl"', 'Quest Completed - "The Wimpy Worker"', 'Quest Completed - "Too Hot to Work"', 'Quest Completed - "Toy Nabber"', 'Quest Completed - "Troublesome Yo-kai!"', 'Quest Completed - "Trying to Laugh"', 'Quest Completed - "Two Only Live Once"', 'Quest Completed - "Ultra Hide-and-Seek"', 'Quest Completed - "Unlucky Family"', 'Quest Completed - "Voice in the Darkness"', 'Quest Completed - "Walkappa\'s Bottle"', 'Quest Completed - "Working Hard...ly"', 'Quest Completed - "Y-Cola to the Rescue!"', 'Quest Completed - "Yo-kai Abduction?"', 'Quest Completed - "Yo-kai Aren\'t Real!"', 'Quest Completed - "Yo-kai Banquet"', 'Reward from Q-"Precious Illusion"', 'Reward from Q-"Talisman Man, Man"']
 
 # Fusing is open from here ("Fusion Time!"): (chapter, Progressive
 # Watch count, items)

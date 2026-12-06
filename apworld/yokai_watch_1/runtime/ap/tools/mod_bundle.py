@@ -146,7 +146,7 @@ def read_bundle(bundle):
 SENTINEL, SENTINEL_STAND_IN = 0xAC952579, 0x345E1EF4   # Dancing Star, Black Syrup
 
 
-def scrub_tbox(blob):
+def scrub_tbox(blob, name=None):
     """A chest table AS THE BASE GAME HAS IT, minus the reporting sentinel.
 
     For Chest Sanity off. The mod repurposes the Dancing Star as the item
@@ -169,17 +169,42 @@ def scrub_tbox(blob):
     # trigger script is the check, so the loot would be a second, real copy
     # of the item - which is how a quest gate was walked through. Black Syrup
     # here as in the randomised table (patch_chests.ground_quest_items).
-    path = os.path.join(ROOT, "research", "ground_quest_items.json")
-    if os.path.isfile(path):
-        with open(path, encoding="utf-8") as f:
-            ground = {(int(g["loot_key"], 16), int(g["item"], 16))
-                      for g in json.load(f)}
-        for entry in cfg.by_key("ITABLE_DATA"):
-            key, first, count = entry.values[0], entry.values[1], entry.values[2]
-            if count == 1 and (key, more[first].values[0]) in ground:
-                struct.pack_into("<2I", data, more[first].values_offset,
-                                 SENTINEL_STAND_IN, 1)
+    # And the sparkles that are checks of their own (Cracked Plate, Time
+    # Capsule...) keep their coin x code: they are locations whatever Chest
+    # Sanity says.
+    for key, first, ground in _ground_rows(cfg, name):
+        struct.pack_into("<2I", data, more[first].values_offset,
+                         *((SENTINEL, ground["code"]) if "code" in ground
+                           else (SENTINEL_STAND_IN, 1)))
     return bytes(data)
+
+
+GROUND = os.path.join(ROOT, "research", "ground_quest_items.json")
+
+
+def _ground_rows(cfg, name):
+    """(loot key, first loot row, ground entry) for each sparkle of
+    ground_quest_items.json in the tbox table `name` (<map>_tbox.cfg.bin),
+    matched on the map, the loot key AND the item the base game or the mod
+    puts there. The map matters: a loot key may be itable_NNN, which every
+    map has (the Payn Oil's is itable_002)."""
+    if not name or not os.path.isfile(GROUND):
+        return []
+    map_name = os.path.basename(name).split("_tbox")[0]
+    with open(GROUND, encoding="utf-8") as f:
+        ground = {int(g["loot_key"], 16): g for g in json.load(f)
+                  if g["map"] == map_name}
+    more = cfg.by_key("ITABLE_DATA_MORE")
+    out = []
+    for entry in cfg.by_key("ITABLE_DATA"):
+        key, first, count = entry.values[0], entry.values[1], entry.values[2]
+        g = ground.get(key)
+        if g is None or count != 1:
+            continue
+        item = more[first].values[0]
+        if item == int(g["item"], 16) or item in (SENTINEL, SENTINEL_STAND_IN):
+            out.append((key, first, g))
+    return out
 
 
 QUEST_CONFIG = "quest_config_0.02.cfg.bin"
@@ -244,6 +269,22 @@ def apply_classes(files, classes, quest_codes, report=print):
                 changed["quests"] += 1
         files[QUEST_CONFIG] = bytes(raw)
 
+    # The sparkles that are checks (ground_quest_items.json, "code"): their
+    # loot row is the Dancing Star x the code; the coin follows the class.
+    changed["ground"] = 0
+    for name in [n for n in files if n.endswith("_tbox.cfg.bin")]:
+        raw = bytearray(files[name])
+        cfg = CfgBin(None, bytes(raw))
+        more = cfg.by_key("ITABLE_DATA_MORE")
+        for _key, first, ground in _ground_rows(cfg, name):
+            kind = cls.get(ground.get("id"), "f")
+            if "code" in ground and kind in ("p", "u") \
+                    and more[first].values[0] == SENTINEL:
+                struct.pack_into("<I", raw, more[first].values_offset,
+                                 COIN_OF[kind])
+                changed["ground"] += 1
+        files[name] = bytes(raw)
+
     shops_path = os.path.join(ROOT, "research", "shop_locations.json")
     if os.path.isfile(shops_path):
         with open(shops_path, encoding="utf-8") as f:
@@ -266,7 +307,7 @@ def apply_classes(files, classes, quest_codes, report=print):
             files[name] = bytes(raw)
     report(f"  check classes: {changed['chests']} chest(s), "
            f"{changed['quests']} quest(s), {changed['shops']} shop "
-           f"line(s) changed coin")
+           f"line(s), {changed['ground']} ground item(s) changed coin")
     return files
 
 
@@ -293,7 +334,7 @@ def vanilla_places(files, archive, chests=False, shops=False, quests=False,
     put_back = 0
     for name in list(files):
         if chests and "_tbox" in name:
-            files[name] = scrub_tbox(archive.read(name))
+            files[name] = scrub_tbox(archive.read(name), name)
             put_back += 1
         elif shops and name.startswith("shop_shpN"):
             del files[name]

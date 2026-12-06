@@ -342,6 +342,21 @@ def check_class_flags():
 QUEST_FLAGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                            "research", "quest_flags.json")
 QUEST_BASE = 700
+GROUND_ITEMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                            "research", "ground_quest_items.json")
+
+
+def ground_code_table():
+    """The quest items lying on the ground that are checks (2026-12-06):
+    {coin quantity: game id}. A sparkle hands over the coin x a code under
+    256 (193..203), not x its location id (901..), because the game totals a
+    stack in 8 bits (patch_chests.GROUND_CHECKS)."""
+    try:
+        with open(GROUND_ITEMS, encoding="utf-8") as f:
+            return {int(g["code"]): int(g["id"]) for g in json.load(f)
+                    if "code" in g}
+    except (OSError, ValueError, KeyError):
+        return {}
 
 
 def quest_flag_table(location_by_game_id):
@@ -847,6 +862,8 @@ class Client:
             # the quantity no longer names a quest: a coin's code is a script
             # check's again, whatever the patch's older quest_codes say
             self.quest_by_code = {}
+        # a quest item on the ground: its coin's code names the location
+        self.ground_by_code = ground_code_table()
         self.check_install(data)
         journal.start(SLOT, len(self.location_by_game_id))
 
@@ -3365,6 +3382,8 @@ class Client:
                     print(f"  location {code} ({name}) arrived as a "
                           f"sentinel: the script was not put back to "
                           f"vanilla, nothing is reported")
+                elif code in getattr(self, "ground_by_code", {}):
+                    await self.report(self.ground_by_code[code], "ground")
                 else:
                     game_id = getattr(self, "quest_by_code", {}).get(code, code)
                     await self.report(game_id, "quest" if game_id != code
