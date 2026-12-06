@@ -1,0 +1,66 @@
+[
+ {
+  "map": "t102g00",
+  "object": "0x714aa302",
+  "loot_key": "0xcec35dcf",
+  "item": "0x8e0b5f56",
+  "name": "Noko Dirt",
+  "location": 43
+ },
+ {
+  "map": "t102g00",
+  "object": "0xe843f2b8",
+  "loot_key": "0x57ca0c75",
+  "item": "0x1eb442c7",
+  "name": "Noko Dung",
+  "location": 44
+ },
+ {
+  "map": "t102g00",
+  "object": "0x9f44c22e",
+  "loot_key": "0x20cd3ce3",
+  "item": "0x69b37251",
+  "name": "Noko Skin",
+  "location": 45
+ },
+ {
+  "map": "t104g00",
+  "object": "0xd529656e",
+  "loot_key": "0xf40dcf8c",
+  "item": "0x2befe45c",
+  "name": "Empty Can",
+  "location": 94
+ },
+ {
+  "map": "t104g00",
+  "object": "0x4c2034d4",
+  "loot_key": "0x6d049e36",
+  "item": "0xc28c4169",
+  "name": "Battered Boots",
+  "location": 95
+ },
+ {
+  "map": "t104g00",
+  "object": "0x3b270442",
+  "loot_key": "0x1a03aea0",
+  "item": "0x5b8510d3",
+  "name": "Used Firework",
+  "location": 96
+ },
+ {
+  "map": "t104g00",
+  "object": "0xa54391e1",
+  "loot_key": "0x84673b03",
+  "item": "0x2c822045",
+  "name": "Plastic Bag",
+  "location": 97
+ },
+ {
+  "map": "t104g00",
+  "object": "0xd244a177",
+  "loot_key": "0xf3600b95",
+  "item": "0xb58b71ff",
+  "name": "Empty Bottle",
+  "location": 98
+ }
+]

@@ -160,9 +160,25 @@ def scrub_tbox(blob):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from cfgbin import CfgBin
     data = bytearray(blob)
-    for row in CfgBin(None, bytes(blob)).by_key("ITABLE_DATA_MORE"):
+    cfg = CfgBin(None, bytes(blob))
+    more = cfg.by_key("ITABLE_DATA_MORE")
+    for row in more:
         if row.values[0] == SENTINEL:
             struct.pack_into("<I", data, row.values_offset, SENTINEL_STAND_IN)
+    # Quest items lying on the ground (Noko Hunt!, Beach Cleanup): their
+    # trigger script is the check, so the loot would be a second, real copy
+    # of the item - which is how a quest gate was walked through. Black Syrup
+    # here as in the randomised table (patch_chests.ground_quest_items).
+    path = os.path.join(ROOT, "research", "ground_quest_items.json")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            ground = {(int(g["loot_key"], 16), int(g["item"], 16))
+                      for g in json.load(f)}
+        for entry in cfg.by_key("ITABLE_DATA"):
+            key, first, count = entry.values[0], entry.values[1], entry.values[2]
+            if count == 1 and (key, more[first].values[0]) in ground:
+                struct.pack_into("<2I", data, more[first].values_offset,
+                                 SENTINEL_STAND_IN, 1)
     return bytes(data)
 
 

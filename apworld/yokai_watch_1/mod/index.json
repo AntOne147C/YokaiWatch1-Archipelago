@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04 21:27",
+ "built": "2026-12-06 14:04",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -543,8 +543,8 @@
   },
   "t102g00_tbox.cfg.bin": {
    "base": "3f16374bb563556f90149828d6985b5ab464314a1955ebb21d7e97141ee95fa5",
-   "delta": 210,
-   "result": "7ba89bd19fafc4997a876295279a83f7d04fab740d2bdffcc11eb3dfa684c68a",
+   "delta": 227,
+   "result": "1c940df8db935b3d26428f3fc645c472c1610056eb5d0142e443fe05814c0d1d",
    "size": 3936
   },
   "t102i21.xq": {
@@ -861,8 +861,8 @@
   },
   "t104g00_tbox.cfg.bin": {
    "base": "66b7e739a3af437d8cf0d6447ba25cf2a5e2a3507f77b4fd630a2962e152afa9",
-   "delta": 209,
-   "result": "0d248b391a44118ff576e2aad2396e48857bb360f7081740af8178b115536d34",
+   "delta": 247,
+   "result": "90e17c260bf2d21c7df9abad4b391fc144ae350dd4aad094a0bc4a9fe5d4df3d",
    "size": 7584
   },
   "t104i21.xq": {
