@@ -37,7 +37,7 @@ from .data import QUEST_LOCATIONS
 from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
 from .data import SCENE_OBJECTS
 from .data import EXCITEMENT_COIN, GOAL_TOKENS
-from .data import NIGHT_CREATURES
+from .data import NIGHT_CREATURES, CREATURE_PLACES
 from .options import YW1DeathLink
 from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
@@ -812,10 +812,29 @@ class YokaiWatchWorld(World):
             kind = "seeded" if name in able else "other"
             self.medallium_locations[name] = (index, kind, filler_only)
 
+    # ANT, 2026-11-28: no bug before chapter 2 (the Bug Net), no fish before
+    # chapter 5 (the Fishing Rod's); on top of that, since 2026-12-06, the
+    # maps the species lives on (CREATURE_PLACES).
+    CREATURE_FLOOR = {True: 2, False: 5}
+
+    def creature_pairs(self, name) -> list:
+        """[(chapter, watch count, items)] - any one, with the tool, catches
+        it: one per map it lives on and route to that map."""
+        floor = self.CREATURE_FLOOR[CREATURES[name][2]]
+        out = []
+        for area, night in CREATURE_PLACES[name]:
+            least = max(floor, self.NIGHT_CHAPTER if night else 0)
+            for chapter, rank in MAP_COSTS[area]:
+                out.append((max(chapter, least), rank,
+                            tuple(MAP_NEEDS.get(area, ()))))
+        return out
+
     def create_creatures(self, order, regions) -> None:
         """Bug Sanity: one location per bug and fish species (rare forms
         too). ANT's logic, 2026-11-28: every bug from chapter 2 with the Bug
-        Net, every fish from chapter 5 with the Fishing Rod."""
+        Net, every fish from chapter 5 with the Fishing Rod - and, since
+        2026-12-06, on a map it lives on, opened in logic (its chapter, the
+        Watch rank on the way, its keys; night from chapter 5)."""
         self.creature_locations = {}
         if not self.options.bug_sanity.value:
             return
@@ -833,13 +852,19 @@ class YokaiWatchWorld(World):
         self.creature_filler = rare | drawn
         for name in names:
             code, item, bug = CREATURES[name]
-            chapter, tool = (2, "Bug Net") if bug else (5, "Fishing Rod")
-            if name in NIGHT_CREATURES:
-                chapter = self.NIGHT_CHAPTER     # a bug of the night only
-            target = min((c for c in order if c >= chapter), default=order[-1])
+            tool = "Bug Net" if bug else "Fishing Rod"
+            pairs = self.creature_pairs(name)
+            chapter = min(c for c, _r, _i in pairs)
+            # the region of the earliest way in; the rule holds the rest
+            target = min((c for c in order if c >= chapter),
+                         default=order[-1])
             location = YokaiWatchLocation(player, name, code, regions[target])
-            location.access_rule = (lambda state, t=tool:
-                                    state.has(t, player))
+            location.access_rule = (
+                lambda state, t=tool, p=tuple(pairs):
+                state.has(t, player) and any(
+                    state.has(WATCH_ITEM, player, r)
+                    and state.has_all(i, player)
+                    and self.chapter_reached(state, c) for c, r, i in p))
             if name in self.creature_filler:
                 location.progress_type = LocationProgressType.EXCLUDED
             regions[target].locations.append(location)
