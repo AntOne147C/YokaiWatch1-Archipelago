@@ -889,11 +889,31 @@ class YokaiWatchWorld(World):
                 out.add(MEDALLIUM_SHARED[index])
         return sorted(out)
 
+    def medallium_boost(self) -> list:
+        """The Yo-kai the installer makes easy to befriend: at least 50%.
+
+        ANT, 2026-12-06: the Yo-kai whose Medallium entry holds a progression
+        or useful item - this world's or anyone's - "car des fois on y passe
+        beaucoup trop de temps". Only when befriending is what fills an entry
+        (trigger "befriended"); seeing one asks nothing of the rate. Shared
+        ids (randomise_yokai.shuffle's `boost`). Only meaningful after fill.
+        """
+        if self.medallium_trigger() != "befriended":
+            return []
+        out = set()
+        for name, (index, _kind, _filler) in getattr(
+                self, "medallium_locations", {}).items():
+            item = self.multiworld.get_location(name, self.player).item
+            if item is not None and (item.advancement or item.useful):
+                out.add(MEDALLIUM_SHARED[index])
+        return sorted(out)
+
     def medallium_data(self) -> dict:
         if not getattr(self, "medallium_locations", None):
             return {"sanity": False}
         return {"sanity": True, "trigger": self.medallium_trigger(),
-                "forced": self.medallium_forced()}
+                "forced": self.medallium_forced(),
+                "boost": self.medallium_boost()}
 
     def set_rules(self) -> None:
         # A Medallium entry in a place with a key of its own (the museum, the

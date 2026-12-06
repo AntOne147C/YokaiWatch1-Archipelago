@@ -804,8 +804,11 @@ def install(patch_path, report=print):
     # patch has no such field, and then nothing is held.
     medallium = data.get("medallium") or {"sanity": False}
     forced = sorted(int(s) for s in medallium.get("forced") or ())
+    # The Medallium entries holding something important, befriended at least
+    # one time in two (ANT, 2026-12-06; randomise_yokai.befriend_boost)
+    boost = sorted(int(s) for s in medallium.get("boost") or ())
     if status or spawns or legendary or friend != 1.0 or exp != 1.0 \
-            or money != 1.0 or guarantee or yokai.get("plan"):
+            or money != 1.0 or guarantee or yokai.get("plan") or boost:
         archive = mod_bundle.Archive(game)
         names = [os.path.basename(rel) for rel, _key in
                  (randomise_yokai.PARAM, randomise_yokai.BASE,
@@ -838,7 +841,7 @@ def install(patch_path, report=print):
             tables.update(shuffled)
             shuffled.update(randomise_yokai.shuffle(
                 tables, friend=friend, exp=exp, money=money, report=report,
-                guarantee=guarantee))
+                guarantee=guarantee, boost=boost))
             report(f"  Yo-kai plan from the seed: "
                    f"{sum(len(w) for k in plan['tables'].values() for w in k.values())}"
                    f" value(s) written"
@@ -854,11 +857,13 @@ def install(patch_path, report=print):
                 tables, status=status, spawns=spawns, legendary=legendary,
                 friend=friend, seed=int(yokai.get("seed") or 0),
                 report=report, forced=forced, exp=exp, money=money,
-                guarantee=guarantee)
+                guarantee=guarantee, boost=boost)
         files.update(shuffled)
         report(f"  Yo-kai: YStR {status}, YSpR {spawns}, legendaries "
                f"{legendary}, befriending x{friend}"
-               f"{' (guaranteed)' if guarantee else ''}, EXP x{exp}, "
+               f"{' (guaranteed)' if guarantee else ''}"
+               f"{f', {len(boost)} important Yo-kai at 1 in 2 or better' if boost else ''}"
+               f", EXP x{exp}, "
                f"money x{money}, seed "
                f"{yokai.get('seed')} "
                f"-> {len(shuffled)} table(s)")

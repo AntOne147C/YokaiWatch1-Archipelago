@@ -195,6 +195,9 @@ class MedalliumSanity(DefaultOnToggle):
     gifts, evolutions, fusions and legendary seals count. Inspirited people,
     the Crank-a-kai and the crosswalk fight (ten red lights crossed) do not:
     an entry only reachable that way only holds filler.
+
+    A Yo-kai whose entry holds a progression or useful item is befriended at
+    least one time in two (more if the Befriend Rate gives more).
     """
 
     display_name = "Medallium Sanity"

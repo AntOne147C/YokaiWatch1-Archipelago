@@ -902,9 +902,45 @@ def status_parts(status):
     return {p for p in status if p in STATUS_PARTS}
 
 
+# Medallium checks easy to befriend (ANT, 2026-12-06): the Yo-kai whose entry
+# holds a progression or useful item get "au moins 50%", more when the Befriend
+# Rate or Befriend Guarantee already give more, "car des fois on y passe
+# beaucoup trop de temps". A class row is shared, and there is no free one (the
+# nine rows are class 0, never, and 1..8), so: every befriendable form of such
+# a Yo-kai is put in class 1 for all six copies, and class 1's base N is
+# lowered to 2 (a 1/2 chance before food) if it is not lower already. Class 1
+# is otherwise only the FIRST copy of twenty common early Yo-kai (Pandle,
+# Buhu, Dulluma...), which become 1 in 2 as well; nobody gets harder.
+BOOST_CLASS, BOOST_N = 1, 2
+
+
+def befriend_boost(param, friend_rows, boost):
+    """Write the boost into `param` (a Table): see BOOST_CLASS. Returns the
+    number of forms moved to the class."""
+    boost = set(boost or ())
+    if not boost:
+        return 0
+    moved = 0
+    nibbles = 0
+    for k in range(6):
+        nibbles |= BOOST_CLASS << (28 - 4 * k)
+    # param.get, not .values: the multiplier, the guarantee and YStR have
+    # written into the buffer already, and .values is what was parsed
+    for e in param.rows:
+        value = param.get(e, BEFRIEND_IN_PARAM)
+        if (e.values[SHARED_IN_PARAM] in boost and value
+                and e.values[SHOWN_IN_PARAM]):
+            param.set(e, BEFRIEND_IN_PARAM, nibbles | (value & 0xFF))
+            moved += 1
+    row = friend_rows[BOOST_CLASS]
+    if param.get(row, BASE_IN_FRIEND) > BOOST_N:
+        param.set(row, BASE_IN_FRIEND, BOOST_N)
+    return moved
+
+
 def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
             seed=0, report=print, forced=(), exp=1.0, money=1.0,
-            chances=None, guarantee=False, hiding=None):
+            chances=None, guarantee=False, hiding=None, boost=()):
     """Randomise the Yo-kai in tables handed over AS BYTES.
 
     Two independent things, which is ANT's design:
@@ -932,6 +968,9 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
     each of them is left exactly as the base game had it: rank, befriending
     tier, rarity, every spot and every encounter, and never legendary. Only
     its tribe moves, which no rule depends on.
+
+    `boost` is the shared ids of the Yo-kai made easy to befriend, at least
+    1 in 2 (befriend_boost), applied after the multiplier and the guarantee.
     """
     forced = set(forced or ())
     parts = status_parts(status)
@@ -975,8 +1014,10 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
     report(f"{len(spot.rows)} spot entry(ies), {len(on_spot)} distinct "
            f"Yo-kai, {len(movable)} with an entry")
 
+    # (2026-12-06: Befriend Guarantee alone used to stop here too, and was
+    # never written; it and the befriend boost are work of their own)
     if not status and not spawns and not legendary and friend == 1.0 \
-            and exp == 1.0 and money == 1.0:
+            and exp == 1.0 and money == 1.0 and not guarantee and not boost:
         return {}
 
     # Ranks for EVERY Yo-kai with an entry, not only those on spots: the
@@ -1193,6 +1234,7 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
         for e in friend_rows:
             if e.values[BASE_IN_FRIEND] > 0:
                 param.set(e, BASE_IN_FRIEND, 1)
+    befriend_boost(param, friend_rows, boost)
 
     # The EXP a defeated Yo-kai gives (ANT, 2026-11-29: "an experience
     # multiplier"). chara_param[30] is its BASE, B (Komasan 18, Walkappa

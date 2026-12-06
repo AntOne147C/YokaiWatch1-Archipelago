@@ -245,6 +245,11 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 A quest that asks for a Yo-kai is only in logic once that Yo-kai can be met (all of its checks, its
 steps as well as its end).
 
+A Yo-kai whose entry holds a progression or useful item (yours or another player's) is **easy to
+befriend**: at least one time in two, more if the Befriend Rate or Befriend Guarantee already give
+more. The same easier rate also applies to the first copy of twenty common early Yo-kai (Pandle, Buhu,
+Dulluma...), which share that befriending class.
+
 ### Goal
 
 Turn on one or more goal conditions, and set **Goals Required** to how many of them must be met:
