@@ -420,8 +420,8 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
             by_script.setdefault(r[0], medal[r[yr.SHARED_IN_PARAM]])
     # the crosswalk fight (ANT, 2026-12-05): ten red lights crossed and this
     # Yo-kai attacks - Snartle, or the plan's pick with YSpR. A route of its
-    # own, "crosswalk", which the apworld opens at chapter 8 (before, the
-    # fight is out of reach of the player's team)
+    # own, "crosswalk", which the apworld keeps OUT of logic (ANT, 2026-12-06:
+    # "hors logique mais accessible"; make_apworld.CROSSWALK_IN_LOGIC)
     cross = by_script.get((plan or {}).get("crosswalk")
                           or yr.CROSSWALK_VANILLA)
     if cross is not None:

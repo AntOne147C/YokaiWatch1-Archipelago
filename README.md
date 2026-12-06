@@ -236,10 +236,11 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - **Baku** (and the Old Mansion attic, and the Sproink fight after him) needs the **Old Mansion Key**:
   Watch rank D opens his door too, but that way is out of logic;
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
-- the **crosswalk fight** counts from chapter 8: cross on a red light ten times (without pressing the
-  button) and its Yo-kai attacks - Snartle in the base game, another Yo-kai with the Spawn Randomizer;
 - Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
-  holds filler (Yokai spots and Crank-a-kai aren't randomized at all).
+  holds filler (Yokai spots and Crank-a-kai aren't randomized at all);
+- nor does the **crosswalk fight**, though you can befriend its Yo-kai: cross on a red light ten
+  times (without pressing the button) and it attacks - Snartle in the base game, another Yo-kai with
+  the Spawn Randomizer.
 
 A quest that asks for a Yo-kai is only in logic once that Yo-kai can be met (all of its checks, its
 steps as well as its end).
