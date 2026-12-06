@@ -276,8 +276,8 @@
         "map_locations": [
           {
             "map": "t104g00",
-            "x": 470,
-            "y": 273,
+            "x": 476,
+            "y": 272,
             "size": 22,
             "border_thickness": 2,
             "shape": "diamond"
