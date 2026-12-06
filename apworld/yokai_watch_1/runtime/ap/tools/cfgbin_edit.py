@@ -77,7 +77,37 @@ def insert(raw, additions, counters=()):
 
     struct.pack_into("<2I", raw, 0, count + added_entries,
                      string_offset + added_bytes)
-    return bytes(raw)
+    return realign(bytes(raw))
+
+
+ALIGN = 16
+
+
+def realign(raw):
+    """The string table moved back onto a 16-byte boundary, right after the
+    last entry, padded with 0xFF as the game's own files are.
+
+    Every one of the game's 10055 cfg.bin files has it there (measured
+    2026-12-06), and the game counts on it: a 52-byte shop line put the table
+    at 0x94 instead of 0xA0, our reader followed the header and read it fine,
+    and the game showed the Black Syrup Shop empty (ANT: "le shop ne donne
+    carrement plus rien"). The evolution rows added before were 16 bytes
+    each, which is why they never showed it.
+    """
+    from cfgbin import CfgBin
+    raw = bytes(raw)
+    string_offset = struct.unpack_from("<I", raw, 4)[0]
+    entries = CfgBin(None, raw).entries
+    end = max((e.values_offset + 4 * len(e.values) for e in entries),
+              default=0x10)
+    aligned = end + (-end) % ALIGN
+    if aligned == string_offset:
+        return raw
+    if end > string_offset:
+        raise ValueError("an entry runs into the string table")
+    out = bytearray(raw[:end]) + b"\xff" * (aligned - end) + raw[string_offset:]
+    struct.pack_into("<I", out, 4, aligned)
+    return bytes(out)
 
 
 def verify(before, after, expected_added, reader):
