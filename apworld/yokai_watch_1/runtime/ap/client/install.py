@@ -778,6 +778,18 @@ def install(patch_path, report=print):
         files = mod_bundle.apply_classes(files, data["classes"],
                                          data.get("quest_codes"), report=report)
 
+    # Monkey Circlet Shop (ANT, 2026-12-06): the Black Syrup Shop's second
+    # slot always sells the Monkey Circlet, outside Archipelago - on the
+    # randomised table or the base game's alike (Shop Sanity off)
+    if data.get("monkey_circlet_shop"):
+        name = mod_bundle.CIRCLET_SHOP
+        blob = files.get(name)
+        if blob is None:
+            blob = mod_bundle.Archive(game).read(name)
+        files[name] = mod_bundle.add_monkey_circlet(blob)
+        report(f"  Monkey Circlet sold at the Black Syrup Shop "
+               f"({mod_bundle.CIRCLET_PRICE} yen)")
+
     # The Yo-kai shuffle is not in the patch: it is four numbers, applied here
     # to the player's own tables. Those tables are deliberately NOT part of the
     # bundle, so this adds to the set rather than fighting with it.

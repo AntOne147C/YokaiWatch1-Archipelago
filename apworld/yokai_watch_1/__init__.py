@@ -43,11 +43,13 @@ from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
                       MoneyRate,
                       InfiniteStamina, ItemNotifications, MirapoFirstVisit,
+                      MonkeyCircletShop,
                       StartWithBicycle, TerrorTimeTrapWeight, TrapPercentage,
                       YokaiWatchOptions)
 
 
 CLIENT_NAME = "Yo-kai Watch 1 Client"
+MONKEY_CIRCLET = "Monkey Circlet"         # Monkey Circlet Shop
 # YStR's YAML entries -> the parts randomise_yokai.py shuffles
 STATUS_PART = {"Rank": "rank", "Befriend Rate": "befriend",
                "Tribe": "tribe", "Rarity": "rarity"}
@@ -374,7 +376,8 @@ class YokaiWatchWeb(WebWorld):
     # The YAML's sections. Only the ones ANT named; everything else stays in
     # Archipelago's default "Game Options".
     option_groups = [
-        OptionGroup("Quality of Life", [StartWithBicycle, ItemNotifications,
+        OptionGroup("Quality of Life", [StartWithBicycle, MonkeyCircletShop,
+                                        ItemNotifications,
                                         BefriendRate, ExperienceRate,
                                         MoneyRate,
                                         AllBefriendingPossibilities,
@@ -1072,6 +1075,16 @@ class YokaiWatchWorld(World):
                     pool.pop(n)
                     break
 
+        # Monkey Circlet Shop (ANT, 2026-12-06): the Black Syrup Shop sells
+        # it at all times, so it leaves the pool and its place (the "No
+        # Escape" reward) takes a filler from the top-up below. Unless a
+        # randomised fusion needs it: then it is progression and stays.
+        if self.options.monkey_circlet_shop.value                 and MONKEY_CIRCLET not in getattr(self, "fusion_items", ()):
+            for n, item in enumerate(pool):
+                if item.name == MONKEY_CIRCLET:
+                    pool.pop(n)
+                    break
+
         # Bug Sanity: a bug or fish the server hands over would land in the
         # bag the way a catch does, and the client could not tell them apart
         # - so with it on, the creatures in the pool (four fish today) go,
@@ -1387,6 +1400,9 @@ class YokaiWatchWorld(World):
                 # Which coin each check shows (check_classes).
                 "classes": self.check_classes(),
                 "quest_codes": {str(k): v for k, v in QUEST_CODES.items()},
+                # the Black Syrup Shop's second slot (MonkeyCircletShop)
+                "monkey_circlet_shop": bool(
+                    self.options.monkey_circlet_shop.value),
                 # The apworld that made this patch (its client's version):
                 # a player whose apworld differs is warned at install
                 # (2026-12-05, a tester's Torn Ofuda never drawn).

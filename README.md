@@ -148,6 +148,7 @@ Yo-kai Watch 1:
   infinite_stamina: true
   mirapo_first_visit: true
   start_with_bicycle: true
+  monkey_circlet_shop: true
   item_notifications: false
   trap_percentage: 5
   terror_time_trap_weight: 30
@@ -314,6 +315,7 @@ own patch gives you the right game.
 | Option | Default | Description |
 |---|---|---|
 | `start_with_bicycle` | on | Start with the Bicycle in your bag. It is then not placed in the multiworld. |
+| `monkey_circlet_shop` | on | The Black Syrup Shop (Uptown Springdale) gets a second slot that always sells the **Monkey Circlet** (stops a Yo-kai from evolving, 1000 yen). It is not a check, and the Monkey Circlet leaves the item pool. |
 | `item_notifications` | off | A speech bubble for every item received or sent. |
 | `befriend_rate` | 750 | 10–1000, in % of vanilla. Multiplies every befriending chance. |
 | `experience_rate` | 350 | 10–1000, in % of vanilla. Multiplies the EXP from battles and from Exporbs. |

@@ -372,6 +372,16 @@ class StartWithBicycle(DefaultOnToggle):
     display_name = "Start with Bicycle"
 
 
+class MonkeyCircletShop(DefaultOnToggle):
+    """The Black Syrup Shop (Uptown Springdale) gets a second slot that always
+    sells the Monkey Circlet, the equipment that stops a Yo-kai from
+    evolving. It is not a check, and the Monkey Circlet leaves the item pool
+    (its place gets a filler).
+    """
+
+    display_name = "Monkey Circlet Shop"
+
+
 class PopTrackerYokaiNames(DefaultOnToggle):
     """With Medallium Sanity, generating also writes a PopTracker pack of your
     own beside your .apyw1 (..._PopTracker.zip). Its Yo-kai spots show your
@@ -511,5 +521,6 @@ class YokaiWatchOptions(PerGameCommonOptions):
     goal_items_placed: GoalItemsPlaced
     goal_items_required: GoalItemsRequired
     start_with_bicycle: StartWithBicycle
+    monkey_circlet_shop: MonkeyCircletShop
     item_notifications: ItemNotifications
     death_link: YW1DeathLink

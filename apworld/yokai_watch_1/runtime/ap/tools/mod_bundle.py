@@ -221,6 +221,44 @@ def _ground_rows(cfg, name):
     return out
 
 
+# Monkey Circlet Shop (ANT, 2026-12-06): a second slot at the Black Syrup
+# Shop (shpN019, "Troc Safari"), always the Monkey Circlet - the equipment
+# that stops a Yo-kai evolving ("Won't let Yo-kai evolve.") - sold like any
+# line, outside Archipelago. A shop line is [line id, item, price, 0...]; its
+# id is the CRC32 of "<shop>_<nn>" like the game's own, and an unlimited line
+# has no flag (only buy-once lines are in flag_config). The table's BEGIN row
+# holds the line count.
+CIRCLET_SHOP = "shop_shpN019.cfg.bin"
+MONKEY_CIRCLET = 0xAF92B7B8
+CIRCLET_PRICE = 1000
+
+
+def add_shop_line(blob, line_name, item, price):
+    """A shop table with one more line at the end, or as it was if a line of
+    that id is there already (an install run twice)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    from cfgbin_edit import encode_entry, insert
+    key = "SHOP_CONFIG_INFO"
+    table = CfgBin(None, bytes(blob))
+    rows, begin, end = (table.by_key(key), table.by_key(key + "_BEGIN"),
+                        table.by_key(key + "_END"))
+    if not rows or not begin or not end:
+        raise SystemExit("shop table: not the shape expected")
+    line_id = zlib.crc32(line_name.encode())
+    if any(r.values[0] == line_id for r in rows):
+        return bytes(blob)
+    values = [line_id, item, price] + [0] * (len(rows[0].values) - 3)
+    row = encode_entry(zlib.crc32(key.encode()), [1] * len(values), values)
+    return insert(bytes(blob), [(end[0].offset, row, 1)],
+                  counters=[(begin[0].values_offset + 4, len(rows) + 1)])
+
+
+def add_monkey_circlet(blob):
+    """The Black Syrup Shop with its Monkey Circlet line."""
+    return add_shop_line(blob, "shpN019_02", MONKEY_CIRCLET, CIRCLET_PRICE)
+
+
 QUEST_CONFIG = "quest_config_0.02.cfg.bin"
 ITEM_CONFIG = "item_config_0.05d.cfg.bin"
 FIVE_STAR, SPECIAL = 0xCB567D2C, 0x5BE960BD
