@@ -191,6 +191,28 @@
             "y": 181
           }
         ]
+      },
+      {
+        "name": "Signiton Engine - Abandoned Tunnel East",
+        "sections": [
+          {
+            "name": "Signiton Engine - Abandoned Tunnel East",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_2,rank_a,[chapter_8],payn_oil"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_2,rank_a,[chapter_8],payn_oil"
+        ],
+        "map_locations": [
+          {
+            "map": "t102d32",
+            "x": 815,
+            "y": 690
+          }
+        ]
       }
     ]
   },
@@ -344,7 +366,7 @@
             "name": "Chest 6",
             "item_count": 1,
             "access_rules": [
-              "chapter_2,rank_a,[chapter_8],payn_oil"
+              "chapter_2,rank_a,[chapter_8],payn_oil,leadoni_wheel,signiton_engine"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -352,7 +374,7 @@
           }
         ],
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],payn_oil"
+          "chapter_2,rank_a,[chapter_8],payn_oil,leadoni_wheel,signiton_engine"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -362,6 +384,28 @@
             "map": "t102d31",
             "x": 632,
             "y": 385
+          }
+        ]
+      },
+      {
+        "name": "Leadoni Wheel - Abandoned Tunnel West",
+        "sections": [
+          {
+            "name": "Leadoni Wheel - Abandoned Tunnel West",
+            "item_count": 1,
+            "access_rules": [
+              "chapter_3,photo_of_amy"
+            ]
+          }
+        ],
+        "access_rules": [
+          "chapter_3,photo_of_amy"
+        ],
+        "map_locations": [
+          {
+            "map": "t102d31",
+            "x": 745,
+            "y": 430
           }
         ]
       }

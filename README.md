@@ -192,6 +192,7 @@ Things to know:
 | Shops | Shop Sanity | Each line of the shops and vending machines: buying it sends the check. |
 | Story and characters | always on | Key items and rewards the story and characters hand over. The two decoy clues of Superfandom (Bulletin Note, Idol Poster) are not checks: the quest only needs the Faded Idol Pic, traded for the Shiny Idol Pic. |
 | Quest items on the ground | always on | The 11 key items a quest has you pick up off the ground (Cracked Plate, Walkappa's Bottle, Tasty Mushroom, Time Capsule, Rare Model Kit...) and the Payn Oil. The quest asks for its item before it goes on. |
+| The way to Duwheel | always on | The Leadoni Wheel and the Signiton Engine, won in the Abandoned Tunnels. The rusty lever asks for the Payn Oil, and the truck for the wheel and the engine, before you can fight Duwheel. |
 | Quests | Quest Sanity | Each reward of the "Quest completed" screen (some quests give up to five). |
 | Medallium | Medallium Sanity | Each of the 223 Yo-kai pages (boss pages excluded). |
 | Bugs and fish | Bug Sanity | The first catch of each of the 60 species, rare (star) forms included. In logic once a map where the species lives is open (with the Bug Net from chapter 2, the Fishing Rod from chapter 5; night only from chapter 5). |

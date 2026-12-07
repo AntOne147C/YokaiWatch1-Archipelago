@@ -2114,5 +2114,31 @@
     "vanilla_name": "Progressive Watch",
     "vanilla_count": 1,
     "watch_rank": "S"
+  },
+  {
+    "id": 921,
+    "code": 204,
+    "map": "t102d31",
+    "script": "seq/sys/common_trigger_0.01.xq",
+    "function": "RunCmd_Common37",
+    "mod_id": 921,
+    "placeholder_item": null,
+    "placeholder_name": null,
+    "vanilla_item": "0x7a30260c",
+    "vanilla_name": "Leadoni Wheel",
+    "vanilla_count": 1
+  },
+  {
+    "id": 922,
+    "code": 205,
+    "map": "t102d32",
+    "script": "seq/sys/common_trigger_0.01.xq",
+    "function": "RunCmd_Common39",
+    "mod_id": 922,
+    "placeholder_item": null,
+    "placeholder_name": null,
+    "vanilla_item": "0x93538339",
+    "vanilla_name": "Signiton Engine",
+    "vanilla_count": 1
   }
 ]

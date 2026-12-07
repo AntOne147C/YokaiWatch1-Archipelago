@@ -520,6 +520,8 @@ LOCATION = {
     [95710909] = "@Shopper's Row/Item from Q-\"Save Walkappa Again!\" - Busted Bucket/Item from Q-\"Save Walkappa Again!\" - Busted Bucket",
     [95710910] = "@Springdale Business Tower - 4F/Item from Q-\"Get a Rare Model Kit\" - Rare Model Kit/Item from Q-\"Get a Rare Model Kit\" - Rare Model Kit",
     [95710911] = "@Abandoned Tunnel East/Payn Oil - Abandoned Tunnel East/Payn Oil - Abandoned Tunnel East",
+    [95710921] = "@Abandoned Tunnel West/Leadoni Wheel - Abandoned Tunnel West/Leadoni Wheel - Abandoned Tunnel West",
+    [95710922] = "@Abandoned Tunnel East/Signiton Engine - Abandoned Tunnel East/Signiton Engine - Abandoned Tunnel East",
 }
 
 ITEM = {
@@ -566,18 +568,20 @@ ITEM = {
     [95711062] = "pretty_rib",
     [95711063] = "blossoming_powder",
     [95711064] = "shack_key",
-    [95711103] = "old_mansion_key",
-    [95711216] = "cracked_plate",
-    [95711217] = "munched_cucumber",
-    [95711218] = "dusty_charm",
-    [95711219] = "walkappa_s_bottle",
-    [95711220] = "time_capsule",
-    [95711221] = "tasty_mushroom",
-    [95711222] = "plastic_bottle",
-    [95711223] = "old_magazine",
-    [95711224] = "busted_bucket",
-    [95711225] = "rare_model_kit",
-    [95711226] = "payn_oil",
+    [95711066] = "leadoni_wheel",
+    [95711067] = "signiton_engine",
+    [95711105] = "old_mansion_key",
+    [95711218] = "cracked_plate",
+    [95711219] = "munched_cucumber",
+    [95711220] = "dusty_charm",
+    [95711221] = "walkappa_s_bottle",
+    [95711222] = "time_capsule",
+    [95711223] = "tasty_mushroom",
+    [95711224] = "plastic_bottle",
+    [95711225] = "old_magazine",
+    [95711226] = "busted_bucket",
+    [95711227] = "rare_model_kit",
+    [95711228] = "payn_oil",
 }
 
 -- where to send the board when the player moves

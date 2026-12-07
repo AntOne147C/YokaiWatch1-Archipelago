@@ -359,6 +359,18 @@ def ground_code_table():
         return {}
 
 
+def script_code_ids():
+    """Script checks whose id is over 255 report a code instead (2026-12-07:
+    the Leadoni Wheel 921 -> 204, the Signiton Engine 922 -> 205):
+    {code: game id}, from check_classes.json (rewrite_ids.py)."""
+    try:
+        with open(CHECK_CLASSES, encoding="utf-8") as f:
+            return {int(k): int(v)
+                    for k, v in json.load(f).get("code_ids", {}).items()}
+    except (OSError, ValueError):
+        return {}
+
+
 def quest_flag_table(location_by_game_id):
     """Quest Sanity: the channel the mod's QuestComplete hook writes - the
     quest's number in 7 global flags, then a "ready" flag (make_death_hook.py)
@@ -864,6 +876,8 @@ class Client:
             self.quest_by_code = {}
         # a quest item on the ground: its coin's code names the location
         self.ground_by_code = ground_code_table()
+        # ...and so does a script check whose id is over 255
+        self.ground_by_code.update(script_code_ids())
         self.check_install(data)
         journal.start(SLOT, len(self.location_by_game_id))
 
@@ -2246,8 +2260,9 @@ class Client:
             top = max(max(v["p"], v["u"]) for v in spec.values()) // 8 + 1
             raw = bytearray(self.rpc.read(base, top))
             want = bytearray(raw)
+            code_ids = script_code_ids()
             for code, pair in spec.items():
-                kind = self.classes.get(int(code))
+                kind = self.classes.get(code_ids.get(int(code), int(code)))
                 for which, number in (("p", pair["p"]), ("u", pair["u"])):
                     bit = 1 << (number % 8)
                     if kind == which:
@@ -2262,7 +2277,9 @@ class Client:
             return
         if not self.classes_set:
             self.classes_set = True
-            shown = sum(1 for c in spec if self.classes.get(int(c)))
+            code_ids = script_code_ids()
+            shown = sum(1 for c in spec
+                        if self.classes.get(code_ids.get(int(c), int(c))))
             print(f"   script checks' coins set ({shown} of "
                   f"{len(spec)} are not filler)")
 

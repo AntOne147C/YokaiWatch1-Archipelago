@@ -476,9 +476,21 @@
     "img": "images/items/time_capsule.png"
   },
   {
+    "name": "Leadoni Wheel",
+    "codes": "leadoni_wheel",
+    "type": "toggle",
+    "img": "images/items/leadoni_wheel.png"
+  },
+  {
     "name": "Payn Oil",
     "codes": "payn_oil",
     "type": "toggle",
     "img": "images/items/payn_oil.png"
+  },
+  {
+    "name": "Signiton Engine",
+    "codes": "signiton_engine",
+    "type": "toggle",
+    "img": "images/items/signiton_engine.png"
   }
 ]

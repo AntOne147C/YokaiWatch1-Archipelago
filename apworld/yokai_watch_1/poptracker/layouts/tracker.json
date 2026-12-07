@@ -124,7 +124,11 @@
                   "used_firework",
                   "plastic_bag",
                   "time_capsule",
+                  "leadoni_wheel",
                   "payn_oil"
+                ],
+                [
+                  "signiton_engine"
                 ]
               ]
             }

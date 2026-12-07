@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07 21:12",
+ "built": "2026-12-07 21:22",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -108,6 +108,12 @@
    "delta": 1731,
    "result": "653bff3503f7e4d882424a70e5bc42e8bd1b819227714f2bb8d808d1ca6c1cd2",
    "size": 4476
+  },
+  "common_trigger_0.01.xq": {
+   "base": "71987198aef604fc0c1a3ea57cd36925d9634db446d65ef328e9565755c3141b",
+   "delta": 3763,
+   "result": "2823d529d657be16651c498426bb77ad0afc962e2916f4767b4a6f08f827474e",
+   "size": 3544
   },
   "flag_config_0.01.cfg.bin": {
    "base": "3f7e11449315728014bd8201809bf644e68e753b9bbb36eb1c830af2d6af639e",
@@ -321,9 +327,9 @@
   },
   "system_text_en.cfg.bin": {
    "base": "34912375e77a723c35fbd9857c24ae8c88d514804dd4ce870313066922f2683c",
-   "delta": 1312,
-   "result": "270c3730ae5da380e7608ca0aad13d13e530c11994b87efda52fccd4b550df2f",
-   "size": 42272
+   "delta": 1357,
+   "result": "f9869d35341ac0190ee26b135278dcd60412edfe8758c0684f1b20065401652f",
+   "size": 42384
   },
   "t100d00.xq": {
    "base": "2b2f61070dc55563b0cacc1fd4acfb94c33bcb8d2f4b2a1d98b8800573f53cbe",
@@ -513,9 +519,9 @@
   },
   "t102d31.xq": {
    "base": "f864066e1ae92560d40163eec4fb0973296b2246b645fea2080609c37aac9bba",
-   "delta": 1059,
-   "result": "ad8ef82195b40c1af8eb1c59c12e4b732ab6a9bc20577bffc91de9999dc42b59",
-   "size": 912
+   "delta": 1475,
+   "result": "8114bbb20792a55842e01bcaaf4e1df17980a0d45bc9696cb986dec52a2ce0ec",
+   "size": 1220
   },
   "t102d31_tbox.cfg.bin": {
    "base": "76be3c566c14e90b22938f291bafb949fe63d61474e653bc403fc0ed24124a29",
