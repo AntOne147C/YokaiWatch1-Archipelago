@@ -237,6 +237,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - **Baku** (and the Old Mansion attic, and the Sproink fight after him) needs the **Old Mansion Key**:
   Watch rank D opens his door too, but that way is out of logic;
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
+- the **Infinite Inferno** needs the **Shack Key** and counts after the ending; with the key you can
+  enter it from chapter 4 (Blossom Heights), out of logic, and PopTracker shows it that way;
 - Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
   holds filler (Yokai spots and Crank-a-kai aren't randomized at all);
 - nor does the **crosswalk fight**, though you can befriend its Yo-kai: cross on a red light ten

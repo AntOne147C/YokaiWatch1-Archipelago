@@ -74,48 +74,60 @@
                 [
                   "composer_portrait",
                   "frog_anatomy",
+                  "principal_photo",
                   "thermometer",
-                  "yo_kai_guide",
-                  "detective_badge"
+                  "yo_kai_guide"
                 ],
                 [
+                  "detective_badge",
                   "noko_dirt",
+                  "noko_dung",
                   "noko_skin",
-                  "tasty_mushroom",
-                  "detective_badge_plus",
-                  "comic_book"
+                  "tasty_mushroom"
                 ],
                 [
+                  "detective_badge_plus",
+                  "comic_book",
                   "cracked_plate",
+                  "dusty_charm",
+                  "munched_cucumber"
+                ],
+                [
                   "toy_missile",
                   "walkappa_s_bottle",
                   "detective_badge_ex",
-                  "busted_bucket"
+                  "busted_bucket",
+                  "old_magazine"
                 ],
                 [
+                  "plastic_bottle",
                   "super_badge",
                   "ultra_det_badge",
                   "bulletin_note",
-                  "faded_idol_pic",
-                  "idol_poster"
+                  "faded_idol_pic"
                 ],
                 [
+                  "idol_poster",
                   "kd_note",
                   "love_poetry",
-                  "refreshing_herbs",
-                  "shiny_idol_pic",
-                  "soccer_ball"
+                  "payn_oil",
+                  "refreshing_herbs"
                 ],
                 [
+                  "shiny_idol_pic",
+                  "soccer_ball",
                   "battered_boots",
                   "empty_bottle",
-                  "empty_can",
-                  "precious_earring",
-                  "rare_model_kit"
+                  "empty_can"
                 ],
                 [
+                  "plastic_bag",
+                  "precious_earring",
+                  "rare_model_kit",
                   "time_capsule",
-                  "used_firework",
+                  "used_firework"
+                ],
+                [
                   "illusion_blade"
                 ]
               ]

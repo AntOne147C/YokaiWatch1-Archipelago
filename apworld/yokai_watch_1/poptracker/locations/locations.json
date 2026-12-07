@@ -3733,7 +3733,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3741,7 +3741,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3761,7 +3761,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3769,7 +3769,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3789,7 +3789,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3797,7 +3797,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3817,7 +3817,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3825,7 +3825,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3850,7 +3850,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3858,7 +3858,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3883,7 +3883,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3891,7 +3891,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3911,7 +3911,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3919,7 +3919,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3939,7 +3939,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3947,7 +3947,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3967,7 +3967,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -3975,7 +3975,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -3995,7 +3995,7 @@
             "name": "Chest 5",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4003,7 +4003,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4023,7 +4023,7 @@
             "name": "Chest 6",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4031,7 +4031,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4056,7 +4056,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4064,7 +4064,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4084,7 +4084,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4092,7 +4092,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4112,7 +4112,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4120,7 +4120,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4145,7 +4145,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4153,7 +4153,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4173,7 +4173,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4181,7 +4181,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4206,7 +4206,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4214,7 +4214,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4234,7 +4234,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4242,7 +4242,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4267,7 +4267,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4275,7 +4275,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"
@@ -4295,7 +4295,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+              "chapter_4,photo_of_amy,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "chest_sanity"
@@ -4303,7 +4303,7 @@
           }
         ],
         "access_rules": [
-          "chapter_12,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,blossoming_powder"
+          "chapter_4,photo_of_amy,shack_key,[chapter_12]"
         ],
         "visibility_rules": [
           "chest_sanity"

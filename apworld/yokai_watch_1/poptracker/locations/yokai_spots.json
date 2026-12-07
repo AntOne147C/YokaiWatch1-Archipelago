@@ -4300,7 +4300,7 @@
             "name": "Rank E 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4310,7 +4310,7 @@
             "name": "Rank E 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4320,7 +4320,7 @@
             "name": "Rank E 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4330,7 +4330,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4340,7 +4340,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4350,7 +4350,7 @@
             "name": "Rank A 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4360,7 +4360,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4398,7 +4398,7 @@
             "name": "Rank E 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4408,7 +4408,7 @@
             "name": "Rank E 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4418,7 +4418,7 @@
             "name": "Rank E 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4428,7 +4428,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4438,7 +4438,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4448,7 +4448,7 @@
             "name": "Rank A 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4458,7 +4458,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4468,7 +4468,7 @@
             "name": "Rank S 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4506,7 +4506,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4516,7 +4516,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4526,7 +4526,7 @@
             "name": "Rank D 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4536,7 +4536,7 @@
             "name": "Rank D 4 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4546,7 +4546,7 @@
             "name": "Rank C 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4556,7 +4556,7 @@
             "name": "Rank C 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4566,7 +4566,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4604,7 +4604,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4614,7 +4614,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4624,7 +4624,7 @@
             "name": "Rank D 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4634,7 +4634,7 @@
             "name": "Rank D 4 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4644,7 +4644,7 @@
             "name": "Rank C 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4654,7 +4654,7 @@
             "name": "Rank C 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4664,7 +4664,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4674,7 +4674,7 @@
             "name": "Rank S 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4712,7 +4712,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4722,7 +4722,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4732,7 +4732,7 @@
             "name": "Rank B 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4742,7 +4742,7 @@
             "name": "Rank B 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4752,7 +4752,7 @@
             "name": "Rank B 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4762,7 +4762,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4800,7 +4800,7 @@
             "name": "Rank D 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4810,7 +4810,7 @@
             "name": "Rank D 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4820,7 +4820,7 @@
             "name": "Rank B 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4830,7 +4830,7 @@
             "name": "Rank B 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4840,7 +4840,7 @@
             "name": "Rank B 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4850,7 +4850,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4860,7 +4860,7 @@
             "name": "Rank S 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4898,7 +4898,7 @@
             "name": "Rank E 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4908,7 +4908,7 @@
             "name": "Rank B 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4918,7 +4918,7 @@
             "name": "Rank B 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4928,7 +4928,7 @@
             "name": "Rank A 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4938,7 +4938,7 @@
             "name": "Rank A 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4948,7 +4948,7 @@
             "name": "Rank A 3 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4958,7 +4958,7 @@
             "name": "Rank S 1 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -4968,7 +4968,7 @@
             "name": "Rank S 2 (100%)",
             "item_count": 1,
             "access_rules": [
-              "chapter_12"
+              "chapter_4,shack_key,[chapter_12]"
             ],
             "visibility_rules": [
               "medallium_sanity"

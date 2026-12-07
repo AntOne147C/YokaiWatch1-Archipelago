@@ -1187,7 +1187,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d41",
@@ -1222,7 +1223,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d42"
@@ -2600,7 +2602,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d47"
@@ -3736,7 +3739,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d43",
@@ -4463,7 +4467,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d41",
@@ -5179,7 +5184,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d45",
@@ -5214,7 +5220,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d46"
@@ -5268,7 +5275,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d47"
@@ -5561,7 +5569,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d44"
@@ -7513,7 +7522,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d41",
@@ -7548,7 +7558,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d42"
@@ -8926,7 +8937,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d47"
@@ -10062,7 +10074,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d43",
@@ -10789,7 +10802,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d41",
@@ -11505,7 +11519,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d45",
@@ -11540,7 +11555,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d46"
@@ -11594,7 +11610,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d47"
@@ -11887,7 +11904,8 @@
     "School Keys",
     "Sheet Music",
     "Pretty Rib",
-    "Blossoming Powder"
+    "Blossoming Powder",
+    "Shack Key"
    ],
    "wild_maps": [
     "t103d44"
@@ -13497,6 +13515,27 @@
   ],
   "t103d35": [
    "Old Mansion Key"
+  ],
+  "t103d41": [
+   "Shack Key"
+  ],
+  "t103d42": [
+   "Shack Key"
+  ],
+  "t103d43": [
+   "Shack Key"
+  ],
+  "t103d44": [
+   "Shack Key"
+  ],
+  "t103d45": [
+   "Shack Key"
+  ],
+  "t103d46": [
+   "Shack Key"
+  ],
+  "t103d47": [
+   "Shack Key"
   ],
   "t104d03": [
    "Dad's Papers"

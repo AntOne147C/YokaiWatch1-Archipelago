@@ -260,6 +260,12 @@
     "img": "images/items/frog_anatomy.png"
   },
   {
+    "name": "Principal Photo",
+    "codes": "principal_photo",
+    "type": "toggle",
+    "img": "images/items/principal_photo.png"
+  },
+  {
     "name": "Thermometer",
     "codes": "thermometer",
     "type": "toggle",
@@ -282,6 +288,12 @@
     "codes": "noko_dirt",
     "type": "toggle",
     "img": "images/items/noko_dirt.png"
+  },
+  {
+    "name": "Noko Dung",
+    "codes": "noko_dung",
+    "type": "toggle",
+    "img": "images/items/noko_dung.png"
   },
   {
     "name": "Noko Skin",
@@ -314,6 +326,18 @@
     "img": "images/items/cracked_plate.png"
   },
   {
+    "name": "Dusty Charm",
+    "codes": "dusty_charm",
+    "type": "toggle",
+    "img": "images/items/dusty_charm.png"
+  },
+  {
+    "name": "Munched Cucumber",
+    "codes": "munched_cucumber",
+    "type": "toggle",
+    "img": "images/items/munched_cucumber.png"
+  },
+  {
     "name": "Toy Missile",
     "codes": "toy_missile",
     "type": "toggle",
@@ -336,6 +360,18 @@
     "codes": "busted_bucket",
     "type": "toggle",
     "img": "images/items/busted_bucket.png"
+  },
+  {
+    "name": "Old Magazine",
+    "codes": "old_magazine",
+    "type": "toggle",
+    "img": "images/items/old_magazine.png"
+  },
+  {
+    "name": "Plastic Bottle",
+    "codes": "plastic_bottle",
+    "type": "toggle",
+    "img": "images/items/plastic_bottle.png"
   },
   {
     "name": "Super Badge",
@@ -380,6 +416,12 @@
     "img": "images/items/love_poetry.png"
   },
   {
+    "name": "Payn Oil",
+    "codes": "payn_oil",
+    "type": "toggle",
+    "img": "images/items/payn_oil.png"
+  },
+  {
     "name": "Refreshing Herbs",
     "codes": "refreshing_herbs",
     "type": "toggle",
@@ -414,6 +456,12 @@
     "codes": "empty_can",
     "type": "toggle",
     "img": "images/items/empty_can.png"
+  },
+  {
+    "name": "Plastic Bag",
+    "codes": "plastic_bag",
+    "type": "toggle",
+    "img": "images/items/plastic_bag.png"
   },
   {
     "name": "Precious Earring",
