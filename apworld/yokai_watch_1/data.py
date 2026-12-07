@@ -550,6 +550,7 @@ NEEDS = {
     'Reward for Beating Baku (Ch.4)': ['Old Mansion Key'],
     'Reward for Beating Sproink (Ch.4)': ['Old Man Undies', 'Old Mansion Key', 'Watch Cog', 'Watch Screw', 'Watch Spring'],
     'Reward for Beating SV Snaggerjag (Ch.5)': ['Special Ring'],
+    'Abandoned Tunnel West : Chest 6': ['Payn Oil'],
     'Old Mansion - Main House Attic : Chest 1': ['Old Mansion Key'],
     'Old Mansion - Main House Attic : Chest 2': ['Old Mansion Key'],
     'Old Mansion - Main House Attic : Chest 3': ['Old Mansion Key'],
@@ -1340,7 +1341,7 @@ POOL = {
     'Yo-kai Guide': 1,
 }
 
-PROGRESSION = ['Blossoming Powder', 'Bug Net', 'Cracked Plate', "Dad's Papers", 'Detective Badge', 'Detective Badge EX', 'Detective Badge+', 'Dusty Charm', 'Faded Idol Pic', 'Fishing Rod', 'Illusion Blade', 'KD Note', 'Munched Cucumber', 'Museum Ticket', 'Old Man Undies', 'Old Mansion Key', 'Photo of Amy', 'Pretty Rib', 'Progressive Watch', 'School Keys', 'Shack Key', 'Sheet Music', 'Special Ring', 'Super Badge', 'Ultra Det. Badge', 'Vault Key', "Walkappa's Bottle", 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Yo-kai Medallium', 'Yo-kai Watch']
+PROGRESSION = ['Blossoming Powder', 'Bug Net', 'Cracked Plate', "Dad's Papers", 'Detective Badge', 'Detective Badge EX', 'Detective Badge+', 'Dusty Charm', 'Faded Idol Pic', 'Fishing Rod', 'Illusion Blade', 'KD Note', 'Munched Cucumber', 'Museum Ticket', 'Old Man Undies', 'Old Mansion Key', 'Payn Oil', 'Photo of Amy', 'Pretty Rib', 'Progressive Watch', 'School Keys', 'Shack Key', 'Sheet Music', 'Special Ring', 'Super Badge', 'Ultra Det. Badge', 'Vault Key', "Walkappa's Bottle", 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Yo-kai Medallium', 'Yo-kai Watch']
 
 # what the end of the game needs: these show the Five-Star Coin
 GOAL_ITEMS = ['Blossoming Powder', "Dad's Papers", 'Fishing Rod', 'Museum Ticket', 'Old Man Undies', 'Old Mansion Key', 'Photo of Amy', 'Pretty Rib', 'Progressive Watch', 'School Keys', 'Shack Key', 'Sheet Music', 'Special Ring', 'Vault Key', 'Watch Cog', 'Watch Screw', 'Watch Spring']
