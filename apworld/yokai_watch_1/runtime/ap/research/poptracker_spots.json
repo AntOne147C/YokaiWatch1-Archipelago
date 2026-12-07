@@ -2685,6 +2685,10 @@
   },
   {
    "name": "Desolate Lane - Yo-kai",
+   "visibility_rules": [
+    "chest_sanity",
+    "medallium_sanity"
+   ],
    "children": [
     {
      "name": "Wandering",
@@ -2747,13 +2751,6 @@
      ],
      "sections": [
       {
-       "name": "Item from Q-\"Superfandom\" 1",
-       "item_count": 1,
-       "access_rules": [
-        "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,night"
-       ]
-      },
-      {
        "name": "Chest 1",
        "item_count": 1,
        "access_rules": [
@@ -2782,6 +2779,10 @@
       {
        "ref": "Desolate Lane - Yo-kai/Wandering/Rank E 3 (100%)"
       }
+     ],
+     "visibility_rules": [
+      "chest_sanity",
+      "medallium_sanity"
      ]
     }
    ]

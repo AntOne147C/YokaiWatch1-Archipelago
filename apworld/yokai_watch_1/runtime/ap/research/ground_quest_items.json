@@ -118,7 +118,9 @@
   "code": 196,
   "quest": "Walkappa's Bottle",
   "needs": [
-   "Cracked Plate"
+   "Cracked Plate",
+   "Munched Cucumber",
+   "Dusty Charm"
   ],
   "pos": [
    49.69,

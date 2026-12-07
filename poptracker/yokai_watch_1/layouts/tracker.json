@@ -40,20 +40,20 @@
                   "watch_cog",
                   "watch_screw",
                   "watch_spring",
-                  "old_man_undies"
+                  "old_mansion_key"
                 ],
                 [
-                  "old_mansion_key",
+                  "old_man_undies",
                   "fishing_rod",
                   "special_ring",
                   "dad_s_papers",
-                  "vault_key"
+                  "museum_ticket"
                 ],
                 [
-                  "museum_ticket",
+                  "vault_key",
                   "school_keys",
-                  "sheet_music",
                   "pretty_rib",
+                  "sheet_music",
                   "blossoming_powder"
                 ],
                 [
@@ -72,63 +72,59 @@
               "h_alignment": "left",
               "rows": [
                 [
-                  "composer_portrait",
-                  "frog_anatomy",
-                  "principal_photo",
-                  "thermometer",
-                  "yo_kai_guide"
-                ],
-                [
                   "detective_badge",
-                  "noko_dirt",
-                  "noko_dung",
-                  "noko_skin",
-                  "tasty_mushroom"
-                ],
-                [
                   "detective_badge_plus",
-                  "comic_book",
-                  "cracked_plate",
-                  "dusty_charm",
-                  "munched_cucumber"
+                  "detective_badge_ex",
+                  "super_badge",
+                  "kd_note"
                 ],
                 [
+                  "ultra_det_badge",
+                  "faded_idol_pic",
+                  "shiny_idol_pic",
+                  "illusion_blade",
+                  "walkappa_s_bottle"
+                ],
+                [
+                  "cracked_plate",
+                  "munched_cucumber",
+                  "dusty_charm",
+                  "composer_portrait",
+                  "principal_photo"
+                ],
+                [
+                  "yo_kai_guide",
+                  "thermometer",
+                  "frog_anatomy",
+                  "noko_dirt",
+                  "noko_skin"
+                ],
+                [
+                  "noko_dung",
+                  "tasty_mushroom",
+                  "comic_book",
                   "toy_missile",
-                  "walkappa_s_bottle",
-                  "detective_badge_ex",
-                  "busted_bucket",
-                  "old_magazine"
+                  "busted_bucket"
                 ],
                 [
                   "plastic_bottle",
-                  "super_badge",
-                  "ultra_det_badge",
-                  "bulletin_note",
-                  "faded_idol_pic"
-                ],
-                [
-                  "idol_poster",
-                  "kd_note",
+                  "old_magazine",
+                  "soccer_ball",
                   "love_poetry",
-                  "payn_oil",
                   "refreshing_herbs"
                 ],
                 [
-                  "shiny_idol_pic",
-                  "soccer_ball",
-                  "battered_boots",
-                  "empty_bottle",
-                  "empty_can"
-                ],
-                [
-                  "plastic_bag",
                   "precious_earring",
                   "rare_model_kit",
-                  "time_capsule",
-                  "used_firework"
+                  "empty_can",
+                  "empty_bottle",
+                  "battered_boots"
                 ],
                 [
-                  "illusion_blade"
+                  "used_firework",
+                  "plastic_bag",
+                  "time_capsule",
+                  "payn_oil"
                 ]
               ]
             }

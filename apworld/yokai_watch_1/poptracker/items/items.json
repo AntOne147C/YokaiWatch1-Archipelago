@@ -176,16 +176,16 @@
     "img": "images/items/watch_spring.png"
   },
   {
-    "name": "Old Man Undies (chapter 4)",
-    "codes": "old_man_undies",
-    "type": "toggle",
-    "img": "images/items/old_man_undies.png"
-  },
-  {
     "name": "Old Mansion Key (chapter 4)",
     "codes": "old_mansion_key",
     "type": "toggle",
     "img": "images/items/old_mansion_key.png"
+  },
+  {
+    "name": "Old Man Undies (chapter 4)",
+    "codes": "old_man_undies",
+    "type": "toggle",
+    "img": "images/items/old_man_undies.png"
   },
   {
     "name": "Fishing Rod (chapter 5)",
@@ -206,16 +206,16 @@
     "img": "images/items/dad_s_papers.png"
   },
   {
-    "name": "Vault Key (chapter 8)",
-    "codes": "vault_key",
-    "type": "toggle",
-    "img": "images/items/vault_key.png"
-  },
-  {
     "name": "Museum Ticket (chapter 8)",
     "codes": "museum_ticket",
     "type": "toggle",
     "img": "images/items/museum_ticket.png"
+  },
+  {
+    "name": "Vault Key (chapter 8)",
+    "codes": "vault_key",
+    "type": "toggle",
+    "img": "images/items/vault_key.png"
   },
   {
     "name": "School Keys (chapter 9)",
@@ -224,16 +224,16 @@
     "img": "images/items/school_keys.png"
   },
   {
-    "name": "Sheet Music (chapter 9)",
-    "codes": "sheet_music",
-    "type": "toggle",
-    "img": "images/items/sheet_music.png"
-  },
-  {
     "name": "Pretty Rib (chapter 9)",
     "codes": "pretty_rib",
     "type": "toggle",
     "img": "images/items/pretty_rib.png"
+  },
+  {
+    "name": "Sheet Music (chapter 9)",
+    "codes": "sheet_music",
+    "type": "toggle",
+    "img": "images/items/sheet_music.png"
   },
   {
     "name": "Blossoming Powder (chapter 11)",
@@ -248,64 +248,10 @@
     "img": "images/items/shack_key.png"
   },
   {
-    "name": "Composer Portrait",
-    "codes": "composer_portrait",
-    "type": "toggle",
-    "img": "images/items/composer_portrait.png"
-  },
-  {
-    "name": "Frog Anatomy",
-    "codes": "frog_anatomy",
-    "type": "toggle",
-    "img": "images/items/frog_anatomy.png"
-  },
-  {
-    "name": "Principal Photo",
-    "codes": "principal_photo",
-    "type": "toggle",
-    "img": "images/items/principal_photo.png"
-  },
-  {
-    "name": "Thermometer",
-    "codes": "thermometer",
-    "type": "toggle",
-    "img": "images/items/thermometer.png"
-  },
-  {
-    "name": "Yo-kai Guide",
-    "codes": "yo_kai_guide",
-    "type": "toggle",
-    "img": "images/items/yo_kai_guide.png"
-  },
-  {
     "name": "Detective Badge",
     "codes": "detective_badge",
     "type": "toggle",
     "img": "images/items/detective_badge.png"
-  },
-  {
-    "name": "Noko Dirt",
-    "codes": "noko_dirt",
-    "type": "toggle",
-    "img": "images/items/noko_dirt.png"
-  },
-  {
-    "name": "Noko Dung",
-    "codes": "noko_dung",
-    "type": "toggle",
-    "img": "images/items/noko_dung.png"
-  },
-  {
-    "name": "Noko Skin",
-    "codes": "noko_skin",
-    "type": "toggle",
-    "img": "images/items/noko_skin.png"
-  },
-  {
-    "name": "Tasty Mushroom",
-    "codes": "tasty_mushroom",
-    "type": "toggle",
-    "img": "images/items/tasty_mushroom.png"
   },
   {
     "name": "Detective Badge+",
@@ -314,64 +260,10 @@
     "img": "images/items/detective_badge_plus.png"
   },
   {
-    "name": "Comic Book",
-    "codes": "comic_book",
-    "type": "toggle",
-    "img": "images/items/comic_book.png"
-  },
-  {
-    "name": "Cracked Plate",
-    "codes": "cracked_plate",
-    "type": "toggle",
-    "img": "images/items/cracked_plate.png"
-  },
-  {
-    "name": "Dusty Charm",
-    "codes": "dusty_charm",
-    "type": "toggle",
-    "img": "images/items/dusty_charm.png"
-  },
-  {
-    "name": "Munched Cucumber",
-    "codes": "munched_cucumber",
-    "type": "toggle",
-    "img": "images/items/munched_cucumber.png"
-  },
-  {
-    "name": "Toy Missile",
-    "codes": "toy_missile",
-    "type": "toggle",
-    "img": "images/items/toy_missile.png"
-  },
-  {
-    "name": "Walkappa's Bottle",
-    "codes": "walkappa_s_bottle",
-    "type": "toggle",
-    "img": "images/items/walkappa_s_bottle.png"
-  },
-  {
     "name": "Detective Badge EX",
     "codes": "detective_badge_ex",
     "type": "toggle",
     "img": "images/items/detective_badge_ex.png"
-  },
-  {
-    "name": "Busted Bucket",
-    "codes": "busted_bucket",
-    "type": "toggle",
-    "img": "images/items/busted_bucket.png"
-  },
-  {
-    "name": "Old Magazine",
-    "codes": "old_magazine",
-    "type": "toggle",
-    "img": "images/items/old_magazine.png"
-  },
-  {
-    "name": "Plastic Bottle",
-    "codes": "plastic_bottle",
-    "type": "toggle",
-    "img": "images/items/plastic_bottle.png"
   },
   {
     "name": "Super Badge",
@@ -380,16 +272,16 @@
     "img": "images/items/super_badge.png"
   },
   {
+    "name": "KD Note",
+    "codes": "kd_note",
+    "type": "toggle",
+    "img": "images/items/kd_note.png"
+  },
+  {
     "name": "Ultra Det. Badge",
     "codes": "ultra_det_badge",
     "type": "toggle",
     "img": "images/items/ultra_det_badge.png"
-  },
-  {
-    "name": "Bulletin Note",
-    "codes": "bulletin_note",
-    "type": "toggle",
-    "img": "images/items/bulletin_note.png"
   },
   {
     "name": "Faded Idol Pic",
@@ -398,40 +290,124 @@
     "img": "images/items/faded_idol_pic.png"
   },
   {
-    "name": "Idol Poster",
-    "codes": "idol_poster",
-    "type": "toggle",
-    "img": "images/items/idol_poster.png"
-  },
-  {
-    "name": "KD Note",
-    "codes": "kd_note",
-    "type": "toggle",
-    "img": "images/items/kd_note.png"
-  },
-  {
-    "name": "Love Poetry",
-    "codes": "love_poetry",
-    "type": "toggle",
-    "img": "images/items/love_poetry.png"
-  },
-  {
-    "name": "Payn Oil",
-    "codes": "payn_oil",
-    "type": "toggle",
-    "img": "images/items/payn_oil.png"
-  },
-  {
-    "name": "Refreshing Herbs",
-    "codes": "refreshing_herbs",
-    "type": "toggle",
-    "img": "images/items/refreshing_herbs.png"
-  },
-  {
     "name": "Shiny Idol Pic",
     "codes": "shiny_idol_pic",
     "type": "toggle",
     "img": "images/items/shiny_idol_pic.png"
+  },
+  {
+    "name": "Illusion Blade",
+    "codes": "illusion_blade",
+    "type": "toggle",
+    "img": "images/items/illusion_blade.png"
+  },
+  {
+    "name": "Walkappa's Bottle",
+    "codes": "walkappa_s_bottle",
+    "type": "toggle",
+    "img": "images/items/walkappa_s_bottle.png"
+  },
+  {
+    "name": "Cracked Plate",
+    "codes": "cracked_plate",
+    "type": "toggle",
+    "img": "images/items/cracked_plate.png"
+  },
+  {
+    "name": "Munched Cucumber",
+    "codes": "munched_cucumber",
+    "type": "toggle",
+    "img": "images/items/munched_cucumber.png"
+  },
+  {
+    "name": "Dusty Charm",
+    "codes": "dusty_charm",
+    "type": "toggle",
+    "img": "images/items/dusty_charm.png"
+  },
+  {
+    "name": "Composer Portrait",
+    "codes": "composer_portrait",
+    "type": "toggle",
+    "img": "images/items/composer_portrait.png"
+  },
+  {
+    "name": "Principal Photo",
+    "codes": "principal_photo",
+    "type": "toggle",
+    "img": "images/items/principal_photo.png"
+  },
+  {
+    "name": "Yo-kai Guide",
+    "codes": "yo_kai_guide",
+    "type": "toggle",
+    "img": "images/items/yo_kai_guide.png"
+  },
+  {
+    "name": "Thermometer",
+    "codes": "thermometer",
+    "type": "toggle",
+    "img": "images/items/thermometer.png"
+  },
+  {
+    "name": "Frog Anatomy",
+    "codes": "frog_anatomy",
+    "type": "toggle",
+    "img": "images/items/frog_anatomy.png"
+  },
+  {
+    "name": "Noko Dirt",
+    "codes": "noko_dirt",
+    "type": "toggle",
+    "img": "images/items/noko_dirt.png"
+  },
+  {
+    "name": "Noko Skin",
+    "codes": "noko_skin",
+    "type": "toggle",
+    "img": "images/items/noko_skin.png"
+  },
+  {
+    "name": "Noko Dung",
+    "codes": "noko_dung",
+    "type": "toggle",
+    "img": "images/items/noko_dung.png"
+  },
+  {
+    "name": "Tasty Mushroom",
+    "codes": "tasty_mushroom",
+    "type": "toggle",
+    "img": "images/items/tasty_mushroom.png"
+  },
+  {
+    "name": "Comic Book",
+    "codes": "comic_book",
+    "type": "toggle",
+    "img": "images/items/comic_book.png"
+  },
+  {
+    "name": "Toy Missile",
+    "codes": "toy_missile",
+    "type": "toggle",
+    "img": "images/items/toy_missile.png"
+  },
+  {
+    "name": "Busted Bucket",
+    "codes": "busted_bucket",
+    "type": "toggle",
+    "img": "images/items/busted_bucket.png"
+  },
+  {
+    "name": "Plastic Bottle",
+    "codes": "plastic_bottle",
+    "type": "toggle",
+    "img": "images/items/plastic_bottle.png"
+  },
+  {
+    "name": "Old Magazine",
+    "codes": "old_magazine",
+    "type": "toggle",
+    "img": "images/items/old_magazine.png"
   },
   {
     "name": "Soccer Ball",
@@ -440,28 +416,16 @@
     "img": "images/items/soccer_ball.png"
   },
   {
-    "name": "Battered Boots",
-    "codes": "battered_boots",
+    "name": "Love Poetry",
+    "codes": "love_poetry",
     "type": "toggle",
-    "img": "images/items/battered_boots.png"
+    "img": "images/items/love_poetry.png"
   },
   {
-    "name": "Empty Bottle",
-    "codes": "empty_bottle",
+    "name": "Refreshing Herbs",
+    "codes": "refreshing_herbs",
     "type": "toggle",
-    "img": "images/items/empty_bottle.png"
-  },
-  {
-    "name": "Empty Can",
-    "codes": "empty_can",
-    "type": "toggle",
-    "img": "images/items/empty_can.png"
-  },
-  {
-    "name": "Plastic Bag",
-    "codes": "plastic_bag",
-    "type": "toggle",
-    "img": "images/items/plastic_bag.png"
+    "img": "images/items/refreshing_herbs.png"
   },
   {
     "name": "Precious Earring",
@@ -476,10 +440,22 @@
     "img": "images/items/rare_model_kit.png"
   },
   {
-    "name": "Time Capsule",
-    "codes": "time_capsule",
+    "name": "Empty Can",
+    "codes": "empty_can",
     "type": "toggle",
-    "img": "images/items/time_capsule.png"
+    "img": "images/items/empty_can.png"
+  },
+  {
+    "name": "Empty Bottle",
+    "codes": "empty_bottle",
+    "type": "toggle",
+    "img": "images/items/empty_bottle.png"
+  },
+  {
+    "name": "Battered Boots",
+    "codes": "battered_boots",
+    "type": "toggle",
+    "img": "images/items/battered_boots.png"
   },
   {
     "name": "Used Firework",
@@ -488,9 +464,21 @@
     "img": "images/items/used_firework.png"
   },
   {
-    "name": "Illusion Blade",
-    "codes": "illusion_blade",
+    "name": "Plastic Bag",
+    "codes": "plastic_bag",
     "type": "toggle",
-    "img": "images/items/illusion_blade.png"
+    "img": "images/items/plastic_bag.png"
+  },
+  {
+    "name": "Time Capsule",
+    "codes": "time_capsule",
+    "type": "toggle",
+    "img": "images/items/time_capsule.png"
+  },
+  {
+    "name": "Payn Oil",
+    "codes": "payn_oil",
+    "type": "toggle",
+    "img": "images/items/payn_oil.png"
   }
 ]

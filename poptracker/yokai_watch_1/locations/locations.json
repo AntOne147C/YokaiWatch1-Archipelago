@@ -768,7 +768,7 @@
             "name": "Quest Completed - \"Walkappa's Bottle\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,walkappa_s_bottle"
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -776,7 +776,7 @@
           }
         ],
         "access_rules": [
-          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,walkappa_s_bottle"
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -1113,13 +1113,6 @@
           }
         ],
         "sections": [
-          {
-            "name": "Item from Q-\"Superfandom\" 2",
-            "item_count": 1,
-            "access_rules": [
-              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,night"
-            ]
-          },
           {
             "name": "Item from Chatalie (Day)",
             "item_count": 1,
@@ -1507,7 +1500,7 @@
             "name": "Quest Completed - \"Yo-kai Abduction?\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,cracked_plate,walkappa_s_bottle"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,plastic_bottle,old_magazine,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -1515,7 +1508,7 @@
           }
         ],
         "access_rules": [
-          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,cracked_plate,walkappa_s_bottle"
+          "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,plastic_bottle,old_magazine,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -2529,14 +2522,14 @@
         ],
         "sections": [
           {
-            "ref": "Desolate Lane - Yo-kai/Desolate Lane/Item from Q-\"Superfandom\" 1"
-          },
-          {
             "ref": "Desolate Lane - Yo-kai/Desolate Lane/Chest 1"
           },
           {
             "ref": "Desolate Lane - Yo-kai/Desolate Lane/Chest 2"
           }
+        ],
+        "visibility_rules": [
+          "chest_sanity"
         ]
       }
     ]
@@ -2901,7 +2894,7 @@
             "name": "Quest Completed - \"Beach Cleanup\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,empty_can,empty_bottle,battered_boots,used_firework"
+              "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,empty_can,empty_bottle,battered_boots,used_firework,plastic_bag"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -2909,7 +2902,7 @@
           }
         ],
         "access_rules": [
-          "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,empty_can,empty_bottle,battered_boots,used_firework"
+          "chapter_10,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,empty_can,empty_bottle,battered_boots,used_firework,plastic_bag"
         ],
         "visibility_rules": [
           "quest_sanity"
@@ -2929,12 +2922,12 @@
             "name": "Item from Q-\"Save Walkappa Again!\" - Plastic Bottle",
             "item_count": 1,
             "access_rules": [
-              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
             ]
           }
         ],
         "access_rules": [
-          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
         ],
         "map_locations": [
           {
@@ -2951,12 +2944,12 @@
             "name": "Item from Q-\"Save Walkappa Again!\" - Old Magazine",
             "item_count": 1,
             "access_rules": [
-              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
             ]
           }
         ],
         "access_rules": [
-          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
         ],
         "map_locations": [
           {
@@ -4656,12 +4649,12 @@
             "name": "Item from Q-\"Walkappa's Bottle\" - Walkappa's Bottle",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate"
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,munched_cucumber,dusty_charm"
             ]
           }
         ],
         "access_rules": [
-          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate"
+          "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,cracked_plate,munched_cucumber,dusty_charm"
         ],
         "map_locations": [
           {
@@ -6386,12 +6379,12 @@
             "name": "Item from Q-\"Save Walkappa Again!\" - Busted Bucket",
             "item_count": 1,
             "access_rules": [
-              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
             ]
           }
         ],
         "access_rules": [
-          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,walkappa_s_bottle"
+          "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
         ],
         "map_locations": [
           {
@@ -6484,7 +6477,7 @@
             "name": "Quest Completed - \"Save Walkappa Again!\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,cracked_plate,walkappa_s_bottle"
+              "chapter_7,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,busted_bucket,plastic_bottle,old_magazine,cracked_plate,munched_cucumber,dusty_charm,walkappa_s_bottle"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -6676,7 +6669,7 @@
             "name": "Quest Completed - \"Superfandom\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,bulletin_note,idol_poster,faded_idol_pic,shiny_idol_pic"
+              "chapter_8,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,faded_idol_pic,shiny_idol_pic"
             ],
             "visibility_rules": [
               "quest_sanity"
