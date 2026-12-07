@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07 21:22",
+ "built": "2026-12-07 22:06",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -531,15 +531,21 @@
   },
   "t102d32.xq": {
    "base": "220fd0e1a0f206ae1aeb89e0822a115d9542a30ef83cc09301643300adeb0ad1",
-   "delta": 1021,
-   "result": "787aab4effcb2f3728987412740b4c97f3cecfefddf2de313061c9278099a39b",
-   "size": 816
+   "delta": 707,
+   "result": "033b01e7948c34990e0fc49c69c5fa448a3a776da5cd3f36786ba36b5353413f",
+   "size": 1208
   },
   "t102d32_tbox.cfg.bin": {
    "base": "b661cecb8228436fa258b9b2c1bb4b01e116e4cc1b2ce4627813d775154ee7b4",
    "delta": 199,
    "result": "76d20b3e1c86d186e3e3894823f8c431d05cd87ead27fbd96ef6716f625de445",
    "size": 624
+  },
+  "t102d32_trigger.cfg.bin": {
+   "base": "b3e3f1a1377f1c275ac199c7a56ca367b6cf28db3d8cff0090e742cad414fee6",
+   "delta": 204,
+   "result": "4d60d8caa9cabfc14c103f7ebc03bf40938d792bd3b171fadc13194624b598a9",
+   "size": 928
   },
   "t102g00.xq": {
    "base": "5f3b0e6138e7bd6f413fdf6ec3a6ca0489bbf9aa3fb9e14d8a181d81cda7805d",
