@@ -31,6 +31,10 @@ This randomizer is in **beta**. Please read these points before you play:
 - **Everyone uses the apworld the seed was generated with.** An older one installs the patch without
   what it does not know (the goal tokens stay Excitement Coins, for example); the client now warns
   when the two differ.
+- **Hosting on archipelago.gg with the whole generated zip?** Uploading the whole zip, instead of
+  only its `.archipelago` file, lets the room page offer each player's `.apyw1` patch. **Take the
+  `AP_..._PopTracker.zip` files out of the zip before uploading it.** They are only for
+  PopTracker.
 
 ---
 
@@ -163,6 +167,10 @@ Every option is described under [Options](#options).
 ## Playing
 
 1. **Generate** a seed with your YAML, and host it, as for any Archipelago game.
+   - To host on [archipelago.gg](https://archipelago.gg), you can upload the whole zip that
+     generating writes, instead of only its `.archipelago` file, so that the room page also offers
+     each player's `.apyw1` patch. If you do, **take the `AP_..._PopTracker.zip` files out of the
+     zip first**. They are only for PopTracker.
 2. **Install the patch**: open your `.apyw1` file with the Launcher's *Open Patch* (or with the
    client's `/patch` command). The client builds the mod from your own game files and installs it.
 3. **Restart Azahar** so that it loads the new mod. When the mod is loaded, the title screen shows
@@ -330,7 +338,7 @@ own patch gives you the right game.
 | `befriend_guarantee` | off | Every Yo-kai you beat wants to befriend you (bosses and legendaries excepted); Befriending Rate no longer matters. The game still keeps only one per battle, so turning on `all_befriending_possibilities` too is recommended. |
 | `infinite_stamina` | on | The running gauge never empties. |
 | `mirapo_first_visit` | on | The Mirapo stand on their maps from the start (chapter 8 in the base game), the one in your room is awake from the start, and each other one wakes up the first time you set foot on the map it takes you to, so it is in the warp menu without talking to it. Needs the client running. |
-| `mirapo_warp_button` | on | The **Help** button of the Info menu opens the Mirapo warp menu, from any map: pick an awake Mirapo and you warp to it, as if you had talked to one. Not during Terror Time. Off: Help shows the game's help pages. |
+| `mirapo_warp_button` | on | The **Help** button of the Info menu becomes **Map Warp** and opens the Mirapo warp menu, from any map: pick an awake Mirapo and you warp to it, as if you had talked to one. Not during Terror Time. Off: Help shows the game's help pages. |
 | `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. Empty (the default): every cutscene plays. |
 
 The Exporb and Doll descriptions in the menus show the real amounts for your seed.
@@ -367,6 +375,12 @@ south (near Piggleston Bank)") has a small Medallium dot on every group of its s
 can see where it is; the wandering Yo-kai are in the big dot in the top-left corner. Each line is one
 Yo-kai of the zone, with its rank and its chance: "Rank D 1 (41.7%)". A line goes grey when the
 Medallium entry of the Yo-kai standing there is done.
+
+With Bug Sanity, each map with bugs or fish has a **Bugs** square (B) in its top-right corner and a
+**Fish** square (F) beside it. They have one line per species, drawn with the game's own picture of
+it, with when it comes out and in which zones: "Firefly - Night - Riverbank", "Long-Horn - Day & Night - all zones but Riverbank". A line
+holds both checks of the species, the normal one and the rare one, and goes grey once you have
+caught both.
 
 With `poptracker_yokai_names` on (the default), generating also writes **a PopTracker pack of
 your own** beside your `.apyw1`: `AP_<seed>_P<n>_<name>_PopTracker.zip`. In it, each spot carries

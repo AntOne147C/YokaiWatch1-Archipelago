@@ -152,6 +152,13 @@
     "img": "images/items/medallium_sanity.png"
   },
   {
+    "name": "Bug Sanity",
+    "codes": "bug_sanity",
+    "type": "toggle",
+    "initial_active_state": false,
+    "img": "images/items/bug_sanity.png"
+  },
+  {
     "name": "Photo of Amy (chapter 2)",
     "codes": "photo_of_amy",
     "type": "toggle",

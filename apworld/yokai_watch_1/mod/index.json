@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08 21:24",
+ "built": "2026-12-08 22:34",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -151,6 +151,12 @@
    "result": "d02ca5672034b27c40fa92c6b5c6625095cd08f59a6f1afa60e156af6fc44db9",
    "size": 39184
   },
+  "infomenu_text_en.cfg.bin": {
+   "base": "fb3b96e039d0f3e645a121d61c97d3767c0c2f524373a543ea08ef0f39b1d583",
+   "delta": 213,
+   "result": "33956c6f2c5b1002df2a24deadcbbd6021f699299971aee54f478504ad85b857",
+   "size": 1584
+  },
   "item_215.xi": {
    "base": "2cb83f773c3c554bb18a19615b69f07b0cf04372183d0be06857f32aa1f69f66",
    "delta": 10644,
@@ -186,6 +192,18 @@
    "delta": 478,
    "result": "e4d9ce242363f14d350181380af35274f1e718ceebfbe218f51b61c89520fb48",
    "size": 72320
+  },
+  "mm_info_d00_en.xa": {
+   "base": "9e0938193a96810cfa9bebcc7a2ee0d97e54da41513d9829bdf8d767eca87c09",
+   "delta": 65122,
+   "result": "933e7b262cdf0e9a9d2221f0e12c17c39106ab13067fba5643c6219a6534314a",
+   "size": 94080
+  },
+  "mm_info_d00_en_f.xa": {
+   "base": "5e9511df650183827adec061663340816ee2b2a510a0d2ed4a658bb349eecdd2",
+   "delta": 67667,
+   "result": "aa1c72880817b2ee8c4c98b58904661a75b57996c52afb7b3d3bcd071afb35ed",
+   "size": 95132
   },
   "phase_set_c07_0.02.xq": {
    "base": "8d10aa9eb198c04db9d73e7adb078518ee4f1429c32e613a18fdf38ba2f9b1cc",

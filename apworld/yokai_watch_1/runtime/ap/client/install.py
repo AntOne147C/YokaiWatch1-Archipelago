@@ -179,6 +179,9 @@ OUR_OFFSETS = ({EXP_LITERAL} | {o for o, _v in MONEY_LITERALS}
                | befriend.OFFSETS | fieldpoll.OFFSETS | OLD_OFFSETS)
 BEFRIEND_MENU = "AddMemberMenu.xq"     # the bundle's wrapped menu
 WARP_BUTTON_MENU = "InfoMenu.xq"       # Help -> the Mirapo warp menu
+WARP_BUTTON_ART = ("mm_info_d00_en.xa",  # ...drawn as "Map Warp" (Nate,
+                   "mm_info_d00_en_f.xa",  # Katie), its hint "Warp Using
+                   "infomenu_text_en.cfg.bin")  # Mirapo Here!"
 FUSION_TABLE = "combine_config.cfg.bin"   # Fusion Randomization's table
 
 
@@ -810,9 +813,11 @@ def install(patch_path, report=print):
     # the Mirapo warp menu. Off: the game's own Info menu, and nothing else
     # of it can start (the main and warp menus' wrappers and AP_Warp only act
     # on the flags Help raises). On by default, so a patch from before the
-    # option keeps it.
+    # option keeps it. 2026-12-08: the button is drawn as "Map Warp" too
+    # (make_map_warp_button.py), and goes with it.
     if not data.get("mirapo_warp_button", True):
-        files.pop(WARP_BUTTON_MENU, None)
+        for name in (WARP_BUTTON_MENU,) + WARP_BUTTON_ART:
+            files.pop(name, None)
         report("  Help shows the help pages (no Mirapo Warp Button)")
     # YStR: a list of the parts the YAML chose (an older patch: a bool)
     status = yokai.get("status") or False

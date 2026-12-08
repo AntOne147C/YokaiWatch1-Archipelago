@@ -637,7 +637,7 @@ MAP_TAB = {
     ["t103i27"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i28"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i31"] = {"Blossom Heights", "Blossom Heights"},
-    ["t103i33"] = {"Infinite Inferno", "Infinite Inferno - 1st Circle"},
+    ["t103i33"] = {"Blossom Heights", "Prayer's Peak Tunnel"},
     ["t103i51"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i53"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i60"] = {"Blossom Heights", "Blossom Heights"},
@@ -747,6 +747,70 @@ SANITY = {
     ["quest_sanity"] = "quests",
 }
 
+-- Bug Sanity: location id -> its section on each map
+CREATURE = {
+    [95716000] = {"@Uptown Springdale - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Green Cicada - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Shopper's Row - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Green Cicada - Day & Night - all zones"},
+    [95716001] = {"@Uptown Springdale - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Green Cicada - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Shopper's Row - Bugs/Bugs/Green Cicada - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Green Cicada - Day & Night - all zones"},
+    [95716002] = {"@Uptown Springdale - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Brown Cicada - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Shopper's Row - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Brown Cicada - Day & Night - all zones"},
+    [95716003] = {"@Uptown Springdale - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Brown Cicada - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Shopper's Row - Bugs/Bugs/Brown Cicada - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Brown Cicada - Day & Night - all zones"},
+    [95716004] = {"@Blossom Heights - Bugs/Bugs/Evening Cicada - Day - all zones but Riverbank", "@Breezy Hills - Bugs/Bugs/Evening Cicada - Day - Gourd Pond Park"},
+    [95716005] = {"@Blossom Heights - Bugs/Bugs/Evening Cicada - Day - all zones but Riverbank", "@Breezy Hills - Bugs/Bugs/Evening Cicada - Day - Gourd Pond Park"},
+    [95716006] = {"@Uptown Springdale - Bugs/Bugs/Rhino Beetle - Night - Riverbank, Fish Place", "@Mount Wildwood - Bugs/Bugs/Rhino Beetle - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House", "@Blossom Heights - Bugs/Bugs/Rhino Beetle - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way", "@Downtown Springdale - Bugs/Bugs/Rhino Beetle - Night - Riverbank", "@Shopper's Row - Bugs/Bugs/Rhino Beetle - Night - Riverbank", "@Breezy Hills - Bugs/Bugs/Rhino Beetle - Night - Gourd Pond Park"},
+    [95716007] = {"@Uptown Springdale - Bugs/Bugs/Rhino Beetle - Night - Riverbank, Fish Place", "@Mount Wildwood - Bugs/Bugs/Rhino Beetle - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House", "@Blossom Heights - Bugs/Bugs/Rhino Beetle - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way", "@Downtown Springdale - Bugs/Bugs/Rhino Beetle - Night - Riverbank", "@Shopper's Row - Bugs/Bugs/Rhino Beetle - Night - Riverbank", "@Breezy Hills - Bugs/Bugs/Rhino Beetle - Night - Gourd Pond Park"},
+    [95716008] = {"@Mount Wildwood - Bugs/Bugs/Dorcus Stag - Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House"},
+    [95716009] = {"@Mount Wildwood - Bugs/Bugs/Dorcus Stag - Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House"},
+    [95716010] = {"@Uptown Springdale - Bugs/Bugs/Sawtooth Stag - Night - Riverbank, Fish Place", "@Mount Wildwood - Bugs/Bugs/Sawtooth Stag - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House", "@Blossom Heights - Bugs/Bugs/Sawtooth Stag - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way", "@Downtown Springdale - Bugs/Bugs/Sawtooth Stag - Night - Riverbank", "@Shopper's Row - Bugs/Bugs/Sawtooth Stag - Night - Riverbank", "@Breezy Hills - Bugs/Bugs/Sawtooth Stag - Night - Gourd Pond Park"},
+    [95716011] = {"@Uptown Springdale - Bugs/Bugs/Sawtooth Stag - Night - Riverbank, Fish Place", "@Mount Wildwood - Bugs/Bugs/Sawtooth Stag - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House", "@Blossom Heights - Bugs/Bugs/Sawtooth Stag - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way", "@Downtown Springdale - Bugs/Bugs/Sawtooth Stag - Night - Riverbank", "@Shopper's Row - Bugs/Bugs/Sawtooth Stag - Night - Riverbank", "@Breezy Hills - Bugs/Bugs/Sawtooth Stag - Night - Gourd Pond Park"},
+    [95716012] = {"@Uptown Springdale - Bugs/Bugs/Grasshopper - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Grasshopper - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Grasshopper - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Grasshopper - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Grasshopper - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Grasshopper - Day & Night - all zones but Jogging Road"},
+    [95716013] = {"@Uptown Springdale - Bugs/Bugs/Grasshopper - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Grasshopper - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Grasshopper - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Grasshopper - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Grasshopper - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Grasshopper - Day & Night - all zones but Jogging Road"},
+    [95716014] = {"@Uptown Springdale - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Praying Mantis - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Jogging Road"},
+    [95716015] = {"@Uptown Springdale - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Praying Mantis - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Praying Mantis - Day & Night - all zones but Jogging Road"},
+    [95716016] = {"@Uptown Springdale - Bugs/Bugs/Locust - Day - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Locust - Day - all zones but Catfish Pond, Spirit Falls Stream", "@Breezy Hills - Bugs/Bugs/Locust - Day - all zones but Jogging Road"},
+    [95716017] = {"@Uptown Springdale - Bugs/Bugs/Locust - Day - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Locust - Day - all zones but Catfish Pond, Spirit Falls Stream", "@Breezy Hills - Bugs/Bugs/Locust - Day - all zones but Jogging Road"},
+    [95716018] = {"@Uptown Springdale - Bugs/Bugs/Firefly - Night - Riverbank, Fish Place", "@Mount Wildwood - Bugs/Bugs/Firefly - Night - Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Firefly - Night - Riverbank", "@Prayer's Peak Tunnel - Bugs/Bugs/Firefly - Night", "@Downtown Springdale - Bugs/Bugs/Firefly - Night - Riverbank", "@Shopper's Row - Bugs/Bugs/Firefly - Night - Riverbank", "@Breezy Hills - Bugs/Bugs/Firefly - Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716019] = {"@Uptown Springdale - Bugs/Bugs/Firefly - Night - Riverbank, Fish Place", "@Mount Wildwood - Bugs/Bugs/Firefly - Night - Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Firefly - Night - Riverbank", "@Prayer's Peak Tunnel - Bugs/Bugs/Firefly - Night", "@Downtown Springdale - Bugs/Bugs/Firefly - Night - Riverbank", "@Shopper's Row - Bugs/Bugs/Firefly - Night - Riverbank", "@Breezy Hills - Bugs/Bugs/Firefly - Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716020] = {"@Uptown Springdale - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Swallowtail - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Shopper's Row - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Swallowtail - Day & Night - all zones but Jogging Road; Night - Jogging Road"},
+    [95716021] = {"@Uptown Springdale - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Swallowtail - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Shopper's Row - Bugs/Bugs/Swallowtail - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Swallowtail - Day & Night - all zones but Jogging Road; Night - Jogging Road"},
+    [95716022] = {"@Uptown Springdale - Bugs/Bugs/Long-Horn - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Long-Horn - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Long-Horn - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Long-Horn - Day & Night - all zones but Riverbank; Day - Riverbank", "@Shopper's Row - Bugs/Bugs/Long-Horn - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Long-Horn - Day & Night - all zones"},
+    [95716023] = {"@Uptown Springdale - Bugs/Bugs/Long-Horn - Day & Night - all zones", "@Mount Wildwood - Bugs/Bugs/Long-Horn - Day & Night - all zones", "@Blossom Heights - Bugs/Bugs/Long-Horn - Day & Night - all zones but Riverbank", "@Downtown Springdale - Bugs/Bugs/Long-Horn - Day & Night - all zones but Riverbank; Day - Riverbank", "@Shopper's Row - Bugs/Bugs/Long-Horn - Day & Night - all zones", "@Breezy Hills - Bugs/Bugs/Long-Horn - Day & Night - all zones"},
+    [95716024] = {"@Uptown Springdale - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Flower Scarab - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Jogging Road"},
+    [95716025] = {"@Uptown Springdale - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Flower Scarab - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Flower Scarab - Day & Night - all zones but Jogging Road"},
+    [95716026] = {"@Uptown Springdale - Bugs/Bugs/Ladybug - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Ladybug - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Ladybug - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Ladybug - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Ladybug - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Ladybug - Day & Night - all zones but Jogging Road"},
+    [95716027] = {"@Uptown Springdale - Bugs/Bugs/Ladybug - Day & Night - all zones but Triangle Park, Little Buds Preschool", "@Mount Wildwood - Bugs/Bugs/Ladybug - Day & Night - all zones but Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Bugs/Bugs/Ladybug - Day & Night - all zones but Riverbank, Moonlight Pass", "@Downtown Springdale - Bugs/Bugs/Ladybug - Day & Night - Riverbank, Sunrise Way, Business District", "@Shopper's Row - Bugs/Bugs/Ladybug - Day & Night - all zones but Market Lane", "@Breezy Hills - Bugs/Bugs/Ladybug - Day & Night - all zones but Jogging Road"},
+    [95716028] = {"@Mount Wildwood - Fish/Fish/Turtle - Day & Night - Catfish Pond"},
+    [95716029] = {"@Mount Wildwood - Fish/Fish/Turtle - Day & Night - Catfish Pond"},
+    [95716030] = {"@Mount Wildwood - Fish/Fish/Black Bass - Day & Night - Catfish Pond, Spirit Falls Stream"},
+    [95716031] = {"@Mount Wildwood - Fish/Fish/Black Bass - Day & Night - Catfish Pond, Spirit Falls Stream"},
+    [95716032] = {"@Mount Wildwood - Fish/Fish/Giant Huchen - Day & Night - Catfish Pond"},
+    [95716033] = {"@Mount Wildwood - Fish/Fish/Giant Huchen - Day & Night - Catfish Pond"},
+    [95716034] = {"@Uptown Springdale - Fish/Fish/Carp - Day & Night - Riverbank, Fish Place", "@Mount Wildwood - Fish/Fish/Carp - Day & Night - Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Fish/Fish/Carp - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Carp - Day & Night", "@Downtown Springdale - Fish/Fish/Carp - Day & Night - Riverbank", "@Shopper's Row - Fish/Fish/Carp - Day & Night - Riverbank", "@Breezy Hills - Fish/Fish/Carp - Day & Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716035] = {"@Uptown Springdale - Fish/Fish/Carp - Day & Night - Riverbank, Fish Place", "@Mount Wildwood - Fish/Fish/Carp - Day & Night - Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Fish/Fish/Carp - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Carp - Day & Night", "@Downtown Springdale - Fish/Fish/Carp - Day & Night - Riverbank", "@Shopper's Row - Fish/Fish/Carp - Day & Night - Riverbank", "@Breezy Hills - Fish/Fish/Carp - Day & Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716036] = {"@Uptown Springdale - Fish/Fish/Sweetfish - Day & Night - Riverbank, Fish Place", "@Blossom Heights - Fish/Fish/Sweetfish - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Sweetfish - Day & Night", "@Downtown Springdale - Fish/Fish/Sweetfish - Day & Night - Riverbank", "@Shopper's Row - Fish/Fish/Sweetfish - Day & Night - Riverbank", "@Breezy Hills - Fish/Fish/Sweetfish - Day & Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716037] = {"@Uptown Springdale - Fish/Fish/Sweetfish - Day & Night - Riverbank, Fish Place", "@Blossom Heights - Fish/Fish/Sweetfish - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Sweetfish - Day & Night", "@Downtown Springdale - Fish/Fish/Sweetfish - Day & Night - Riverbank", "@Shopper's Row - Fish/Fish/Sweetfish - Day & Night - Riverbank", "@Breezy Hills - Fish/Fish/Sweetfish - Day & Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716038] = {"@Uptown Springdale - Fish/Fish/Snakehead - Day & Night - Riverbank", "@Blossom Heights - Fish/Fish/Snakehead - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Snakehead - Day & Night"},
+    [95716039] = {"@Uptown Springdale - Fish/Fish/Snakehead - Day & Night - Riverbank", "@Blossom Heights - Fish/Fish/Snakehead - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Snakehead - Day & Night"},
+    [95716040] = {"@Downtown Springdale - Fish/Fish/Mackerel - Day & Night - Rolling Waves Park"},
+    [95716041] = {"@Downtown Springdale - Fish/Fish/Mackerel - Day & Night - Rolling Waves Park"},
+    [95716042] = {"@Downtown Springdale - Fish/Fish/Red Snapper - Day - Rolling Waves Park"},
+    [95716043] = {"@Downtown Springdale - Fish/Fish/Red Snapper - Day - Rolling Waves Park"},
+    [95716044] = {"@Downtown Springdale - Fish/Fish/Cowfish - Day - Rolling Waves Park"},
+    [95716045] = {"@Downtown Springdale - Fish/Fish/Cowfish - Day - Rolling Waves Park"},
+    [95716046] = {"@Downtown Springdale - Fish/Fish/Marlin - Day - Rolling Waves Park"},
+    [95716047] = {"@Downtown Springdale - Fish/Fish/Marlin - Day - Rolling Waves Park"},
+    [95716048] = {"@Downtown Springdale - Fish/Fish/Jellyfish - Night - Rolling Waves Park"},
+    [95716049] = {"@Downtown Springdale - Fish/Fish/Jellyfish - Night - Rolling Waves Park"},
+    [95716050] = {"@Downtown Springdale - Fish/Fish/Firefly Squid - Night - Rolling Waves Park"},
+    [95716051] = {"@Downtown Springdale - Fish/Fish/Firefly Squid - Night - Rolling Waves Park"},
+    [95716052] = {"@Downtown Springdale - Fish/Fish/Anglerfish - Night - Rolling Waves Park"},
+    [95716053] = {"@Downtown Springdale - Fish/Fish/Anglerfish - Night - Rolling Waves Park"},
+    [95716054] = {"@Uptown Springdale - Fish/Fish/Catfish - Day & Night - Riverbank, Fish Place", "@Mount Wildwood - Fish/Fish/Catfish - Day & Night - Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Fish/Fish/Catfish - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Catfish - Day & Night", "@Downtown Springdale - Fish/Fish/Catfish - Day & Night - Riverbank", "@Shopper's Row - Fish/Fish/Catfish - Day & Night - Riverbank", "@Breezy Hills - Fish/Fish/Catfish - Day & Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716055] = {"@Uptown Springdale - Fish/Fish/Catfish - Day & Night - Riverbank, Fish Place", "@Mount Wildwood - Fish/Fish/Catfish - Day & Night - Catfish Pond, Spirit Falls Stream", "@Blossom Heights - Fish/Fish/Catfish - Day & Night - Riverbank", "@Prayer's Peak Tunnel - Fish/Fish/Catfish - Day & Night", "@Downtown Springdale - Fish/Fish/Catfish - Day & Night - Riverbank", "@Shopper's Row - Fish/Fish/Catfish - Day & Night - Riverbank", "@Breezy Hills - Fish/Fish/Catfish - Day & Night - Estates, Glams, Stone House, Jogging Road"},
+    [95716056] = {"@Downtown Springdale - Fish/Fish/Rockfish - Day & Night - Rolling Waves Park"},
+    [95716057] = {"@Downtown Springdale - Fish/Fish/Rockfish - Day & Night - Rolling Waves Park"},
+    [95716058] = {"@Downtown Springdale - Fish/Fish/Beakfish - Day & Night - Rolling Waves Park"},
+    [95716059] = {"@Downtown Springdale - Fish/Fish/Beakfish - Day & Night - Rolling Waves Park"},
+}
+
 -- spawn panel: SLOT comes from scripts/yokai_slots.lua
 -- The client writes the map the player is standing on into Archipelago's
 -- data storage; the board follows it here. Cosmetic, so a stale reading costs
@@ -849,6 +913,21 @@ function onClear(slot_data)
     if med then
         med.Active = (slot_data and slot_data["medallium_sanity"]) == true
     end
+    -- The Bugs & Fish squares: shown with Bug Sanity (the room's creatures)
+    local creatures = slot_data and slot_data["creatures"]
+    local bugs = Tracker:FindObjectForCode("bug_sanity")
+    if bugs then
+        bugs.Active = type(creatures) == "table" and next(creatures) ~= nil
+    end
+    CAUGHT = {}
+    for _, list in pairs(CREATURE) do
+        for _, path in ipairs(list) do
+            local section = Tracker:FindObjectForCode(path)
+            if section then
+                section.AvailableChestCount = section.ChestCount
+            end
+        end
+    end
     MEDAL_SLOT = {}
     local held = (slot_data and slot_data["yokai_slots"]) or {}
     for key, path in pairs(SLOT) do
@@ -886,6 +965,18 @@ function onLocation(location_id, location_name)
             local done = Tracker:FindObjectForCode(slot)
             if done then
                 done.AvailableChestCount = 0
+            end
+        end
+    end
+    -- a species line counts its plain and rare forms: one off for each,
+    -- grey once both are caught (ANT, 2026-12-08)
+    local caught = CREATURE[location_id]
+    if caught and not CAUGHT[location_id] then
+        CAUGHT[location_id] = true
+        for _, where in ipairs(caught) do
+            local done = Tracker:FindObjectForCode(where)
+            if done and done.AvailableChestCount > 0 then
+                done.AvailableChestCount = done.AvailableChestCount - 1
             end
         end
     end

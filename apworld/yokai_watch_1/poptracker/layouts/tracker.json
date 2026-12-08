@@ -330,6 +330,15 @@
                   }
                 },
                 {
+                  "title": "Prayer's Peak Tunnel",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t103i33"
+                    ]
+                  }
+                },
+                {
                   "title": "Secret Byway",
                   "content": {
                     "type": "map",
