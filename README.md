@@ -32,7 +32,8 @@ This randomizer is in **beta**. Please read these points before you play:
   what it does not know (the goal tokens stay Excitement Coins, for example); the client now warns
   when the two differ.
 - **Hosting on archipelago.gg with the whole generated zip?** Uploading the whole zip, instead of
-  only its `.archipelago` file, lets the room page offer each player's `.apyw1` patch. **Take the
+  only its `.archipelago` file, lets the room page offer every player's patch files (the `.apyw1`
+  for this game, and those of the other games in the multiworld). **Take the
   `AP_..._PopTracker.zip` files out of the zip before uploading it.** They are only for
   PopTracker.
 
@@ -169,7 +170,8 @@ Every option is described under [Options](#options).
 1. **Generate** a seed with your YAML, and host it, as for any Archipelago game.
    - To host on [archipelago.gg](https://archipelago.gg), you can upload the whole zip that
      generating writes, instead of only its `.archipelago` file, so that the room page also offers
-     each player's `.apyw1` patch. If you do, **take the `AP_..._PopTracker.zip` files out of the
+     every player's patch files (the `.apyw1` for this game, and those of the other games in the
+     multiworld). If you do, **take the `AP_..._PopTracker.zip` files out of the
      zip first**. They are only for PopTracker.
 2. **Install the patch**: open your `.apyw1` file with the Launcher's *Open Patch* (or with the
    client's `/patch` command). The client builds the mod from your own game files and installs it.
