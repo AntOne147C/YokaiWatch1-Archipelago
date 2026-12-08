@@ -197,7 +197,7 @@ Things to know:
 | The way to Duwheel | always on | The Leadoni Wheel and the Signiton Engine, won in the Abandoned Tunnels. The rusty lever asks for the Payn Oil, and the truck for the wheel and the engine, before you can fight Duwheel. Chest 6 of Abandoned Tunnel West, past the truck, needs all three. |
 | Quests | Quest Sanity | Each reward of the "Quest completed" screen (some quests give up to five). |
 | Medallium | Medallium Sanity | Each of the 223 Yo-kai pages (boss pages excluded). |
-| Bugs and fish | Bug Sanity | The first catch of each of the 60 species, rare (star) forms included. In logic once a map where the species lives is open (with the Bug Net from chapter 2, the Fishing Rod from chapter 5; night only from chapter 5). |
+| Bugs and fish | Bug Sanity | The first catch of each of the 60 species, rare (star) forms included. In logic once a map where the species lives is open (with the Bug Net from chapter 2, with the Fishing Rod at any chapter; night only from chapter 5). |
 
 ### Archipelago items in the game
 
@@ -224,8 +224,8 @@ it was.
   in the base game.
 - **Night**: places and Yo-kai that only appear at night are in logic once night is open.
 - **Bicycle and Fishing Rod**: the bicycle works only while you have the item. Fishing needs the
-  Fishing Rod in your bag (and chapter 5, as in the base game); without it a fishing spot only
-  shows the game's "assuming you have a fishing rod" bubble.
+  Fishing Rod in your bag, and nothing else: with it you can fish from chapter 1. Without it a
+  fishing spot only shows the game's "assuming you have a fishing rod" bubble.
 - **Shops**: a shop is in logic as soon as you can reach its district.
 
 ### The Medallium

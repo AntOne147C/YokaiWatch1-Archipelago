@@ -427,7 +427,7 @@ class BugSanity(DefaultOnToggle):
     form counting as a species of its own: 60 checks.
 
     Bugs are in logic from chapter 2 (the night-only ones once night is
-    open, from chapter 5), fish from chapter 5 with the Fishing Rod.
+    open, from chapter 5), fish with the Fishing Rod, at any chapter.
     """
 
     display_name = "Bug Sanity"

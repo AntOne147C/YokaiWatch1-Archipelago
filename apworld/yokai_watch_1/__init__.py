@@ -844,8 +844,10 @@ class YokaiWatchWorld(World):
 
     # ANT, 2026-11-28: no bug before chapter 2 (the Bug Net), no fish before
     # chapter 5 (the Fishing Rod's); on top of that, since 2026-12-06, the
-    # maps the species lives on (CREATURE_PLACES).
-    CREATURE_FLOOR = {True: 2, False: 5}
+    # maps the species lives on (CREATURE_PLACES). 2026-12-08: the game
+    # fishes on the rod alone now (make_fishing_gate.py), so fish have no
+    # chapter floor - the Fishing Rod and the map (night ones: night).
+    CREATURE_FLOOR = {True: 2, False: 0}
 
     def creature_pairs(self, name) -> list:
         """[(chapter, watch count, items)] - any one, with the tool, catches
@@ -862,7 +864,8 @@ class YokaiWatchWorld(World):
     def create_creatures(self, order, regions) -> None:
         """Bug Sanity: one location per bug and fish species (rare forms
         too). ANT's logic, 2026-11-28: every bug from chapter 2 with the Bug
-        Net, every fish from chapter 5 with the Fishing Rod - and, since
+        Net, every fish with the Fishing Rod (from chapter 5 until
+        2026-12-08, any chapter since) - and, since
         2026-12-06, on a map it lives on, opened in logic (its chapter, the
         Watch rank on the way, its keys; night from chapter 5)."""
         self.creature_locations = {}

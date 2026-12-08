@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08 20:45",
+ "built": "2026-12-08 21:24",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -27,15 +27,15 @@
   },
   "WatchAnalyze_Common_008h.xq": {
    "base": "8fa7999ba0a6e13210658cd6ba1fb295e380baa542b042dee310d54f04266ade",
-   "delta": 25864,
-   "result": "29115bcd755e78672370adcddf9af3d033d82a83ceac877066640af72791a631",
-   "size": 27196
+   "delta": 25800,
+   "result": "27a2e1ce363241f9ed1df2166ef6e2eb6028a5b9ddcee8e1ee9b13dd64825848",
+   "size": 27164
   },
   "WatchmapMenu_002n.xq": {
    "base": "b16931f16350881300e97a98721ea72f639a8dffa6f71b72dd4f01e923396079",
-   "delta": 15890,
-   "result": "d57c7006404b117764bc5a86da74b24ab9e1f9978aff39ac900f8993fa83c918",
-   "size": 16424
+   "delta": 15844,
+   "result": "3a1b65649f69364434047c28c860ac5ad5d4738bcf3c7b988d405992fa5100b8",
+   "size": 16380
   },
   "c01_trigger_0.01.xq": {
    "base": "5c6cd38c1764f6e2d3dfbc7601e3837766a97a461d6eb759924b35f38a5481e4",
