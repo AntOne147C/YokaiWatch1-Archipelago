@@ -1,0 +1,2931 @@
+{
+ "categories": {
+  "Story": [
+   "00",
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "89",
+   "99"
+  ],
+  "Side Stories": [
+   "51"
+  ],
+  "Quests": [
+   "70"
+  ],
+  "Terror Time": [
+   "50"
+  ]
+ },
+ "skipped": {
+  "ev00_0006.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0007.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0010.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0035.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_1010.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_1020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_1030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_1040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev00_1050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0000.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0003.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0005.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0005a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0005b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0020a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0020b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0095.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0110a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0110b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0120a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0120b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0130a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0130b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0140.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0150.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0151.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0160a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev01_0160b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0020a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0020b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0030a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0030b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0035.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0036.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0037.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0038.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0045.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0105.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0106.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0118.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0123a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0123b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0126a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0126b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0130a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0130b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0140a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev02_0140b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0015a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0015b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0020a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0020b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0030a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0030b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0040a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0040b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0055a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0055b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0140.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0150.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0150a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0150b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev03_0160.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0032.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0034.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0036.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0045.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0048.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0060a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0060b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0070a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0070b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0072.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0073.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0074.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0140a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev04_0140b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0010.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0020a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0020b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0028.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev05_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0020a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0020b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0030a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0030b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0061.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0062.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0063.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0064.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0065.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0070a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0070b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev06_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0045.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0055.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0100a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0100b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev07_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0015.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0025.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0030a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0030b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0095.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0140.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev08_0150.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0030a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0030b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0040a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0040b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0065.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0075.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0085.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0110a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0110b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0120a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0120b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0125a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0125b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0130a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev09_0130b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0045.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0076.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0086.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0096.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0140a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0140b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev10_0150.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0010a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0010b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0015.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0025.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0035.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0041.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0042.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0061.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0062.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0085.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0095.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0105.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0115.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0125a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0125b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0140.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0145.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0148.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0150a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0150b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0160.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0160a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0160b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0170a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0170b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0210a.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0210b.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0215.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0218.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0220.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0230.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0250.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0260.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0270.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0340.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev11_0350.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev50_0010a.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0010b.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0015a.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0015b.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0030.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0033.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0036.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0040a.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0040b.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0050.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0060.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0070.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0080.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0200.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0205.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0210.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0215.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0220.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0225.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0230.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0238.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0240.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0250.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0255.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0260.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0265.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev50_0500.xq": {
+   "category": "Terror Time",
+   "kept": 0
+  },
+  "ev51_0010.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0070.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0280.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0290.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0300.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0310.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0320.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0330.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0340.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0350.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0360.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0370.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0380.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0390.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0400.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0407.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0408.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0409.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0440.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0450.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0460.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0470.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0480.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0490.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0500.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0520.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0600.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0620.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0630.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0650.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0660.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0670.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0680.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0690.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0700.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0710.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0720.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0730.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0740.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0750.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0760.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0770.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0780.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0790.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0800.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0810.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0820.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0830.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0840.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0850.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0860.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0870.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0880.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0890.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0950.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0960.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0970.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0980.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_0990.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1000.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1010.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1020.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1030.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1040.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1050.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1060.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1070.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1080.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1090.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1100.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1110.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1120.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1130.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1140.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1150.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1160.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1170.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1180.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1190.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1200.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1210.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1220.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1230.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1240.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1250.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1260.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1270.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1280.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1290.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev51_1300.xq": {
+   "category": "Side Stories",
+   "kept": 0
+  },
+  "ev70_0010.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0011.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0012.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0020.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0021.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0030.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0031.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0041.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0051.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0052.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0053.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0061.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0062.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0071.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0072.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0081.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0082.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0083.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0084.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0085.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0086.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0087.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0088.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0089.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0090.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0091.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0100.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0101.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0102.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0110.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0121.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0130.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0131.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0140.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0141.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0151.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0152.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0153.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0161.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0162.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0163.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0164.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0165.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0171.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0172.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0173.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0174.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0175.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0181.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0191.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0201.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0202.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0211.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0212.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0213.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0214.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0220.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0221.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0222.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0230.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0231.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0232.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0233.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0241.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0242.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0243.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0244.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0270.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0281.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0282.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0283.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0284.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0285.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0286.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0287.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0291.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0292.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0293.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0311.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0321.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0322.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0331.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0340.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0341.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0342.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0350.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0351.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0361.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0362.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0390.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0401.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0402.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0403.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0411.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0412.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0413.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0421.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0431.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0432.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0433.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0441.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0442.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0443.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0451.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0461.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0471.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0480.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0481.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0482.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0490.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0491.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0492.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0493.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0494.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0495.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0500.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0501.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0502.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0503.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0504.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0521.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0522.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0523.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0524.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0525.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0550.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0561.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0562.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0563.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0564.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0565.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0566.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0571.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0581.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0582.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0590.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0601.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0602.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0603.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0611.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0612.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0621.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0622.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0623.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0624.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0631.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0632.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0633.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0640.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0641.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0642.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0643.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0644.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0650.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0651.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0652.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0661.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0662.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0671.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0672.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0673.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0674.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0675.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0700.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0701.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0702.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0703.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0704.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0711.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0712.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0721.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0722.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0731.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0732.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0751.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0760.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0761.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0762.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0763.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0764.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0765.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0770.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0771.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0772.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0773.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0774.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0780.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0781.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0782.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0783.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0784.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0785.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0791.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0792.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0793.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0794.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0795.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0801.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0802.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0803.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0811.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0812.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0813.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0814.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0815.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0821.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0822.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0823.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0824.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0825.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0831.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0832.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0833.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0834.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0860.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0861.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0862.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0863.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_0871.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0872.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0880.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0881.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0890.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0891.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0892.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0893.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0900.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0901.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0902.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0903.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0911.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0912.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0913.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0914.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0915.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0916.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0917.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0921.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0922.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0923.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0924.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0931.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_0941.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0942.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0943.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_0951.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0952.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0953.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0961.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0971.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0981.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0990.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_0991.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1001.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1002.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1003.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1011.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1012.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1013.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1021.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1022.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1023.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1031.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1032.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1033.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1034.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1050.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1061.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_1071.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_1081.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_1091.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_1101.xq": {
+   "category": "Quests",
+   "kept": 1
+  },
+  "ev70_1111.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1112.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1113.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1114.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1115.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1121.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1131.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1141.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1151.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_1191.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev70_9001.xq": {
+   "category": "Quests",
+   "kept": 0
+  },
+  "ev89_0005.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0010.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0025.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0045.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0065.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0072.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0085.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0110.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0120.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev89_0130.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0010.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0020.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0025.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0030.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0040.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0045.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0050.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0060.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0065.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0070.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0080.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0085.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0090.xq": {
+   "category": "Story",
+   "kept": 0
+  },
+  "ev99_0100.xq": {
+   "category": "Story",
+   "kept": 0
+  }
+ },
+ "played": {
+  "ev11_btl0110.xq": "no Main()",
+  "ev11_btl0120.xq": "no Main()",
+  "ev11_btl0130.xq": "no Main()",
+  "ev11_btl0140.xq": "no Main()",
+  "ev11_btl0150.xq": "no Main()",
+  "ev11_btl0160.xq": "no Main()",
+  "ev11_btl0170.xq": "no Main()",
+  "ev50_0020.xq": "does more than a literal write: $local1 = sub15310();",
+  "ev51_0510.xq": "sub14000 with one argument (unknown)",
+  "ev98_0020.xq": "no category",
+  "ev98_0030.xq": "no category",
+  "ev98_0040.xq": "no category",
+  "ev98_0050.xq": "no category",
+  "ev98_0060.xq": "no category",
+  "ev98_0065.xq": "no category",
+  "ev98_0070.xq": "no category",
+  "ev98_0080.xq": "no category",
+  "ev98_0090.xq": "no category",
+  "ev98_0100.xq": "no category",
+  "ev98_0110.xq": "no category",
+  "ev98_0120.xq": "no category",
+  "ev98_1000.xq": "no category",
+  "ev98_1010.xq": "no category",
+  "ev98_1020.xq": "no category",
+  "ev98_1030.xq": "no category",
+  "ev98_1040.xq": "no category",
+  "ev98_1050.xq": "no category",
+  "ev98_1060.xq": "no category",
+  "ev98_1070.xq": "no category",
+  "ev98_1080.xq": "no category"
+ }
+}

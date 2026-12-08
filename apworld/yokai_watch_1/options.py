@@ -185,6 +185,35 @@ class MirapoFirstVisit(DefaultOnToggle):
     display_name = "Mirapo on First Visit"
 
 
+class MirapoWarpButton(DefaultOnToggle):
+    """The Help button of the Info menu opens the Mirapo warp menu, from any
+    map: pick an awake Mirapo and you warp to it, as if you had talked to
+    one. Not during Terror Time. Off: Help shows the game's help pages.
+    Does not change the logic.
+    """
+
+    display_name = "Mirapo Warp Button"
+
+
+class SkipCutscenes(OptionSet):
+    """Skip these cutscenes: any of Story, Side Stories, Quests and Terror
+    Time, or [All] for every one. Empty [] (the default): every cutscene
+    plays.
+
+    A skipped cutscene ends as soon as it starts; everything it leads to
+    still happens (items, flags, the story moving on). Story covers the
+    chapters and after the ending, Side Stories the side areas (the
+    Abandoned Tunnels...), Quests the quest scenes, Terror Time its intros.
+    About twenty scenes that do more than show something always play, and
+    so do the game's system scenes (blocked-path messages, the truck...).
+    """
+
+    display_name = "Skip Cutscenes"
+    valid_keys = frozenset(["Story", "Side Stories", "Quests", "Terror Time",
+                            "All"])
+    default = frozenset()
+
+
 class MedalliumSanity(DefaultOnToggle):
     """Every Yo-kai page of the Medallium is a check (223 checks), sent when
     its entry fills. An entry already filled in your save counts too.
@@ -498,6 +527,8 @@ class YokaiWatchOptions(PerGameCommonOptions):
     befriend_guarantee: BefriendGuarantee
     infinite_stamina: InfiniteStamina
     mirapo_first_visit: MirapoFirstVisit
+    mirapo_warp_button: MirapoWarpButton
+    skip_cutscenes: SkipCutscenes
     medallium_sanity: MedalliumSanity
     medallium_trigger: MedalliumTrigger
     medallium_filler_percentage: MedalliumFillerPercentage

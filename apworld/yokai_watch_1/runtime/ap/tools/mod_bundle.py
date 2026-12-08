@@ -117,11 +117,107 @@ def build(source, out, report=print):
         json.dump(index, f, indent=1, sort_keys=True)
 
     report(f"{len(index['files'])} diff(s), {total / 1024:.0f} KiB in all")
+    build_cutscenes(archive, out, report=report)
     if unchanged:
         report(f"{len(unchanged)} file(s) identical to the game, skipped: "
                f"{', '.join(unchanged[:4])}"
                f"{' ...' if len(unchanged) > 4 else ''}")
     return index
+
+
+# Skip Cutscenes (ANT, 2026-12-07; make_cutscene_skip.py): the emptied event
+# scripts are a second, optional set beside the mod - their own index, the
+# same kind of deltas. Not in index.json, so the mod alone never carries
+# them; the patch takes the categories its YAML chose and the installer
+# puts those in.
+CUT_BUILD = os.path.join(ROOT, "research", "cutscene_build")
+CUT_MANIFEST = os.path.join(ROOT, "research", "cutscene_skip.json")
+CUT_INDEX = "cutscenes.json"
+
+
+def build_cutscenes(archive, out, report=print):
+    import bsdiff4
+
+    if not os.path.isdir(CUT_BUILD):
+        report("no research/cutscene_build: no Skip Cutscenes set "
+               "(make_cutscene_skip.py)")
+        return None
+    with open(CUT_MANIFEST, encoding="utf-8") as f:
+        manifest = json.load(f)
+    index = {"format": FORMAT, "files": {}}
+    total = 0
+    for name in sorted(os.listdir(CUT_BUILD)):
+        row = manifest["skipped"].get(name)
+        if row is None:
+            raise SystemExit(f"{name} is built but not in {CUT_MANIFEST}")
+        vanilla = archive.read(name)
+        with open(os.path.join(CUT_BUILD, name), "rb") as f:
+            new = f.read()
+        delta = bsdiff4.diff(vanilla, new)
+        with open(os.path.join(out, name + ".bsdiff4"), "wb") as f:
+            f.write(delta)
+        index["files"][name] = {"base": digest(vanilla), "result": digest(new),
+                                "size": len(new), "delta": len(delta),
+                                "category": row["category"]}
+        total += len(delta)
+    with open(os.path.join(out, CUT_INDEX), "w", encoding="utf-8") as f:
+        json.dump(index, f, indent=1, sort_keys=True)
+    report(f"Skip Cutscenes: {len(index['files'])} event(s), "
+           f"{total / 1024:.0f} KiB")
+    return index
+
+
+def read_cutscenes(bundle):
+    """The cutscene index and its deltas, from a folder or an open zipfile;
+    (None, None) when there is no such set (a patch without the option)."""
+    if hasattr(bundle, "read"):
+        names = {n.rsplit("/", 1)[-1]: n for n in bundle.namelist()}
+        if CUT_INDEX not in names:
+            return None, None
+        index = json.loads(bundle.read(names[CUT_INDEX]))
+        return index, lambda name: bundle.read(names[name + ".bsdiff4"])
+    path = os.path.join(bundle, CUT_INDEX)
+    if not os.path.exists(path):
+        return None, None
+    with open(path, encoding="utf-8") as f:
+        index = json.load(f)
+
+    def delta(name):
+        with open(os.path.join(bundle, name + ".bsdiff4"), "rb") as f:
+            return f.read()
+
+    return index, delta
+
+
+def apply_cutscenes(source, bundle, categories, report=print):
+    """The emptied event scripts of the chosen categories, rebuilt from the
+    player's own game and checked both ends, as apply() does."""
+    import bsdiff4
+
+    index, delta = read_cutscenes(bundle)
+    if not categories or index is None:
+        return {}
+    archive = source if isinstance(source, Archive) else Archive(source)
+    out, wrong = {}, []
+    for name, want in sorted(index["files"].items()):
+        if want["category"] not in categories:
+            continue
+        vanilla = archive.read(name)
+        if digest(vanilla) != want["base"]:
+            wrong.append(f"{name}: the game copy does not match")
+            continue
+        new = bsdiff4.patch(vanilla, delta(name))
+        if digest(new) != want["result"]:
+            wrong.append(f"{name}: the result does not match")
+            continue
+        out[name] = new
+    if wrong:
+        for line in wrong[:8]:
+            report(f"  {line}")
+        raise SystemExit(f"{len(wrong)} cutscene(s) could not be rebuilt")
+    report(f"  Skip Cutscenes ({', '.join(sorted(categories))}): "
+           f"{len(out)} event(s) emptied")
+    return out
 
 
 def read_bundle(bundle):
@@ -452,6 +548,16 @@ def main(argv):
         modded = replacement_files()
         bad = [n for n, blob in rebuilt.items() if modded.get(n) != blob]
         print(f"{len(rebuilt)} reconstruit(s), {len(bad)} different(s) du mod")
+        cut_index, _d = read_cutscenes(args.out)
+        if cut_index is not None:
+            cats = {r["category"] for r in cut_index["files"].values()}
+            cuts = apply_cutscenes(args.source, args.out, cats,
+                                   report=lambda *_a: None)
+            wrong = [n for n, blob in cuts.items()
+                     if open(os.path.join(CUT_BUILD, n), "rb").read() != blob]
+            print(f"Skip Cutscenes: {len(cuts)} reconstruit(s), "
+                  f"{len(wrong)} different(s)")
+            bad += wrong
         return 1 if bad else 0
 
     build(args.source, args.out)

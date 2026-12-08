@@ -70,8 +70,8 @@ This randomizer is in **beta**. Please read these points before you play:
   coloured by importance and the other player's name is in yellow.
 - **Yo-kai randomizers**: shuffle the Yo-kai's rank, befriending rate, tribe and rarity. You can also
   repopulate the wild encounters and pick five new Legendary Yo-kai with new seals.
-- **Quality of life**: befriending, EXP and money multipliers, infinite stamina, and an optional
-  bicycle from the start.
+- **Quality of life**: befriending, EXP and money multipliers, infinite stamina, an optional
+  bicycle from the start, a Mirapo warp from the menu, anywhere, and cutscenes you can skip.
 - **Traps**: Terror Time Trap and Change Time Trap.
 - **Death Link**.
 - **A title screen** with the Archipelago wordmark, so you know the mod is loaded.
@@ -147,6 +147,8 @@ Yo-kai Watch 1:
   befriend_guarantee: false
   infinite_stamina: true
   mirapo_first_visit: true
+  mirapo_warp_button: true
+  skip_cutscenes: []
   start_with_bicycle: true
   monkey_circlet_shop: true
   item_notifications: false
@@ -221,8 +223,9 @@ it was.
 - **Key items**: keys, badges and the other story items open the places and story steps they open
   in the base game.
 - **Night**: places and Yo-kai that only appear at night are in logic once night is open.
-- **Bicycle and Fishing Rod**: the bicycle works only while you have the item. Fish need the
-  Fishing Rod.
+- **Bicycle and Fishing Rod**: the bicycle works only while you have the item. Fishing needs the
+  Fishing Rod in your bag (and chapter 5, as in the base game); without it a fishing spot only
+  shows the game's "assuming you have a fishing rod" bubble.
 - **Shops**: a shop is in logic as soon as you can reach its district.
 
 ### The Medallium
@@ -327,6 +330,8 @@ own patch gives you the right game.
 | `befriend_guarantee` | off | Every Yo-kai you beat wants to befriend you (bosses and legendaries excepted); Befriending Rate no longer matters. The game still keeps only one per battle, so turning on `all_befriending_possibilities` too is recommended. |
 | `infinite_stamina` | on | The running gauge never empties. |
 | `mirapo_first_visit` | on | The Mirapo stand on their maps from the start (chapter 8 in the base game), the one in your room is awake from the start, and each other one wakes up the first time you set foot on the map it takes you to, so it is in the warp menu without talking to it. Needs the client running. |
+| `mirapo_warp_button` | on | The **Help** button of the Info menu opens the Mirapo warp menu, from any map: pick an awake Mirapo and you warp to it, as if you had talked to one. Not during Terror Time. Off: Help shows the game's help pages. |
+| `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. Empty (the default): every cutscene plays. |
 
 The Exporb and Doll descriptions in the menus show the real amounts for your seed.
 

@@ -178,6 +178,7 @@ OLD_OFFSETS = {0x00440A14 - 0x00100000, 0x00440A24 - 0x00100000}
 OUR_OFFSETS = ({EXP_LITERAL} | {o for o, _v in MONEY_LITERALS}
                | befriend.OFFSETS | fieldpoll.OFFSETS | OLD_OFFSETS)
 BEFRIEND_MENU = "AddMemberMenu.xq"     # the bundle's wrapped menu
+WARP_BUTTON_MENU = "InfoMenu.xq"       # Help -> the Mirapo warp menu
 FUSION_TABLE = "combine_config.cfg.bin"   # Fusion Randomization's table
 
 
@@ -756,6 +757,12 @@ def install(patch_path, report=print):
         game = config["game"]
 
         files = mod_bundle.apply(game, patch, report=report)
+        # Skip Cutscenes (ANT, 2026-12-07): the emptied event scripts of the
+        # categories the YAML chose, carried by the patch itself. No event
+        # script is in the mod, so they only add to it.
+        files.update(mod_bundle.apply_cutscenes(
+            game, patch, set(data.get("skip_cutscenes") or ()),
+            report=report))
 
     # Chest Sanity / Shop Sanity off: those tables as the base game has them.
     if "vanilla" not in data:
@@ -799,6 +806,14 @@ def install(patch_path, report=print):
     # get the same one back. So the menu goes in only with the patch.
     if not yokai.get("befriend_all"):
         files.pop(BEFRIEND_MENU, None)
+    # Mirapo Warp Button (ANT, 2026-12-07): the Info menu whose Help opens
+    # the Mirapo warp menu. Off: the game's own Info menu, and nothing else
+    # of it can start (the main and warp menus' wrappers and AP_Warp only act
+    # on the flags Help raises). On by default, so a patch from before the
+    # option keeps it.
+    if not data.get("mirapo_warp_button", True):
+        files.pop(WARP_BUTTON_MENU, None)
+        report("  Help shows the help pages (no Mirapo Warp Button)")
     # YStR: a list of the parts the YAML chose (an older patch: a bool)
     status = yokai.get("status") or False
     if isinstance(status, list):

@@ -15,6 +15,12 @@
  "notice_message": "ap_notice",
  "trap_flag": 1550,
  "trap_kind_flag": 1532,
+ "warp_flag": 1549,
+ "warp_close_flag": 1548,
+ "warp_stage_flags": [
+  1547,
+  1546
+ ],
  "terror_maps": [
   "t101g00",
   "t103g00",

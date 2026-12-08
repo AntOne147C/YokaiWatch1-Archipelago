@@ -1,11 +1,41 @@
 {
- "built": "2026-12-07 22:28",
+ "built": "2026-12-08 20:45",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
    "delta": 7934,
    "result": "5a7823b45b2ab02ae407404ebbf8ccfe8c3e78e2c6c39448f9a27125fae03660",
    "size": 7804
+  },
+  "InfoMenu.xq": {
+   "base": "0266c64ce32821ce6a6b5ed9a2555cad1ccba1bb0cc051a3f569913c7b4aa43a",
+   "delta": 1707,
+   "result": "e1a269df266672855ea472d080e559d4d21eb1e583175c013abadaf9e99d045d",
+   "size": 1656
+  },
+  "MainMenu_003a.xq": {
+   "base": "feca27fbce2d90c6c77f3e9ac15b3d99b4de252d3748416f2d60dc1f5bff37ea",
+   "delta": 6327,
+   "result": "f1896e268afdaf2d5c65ab46d3d542a390bbe07f46ca2729439c659545acfe9b",
+   "size": 6080
+  },
+  "WarpMenu_001e.xq": {
+   "base": "3a02edd908ad0084689cf620e619a72483d56b63bdaf9a7fecf4c0eafec927a4",
+   "delta": 10659,
+   "result": "4dedf9af67e32799ac6d9147449e0ca6a9d094ccfc6d6e6061a051aeb8617de1",
+   "size": 10708
+  },
+  "WatchAnalyze_Common_008h.xq": {
+   "base": "8fa7999ba0a6e13210658cd6ba1fb295e380baa542b042dee310d54f04266ade",
+   "delta": 25864,
+   "result": "29115bcd755e78672370adcddf9af3d033d82a83ceac877066640af72791a631",
+   "size": 27196
+  },
+  "WatchmapMenu_002n.xq": {
+   "base": "b16931f16350881300e97a98721ea72f639a8dffa6f71b72dd4f01e923396079",
+   "delta": 15890,
+   "result": "d57c7006404b117764bc5a86da74b24ab9e1f9978aff39ac900f8993fa83c918",
+   "size": 16424
   },
   "c01_trigger_0.01.xq": {
    "base": "5c6cd38c1764f6e2d3dfbc7601e3837766a97a461d6eb759924b35f38a5481e4",
@@ -165,9 +195,9 @@
   },
   "prog_common_001e.xq": {
    "base": "a25f388f433086eca9ef956d1945e49d9972ea32f7c98c05ed24cf13bb20a2a8",
-   "delta": 79337,
-   "result": "8f078e200a86ea31bedda2449b0a91179b4d467394cbe57cff6326595a39897f",
-   "size": 87008
+   "delta": 79504,
+   "result": "683794b16d8fa3ee8b606057e67310b2ab508f19d364f2c1ffcd4e023066b685",
+   "size": 87208
   },
   "quest_config_0.02.cfg.bin": {
    "base": "376a51eb7820e20443faf2f3fbf2c2554e5a79af01fabe298c3958deb86c01bc",

@@ -43,7 +43,7 @@ from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
                       MoneyRate,
                       InfiniteStamina, ItemNotifications, MirapoFirstVisit,
-                      MonkeyCircletShop,
+                      MirapoWarpButton, MonkeyCircletShop, SkipCutscenes,
                       StartWithBicycle, TerrorTimeTrapWeight, TrapPercentage,
                       YokaiWatchOptions)
 
@@ -53,6 +53,9 @@ MONKEY_CIRCLET = "Monkey Circlet"         # Monkey Circlet Shop
 # YStR's YAML entries -> the parts randomise_yokai.py shuffles
 STATUS_PART = {"Rank": "rank", "Befriend Rate": "befriend",
                "Tribe": "tribe", "Rarity": "rarity"}
+# Skip Cutscenes' categories ([All] = these), as make_cutscene_skip.py
+# files the events
+SKIP_CATEGORIES = ("Story", "Side Stories", "Quests", "Terror Time")
 BICYCLE = "Bicycle"
 PATCH_ENDING = ".apyw1"
 
@@ -361,6 +364,28 @@ class YokaiWatchPatch(APPatch):
             # Already compressed; deflating a delta again only costs time.
             opened_zipfile.writestr(member, delta,
                                     compress_type=zipfile.ZIP_STORED)
+        # Skip Cutscenes: only the emptied event scripts of the categories
+        # this YAML chose, under their own index (mod_bundle.CUT_INDEX)
+        chosen = set(self.data.get("skip_cutscenes") or ())
+        if chosen:
+            raw = pkgutil.get_data(__name__, "mod/cutscenes.json")
+            if raw is None:
+                raise FileNotFoundError("mod/cutscenes.json missing from the "
+                                        "apworld: run make_cutscene_skip.py "
+                                        "then mod_bundle.py")
+            cuts = json.loads(raw)
+            cuts["files"] = {n: r for n, r in cuts["files"].items()
+                             if r["category"] in chosen}
+            opened_zipfile.writestr("mod/cutscenes.json",
+                                    json.dumps(cuts, indent=1, sort_keys=True))
+            for name in sorted(cuts["files"]):
+                member = f"mod/{name}.bsdiff4"
+                delta = pkgutil.get_data(__name__, member)
+                if delta is None:
+                    raise FileNotFoundError(f"{member} missing from the "
+                                            f"apworld")
+                opened_zipfile.writestr(member, delta,
+                                        compress_type=zipfile.ZIP_STORED)
 
 
 class YokaiWatchItem(Item):
@@ -383,7 +408,9 @@ class YokaiWatchWeb(WebWorld):
                                         AllBefriendingPossibilities,
                                         BefriendGuarantee,
                                         InfiniteStamina,
-                                        MirapoFirstVisit]),
+                                        MirapoFirstVisit,
+                                        MirapoWarpButton,
+                                        SkipCutscenes]),
         OptionGroup("Traps", [TrapPercentage, TerrorTimeTrapWeight,
                               ChangeTimeTrapWeight]),
         OptionGroup("Death Link", [YW1DeathLink]),
@@ -1417,6 +1444,16 @@ class YokaiWatchWorld(World):
                 # gate so they stand on their maps from the start
                 "mirapo_first_visit": bool(
                     self.options.mirapo_first_visit.value),
+                # Mirapo Warp Button: without it the installer leaves the
+                # game's own Info menu (Help = the help pages)
+                "mirapo_warp_button": bool(
+                    self.options.mirapo_warp_button.value),
+                # Skip Cutscenes: the categories chosen, [All] spelled out;
+                # the patch then carries those emptied event scripts
+                "skip_cutscenes": sorted(
+                    SKIP_CATEGORIES
+                    if "All" in self.options.skip_cutscenes.value
+                    else self.options.skip_cutscenes.value),
             })
         patch.write()
         self.write_poptracker_pack(output_directory, base)
@@ -1490,6 +1527,8 @@ class YokaiWatchWorld(World):
             "infinite_stamina": bool(self.options.infinite_stamina.value),
             "mirapo_first_visit": bool(
                 self.options.mirapo_first_visit.value),
+            "mirapo_warp_button": bool(
+                self.options.mirapo_warp_button.value),
             "yokai_seed": self.yokai["seed"],
             # Medallium index -> location id, for the entries that are
             # locations in this seed; empty without Medallium Sanity.

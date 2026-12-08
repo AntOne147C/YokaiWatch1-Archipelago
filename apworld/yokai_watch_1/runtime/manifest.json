@@ -1,5 +1,5 @@
 {
- "version": "d83eeb2e5e07ff02",
+ "version": "ed5bbf7e3cadc7cf",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -34,6 +34,7 @@
   "ap/tools/encounter_reach.json",
   "ap/research/check_classes.json",
   "ap/research/chest_locations.json",
+  "ap/research/cutscene_skip.json",
   "ap/research/death_maps.json",
   "ap/research/goal_icons.json",
   "ap/research/ground_quest_items.json",

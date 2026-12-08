@@ -53,7 +53,10 @@ def _count(a, k):
 # reads the request flags first and calls AP_Poll only when one waits - and
 # never while a bubble is open (its busy flag).
 FLAG_READ = 0x002CA4D8                # flag by crc -> 0/1
-REQUESTS = (0x3616F6E7, 0x9D29C5DF, 0x7327A4F3)   # death, bubble, trap
+# ... and the warp request the Info menu's Help button leaves (#1549,
+# make_death_hook.warp_flag, 2026-12-07): the game raises it, not the client.
+REQUESTS = (0x3616F6E7, 0x9D29C5DF, 0x7327A4F3,    # death, bubble, trap
+            0x21D64F94)                            # warp
 BUBBLE_OPEN = 0x04209465              # the bubble's busy flag (#1551)
 
 
@@ -79,9 +82,10 @@ def cave():
     a.call(FIND_OBJECT)
     a.emit(cmp(R0, 0))
     a.b("missing", EQ)
-    a.lit(IP, COUNTERS)
-    a.emit(ldr(R1, R0, 0x174), str_(R1, IP, 0x10),
-           ldr(R1, R0, 0x1DC), str_(R1, IP, 0x14), cmp(R1, 0))
+    # 2026-12-07: the +0x174 / +0x1DC copies into the counters (Test52/53's
+    # questions, answered) are gone to make room for the warp request: the
+    # cave is 256 bytes. Counters +0x10 and +0x14 now stay 0.
+    a.emit(ldr(R1, R0, 0x1DC), cmp(R1, 0))
     a.b("busy", NE)
     _count(a, 3)
     a.lit(R1, zlib.crc32(POLL_FUNCTION.encode()))

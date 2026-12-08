@@ -1,0 +1,5024 @@
+{
+ "files": {
+  "ev00_0006.xq": {
+   "base": "6c19624fc9551d2f6d16a5bd654f36ed3ec09303b8ea67c89dba471ab9712962",
+   "category": "Story",
+   "delta": 286,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_0007.xq": {
+   "base": "4cae8ba391134547fb338a22e0529e71097177872efb403f3c31759ea9a63528",
+   "category": "Story",
+   "delta": 286,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_0010.xq": {
+   "base": "5fe3c7032e7d9ff797e76a8c524907d1908e0fe35e8a22448760b0ecd49297e1",
+   "category": "Story",
+   "delta": 272,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev00_0020.xq": {
+   "base": "3041210b3ed29a20b35b317beb695bd652ada088ecda0afaa9b4b716a1e8bdc2",
+   "category": "Story",
+   "delta": 265,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev00_0030.xq": {
+   "base": "a76198025d9cafffaba3f3ab98d4b816d3aa7f47b3fe87650a4535c6ab839a46",
+   "category": "Story",
+   "delta": 285,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_0035.xq": {
+   "base": "8572243d8b2551535685deb6839913d17acd81aeadb006769afc9459b78e8064",
+   "category": "Story",
+   "delta": 290,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_0040.xq": {
+   "base": "71ffad4c2791c5d1b4a1112c56628285b2d780bed17508e592d187be33c0c2c4",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_0050.xq": {
+   "base": "5a1169d918f1c8d785faad03575b4cb1690d1d346cdde2b210ee2177f2b508cc",
+   "category": "Story",
+   "delta": 284,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_0060.xq": {
+   "base": "ed48d3a08686eb8073662dc23472fb688ddb207d102d6da7e388263e55ea8353",
+   "category": "Story",
+   "delta": 280,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev00_1010.xq": {
+   "base": "fc95c348721dcf724ca286545ea90034aec71192b4b8bb0dcd01f720254ca833",
+   "category": "Story",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev00_1020.xq": {
+   "base": "5ce585a89da04ace1529ec5297d79cf2559134eade2aa9cfd901bbc127a3388b",
+   "category": "Story",
+   "delta": 282,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev00_1030.xq": {
+   "base": "159d9ef2e72a4f3ab9756828b54397de2244f2b31d07460aa136966642a20860",
+   "category": "Story",
+   "delta": 291,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev00_1040.xq": {
+   "base": "8774e28e252f7a3c5ef59480d3ce58b99d2f1f5f39ec1a533f5c9f60148d81fc",
+   "category": "Story",
+   "delta": 273,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev00_1050.xq": {
+   "base": "90f508653fe2817810e869c6bbe5aabae1f3f9fcb6942da83cdcb48486681d9a",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0000.xq": {
+   "base": "6dc800b26f41ca659c7f2865abb5f014373b4d4a213ef3dff2514f4e0d318116",
+   "category": "Story",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0003.xq": {
+   "base": "cfc664d2f8ca30badc95bebe40d88565ef9c78cc79190ee00dfc60c83b3a7ca4",
+   "category": "Story",
+   "delta": 298,
+   "result": "e445d8e5169b5c0625d201cb2e8e7f55e41d1ff7d6e898c2ffbcba1c3aa29b0a",
+   "size": 160
+  },
+  "ev01_0005.xq": {
+   "base": "0574e9eb7cccf6fd139ec3342d15cc078ff5bb746e10514c032cd07ae7792476",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev01_0005a.xq": {
+   "base": "62d8697bbbcdd13f14530e18aa18a08d75a582a5158e37b7dc05cf270009a299",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev01_0005b.xq": {
+   "base": "8a4d19236dfd60c26d7055b7e4ce77aa267f0c10af6066c7a7d8d6ee9339cd82",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev01_0010a.xq": {
+   "base": "5e95fa610b5ab20b33b9ea27754303487e29e2fb4e207c0652ff7d2e2c6a6763",
+   "category": "Story",
+   "delta": 278,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0010b.xq": {
+   "base": "c70728f7f575312ee19e75e7317fb1b579fb85723422aaaa1746cb4adb3eba84",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0020a.xq": {
+   "base": "6ff58f739078b3399725c8cbdf195477d8d6e749955f48c7f09f9e5d5885b8b0",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0020b.xq": {
+   "base": "c26eb82a200985c5223fb7914f26b1376cd71e80302c0e3ca840ec34f62d071b",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0030.xq": {
+   "base": "5a27468e009d26f35851e38ff9492e9e3ed749ecc74dd1d234fca3719500b045",
+   "category": "Story",
+   "delta": 281,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0040.xq": {
+   "base": "6a96a786a7c344c9ed725512e5e94d11358671816d8706d5366e1df8ac94733f",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0050.xq": {
+   "base": "7a5acadaec8bda835a67d09366c8368a6be79ab5fe7b7fc6856086ad0403e284",
+   "category": "Story",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0060.xq": {
+   "base": "52d7bba2a4ec8f321829aafd1e5d35becfdd72af0083a8095aa499d1e5df78ba",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0070.xq": {
+   "base": "164ddb373ad9cc4ad9749018594b38662f41b30f18bb7c17d6c64be4e62e117e",
+   "category": "Story",
+   "delta": 291,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0080.xq": {
+   "base": "59e7f7ee83c3d70f965f8bdae7cd4efb2b86247a27c3362e025c345888a098cd",
+   "category": "Story",
+   "delta": 273,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0090.xq": {
+   "base": "33c8846448077a3fce9ec12bb527656b489f3b1676ec93710dbb1d1cce18e033",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0095.xq": {
+   "base": "550433b3e794465b901815b79c7001c867016e35b5a61167537239d6ee4073a2",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0100.xq": {
+   "base": "40f3ae4ec5ea29798da11aef2e988f5718ed6b80870488597583cbe808bea8ae",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0110a.xq": {
+   "base": "3410d20bd86ba126460514223b7bc3d8e61f69c8bb406d55f6c96cd7a1c2b514",
+   "category": "Story",
+   "delta": 294,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev01_0110b.xq": {
+   "base": "82554700fa39450e6e53a0cc8c9936d59c59aeb8a4eb66b901a8105fce76c5d6",
+   "category": "Story",
+   "delta": 294,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev01_0120a.xq": {
+   "base": "7a3384c41410c008dca4defca675ef5c3599a6d6ba1cf049fc5ebaa3e0b5beef",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0120b.xq": {
+   "base": "2febf8ae63d74e026a8ddf4534c5a086ece480c9d9554a2543f0657dccd76b61",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0130.xq": {
+   "base": "eb113e2d5ee07b55a0cb78f7c5e7f063964795e78855526fe3cd15c3683adf78",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0130a.xq": {
+   "base": "eb113e2d5ee07b55a0cb78f7c5e7f063964795e78855526fe3cd15c3683adf78",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0130b.xq": {
+   "base": "21834aaf859738611f086ec60a54207b84ab3782767e67fb8d79d89f04dc0596",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev01_0140.xq": {
+   "base": "9cc85faaa58d78db3cf97329b2e92aaa3f0fa52ff31f06b5f7f43fca3512b9d8",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev01_0150.xq": {
+   "base": "ffaf0e59f8f728a65807936a4e6786d491944de6b53b4d883a040a27230c6665",
+   "category": "Story",
+   "delta": 290,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev01_0151.xq": {
+   "base": "84493a2ee1a3be5ad5d52c1d1fce60e4c7f4a54b28ef6fb76c7f506d0e202a4b",
+   "category": "Story",
+   "delta": 256,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev01_0160a.xq": {
+   "base": "20a679a2aeb5076a1ff4eb7b0bc84d38f0770fd56559784f73901e4e4b1c809a",
+   "category": "Story",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev01_0160b.xq": {
+   "base": "324bcafe4124f90d9d50c72a91dd626aaa49b9d3258080bdd3f79f712e7afb9f",
+   "category": "Story",
+   "delta": 291,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev02_0010a.xq": {
+   "base": "74465056b67abbc61ed76758f3192f1bcc74202f5fd6c25f436437d4a7971155",
+   "category": "Story",
+   "delta": 296,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0010b.xq": {
+   "base": "0b5042b87f6ae2a6865cf62d254231354e4e94b9299851a7a807755418efde2b",
+   "category": "Story",
+   "delta": 296,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0020a.xq": {
+   "base": "ad33ac14faab93ee94384ed26c5cba5bef372226e410531cdcc25b9886f53a73",
+   "category": "Story",
+   "delta": 293,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0020b.xq": {
+   "base": "18784d180967af662837fcb33e7a4010897c9093a75ffb0d6e1329464a9ffe98",
+   "category": "Story",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0030a.xq": {
+   "base": "e5f0cfb96735f2ffe2d9ea50f95c292ac3c44bb0f6716225f4d8f950353589fb",
+   "category": "Story",
+   "delta": 285,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0030b.xq": {
+   "base": "3327bd5412d8867f1f4e467e77ae8cd1f515f8bfde12694935765ed98f39d95e",
+   "category": "Story",
+   "delta": 281,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0035.xq": {
+   "base": "6d562dd42a99dba671b1dcd724e1a08f268ed15af60803a9b6fbf9c0bd53f7d2",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0036.xq": {
+   "base": "a343d65d25450c8ddd39f91f1c74938e616ff6ff96bb9ea9c6723cf463c93f19",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0037.xq": {
+   "base": "0f3199f7c51f16b4da0a4fc58e0e03f9f491984e13c3fa11a09ff9035480e626",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0038.xq": {
+   "base": "fc1621d1e3a2427d652c7843ae4cd517087e1425359d82dec7ab27de3689613c",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0040.xq": {
+   "base": "0278f9366579490af86e90f669f50a8830aa96ec6c3fbebb097d8242b6d45657",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0045.xq": {
+   "base": "cf05475c6e7de80daa852f74a15917e84199747818630821144879d0577f0465",
+   "category": "Story",
+   "delta": 277,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0050.xq": {
+   "base": "25872f5cdfb4b073668e13d2f5113a4a3e87be0e00943a93a3b7bf6f0b1205c3",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0060.xq": {
+   "base": "419e8eb7e19442b9f2499cef139500a63b6933e38b58292a01aea7697029389a",
+   "category": "Story",
+   "delta": 288,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev02_0070.xq": {
+   "base": "561d535048114160dd61c4aeac5d51fadabe9fb54ba0d71bf8c322e11afb9751",
+   "category": "Story",
+   "delta": 280,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev02_0080.xq": {
+   "base": "978b515b541e6279795ea364c8547855caa9fe8cc6f5485100ed3e79f25f74c7",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0090.xq": {
+   "base": "996245e7c4121861c23353daf9765c77f5e75770396655a906d6672a668579a6",
+   "category": "Story",
+   "delta": 285,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0100.xq": {
+   "base": "581f1703f6a6a3a0b0dce99b20b4c27131135b57ec27486b6305836339905dfa",
+   "category": "Story",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0105.xq": {
+   "base": "66f44ba0798df3923ed20fabc91c86099c577505e41fac3f8b9d54b22f4b91cb",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0106.xq": {
+   "base": "449ec11c00ac6879fd71d210f76cd8a5c59838aad7a1edb0b781bbf7b5d4ed39",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0110.xq": {
+   "base": "00740e228896e251a5ca5c3b7e879468faec5e49e288c698f8da9722e5f8811d",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev02_0118.xq": {
+   "base": "6fe8869e424c63f9ed21ef3f0f982b6189e428ac21a9b0d1a361ab5580212ee7",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0120.xq": {
+   "base": "92ea0d70b109f36d87376407ece744f91bb9f39a497046a86a8059c7b1cf3310",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev02_0123a.xq": {
+   "base": "485cf87313bf11fdaee1f3ce3eac893e34cb8237db1d149e1cb5dce6e4b2768d",
+   "category": "Story",
+   "delta": 287,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev02_0123b.xq": {
+   "base": "65378fa436ed120cd9b8c7693f07c6a10a72f7e8c28e7203a2aaa68950fa03a6",
+   "category": "Story",
+   "delta": 287,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev02_0126a.xq": {
+   "base": "8fb245e5de9d28fb28a45693808a3733bc6c4b37bbd584a9311aa7e4b8f205ec",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev02_0126b.xq": {
+   "base": "0db4fabbc9f6621205bb8755c407305d9c5816d9f8aadec604e4ff6e53bf7d01",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev02_0130a.xq": {
+   "base": "60b3805fa2014497df97a57cfd5f0f3eef10acea77985c16231acb24d642283d",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev02_0130b.xq": {
+   "base": "83448458f00af8517ed26806f4022079ce245137a187bf66134dda15e71260cf",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0140a.xq": {
+   "base": "dc41e3a909651e47c14848dbabcb3b5269ce1b88d0db8b823a054d7b5c64b7d8",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev02_0140b.xq": {
+   "base": "1cae8ea06bf5deaea933b2a2d3f80fa053b69715869afe8db1d5881c676ff552",
+   "category": "Story",
+   "delta": 297,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev03_0010a.xq": {
+   "base": "433bbaacae3a316c35988dc62d976e0c9954598edfbc5d9783457042b1ee7dd4",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0010b.xq": {
+   "base": "4a48abf4708490c2b92a6c690f1e0667288121f675235f9b0003e67f883ec0b8",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0015a.xq": {
+   "base": "c879afc8ea2305ecbaa92fc4145800ce29af08dc5308dfd9114c7543980d5fdd",
+   "category": "Story",
+   "delta": 277,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev03_0015b.xq": {
+   "base": "86a3fd2347e384d763b0ef0739a49e296c6a0152535607081901b9a58d9b8bf8",
+   "category": "Story",
+   "delta": 277,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev03_0020a.xq": {
+   "base": "d94f52e5625d2968e76392f25517b8bfec027a0691eff0d92a130d3898ef9e5f",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0020b.xq": {
+   "base": "222698ecbe2037c33bec702faa8b8f112c370990e554f679ac203590c07408f3",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0030a.xq": {
+   "base": "1f0680c1d5e0ad0baf0c57a3ef73962efd28bd123b8968c47ab3f1c91f191d63",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0030b.xq": {
+   "base": "294f2396cc0691ceb972a93230a943c1f08a954dc75a43cac3d9aa06eb6345ef",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0040a.xq": {
+   "base": "e64cc6f4383cb17b5a0172b99e356ccf2385f83888ebcba3669867202001fab1",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0040b.xq": {
+   "base": "0a37f8ec8df3f8a7fb623f14e82e1168c3a9a65ad5fd04a3e5da0ba1b26b35f5",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0055a.xq": {
+   "base": "d4be4783793003626c7a90afa8ac82e9333bff459b4deae9a7fc667066a96b26",
+   "category": "Story",
+   "delta": 280,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0055b.xq": {
+   "base": "5b60e25d60f50ab7dc298c2a082daaacbafd9d600501769d44927c32bf73e6e4",
+   "category": "Story",
+   "delta": 278,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0060.xq": {
+   "base": "713f4802256c27938d8cd503fa75a1258a3bc734049a27c4d629c029a97ca1c6",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev03_0070.xq": {
+   "base": "bdbe79312289a9f997a2acd000218b91a60aff05b4455518284d65bfb559cf42",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0080.xq": {
+   "base": "ffd3d643d4c4ad40e89411479e877139a4deba6fcda7e286ad01c99faccd62a9",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0090.xq": {
+   "base": "401a4901d400ebe1129c6e7e5acb9d575df17776cba0f6a573573a94316556a8",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0100.xq": {
+   "base": "9fd65d96f659312e6d7640386a3d4aa255fb853db5fe4f3fe44edf2babfc692c",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0110.xq": {
+   "base": "ece8174938b44d963b2b113e1ae24c7b7303bb22f33890102dfb804cabd52740",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0120.xq": {
+   "base": "bc7a907d6cf72f499721f8168cb4641bb63a7cfee46feaedd595ab6c6e387478",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev03_0130.xq": {
+   "base": "3db479640633c9bd6b8f8a36a0bac8f7358f91defb4e46e4909d36f709deb2d6",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev03_0140.xq": {
+   "base": "fdb7568fcb140466fc33c10de1b24e612efed169e97ba7f561f30441ad2dcdc9",
+   "category": "Story",
+   "delta": 292,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev03_0150.xq": {
+   "base": "d71b9de34f509aab722298959ea419935cf4161223f68288ffdaa1f263897125",
+   "category": "Story",
+   "delta": 266,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev03_0150a.xq": {
+   "base": "e8b10a52ba0385e56104a39a45d170d55f49039fe08cfd22938d07491655a608",
+   "category": "Story",
+   "delta": 288,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev03_0150b.xq": {
+   "base": "9868fd9014312b6433456c0f00ca648cb93ec89aea357e5fc70e4dbbf0f0aec6",
+   "category": "Story",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev03_0160.xq": {
+   "base": "4538315940c567ca162e3cbfce99590467b95ba2962ad824d4e1a6a208179557",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev04_0010a.xq": {
+   "base": "6820684254c5924aec6328925dd0695bfffe41bdb87d15ab9e58907da9913376",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev04_0010b.xq": {
+   "base": "fe5e0c53b3fe74a84637610567ad1c994a5e402e9091ca8110910e57fb235e63",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev04_0020.xq": {
+   "base": "f0493fbeb205664db8bf1531e35f0502ea83f850ce5215770319d3448887f948",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev04_0030.xq": {
+   "base": "956e9e730411996345c7601cc0d8981c85609b4636f433bef473924e71444a1b",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0032.xq": {
+   "base": "dad6fcc1931c8cfc62d4bb92de0e8e1f3c69fe28b1ce18a2e146db7363486d71",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0034.xq": {
+   "base": "acec54db70571394714cac92e07ca074dcc55e2e18d25252373e84fa48b61fb1",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0036.xq": {
+   "base": "5776111e4886a2b983e2dd82678f6c50f8cb44f62d09312bddc66ecb446d0aea",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0040.xq": {
+   "base": "f255fc3d5b00eb708c404ea1a3d32a3d5aa4ea34f9f2fa54681f7095ce54fb07",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0045.xq": {
+   "base": "a74a5af94b779f3032ac800c0404c0894b1de5a6aad5ab8d5562a25bdb15b921",
+   "category": "Story",
+   "delta": 277,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0048.xq": {
+   "base": "4409478c6b98bee9a275476745667ca947410cd0fc6fae74f3416d7b41d50785",
+   "category": "Story",
+   "delta": 273,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0050.xq": {
+   "base": "c0463e309847c4233fd3e8c1f8afa3b50e0ad1ac32b2aad659a3658d59d73b78",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev04_0060a.xq": {
+   "base": "1d8f50c6127737368e3b843fc10fd019cdf272960a6a5580b28d8f442650e28f",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0060b.xq": {
+   "base": "ab4bfd38b4ba75664a85dd32113e9fee634274372015802b01e28078289a5376",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0070.xq": {
+   "base": "f477fcc8f2a39838c161fa96fdf21ca70a1882cd7b46bd49d5bd7c46587844e6",
+   "category": "Story",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0070a.xq": {
+   "base": "3c373bbb04d343d6c998f6ad6732f93ee1a8ae0e27fc4b31c25e07cdf7096578",
+   "category": "Story",
+   "delta": 265,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev04_0070b.xq": {
+   "base": "c35603af67d00a86f3d1508dbe1ea62a943939639a9ff92185aa7fb0e675049f",
+   "category": "Story",
+   "delta": 265,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev04_0072.xq": {
+   "base": "36d2cc14784a8ad5ffbd67895dd8e9d1cc2f14455792e416d32fb6aeb4b15325",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0073.xq": {
+   "base": "6510792ab60fde74c37e0a3edb8064ffa4afb82abc7e0afb925ea63be94d5c6e",
+   "category": "Story",
+   "delta": 286,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev04_0074.xq": {
+   "base": "5f34c28dd14a827907b96996673f38145610546b35b7ba4ebcdb010e9057d9c4",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev04_0080.xq": {
+   "base": "af7b5ca19eea0468632bee229027c2f71918a3a4810b5409fa463775a8c5911c",
+   "category": "Story",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0100.xq": {
+   "base": "c6c3ddca90f6eaadb5292e6ce5e40827c3c595f3af6fb239cf028bd59b833ef9",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0110.xq": {
+   "base": "a84a52363306b24fe6addd6832c38affbe400c7e1fcaf1b69a6125a9452fe12a",
+   "category": "Story",
+   "delta": 293,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0120.xq": {
+   "base": "d05b7511ad16257134e163c8fb62d4cf69c9b85592a8128e5262213071ea1eb8",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0130.xq": {
+   "base": "b241812d50122dbbcf94089f175abbc9b67be53862d1c00930d44d1be071fcee",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev04_0140a.xq": {
+   "base": "b0e72ab41c13ee3355e12114f70c4138a3018cd54e7515b480f8acc849d8493b",
+   "category": "Story",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev04_0140b.xq": {
+   "base": "c799961f1ce99ac1106a010d5ca57d1e1867cc9e218ca91fd2d668f3c5c3bb22",
+   "category": "Story",
+   "delta": 280,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev05_0010.xq": {
+   "base": "721de1e9c1429412be9e519cd137f0447efa03325343a90ba7cc084f7b0f191b",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev05_0020a.xq": {
+   "base": "cecb55ea340c69ff1f27cead05139dbefa9605ee95d8c1b362b04377e47eee6d",
+   "category": "Story",
+   "delta": 283,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev05_0020b.xq": {
+   "base": "46d78ece27cd7e2d0d8413819b080cdd10bbed922db621c6a7ca11ffe0d6aa94",
+   "category": "Story",
+   "delta": 282,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev05_0028.xq": {
+   "base": "74705d13204079c1734c979d93a2a5b748671e53115427588545ee016e274a9c",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev05_0030.xq": {
+   "base": "54d214dcd0942be40fbd7e228b6757d1802787bf4ad43adb9f52a862830ef984",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev05_0040.xq": {
+   "base": "978c1f3596c6df353b1ec7d49a12a4973fae95f8db4927bc651f0ea5e30dd49a",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev05_0050.xq": {
+   "base": "dfa720adf2264ad5d49a5e38e41322e4718e86eb7e13d17ed040011b622a900a",
+   "category": "Story",
+   "delta": 291,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev05_0060.xq": {
+   "base": "140cca9f44c53b29ad54add08425d25623e1c64a622c7280ffc17242d56b9cf0",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev05_0070.xq": {
+   "base": "12210be81d6632004912d844ca1f44adbac925707531fc0480feddba2a51c0d5",
+   "category": "Story",
+   "delta": 281,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev05_0080.xq": {
+   "base": "31432de2da6fe8c8045fdbfa44e07bdd1f794cef3703965eb195b0e81310e19b",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev06_0010a.xq": {
+   "base": "fd0e6aaefc6cf12e7167c8de663e8750085ee004b7e3fd35b6ef1be413676fc0",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0010b.xq": {
+   "base": "c5619ed049c81733a3626fccea90149cd2d9f84f0b1d8a6c95bdfdcf17ed4d38",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0020a.xq": {
+   "base": "f3028297b9ed792195c39fc7043028c0456fb3c80090bec8206ef3f047bebc31",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0020b.xq": {
+   "base": "314f4f08e266745f6f2a9c927ead309fef83cb370e8c128f4fb4b96c2d251d8c",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0030a.xq": {
+   "base": "9d89017a14bfab378683ef52e80732266aff019a5b9d3ecc1b61bd89ac94b920",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev06_0030b.xq": {
+   "base": "131d9415a2a6adfc9bac98478f3297efe869c181465899be1949ed7dea702204",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev06_0040.xq": {
+   "base": "13d7e8390ec733750f0789093f57b0b34309776372796ecf347d4f5b63b496b3",
+   "category": "Story",
+   "delta": 277,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev06_0050.xq": {
+   "base": "098e7438a675cc45fac3b0892e7664e814415e88953093dafea04275cc573d71",
+   "category": "Story",
+   "delta": 284,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0060.xq": {
+   "base": "f0467952f58534323d9fba6503eba77cd83da98ab9f492e3118bcc20346c8bd2",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev06_0061.xq": {
+   "base": "021039b20601cd3a3c08d66998f3c1c50b14c81153b78973e428f6ee708bcc74",
+   "category": "Story",
+   "delta": 302,
+   "result": "fbeacde9bee12e9b0f8343b3f6f9df20f26ad9903099a740e1145ac26d87e021",
+   "size": 160
+  },
+  "ev06_0062.xq": {
+   "base": "452f69c89cde348bced5c01fa3c76dd6bc29dd3bde094212528968b785307542",
+   "category": "Story",
+   "delta": 281,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev06_0063.xq": {
+   "base": "b99bcdbb0c40d5c1aad8e0aab474eee42a5246db52863004f9c3c61c27f940a2",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev06_0064.xq": {
+   "base": "090c5848fdcf2b0325324664e57f7ee9d7a04fc3366df3c32c82bb40989e190c",
+   "category": "Story",
+   "delta": 302,
+   "result": "fbeacde9bee12e9b0f8343b3f6f9df20f26ad9903099a740e1145ac26d87e021",
+   "size": 160
+  },
+  "ev06_0065.xq": {
+   "base": "ed96031d5b5a18c6107ec5ac39704ede7fef9ce9ac3fe4e2ced47c1decd1995f",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev06_0070a.xq": {
+   "base": "18d366cae698c4cee416fcec6aae3969db19ed098e6d20f4d8c353bcd709c9f7",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev06_0070b.xq": {
+   "base": "dce4d0ce9e5bfaca8efdd6c557836f982dae00b6f9bd869f5613fac7c2829b6e",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev06_0080.xq": {
+   "base": "c644b55e4b90e99c31d51ca3b4ebfafa7e312412cc8bce0dcdd453147b51b055",
+   "category": "Story",
+   "delta": 285,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0090.xq": {
+   "base": "e4ac844f8da4df3467983d4ca8bd857445287ab0c190a5a7a962c8df8172dfcb",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0100.xq": {
+   "base": "9ad07b564dd59903227ada692fd86338d449893fb3595ce0fe24c594c009fb38",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev06_0110.xq": {
+   "base": "3bb2172b384a422289c84355380a8c81d885da8be12922a88b9047e4d2d651ae",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev06_0120.xq": {
+   "base": "c8943a299d195d49b4d53f19e2cdfeb3f82cc6f1790fa86b1256dd5303bfc29c",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev07_0010a.xq": {
+   "base": "7bedf52366a7399a82336557a44c0c40f2f2f2b12c1698b79121cfc4628fb351",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev07_0010b.xq": {
+   "base": "25111bd13deed4070b8ff6e6b4ce22e8a3fcbb0e6904a0130558bcf84898cdd5",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev07_0020.xq": {
+   "base": "9bbe047c8884104141d2aa7a174766a5c565a7a4261f1d8a03d70a8e6ace9c84",
+   "category": "Story",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev07_0030.xq": {
+   "base": "5d09a73abc7be9d2dedfd24957294e4a416d271560f77e5c431733015363fa51",
+   "category": "Story",
+   "delta": 278,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev07_0040.xq": {
+   "base": "c1de2e97b162a9062ab0d4ba0196544373105880d533af19a513a0afb9c3c0cc",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev07_0045.xq": {
+   "base": "9b985d5f7b0b756ac32e0399f0539218b9fbb2cdc6caf7d6694168835c3800ba",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev07_0050.xq": {
+   "base": "86c38b8c5172056a102cadf6c7895eeb65119367993a1907473d403dcf1bebe9",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev07_0055.xq": {
+   "base": "26a5a684011b55732d315b7fc2535fb29c899ec4da162bae1eb2278ffaa62f19",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev07_0060.xq": {
+   "base": "627de21535f9256776848678fbc3b409f39cee44891fd057373b7a0b81e3bbc2",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev07_0070.xq": {
+   "base": "b6dd9f3d0fb499b6d5486ff5d61658d89b01b28c38316065cc0f2edc05900de1",
+   "category": "Story",
+   "delta": 290,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev07_0080.xq": {
+   "base": "3ae35a1e610544d34bfa4ae622f8603fe86d730e781db03ef7d79a92d99216ec",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev07_0090.xq": {
+   "base": "892499f6c635d9d6be3d1a370ae370547b040c8f4d22ef19c87b08b06ccf5b1e",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev07_0100a.xq": {
+   "base": "20cc27e81e96c7da9eb732c2ee4c443b39a3ce17a43b1e62bb51d17f98ff04ec",
+   "category": "Story",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev07_0100b.xq": {
+   "base": "2dfae3efb06c9b259bfff4a4c2f689e905c4f8c6c9fb8916c8cdb34adcefe67b",
+   "category": "Story",
+   "delta": 286,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev07_0110.xq": {
+   "base": "2cef159aa24f575b812694467a6401cca7ab8d92ae99464c8fca13e25af4000b",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0010a.xq": {
+   "base": "aca53e8fef8740ea05cd5ad87aed5b1aa92d2f1720abc31a38da48f6b474c663",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev08_0010b.xq": {
+   "base": "4707f3b981d321b088666883d4fbe47496ce2366337c01d2a525d297ef377ea6",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev08_0015.xq": {
+   "base": "34a4af5ada6b044dc33196ddec39d9c478ed0d173f6df5480f32cb5fbda65b8d",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0020.xq": {
+   "base": "bea0f2b77b1577e38b1053795e71b10e3e847eae71e16b71fc503ae52c5f30e7",
+   "category": "Story",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0025.xq": {
+   "base": "a36dc7bc693ff2ddc1130a8b95e8312c43dcbb34e0c1282ecb6c80c7dbd69872",
+   "category": "Story",
+   "delta": 277,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0030a.xq": {
+   "base": "b90f9356a37364ff5b1502ac4a73bb62ba78ab550e6c0c365b3e0bdfecd7a26f",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev08_0030b.xq": {
+   "base": "a535d8bcadce3a780754a6392354c614e3d2a803af9acb5802d4b5e4ff432551",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev08_0040.xq": {
+   "base": "7155bb95ed3554b34bc4a5986198f6023186b041a34df34c6ee2cf5850e3816d",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0050.xq": {
+   "base": "d2b2c871749e2951f3acd7b0a159ff1e7bdc9f6e4dd379d42e9276facb9d17c3",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0060.xq": {
+   "base": "8c14b097e57314c1bf7b8b60164053c6eeed2f3be6a26e53bf696614eeffe5e1",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0070.xq": {
+   "base": "29ff529b3226e4d5718645457fe92ca9bacb4105ed34c202058343774196ed70",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0080.xq": {
+   "base": "820f6ba40e9e8fd3b19301997fc733e705d329ad91686768a3de01d6531591c9",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0090.xq": {
+   "base": "c92eddec15315aee29f8af7ef62ef545cbd81177c87b04a6d7d77c9ee80aaee4",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0095.xq": {
+   "base": "0fea1cc58cb4553d2a2545eb502812780c38eed87bca13237c3f0dad743329f9",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev08_0100.xq": {
+   "base": "a2b2a93beff46a05cd8dce07885b891b754aae69fc31096301e367a1cd5848ac",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0110.xq": {
+   "base": "78bdffa1f0eb21640fce58894a086d474bde469de6a1f6aa81323fb4ac09e3f7",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev08_0120.xq": {
+   "base": "3f2a015c8039db47369cb27e9cb2dba83a780d89f729ff3c6faab586a66a9e40",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0130.xq": {
+   "base": "709c7002232fb125f17dce46ff9e0243b01c3bdd94a0ab6dab27f705f12f0dc1",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0140.xq": {
+   "base": "f30a81db87ca3d917cc143783d066bb7a658c160b1887cc9f9c046e622c21598",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev08_0150.xq": {
+   "base": "43deee96ea0736c5866f237d7f63230d16046fdfb459b267850cd8ce3bb22814",
+   "category": "Story",
+   "delta": 278,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0010a.xq": {
+   "base": "215112fd4d2a1dc0b487d0defaeee02d1ff6bcb83a52a2f278b5760c02ab7bcc",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev09_0010b.xq": {
+   "base": "2004bcf0a85b890d89dd14d88014dfcae59f4a06e4351c4543e30894cd809ead",
+   "category": "Story",
+   "delta": 301,
+   "result": "8a8ddf0e4e943430b5495459764f50de1e50d180caa4b1b80e2a63df558a2799",
+   "size": 156
+  },
+  "ev09_0020.xq": {
+   "base": "3c64152eec871e80df663bbaceec37c4924b0730eb17168519ca9ea28033c04d",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev09_0030a.xq": {
+   "base": "538fddb2f75064be4d3baeb4f16bfff1a49602f37471fe43ecddde98ff0ca212",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev09_0030b.xq": {
+   "base": "dc87271ed80b4d3e556b61ae5ce366080930640ad5ebba42c8ae73238069b831",
+   "category": "Story",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev09_0040a.xq": {
+   "base": "3d2a1c6547920079711873591d080729fe9d6b15e346ef94cc8b000f7c24e2fc",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0040b.xq": {
+   "base": "ec7eb629afdbd4d831c90c807f7ac7f159369bd844ebe0a7b083bd5517522806",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0050.xq": {
+   "base": "c7a8c9ac5591ab8affcea4e22d45d882382af6d31554394e0c97d54eb7d50689",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev09_0060.xq": {
+   "base": "0d420c762cc53a16285af7a9f18c3a1c9fd99c5431e0e898bd99c9126f07075b",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev09_0065.xq": {
+   "base": "f1c378384ddb4339bab7ec7884dbe1f00429c11809555e308eb09929c6ee9c2e",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev09_0070.xq": {
+   "base": "839bb57caaeedb7d28b0f93dfc28feed23747eaf2ec3d122401d3791ed49ac66",
+   "category": "Story",
+   "delta": 283,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0075.xq": {
+   "base": "97cbae5e8a4564f49afebb2e043449417c96f5ca7351a80f897aafeaa353fc75",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev09_0080.xq": {
+   "base": "8b4f7c7fc9d26fd3086b02a11904714c0021826907edda753257e9dd3408f4d8",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0085.xq": {
+   "base": "d63360a62507305a89dde0fad1f8e6779747ca6b052e10d634ee3b8336a4b3fd",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev09_0090.xq": {
+   "base": "9855918954202d5699f70f174864243b738a5595ec6bcc4d39bee1f7c8ed6606",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0100.xq": {
+   "base": "1e2e8c88ea652e172ab0c7504b23a2d39ff7ede8e6ed6574b4fb28b99da76a80",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev09_0110a.xq": {
+   "base": "e17244f8ed85981e1e196067806bffe713231e6092cb29988e75de2eeef2809e",
+   "category": "Story",
+   "delta": 292,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0110b.xq": {
+   "base": "b39b7d14baa3c2c71f12ef5b200b4db595d992f0902ee2b177ff2044934978d4",
+   "category": "Story",
+   "delta": 290,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0120a.xq": {
+   "base": "fe6df55a61e1fe762e387e274886f0833caa8ef8725b8dc6193ca9cdd37d380c",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0120b.xq": {
+   "base": "75b643212906b394553134a38de07dffd04bc20d31ece02bd33c15df5e9ec0cf",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0125a.xq": {
+   "base": "05c6703ee8aaaf313a4ee313886e50d17e7507f5e77ef223078dfcd4cc92132f",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0125b.xq": {
+   "base": "f8c11a1395c1e2fbd830887b880edc2b725a2bd7e669e1787ed5bfdfe42649d0",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev09_0130a.xq": {
+   "base": "cb9cc37a937cabef6adb4f2d63d73cc36c517d2be364af2f660da6cb5f71895d",
+   "category": "Story",
+   "delta": 292,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev09_0130b.xq": {
+   "base": "d16d2c15407769562c05b437d39b6120592c564727a2d17499991fa97336b5d0",
+   "category": "Story",
+   "delta": 292,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev10_0010a.xq": {
+   "base": "0396d499733eefa56ced22fd9dbdf4a767559e91ed70389a45ae91eb575452e7",
+   "category": "Story",
+   "delta": 290,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0010b.xq": {
+   "base": "2c03016bf472b97f1d52bbf1f5557c91a68c9026cbdeec1b714269c6ad3a3a02",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0020.xq": {
+   "base": "2b41ff6b8b71ef611015c7b93f6b2937504cf6f1742ab83780febb36116a34a7",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev10_0030.xq": {
+   "base": "5de2f8d9ae46491c280444185c4074a2151ddb4922738625105d232884cb3f49",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0040.xq": {
+   "base": "b0d5c7a3c310c56e40aa7cbbe69043bd827e2fbb871670662aed9272f2ab1e9d",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0045.xq": {
+   "base": "35dac5ec5fe542ddb7dcd9509f7e65fe835297e6e61e64b13c5997668e7a4ad1",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev10_0050.xq": {
+   "base": "57316a077f437aa0b869b2bb9d55fb01dc0b13a2ad6c7fc3c92db658015d2863",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev10_0060.xq": {
+   "base": "216ac331d4c531eb43fb83f49ef8259df9f74487ea94d4eaa268e6c5b5a00342",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev10_0070.xq": {
+   "base": "e0b7658e71044761f5e8c9720ba06f714b85f7a0e304cbc0d2a54046213c8a9e",
+   "category": "Story",
+   "delta": 295,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0076.xq": {
+   "base": "a84aece12898bfc79f3ab684c9335ff010114d95a46942f73611a02443fa6314",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0080.xq": {
+   "base": "e86b847d380c2eb3331691e27c8738b9b83cea7c89210a3e35ea236495e2faa5",
+   "category": "Story",
+   "delta": 295,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0086.xq": {
+   "base": "4e78aa7f6edaf71cfa6f0f8b6e79d140ebee5202c72d3f71365a3b9e301b1ff2",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0090.xq": {
+   "base": "4575627d72c9810e234b38aac73220671f9c8f7b83460620685c7a39325112fb",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0096.xq": {
+   "base": "0a8f42ffc2b956bf98f552ebac67ea046498c941ef2db64468a953fb85dbd12e",
+   "category": "Story",
+   "delta": 284,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0100.xq": {
+   "base": "dedab87ce55cb8666be9d6e6fdcc442eb3db7e7005f5546b1a742c004d73e38f",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0110.xq": {
+   "base": "61db677a105fffa4ea488ff02a4fe3360a557b0edd44268a801cce549f8f347e",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev10_0120.xq": {
+   "base": "bbca817896432eca4ec50b6977e762e2f4949835c0795da812593d6d2dcb7e8c",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0130.xq": {
+   "base": "cd08e9e4fed6699d5a9aaab1823ae31ab7525ab1588c9a2ea11ae41221df1f96",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev10_0140a.xq": {
+   "base": "687efb59c89755238e14956720b2e9e3c21aee21ab2cb3ca0f34defed5455593",
+   "category": "Story",
+   "delta": 292,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev10_0140b.xq": {
+   "base": "5f90f9c26018fdce476b48a25d868068b439aaaa02152d9e107cd5fcc0a3b9e7",
+   "category": "Story",
+   "delta": 292,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev10_0150.xq": {
+   "base": "90b18bca3d88c6f78a3bf73dad724f5d0d730a73171bf9873a7c62c299787fe3",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0010a.xq": {
+   "base": "c328095422c42ee5c3b358f05167123e54f4323460cb3e771c59e030c3170ae5",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0010b.xq": {
+   "base": "cd273b70d0f975a07672323ed1d592dc6aeced34d5322735e55ff31087c810d1",
+   "category": "Story",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0015.xq": {
+   "base": "954596a8de6ebc4f3f84bff6ccf359c4ec6844df6e4b9f3e1374a770ceaf988c",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0020.xq": {
+   "base": "a0253f888190f5e7a4ea6542e9685ed2e0cfabb443b82e86ca7f4a2c7f06d5f4",
+   "category": "Story",
+   "delta": 290,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0025.xq": {
+   "base": "712534665f852d0a39a09f4cde5d6468a34fc5c75bfcda6bada7243a6b7ac8fd",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0030.xq": {
+   "base": "01895e7c1a5bc53b9a6fe7e668d774fe13f202a1b03a745cc1c589d503ba451c",
+   "category": "Story",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0035.xq": {
+   "base": "ba2871c7a6d361cf8dc69bb18e28ac4d05cfbd74e518fcab05e5703bb7caec72",
+   "category": "Story",
+   "delta": 288,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0040.xq": {
+   "base": "330fd7211978e72f89455232cc73f4a368766f8cadeaf8bfd2c4fbab3ac972c2",
+   "category": "Story",
+   "delta": 281,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0041.xq": {
+   "base": "9deb0e4907a70fb37313a90302a0e8cac14c46b5a00f9fb37dcf3828d2490aa6",
+   "category": "Story",
+   "delta": 280,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0042.xq": {
+   "base": "d6220a73eb1bf4d2413330a5deb51cd0ca4fc8b689074fd796c97e1d1b1841b5",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0050.xq": {
+   "base": "ab45e8c560ef2aed3afc1038f974cf6845a77eb58f9e956dbea8b82433bc9dda",
+   "category": "Story",
+   "delta": 292,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0060.xq": {
+   "base": "503ba55c5f90e301c03c959c11e3600f42e25916a637526034f565333c51a7a7",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0061.xq": {
+   "base": "fe654808ec02d13fc8c62a04c3cad957f487ddd950b9f1ae2d45951334e8b7d0",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0062.xq": {
+   "base": "03b5979c399fc2ee0bb14b7036e492e7b49195c5886e7c19a0d98dfbbfe289b8",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0080.xq": {
+   "base": "6d160531fe1489b36ca349febf145536cc7ec6a01affdc386bd4f28bc9133e9d",
+   "category": "Story",
+   "delta": 287,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0085.xq": {
+   "base": "a44ac99d6f8abd9a0622647a6b4cbaf3447d85aa7dfd6971a7306f2c42c54115",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0090.xq": {
+   "base": "2f6ca9183665bad05a2911a72cd948620ab49737a84f0159ce7e15f1303bbeeb",
+   "category": "Story",
+   "delta": 282,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0095.xq": {
+   "base": "2e7aaf8e81fd6968374e8fd997b4d220b13424bb1d367e6704ef1b62c9c92433",
+   "category": "Story",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0100.xq": {
+   "base": "f298d71f9fd06abd3b5d0a28bd9352b2709b2b35eaa4b6596ec264b1720778ca",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0105.xq": {
+   "base": "ff60bfe42eee4f980c85012e3671c5bd21a2cb37013d5a37728659827c23c5bb",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0110.xq": {
+   "base": "785ae71aaad1673ef49ef2b4ae0a017190d229e9c5ab20b4735ebacf6b1792c3",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0115.xq": {
+   "base": "0cd8bf234ff9feb50825d5acf074052e19df105b2fd09fe50fae959c9d1ef423",
+   "category": "Story",
+   "delta": 285,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0120.xq": {
+   "base": "9d5cc41711875e42807013ae56755be9001f5455e2d1685acedfc21d9dca08d6",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0125a.xq": {
+   "base": "95c5a8fba445558fc6d066b2874827b9a978f587ba860354c42f79649cf83800",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0125b.xq": {
+   "base": "f1de303fe07bd8e9098a4e7b41789c9eec919e1e1279af6a0cc03c51953dd2f6",
+   "category": "Story",
+   "delta": 288,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0130.xq": {
+   "base": "4cff8deac59ccb56f8b7aee6e6c897955d1995353f17985ae72d7ed674b1b7dc",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0140.xq": {
+   "base": "4468e72339fdde12a7d704747fd4d36c1b7e20f8f61fc8d5c8d379002fd2c128",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0145.xq": {
+   "base": "011121fd92540e8dcf4b814059c9e6828a98dea6938f8ae518fe8a54e3f4ff03",
+   "category": "Story",
+   "delta": 290,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0148.xq": {
+   "base": "2160c740ecfed146acb2f802534c3008c18c18a599dfa2189582a848a90bfe58",
+   "category": "Story",
+   "delta": 292,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev11_0150a.xq": {
+   "base": "a15f6409b84410a57d28c622c40cc60e694d35224baac5331ce53aff5d27b4f6",
+   "category": "Story",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev11_0150b.xq": {
+   "base": "e3ce70823debdbd243960ee9e1094ab01993ba71fb5f79a8ffdccfbc06ca3a4a",
+   "category": "Story",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev11_0160.xq": {
+   "base": "bde8fd25da01280ed851df96cc3c4b10106c927f8893a055b68995a11ddcc0f5",
+   "category": "Story",
+   "delta": 255,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev11_0160a.xq": {
+   "base": "1ab58102354e8f12dc068422953d85ae23c20f808c42ad71b107f87af139d32b",
+   "category": "Story",
+   "delta": 260,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev11_0160b.xq": {
+   "base": "c068bf48a4cd8e45e2d65b0eec3e9d15e9c2c590841b7c7a3e7b2253f06491ad",
+   "category": "Story",
+   "delta": 260,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev11_0170a.xq": {
+   "base": "4f835049dd490cc9c3e5fbe05cf7c17cfd7e03533a2424f2eb316e1a16a3090b",
+   "category": "Story",
+   "delta": 271,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev11_0170b.xq": {
+   "base": "c36e55cdde199d43d6d0d162f400a56d4fbbf3b78403443a13c6329f0c391689",
+   "category": "Story",
+   "delta": 272,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev11_0210a.xq": {
+   "base": "20726fb60592e28ea938d2ad49b1c1412e8af51c695cdc8aaa07cd865acdbdcf",
+   "category": "Story",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0210b.xq": {
+   "base": "28f8e98ebbc958cfda63785853f036330ec5bd1d7e3a934ea97a2e7b10c505a2",
+   "category": "Story",
+   "delta": 286,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0215.xq": {
+   "base": "655cc99116a54a6ad02cc646a85dd44c01c0ac3a1cfdf13389b3311631112f63",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0218.xq": {
+   "base": "432ecfa62b4f4d6357f355736428f3de01d9f1214c37c3a5d5abee9a18d80e3f",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0220.xq": {
+   "base": "2e64c4d4f85fdffe4c23cea7c1b697fbed9a93ae0325e59e5db6c37dcc8cb277",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0230.xq": {
+   "base": "5ba58dd2cc727e700d21fa4fcd95c4e9a94baacb4d173781078b22c0dd09a8f7",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0250.xq": {
+   "base": "ef47905babb16917f1169c952ad35b9a8d4f6c848cdf7c2501e238f85f1b2500",
+   "category": "Story",
+   "delta": 273,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0260.xq": {
+   "base": "cc30023c0e24cdf38f3728fe5d857665e3fc1512862e33ea0780da96242082a2",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0270.xq": {
+   "base": "a20c5c18d3efd34a854dcb16f7e3c0df449bd39bbe534d5a38658f47435f9d3a",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev11_0340.xq": {
+   "base": "d3121dbe91e8c5b2ffb7ace22ecf7ab32377b3c487556f5ec6af4b8002c6ce2a",
+   "category": "Story",
+   "delta": 289,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev11_0350.xq": {
+   "base": "0b6ab304afeeb3f5080ec83e52b16d2119c54780a24426b26b18f4359ae9ee56",
+   "category": "Story",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0010a.xq": {
+   "base": "62a4754d8ad41a32c1f35f1a2eb7984f2d7f2709bad287ee84262ce8ceb52358",
+   "category": "Terror Time",
+   "delta": 275,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0010b.xq": {
+   "base": "598e123e9ef2cb2d3dc2fb3a7c1bd202417ba59cc617df1c7edc01d117036289",
+   "category": "Terror Time",
+   "delta": 275,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0015a.xq": {
+   "base": "7f5f009b9e300fbc26f67a42bb0f2af637499a4d306f39c26819cfe05d9a91b7",
+   "category": "Terror Time",
+   "delta": 279,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0015b.xq": {
+   "base": "7e4ba18c79e52576dde791ff78041696db6992e339b17710b0d46ae4c7cb47b9",
+   "category": "Terror Time",
+   "delta": 279,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0030.xq": {
+   "base": "3206c5ae2fbde521b64befbf108db3645aed13fbcb01cd102cf625139219d044",
+   "category": "Terror Time",
+   "delta": 284,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev50_0033.xq": {
+   "base": "06f352c2699f6a37e434d3012cc200b216551893b2ce410cea0da5c8bd4a389a",
+   "category": "Terror Time",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev50_0036.xq": {
+   "base": "6af75a1e1b8d26f00baae537cdabfc50ee03ffad22f091e4db6398a4d07b58cc",
+   "category": "Terror Time",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev50_0040a.xq": {
+   "base": "46c63291f0e4903b65e8472120e97c84bc8879150cb5024ad3027b74ee7f3b69",
+   "category": "Terror Time",
+   "delta": 273,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0040b.xq": {
+   "base": "dfbbeb5df4a59c8aa68e662eb935c788dc653bcecca90b095ce50edf0285b9e6",
+   "category": "Terror Time",
+   "delta": 273,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0050.xq": {
+   "base": "1e44d2a2c812931805f90d799b984de8646d453df63cc38985fad732e3b46461",
+   "category": "Terror Time",
+   "delta": 279,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0060.xq": {
+   "base": "f3941698af8096d973d9818c907333efe1ef149777a0f19dbbb44402547665c3",
+   "category": "Terror Time",
+   "delta": 278,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0070.xq": {
+   "base": "a27809506f5dadb94024584edfde787b6b2dd4bf3121e04fbd92491f86a78501",
+   "category": "Terror Time",
+   "delta": 283,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0080.xq": {
+   "base": "d34b1c1074c28f1b2ec5599a6d03996b160fe54863123e8f813971e4d4ecda7e",
+   "category": "Terror Time",
+   "delta": 264,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev50_0200.xq": {
+   "base": "f4f74db4a97a21f4de891916e6c7b83f5e529d527469f33e7fabf4b463fa1bdf",
+   "category": "Terror Time",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0205.xq": {
+   "base": "971c70fc4ba9b53be9172e27e870975abdf7772b7ceb82975c2da9b61b813799",
+   "category": "Terror Time",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0210.xq": {
+   "base": "f2a9672be1d2dc7d6b050505b601971e573180c43975acda7fcf288967b2514d",
+   "category": "Terror Time",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0215.xq": {
+   "base": "5db832c5064f6b925ad061bf46c68909f154c9a417431b4388028a0d6dd22a28",
+   "category": "Terror Time",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0220.xq": {
+   "base": "becce77b2d3703299e174aa057ec13cea3cfb10b59c81c8cb89a47a44bd4c4b4",
+   "category": "Terror Time",
+   "delta": 291,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0225.xq": {
+   "base": "769dd8302070f9021aa1454a7e5b51cb99b2aaa4ecd9b82f1a2bca2d8d6c67c7",
+   "category": "Terror Time",
+   "delta": 295,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0230.xq": {
+   "base": "4499317dc280ec52e90d2679a1ce315335412f0991d9a2fb11d687361aadf7ce",
+   "category": "Terror Time",
+   "delta": 286,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0238.xq": {
+   "base": "bcdd1ec680a53f13293a248c0ecb9677a8f378d95c0da435db1d37185aceb377",
+   "category": "Terror Time",
+   "delta": 287,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0240.xq": {
+   "base": "32ca7cb4d6560b3e81e9e49cc70fd34f7f5307a1eccf83050e4aa63624eaec80",
+   "category": "Terror Time",
+   "delta": 285,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0250.xq": {
+   "base": "30ca897047dacea0384486719475ede831a530777b8ec0a87801ed0aca73a023",
+   "category": "Terror Time",
+   "delta": 284,
+   "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
+   "size": 144
+  },
+  "ev50_0255.xq": {
+   "base": "ee923f321cc6ebb2656c07312238250ce9cd8dae6d7e753b2572fab62db4f89d",
+   "category": "Terror Time",
+   "delta": 289,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0260.xq": {
+   "base": "5ed0d738f23b3827c4385926ba26d5fcae9413f30bdc3853ba3bf8332c4dddfe",
+   "category": "Terror Time",
+   "delta": 285,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0265.xq": {
+   "base": "0ec67d3382b43c9fd374d3a81d5e092af68b24d36697481ae3771fac21e330ba",
+   "category": "Terror Time",
+   "delta": 282,
+   "result": "641515651340d2e61423db7d1fbe787b1ca42f7ccaa0ef5f793f8855fe7e14e3",
+   "size": 156
+  },
+  "ev50_0500.xq": {
+   "base": "39447409fd0f1ea52c8fc729b153dc89e11547321c8f75a3207320f29f744c63",
+   "category": "Terror Time",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0010.xq": {
+   "base": "bf209cdbb331675a88d70cc1c15c8f02b22fd6c91826561ed0828187eabad334",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0070.xq": {
+   "base": "3071745a8aee4509510e0b9abacb4f605e68959b7a05243a2f6e6bc967951093",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0280.xq": {
+   "base": "78817ee4ddeac22c1b7c73397b1e2145a81a1bbe19d950cd47b7137c8c38c3d2",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0290.xq": {
+   "base": "5ef6ae72e97a92ad04eb242ffca576633e02505225fa5fd33a82636d1dded423",
+   "category": "Side Stories",
+   "delta": 290,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0300.xq": {
+   "base": "ebe051f091375e22639c654565d5ab6d166010c84cc739ad8006e5f609885ae0",
+   "category": "Side Stories",
+   "delta": 291,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0310.xq": {
+   "base": "2bd361cf3bdbce1710b5b466f43baf1cc08663a97d1a4fd3b3d528fa6e75c1d6",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0320.xq": {
+   "base": "7b94930786308e6d314fe85ad425cab20e2ccdec95dd98b50d3704fa66dd8593",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0330.xq": {
+   "base": "ddc6dd04dc4f4423e5ebdaa061770547a5602a87dbacaefda6fa879f7d79e87f",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0340.xq": {
+   "base": "c617488e9bebab6b709b92fad56a0101065e5cfbd5871f6b8111a1af6054015b",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0350.xq": {
+   "base": "4a82cbfd6197b7c104b2bf948124b5fa8cee7cd9f304a3885a21085a7764023b",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0360.xq": {
+   "base": "d9ab0311be4f235abb522fd4b887d357864028955b1261f6a3109a0227c9924b",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0370.xq": {
+   "base": "3f1be489454a425d59144bc75177f178516a2d23f98f39e0499ecc61d8645b35",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0380.xq": {
+   "base": "6f6fc01bd0c5e48b2d0b0159cf1cc5e6f141f6d440c9d852edbc8c29f5ef8939",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0390.xq": {
+   "base": "780b9db4b46054e0cec8c4b9a419d963ebe16724b0dde6e83a988cebd563488b",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0400.xq": {
+   "base": "acc37b278393e53a55b2c42dd76edc8c92adf41e7fd5cdafe7c9fce8e1ba626e",
+   "category": "Side Stories",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0407.xq": {
+   "base": "8afff39ce49aec50372941985451527f79f302787560809d94c38cc967b5191f",
+   "category": "Side Stories",
+   "delta": 291,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0408.xq": {
+   "base": "b012c283be67ed138ffce330746a3b68f82ff63c90c28a88797c29d81a55dff0",
+   "category": "Side Stories",
+   "delta": 291,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0409.xq": {
+   "base": "105deafd59521e5804b13ec2f2896b905aaf83c18c97c57e4620ef3d7de95514",
+   "category": "Side Stories",
+   "delta": 277,
+   "result": "0ae392c7940022256a851fd6ac9e53781d85bd5731d3afa7753c89aa7c4d9164",
+   "size": 136
+  },
+  "ev51_0440.xq": {
+   "base": "38391e7a07b72e5cff084a60705af56724045986a0d3e5523e68dd2b12dd5598",
+   "category": "Side Stories",
+   "delta": 330,
+   "result": "9a7c7fb01f46b48ef1c4027e8a012f09206f76576978e995e566d63c1d7ab8a5",
+   "size": 172
+  },
+  "ev51_0450.xq": {
+   "base": "9654007d5841f6944285329cacc61c09df446d7627744b8557d275d02fa97e7f",
+   "category": "Side Stories",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0460.xq": {
+   "base": "96792610b2c08ed7e579195ac7a024e14b53c0115d218dd2f85c3f83250f4b06",
+   "category": "Side Stories",
+   "delta": 305,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0470.xq": {
+   "base": "20d41e0b03551ca4222ad6f2f3d5d7d8733c9e886156e47b6a21a5d83c39df78",
+   "category": "Side Stories",
+   "delta": 285,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0480.xq": {
+   "base": "91b47864427fcf9409daa60dfa524ff2ed0b6f56e7455cf7361016882ca53836",
+   "category": "Side Stories",
+   "delta": 302,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0490.xq": {
+   "base": "05529d88dda5be7fa755d67a1f76d3bcee5f6bfcae923e99279e830b12ca829e",
+   "category": "Side Stories",
+   "delta": 315,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0500.xq": {
+   "base": "8844bb99710eed5561bf46ad1a4e497da3f2e7bf89856437a65c231795cc0425",
+   "category": "Side Stories",
+   "delta": 312,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0520.xq": {
+   "base": "db4e6ec32ee34c40c42cfdbdf1e699a0b16ee3760bbb21f08024dbc2b8a9097a",
+   "category": "Side Stories",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0600.xq": {
+   "base": "6911abe5c5d132d6c7c1781699ad4ea47e532a748838ed13d2a120f06de5d0a2",
+   "category": "Side Stories",
+   "delta": 308,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0620.xq": {
+   "base": "45994cbdb7162a9a29e4f85bfdf939acef9569bbd9e20e85eec1a8c46d0fa06e",
+   "category": "Side Stories",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0630.xq": {
+   "base": "125d2141a736361594af681266f8fa0fdb211df27d1dd24aa03ed44b072357a4",
+   "category": "Side Stories",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev51_0650.xq": {
+   "base": "ee7378fe118f3110fb6a06d2fd653c20fd8c46e21e24dcaf685db3fbd93ac8eb",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0660.xq": {
+   "base": "d3cc7bf08b132e5ee334881b346e558855693543c3ac98c779de88c6c22e1fe7",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0670.xq": {
+   "base": "e9dcb46fe6d2d47f3b6e2aefcb5e23de926c271ea58a8b4780a10356df2b64ba",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0680.xq": {
+   "base": "9294effab675074b2724089f846edd0e79ea3f8d26bdbe71a03b0df7c7bd5638",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0690.xq": {
+   "base": "48fa7b6ce2b0ea61bea262512e5909cdafee4deb14bb716610f5bbd3f284f5f9",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0700.xq": {
+   "base": "66368ad69143aaf187d9a074d0bbea6aa448c4b9627f327dd60d3950216faab3",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0710.xq": {
+   "base": "b8dec82d9dccebc34ea51510a0b784064994dee34c69ae7e0e6b69a9603c075e",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0720.xq": {
+   "base": "eb55cf67b0705e6431e1ad429246990760b43b8dc19dba4e773eef018bbbd1cc",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0730.xq": {
+   "base": "6df003b213af5d39488cc7320ea5a310d84be97ceddb8aad447d60ab7ce7b189",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0740.xq": {
+   "base": "aeedc6d7909acb2506f0469d683dbd68aa0f5af97a6163cfa755e7c307042f77",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0750.xq": {
+   "base": "4387eb15d0d65b82e1197e068f65427641de2117c711b94bcc2a7f8b2645d314",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0760.xq": {
+   "base": "5745f37fc56d9d085f6a0a0cca1d335678ff7abe63522847460d1518543b4218",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0770.xq": {
+   "base": "9cd9ddbc614ea8efb74efcdc21b28426b6aed09fd0ecf4e5b0cb53fb0dd9821b",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0780.xq": {
+   "base": "f739093e0d57c4297acbf8bbe9713076da0d7eb1ed8d512e0111e7c19688b0a4",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0790.xq": {
+   "base": "d7cb20fa1d9f2fc6f8863ac8581ba20115036ebe3ac054b041dfcf63174c0b33",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0800.xq": {
+   "base": "d3abb950bf44f1cd8ba2daa5a68aaa63f7e549c71c5ea40f7cc7c7f331dbe687",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0810.xq": {
+   "base": "0b27d356715008ccd4f6f404260340203a6600b193e157b4ee2a3cc2ef8c0dc2",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0820.xq": {
+   "base": "4d874deb3f1af32fe83fb9d86b80049971e98a8f4c3bccf021ddb18857ca1089",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0830.xq": {
+   "base": "eda3a5a4679ea18b669f1584ed14ecf2a71b88a5e5a9e474fa632baa829fbd46",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0840.xq": {
+   "base": "b11e7d3b5f2147d0c16f7d61de3aa9fad20887d5320216aea94afc2e212a3e0f",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0850.xq": {
+   "base": "c450a1bb2bcb9edf54b1f0e9b642e89118ef323b1599e8b635efd948cb369ffa",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0860.xq": {
+   "base": "39f0dca835f3550982d55daf6d1d8d7835ee3a65c77ac7de7eab535dff334d4c",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0870.xq": {
+   "base": "1ad68a82fe9074bbeb9ed660aa463f2d7c7ea0ab9bd2849cf7cc07ef2498e492",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0880.xq": {
+   "base": "fcfb5710d8e4b335ba8f1cd1d34533cedf5137918203401e9dbdae1e4c60ea1a",
+   "category": "Side Stories",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0890.xq": {
+   "base": "cad000a9838fe61265c6874bd096b592cc6afe18bcdb63816af67658350d1d00",
+   "category": "Side Stories",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0950.xq": {
+   "base": "bc2468370f78df163fa0ef407da55ca31ab131333361ebb737ef18c9c3daf8d1",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0960.xq": {
+   "base": "ef0889aa3c48b9cbc07ea7b48f0b43de1b6f37d3507a2df531c2a0d4d00287d3",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0970.xq": {
+   "base": "965efa6b7e4432c77cc2e35ae47888a0809c2f9914ca12b0d938d3eed5507f59",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0980.xq": {
+   "base": "007d00930eb5017048b1493a96671cccbd48db14aa31bc0dc887ed059c94f0e4",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_0990.xq": {
+   "base": "8bbb22bd1f885554777de208947a0a9789cd4cdce2d90b57b28f1265fb86ca3f",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1000.xq": {
+   "base": "c215c644682f2568b4840a64278f3cb232f4e298a27bbf5585f838cbc009f924",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1010.xq": {
+   "base": "c4ec9f17d7bdfa6d3362412c50cc77ba60d1fe6a17298f902fb73760bb7af14e",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1020.xq": {
+   "base": "23dbee3fa0cf0d0d3892360e4c2bb0e3a0c922f90f5d04da7b3955522ea943c7",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1030.xq": {
+   "base": "4cf38e52e10c6a40fa5eeec758705b8572e0b7fd5ef70efe6f6503b1b9454a76",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1040.xq": {
+   "base": "2c4283bb0ca4a26558319f3e93d3ee89e8f2a320617b4a2e1f5dcf41a168d6ab",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1050.xq": {
+   "base": "4e8c13ae62cf0d79472d77b5a84f0b9f8d726f92d663f82354c6eddcd1a4aa4c",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1060.xq": {
+   "base": "1ec9f4f11b134bd9814c0617164ad323bb715c56b46c237f8c0b1e2865a9977f",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1070.xq": {
+   "base": "6fdab693546a2867a1809b313fa1c0d4cfe5fb3701cca585e56af6305e62e494",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1080.xq": {
+   "base": "be48a4a2c243bbbfe0a249fa7aab8c665734ce268d2fed2f15a9364a7ec8865d",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1090.xq": {
+   "base": "a3e10b60d798254164b2d68027cf9b7feda73997d26338e99f75959850f5c800",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1100.xq": {
+   "base": "1d854217cb9a42a9b2857b3a6392e6ee662c004cf00da4ed9e633bc1ce8f60e0",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1110.xq": {
+   "base": "e4dbee8b145746320512d73805b5c81a3bf6a753efc5098c68cc49e61ac81036",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1120.xq": {
+   "base": "7951553bf346c7b5ec6adf5ab1266cd22a6289db005c2b4882f9f1dcb35b771a",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1130.xq": {
+   "base": "cfd87156c48753f43cabc2fe3dd607d73acd47ce2e9da3ddd595a0ee69ff23ef",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1140.xq": {
+   "base": "6a024c2b68f307dbad96297abe8d9fd246529984621cd263e6f31259539f7ebb",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1150.xq": {
+   "base": "37f2e0d38a8ceccdcece0f83e111c0921c025d56e772ab525b1dfe198ae1feef",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1160.xq": {
+   "base": "7e8b0f025ce8f07edfbcc789bef0fc3c3f7f95a5c99798d4ecd05da337fbd0da",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1170.xq": {
+   "base": "51a6e22d72878d60fc8fd6c5fa97c8299b7ba9e266f58166a9079ae748fdccda",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1180.xq": {
+   "base": "3c5730daf3c1b754dabf734349d3e4f8c31a15b1842cfae0619e9fb216547e44",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1190.xq": {
+   "base": "c6b0b3d8c35fb483ba69122f1ae0970070a60f40e356492cf0c4a02dfd0621c3",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1200.xq": {
+   "base": "55b396d33873f23a76ec8c390bd5b3fe26fc9cff39857bd5ab742dcb1c0bb73e",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1210.xq": {
+   "base": "76666ce98fe3e09d10a74398740f4a6411644f07f0990cef057efd28b95f50d1",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1220.xq": {
+   "base": "b8270adf51fa77ddffed8320adf5d7c460c38eaa9c967cd8184ddd547ccdb6cd",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1230.xq": {
+   "base": "bef84fed945849bbf1ae9918c042bab2f5b6bb9a897650e85a338b010bd22897",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1240.xq": {
+   "base": "149c10184fbe905c923b978ee55a22054c46e25ddbd18f5e55dc60d4a4538b55",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1250.xq": {
+   "base": "a3100e2b45dfc01a4c704d4cc9e686cfec8ea4c9b28d5452948ecdc139959f7f",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1260.xq": {
+   "base": "adfaa8807e65ed8aff3328281a752fc4ff0362f2de2ca037c15ee8320a6c4876",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1270.xq": {
+   "base": "5307129102e729e859fdf8277d8708a7dfb168376ad7378c6063a00bc4e3f0b3",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1280.xq": {
+   "base": "6369d5730867948676aefb92a5fc721e04c70bc867f52c6633dd3a816dd06dc3",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1290.xq": {
+   "base": "f345e1f89c71ad2bdfa77c59b59401ce3a22befec93cf2f393dec4a48c4c5de1",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev51_1300.xq": {
+   "base": "407bd77bc86ee6643e900a42e068ed3a279c27658c3a35b90b0fabf37dadb590",
+   "category": "Side Stories",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0010.xq": {
+   "base": "d5d3660964c5a9bc8f349a59139f1a1559aa393db45a40e0e0fb61db1a8b4cce",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0011.xq": {
+   "base": "db787a6d3e2bf8112e1f56ddf4e40015c4edab9756ee2a25559ed42dd33dae36",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0012.xq": {
+   "base": "26e5f4e7e0d8b94e5c20aa1c33a2b6a22d478754a5930208e36afefa0082be57",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0020.xq": {
+   "base": "5e5deff8e27434fff8666a69c032c5ef7fdf3ee0a13a57d76e4604cffb36d871",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0021.xq": {
+   "base": "31eee8e0333026e49210637234d11cb66bee33a5c17a05fe35c8ced6dd899c75",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0030.xq": {
+   "base": "aaa2b13f587f4470034c28686c92a58aafe6ab696df98abf59bbf3fd0d08fae7",
+   "category": "Quests",
+   "delta": 287,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0031.xq": {
+   "base": "3408943d5979ba859c881c798438d5e0999ff16a9d75e2c999c8ea19aef1f8ab",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0041.xq": {
+   "base": "7ff9c1a41a172befd0f53afa1a351b1b656092770288692df43fdb375efc1e50",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0051.xq": {
+   "base": "7e3bbc4c3f969eee423f8a79e94f1870d5ce56c2aca04c5121a947902da99edc",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0052.xq": {
+   "base": "f33d1f70b2fbe0e54f96cada979a464c6aaa9affa832e8bdf9e11cab1dfa054b",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0053.xq": {
+   "base": "edad87e9a2f0bbfbf835897d072f7875766828a1a97bc0b234c464bac46c5625",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0061.xq": {
+   "base": "154a7227b7dff65a50e07d9a3020a3aff5c28c4b238a54527f5ad75de2e7ce22",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0062.xq": {
+   "base": "e08cdfad3cb75f899e1bb2f1babff1e30a0ed77aab1a0059f7d3a0bcf0b6cad9",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0071.xq": {
+   "base": "86b365bdf00d1c227051d2a99155d1e5e13b9148f82b15adacfa9ed62c18c7a5",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0072.xq": {
+   "base": "173a1bfe36bd554dab97e9130f62f093f6846a0b0aa313172705b16aa785899c",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0081.xq": {
+   "base": "69f361f80e7617e05ea30d8d3aa12c2a697de8d812bb75084cffd9a3238109ef",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0082.xq": {
+   "base": "f3fcb928b8965441944f27efc5183300e730fc53b3e704e71db5252f85a46b57",
+   "category": "Quests",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0083.xq": {
+   "base": "321d9041318f3f3e6e4fb770d8612280522bb35b381b46b82bb499933f7acb31",
+   "category": "Quests",
+   "delta": 276,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0084.xq": {
+   "base": "bfea7da7a983c594858f3a21b13e168d9151b80adc38bd91e71a3a95ce6f2ab7",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0085.xq": {
+   "base": "80658b71ff63357f4b1286630e9fb39b9eb74331effa33cf4c361befefd0d785",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0086.xq": {
+   "base": "11a812783920d4b9929cae661f6be058e8e2518e64792eb9109a4cb6ff50c8ea",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0087.xq": {
+   "base": "f46239b277998f917a4579eb1f86a2f1bfc3f67d7eca4d34a59e6f875d484088",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0088.xq": {
+   "base": "1943109782ceaa8e9c074424dc987bb8e75932583446795a682b853a37d64712",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0089.xq": {
+   "base": "d4e34567b73756cb4deeaef92c1ba03740bba59b5cbeff3aa4c4e4b7ae7365bd",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0090.xq": {
+   "base": "897eb9af8bc7301108f565b7867091b2df2afa76333afd07903f3fe5b2c448f2",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0091.xq": {
+   "base": "674cd4f60d1bf3d869b5eeb6a87ee061288e96564ab339dbbbbdd1d69591a5e1",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0100.xq": {
+   "base": "8a20273753d902de8cc1ccecaab454b79d4f4c0b491f5383da0743e884abbfd7",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0101.xq": {
+   "base": "a9afcedfebb6798bbe9f9b086282ea3c9601a4a074bea0f9e70fb8fa2dc19e26",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0102.xq": {
+   "base": "4528ad420cc7a5bf99eb506c8cb512a26840a755bd0e25ed3be9230bbb4e18c9",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0110.xq": {
+   "base": "bdd592812bbe6f34c925aa9a3234d26c5c960969cff9a78421dd054761e60008",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0121.xq": {
+   "base": "3caa81903862d37200f061fa313a85cea11410571d857752adc419c09be8c3d2",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0130.xq": {
+   "base": "25afaabc000887fc286942b3d718cb0762b0cb998f3b04ad83c04370c9ed665f",
+   "category": "Quests",
+   "delta": 290,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0131.xq": {
+   "base": "d0c4dc904f9d4ea4a276ba80156db7442cf0423a39c05dde3a8dc17f4d830c27",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0140.xq": {
+   "base": "484cd21be1d154edd1bcee3bdcd311232b6f1c4b593a4f9e3f296ddb406179d4",
+   "category": "Quests",
+   "delta": 286,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0141.xq": {
+   "base": "4cfa8fed8902c4e4f215397a5a8fe7d4e79dbf45ac6005a1a10264289bebefaf",
+   "category": "Quests",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0151.xq": {
+   "base": "4919af630c9313ef8a7f552c74a02ba3fd098bc72c5be30812497021c6f4b57c",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0152.xq": {
+   "base": "4926b0fd9f562f0883124b58c55599110a33eb7ee96da9d09480bce64e08d9c6",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0153.xq": {
+   "base": "7cc0697c93490706d48ae54fa8e8ec9bad9282048d6d8fa0273e9d34d5483c49",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0161.xq": {
+   "base": "d4d081e8ed1d603c70935d0e1a5f95b592f705c3123b3c6a1eb984f4dd3f9f20",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0162.xq": {
+   "base": "7ce54360a17a0e707634388deffd8150f9dea96a637236d9de6843a5dab6b1d0",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0163.xq": {
+   "base": "467ad8803bc8ffcd61f7166c0a7e408e3d76239077d351a0f7014e674036120a",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0164.xq": {
+   "base": "e4ff003f639f4707874c1565ee11e5b629cf262d509bfc203c8b025f67510fb5",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0165.xq": {
+   "base": "af6cfea6793b1339a2e80695b15c2945dc05ec172d60fdc1a5dd4c780e322d41",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0171.xq": {
+   "base": "e441e661f7992a21a8e0416638256bc599229d8d50e68741dcffadfe39276749",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0172.xq": {
+   "base": "1eae51dc318dc94a767c170289d4a378cb6fc9903aeed9a23c2bb88acf1dd8a8",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0173.xq": {
+   "base": "667666bfa29348ad8f640a86eee5ea3ea974a91ed8bdcccd3f4296920d25b1d6",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0174.xq": {
+   "base": "b8a2c8c2eeb07599382ba0b8daaa9267cc5341b9c3a015b43861ce93519166da",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0175.xq": {
+   "base": "5e64c4d2853fa91407e568555db0400f6e7b027eb4e59919c4c31ae46cdce185",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0181.xq": {
+   "base": "df61f24cd41ddc2a4f1cfc118b4de58907381211866005796c3f3aab0e7530d2",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0191.xq": {
+   "base": "e0e0ec9ae0d9352f3797e9121d2b3833f4195d9b7b3f4a432cd066af4be35652",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0201.xq": {
+   "base": "7bcac5f34ced3eefd5a78e6b32488774d44e03b14014b73f8c2d43ea6bf9e484",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0202.xq": {
+   "base": "799262f30b7278c9254435cde8dcf197b6800bf86ff7fd2bcc143d4db45ee41a",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0211.xq": {
+   "base": "dac31fc56d4ce75a9df80ed687a024d611f6775dfe4a68fed58a7a427fd587b2",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0212.xq": {
+   "base": "694f998d29f8ad92b0bab0369977db7396092e1d50dd605da8245ca6638b8331",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0213.xq": {
+   "base": "7ffe2c239d89177f5c7a6ee7d4e833a76d6aab8e29c8975ffb83b67416a056ab",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0214.xq": {
+   "base": "47bc29d292a9d0baacd2a774baaaf8714ac906efc8c5c490ec84b907888772e3",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0220.xq": {
+   "base": "66dd7f0952a6c26212e794cf8a53b8bd38e4ceea3b7157cc7400e184d3b038e0",
+   "category": "Quests",
+   "delta": 288,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0221.xq": {
+   "base": "5d50dcef5be2c58ce2860996d4aa7f70efc0b348fae62e7c3970dc22b1988f71",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0222.xq": {
+   "base": "1bca840f0693d269e49a167d872c689e65269c49afa228a0e9af6a3121f7e69f",
+   "category": "Quests",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0230.xq": {
+   "base": "b7c539ffa012f0908d27f9e0c0b18fa37719229c535805dd54a0230e8d710db9",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0231.xq": {
+   "base": "a115360b91e53bc52e684c3718446e647846c801fc6de6da3e53ef159d03eb06",
+   "category": "Quests",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0232.xq": {
+   "base": "8cfc57bcdc64b78db09e12e0be5deca25e736b316bd42faab94aa96d877dc931",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0233.xq": {
+   "base": "012cbd76b7f238759355af11e2d80cc781ab583550e465b470b094a33aa2a3a1",
+   "category": "Quests",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0241.xq": {
+   "base": "fdcacc863a1e952a224420cf8d4d76a621f18f8ed9a44c67f6431eaff3f11595",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0242.xq": {
+   "base": "214ca807ce67110be89cd8c91797231a5289260d49b1244c4ca811b27e9c83f7",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0243.xq": {
+   "base": "c8cc4245975ddb6baddb41445a60fe4567288fcfc326324ef496d7f45ca7d2ca",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0244.xq": {
+   "base": "1042813bcb88c29e2a7d715f61e856c2c56268aa579bba9dd249011b95e28371",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0270.xq": {
+   "base": "2203f5294b56f93ae3323b74ba3ef4ad0c98796d7f0e5f51802886c5978b9134",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0281.xq": {
+   "base": "5aaf14b45ae06103aa48db69cf373fcb202e5a7880c9208960a75b08f4e6be14",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0282.xq": {
+   "base": "0cae1f56e815ad6116729ef62138151922638d2818a65c06fecbd44edffc3d67",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0283.xq": {
+   "base": "7fe76c03f4fb207677b420124b9694577fb6090fd13c2263cd37ac6cc1642812",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0284.xq": {
+   "base": "1c9e30a9109a3a3394df90a04ba41d45e12c6a7584f0e1140585a316f95d8515",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0285.xq": {
+   "base": "0d479973bb7703621694f5f651982d5088cd47306a33400880d0945b85db0ef4",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0286.xq": {
+   "base": "a76beade17aa94f8af7eb6352d5b1218e276dc7877034faf14b645289cd52e0b",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0287.xq": {
+   "base": "58290af14a011b2efcd30cbf80a3757f8fb3a05b28dea5a4352a9da5036b69f6",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0291.xq": {
+   "base": "723bbe0b9b1efa89e58ee523029513b98ba3b92f44e0a2d3ab8d06b290573fe0",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0292.xq": {
+   "base": "6b399406fe6808712b806059f5f101626b92fc27b76b114cef627daa717f78c0",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0293.xq": {
+   "base": "73abcbfb65427464b660c47aa9622d1dde11b6e2c15c2d3126fc9cefba987d4b",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0311.xq": {
+   "base": "e227c7c1d75eaa4071ed78a3ca1435eb884d67fe2d33480a911e4894070f249f",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0321.xq": {
+   "base": "50847f3b77b84716b8c395b49d72f134aec43cc7fd89b9255a33f2b916491fcd",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0322.xq": {
+   "base": "b550d18e58c087274f16679315199056f8fda22a05f264569a4323f902a73196",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0331.xq": {
+   "base": "e59ee196c918debe7c20513ae1e97e2f6a665570b467ade3eaee0c2e7d77eb23",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0340.xq": {
+   "base": "2b544a86580e5da47a12b22efe6fca6e701af065b56106f04ab428c4a886e5fa",
+   "category": "Quests",
+   "delta": 293,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0341.xq": {
+   "base": "aebacfbc24a9ee7e380e1644c0d83993bca1c26ee658de5c99d5261f9cb087b4",
+   "category": "Quests",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0342.xq": {
+   "base": "6abc0e692cb1c6734243316e761e22fc080a8edd3921b8e94cdccc8b34fc4eda",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0350.xq": {
+   "base": "e507948d9affbfe89ccafe6f5ed74e95c0027dc773e2ceadc3a224ae92e651f5",
+   "category": "Quests",
+   "delta": 294,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0351.xq": {
+   "base": "8fbd13a0e61bd740771c78f5ee0dcd3601cfd777fdecfa2cc11b9643bdfc7171",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0361.xq": {
+   "base": "457e2d0d0aa1e89c181ca4b2d486240a094e5d2f93214c8409e07eeb69eef2a9",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0362.xq": {
+   "base": "2c713520172f5f696fc01a504b80da2396e27b40d508ba59193f89dc4eeee02e",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0390.xq": {
+   "base": "d215af60939afd76415d69e2d8cd3ab9bf1a78717685dda2b3d8d86b2d10a7fa",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0401.xq": {
+   "base": "1fcde9ad1bc7cc511875755a2d7d1349c202fb2868ef11f53a45e545f2c5564f",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0402.xq": {
+   "base": "0dfa296d1fe13284da8aaf6449d5a4aa0b6808e4bffa07e475d94a282b654940",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0403.xq": {
+   "base": "514778f71444909e86dabd78c2d92bebf3fbc1e17fb74878e78c1ed71cf04b12",
+   "category": "Quests",
+   "delta": 283,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0411.xq": {
+   "base": "cea0b95c7a9d16c91d784135ef81747af81be800cadba2676f7424fbc0dba673",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0412.xq": {
+   "base": "44d645c6bc0c64def79103e237dcbe6abadd0bc7cd1ea1f62928fa1f93f556b9",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0413.xq": {
+   "base": "fba7aa00c633cdb1d7d69985febb81e1e60a1ba7a2151e3df89e47fa872ddc87",
+   "category": "Quests",
+   "delta": 283,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0421.xq": {
+   "base": "c9e498fe1afb1a1dcf3a9a1ff30c17dea92f60bec8a96e617eb783499c775849",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0431.xq": {
+   "base": "259dbf0cda1f206703a98575065baa04d664107483c20d9e02b991be916acd06",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0432.xq": {
+   "base": "71f54700aac84a363ff5480a41cfe8a1bc93c6e2d55be35e373c7049e0a990f0",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0433.xq": {
+   "base": "f2ab7c8398c6c542f6141d53393623ea3192cfec073b9431e452936ffb2fc3ff",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0441.xq": {
+   "base": "fe7e1a636b4be1837207723984914c784860dda9e0be77cb60759605b4fec15f",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0442.xq": {
+   "base": "7600a65e5411e24f60f9ca0d4bc52c43a69f06dcc912ca12e481c75e28f15f26",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0443.xq": {
+   "base": "a631161cd047fe0e728f152b5b34170f3243c77b5d7cc3f6640eed2696bf60ed",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0451.xq": {
+   "base": "92a93e126dee345e7df124b97108333ce16060df4daf7a690872d5104cf776dd",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0461.xq": {
+   "base": "e3ebf6161f4f223b41a6cdb00630ad09f6559518ec085a3fd0da874cb86a23b5",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0471.xq": {
+   "base": "65079e0a73478c6a9fd118999488a1188e35ecc84c885c76a15e826fc324d9d2",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0480.xq": {
+   "base": "c1ac000570645437907867f7c0a0f1d69c64385477717d584a16e252286f61c3",
+   "category": "Quests",
+   "delta": 290,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0481.xq": {
+   "base": "98c3ab05b97a3d076bfd4c046c45ed0cfc0106f8c70baa32696841dfbd0f26c3",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0482.xq": {
+   "base": "7dde762d925b3c4a9e6bb49d61f3adff6eb7a0fa28f3c070666418135f84f032",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0490.xq": {
+   "base": "590eff509ce47d40066c5e4fd2ab5317f1d9bfc8b27a91b62777f0bd0f60ed8f",
+   "category": "Quests",
+   "delta": 292,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0491.xq": {
+   "base": "25dfc63864103de0bb11b7bff5eefaaf6de244eea259656ccc960bfa1bc5c0f4",
+   "category": "Quests",
+   "delta": 297,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0492.xq": {
+   "base": "3bb6736e02365ca51300f2f881fa4cb815012be0b7b06dfb2e31a742ed1f81ee",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0493.xq": {
+   "base": "efa9f294af56fa3a9613ea1b2d0448db9e9337226375b2b8ef945bdf180818d3",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0494.xq": {
+   "base": "517d5df4b83d9a951cf3777e2951fd016c81dcb5d6c39361930a1c3b951e46c3",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0495.xq": {
+   "base": "95eb8281c25d3a3940062a887aeebdff1e9cf91462fad90ec8245b75dabe8f80",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0500.xq": {
+   "base": "8eb24532a55c305bd0a41f8f536379809495008722b7ca2bdba64a883673ff00",
+   "category": "Quests",
+   "delta": 294,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0501.xq": {
+   "base": "6bd9e36e818192384822d7292f87bbf51d02264384d60da06d39689b341a2934",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0502.xq": {
+   "base": "1611a278217e9af587de449197a5e78c2815c04a53b58feeb39154a3c8db4516",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0503.xq": {
+   "base": "2ac67db2a3678ed72f58e57d9729bdac728351e2d565c2cf532e2326052b0b3c",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0504.xq": {
+   "base": "63aedd2cc3e6dc3aac65c5768b028614944281920c3bff7fb79e5f53dfb71774",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0521.xq": {
+   "base": "96863f39b8026ecc3a0e2bfa7b9829a8ccec0f1b9917a19b4fa4854e2f50b0a2",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0522.xq": {
+   "base": "40fa017b448a0733de883ed4ee7aef3872676d87e0b1adf92ad4068d56b34fe4",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0523.xq": {
+   "base": "7cbbec245dcb8fd68f6894ed8eb8b4ed9d75f51008c50e8d10cddd9b069ba4f9",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0524.xq": {
+   "base": "6716c4b7ecd99468665851d88da4cfe5fbbad20a1ddd4a880f5d7cb0791a4193",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0525.xq": {
+   "base": "1a041b05617c763f624e04f4ab619476877348e16130f1a296a09406520273b5",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0550.xq": {
+   "base": "06071031d140087ef6c28e2236c47dd4f3dcabe244b6c24359fea577cc0307ee",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0561.xq": {
+   "base": "f1a393d49d5a3c73f7410e074aec20f55cd334be6c73b028719c6a9298286b59",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0562.xq": {
+   "base": "68822efbada9e6c7907f825aa19b153a22e766e03cc75bfd707aa1cbc72dab08",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0563.xq": {
+   "base": "e91acfa154bdc821a27c064f9fe17e209b2b4d213190264374b0298568c10f84",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0564.xq": {
+   "base": "219b01a2e7febca8cb0fb2fc1a5a331d76d8db69a94331c7af047f52321997b1",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0565.xq": {
+   "base": "d287dac149ef8b5982065e2d8f751bb485e6347b571c8a5a59cb665b06464c45",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0566.xq": {
+   "base": "3a382d7a0e0336f119517e84fd20c1b1c753578f003f9c7d193563a66a20f0ba",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0571.xq": {
+   "base": "5d981c7853ca51b69dd0398b66047e73223b36c2793815176ca8c8402618867a",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0581.xq": {
+   "base": "e28e8474370de998fec0f49f3f1b5ec9984c3ff98e028bd4210ddfb95ceeaf97",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0582.xq": {
+   "base": "591de71dad9e8665bfaa62df6e295bddd7694a97a25ac0a11944a80184b29359",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0590.xq": {
+   "base": "31ddb668fdb98d44cdff3d6a516bbae1ad47b1f2937aab881ed4d0138bb5dc97",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0601.xq": {
+   "base": "7d5f51f61e51956e14121e07264db31eb634c7ab618fb53b74ea764578e771eb",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0602.xq": {
+   "base": "fb8acf24e91326c9687b63fb8ce35258f1f00d0e0a78e4302c12594bbf51306a",
+   "category": "Quests",
+   "delta": 268,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0603.xq": {
+   "base": "05ff194ee8b5ce962284f87e74d04e031c73c187084c486dd34cc8fbd59fd41e",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0611.xq": {
+   "base": "7ac9b3b307fed624736aca98216d0203029f09a27727c28b02bc30fab51ad468",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0612.xq": {
+   "base": "d2be0595a4220d4387d3a3ca7645898370c2fb7844c9ce27cbad74ba7456a4fe",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0621.xq": {
+   "base": "beeebca4a5c45ea8f3469e152bd66992f9b539ebcd136a9e1229086e7e83e951",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0622.xq": {
+   "base": "828aa8229d76ad59c21290b3c50a1a6d0fa59f5177fd7c72e228ee19dd5d790e",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0623.xq": {
+   "base": "14b62ad9a3e988e51cd3617a4acf366ffa0ffa5d05465319d2c322f13f2b028a",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0624.xq": {
+   "base": "5d0bd19d1704282ce6e86e3243ad1fdaf9ed2da968807a66b85a68eea5eda0ba",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0631.xq": {
+   "base": "798d3ef57364928f73a68f24771cf0af081141e7ada5cd9b4bab5eb90ecf3ff5",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0632.xq": {
+   "base": "9ce2e504e6331280ac35ce78b72f71391f6ccb8229b0169ecd518e3702763060",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0633.xq": {
+   "base": "733cea4892b3c37018dedacf7507e888db4f61dfae3f810c73581c5a12877634",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0640.xq": {
+   "base": "af992b20ff5215bdb76b701243b876758b8c381827c3359c25615141864457a5",
+   "category": "Quests",
+   "delta": 288,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0641.xq": {
+   "base": "d615921a90292584efa555c606fd827fbf41e8ad401094ad1fdf5884f2665333",
+   "category": "Quests",
+   "delta": 294,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0642.xq": {
+   "base": "0417941ad53c3946bf348ac800e9ed34cbe0da993679023fd759672362755eb1",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0643.xq": {
+   "base": "87d89929b7f106c477c53c1fa9206ed50a1b907193dedb3b8c12e925dfdd7904",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0644.xq": {
+   "base": "e40787e5d4d9ed750dc1058d7e02e8b0cbf608f8e1acf6e8de4e44d0fce00b78",
+   "category": "Quests",
+   "delta": 294,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0650.xq": {
+   "base": "5d9a474d1e5b4d88c6fd61c20936f55e820a3ea2ae7ae709b45e3784ccd0cd71",
+   "category": "Quests",
+   "delta": 291,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0651.xq": {
+   "base": "266aaf945b610ed690d69f51ebbe6c34b00068174a89f9bfa1022b4555ed45c5",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0652.xq": {
+   "base": "c1ea11fb6782774933f8282548831a939eb39ae64894b4026f0f0d14205314e4",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0661.xq": {
+   "base": "25cba361934a0364e02c12c075e25a43cadba96f54b2ebafc66c0f00e69fc6d9",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0662.xq": {
+   "base": "e40d21ffb2eadf2b15d1755e19c26a802de2b38697c6d7680b9909aeb4c4ab9b",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0671.xq": {
+   "base": "4a6a8a800d8b6aa95238a13202dd83155e4e3dc5bf430dd18555afc5afedb374",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0672.xq": {
+   "base": "b19141e3bd476b2c7d7ba93571da111213a05c8c28f296c235f42b623052228f",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0673.xq": {
+   "base": "784d834dc1bad1e993fc021b4399a402fbca0d3a4a8d197b7b14836e231409e4",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0674.xq": {
+   "base": "486c5b0ee0748e4e8adca62280d0ecc7030fe97540150f7f378e72f03ecfa371",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0675.xq": {
+   "base": "58c6e1a8688da8172898ac546a54430245a73e804d9bd885717f63148581d75e",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0700.xq": {
+   "base": "567525dcf40e67b75d4f38184d1374bcfe0e72cb3731af36133eb497987fdb7e",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0701.xq": {
+   "base": "38bb860bd29c7908ca4a7d21ea60e5973f7cc81519dc20ac1eb279797c597b4f",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0702.xq": {
+   "base": "4d066e67715e73a7fe18602901a7cafa96273a680a9d66d0a2860b8602d3ec0b",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0703.xq": {
+   "base": "825f49ce3e664d068a694a5cc4ace1a78f994dc319aa7ace8348536596763d7d",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0704.xq": {
+   "base": "fe6d0ba5d577ba6404b01fb9c85d4fd221733e76831fa87419d061e9e96642eb",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0711.xq": {
+   "base": "5c917313c208a89da12015e7504dff02f37b4152b8de053dd2e2ebab9850e9c9",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0712.xq": {
+   "base": "0d67feef91340a667acc172166ddc0736f64a202814787a5312d3224ef6f7c5f",
+   "category": "Quests",
+   "delta": 285,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0721.xq": {
+   "base": "0628237deafe22b79a68b76757a2e6aada5f3827e3b56dc8f03ee2dd43188272",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0722.xq": {
+   "base": "f325a7195bfc8006601800e328444967de99d7e434434ec1d615bb5f32ea42df",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0731.xq": {
+   "base": "787804f04051090d353357e735dcc45577bb39e51ecf474d98f264805b01e6aa",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0732.xq": {
+   "base": "938586f5fb020baccefbdb784a7452d81182fc0a03c775bb7de7fb997c8edec7",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0751.xq": {
+   "base": "3a99025c0fd3862bfe6483332fdebffce868f6ea74eaaad2c75ff608ee5d1a66",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0760.xq": {
+   "base": "0644cbe4c66e9a97e1338ac3310a53d56d7d5e82fd473b1e7e5a87ec3e1352e2",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0761.xq": {
+   "base": "1a694ab0a51b2dc965618f27c64ca62d896b6f6abe9c13251afca020e6613fb0",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0762.xq": {
+   "base": "0124ccc2662efd7b6432339f3a07792bb32166df821f535faf1fb55999c8758c",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0763.xq": {
+   "base": "8be6574e7f58aa944d915884f6b3b97ba488e147e5be647abaf5e68491eed460",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0764.xq": {
+   "base": "b355340a398eb889bbc1910a3ae4f08fcc1eab372896af539bd630f941af1050",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0765.xq": {
+   "base": "4b874a831c892b17ef3a1b16c67313e4c21cb5a1a245e01b779d39d6cc1f4029",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0770.xq": {
+   "base": "fbc250b12d62449154580331117b353632d10aba526817f6f0ddbfd0876156ba",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0771.xq": {
+   "base": "9c4ba9a6d8154f7355135166d3655a2943b8f2838b3dec396612a9469c78bac6",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0772.xq": {
+   "base": "9ce69ffc951b9d91feb4af5d3d878c8e3901100aafc1d57bf45e7c5ce3b97107",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0773.xq": {
+   "base": "616778e8f218bb3a46ebc8569dacff058de48b933148a3c24a8bae76397cc34f",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0774.xq": {
+   "base": "d649b51bea53dd597e0f56290cc2a8e3812a89448da485770baba526a03cd565",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0780.xq": {
+   "base": "827913a40c583df18e5f4e5f7828e809df9e9b985c0745421754b0490860bfa6",
+   "category": "Quests",
+   "delta": 291,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0781.xq": {
+   "base": "152da1fd5f608c5a84c23792d3081e09109632b0436c01b5943f8211d6b86661",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0782.xq": {
+   "base": "49521d87bd74157f70a5988e607f6f29fd462b3882c9c04d9b9c0728c97e8c43",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0783.xq": {
+   "base": "a14f90b6ec585b30c357009fd9d16268f02e278d80ac66cd49cffd14d7822476",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0784.xq": {
+   "base": "913b9f3201e6ef0d76c6c7cc4df5dc8b5cfad6f1600adf14177401a739b73359",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0785.xq": {
+   "base": "6a07caf1f03bade3e32d4b757d3ca46212494dc0201d446c91495ceb8bad8b94",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0791.xq": {
+   "base": "4d43d4455b352d560f6f52716479443b54a3276d1d40fd6f21ffebca9107beb6",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0792.xq": {
+   "base": "cd3387826492beb5751913576a7858657e9c19af9c8953b4a4eef69d4096c709",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0793.xq": {
+   "base": "c7636054bd810d1400984dd0393b772fe426cffcc5a95c2fcf8df99bed0082dc",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0794.xq": {
+   "base": "922b4dddc90d1dfbdc0d980e9bf8f193c34549a1219414bda02397fe18d0e1bd",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0795.xq": {
+   "base": "8abf38eca6020893500921c7f2f3187c7786e4214bb1c622d46891b6961272db",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0801.xq": {
+   "base": "dbf520e6cd27266657e13774d7e311871388987e4616675eb106223fe1db465b",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0802.xq": {
+   "base": "d41cddedb440cd92976b83c990a9f37455ecf35bfb0d990d8b4878ae12575939",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0803.xq": {
+   "base": "4831bfaf8f893e5693c7cbc084b3f3a27dbabdbfa78393c2a927582d0fd38b49",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0811.xq": {
+   "base": "5c795ec99524b7e077aa1fe3e0d6c1d2fe17a3cc1fbab9f41c0ff4b204f49a63",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0812.xq": {
+   "base": "96c0cab29b2b96ad75b8953a0cbb117a18ad4bf8fe72ff358d929e6f9767a681",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0813.xq": {
+   "base": "d76abe81faa47b146bec2376f1e06107d40d14290afcbda198ef50d50339756f",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0814.xq": {
+   "base": "bde59996868cce8bc74d2853993d6475488ad33d9189966f24b04cc93defd236",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0815.xq": {
+   "base": "9e96e42e1615905148496c541d4cd2eb8e86807eb8993ad1ba386e8c4728ee83",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0821.xq": {
+   "base": "021c1dd812b880a30ee9f7d1bef1832ac933d327463ddf91d0620a6613e96d5d",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0822.xq": {
+   "base": "8b2967ec7791b4b0fadcaa612d29ac1c6032e2eef85dae1cc89cb04703a450e0",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0823.xq": {
+   "base": "716881dae8bdea3e88c713b8773dc2a5e59cbafde4dec249fd8f4b0fdcea57ef",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0824.xq": {
+   "base": "50a46bc5f97573bd158a65b3bcec0231b0ac5769c3517def5d0ac2d69b8b6515",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0825.xq": {
+   "base": "e82a3f90ab7aa5c271f00ed541e288bd994e9a3e74f1186b127bd8afa08d6672",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0831.xq": {
+   "base": "4b50a955abbc4119f6a1741ff1a42e11ecaeec86232866bd4ad37a8c8b163adc",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0832.xq": {
+   "base": "2c8b1a5fafa19e1ea402cb04bce65d43d874ce8cf40ba850e1593fa811e4c545",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0833.xq": {
+   "base": "23d07a5b81f8d7b4f14c112de11f4ea1b4d6479c705580fbf182b1843fdc1223",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0834.xq": {
+   "base": "6ccd9cc72ec6a6bbe375ac1bc0d1b3f1d99e52d6667a8190604b76f38ec4b426",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0860.xq": {
+   "base": "b825954483b5c73c92c666064d513de73fe84231d6a7a988c8c1871582a6c17d",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0861.xq": {
+   "base": "e78007484ea5ccb15ee17e340b9d0b96602796cf1f1256e27f7f9f71424d8d4c",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0862.xq": {
+   "base": "3afb12c33829a9fbea00d663a7065bee33a328259efcba67cf48c45bf0091505",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0863.xq": {
+   "base": "d3675958e7961049cc4faf539b5441c258de05a1715d509f990e0b2733257839",
+   "category": "Quests",
+   "delta": 327,
+   "result": "6d2f875a4bcf7c7f573d355b8fee4cca3649422f6f83363b8de6bcc3eab6e65c",
+   "size": 184
+  },
+  "ev70_0871.xq": {
+   "base": "dfcb0ca8a8cd2658a13e8983d0a960fbc8b68c8dcc543a976185ff05559c9f4a",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0872.xq": {
+   "base": "3ab93849bb8bd6115931751167ec447f7c1f6f0b1f0a21084447646b1f1c417a",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0880.xq": {
+   "base": "249135c09550664932bc63b2c2dcf82e3561a6ccf8b375a48b42551f6e2f6526",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0881.xq": {
+   "base": "2dfdc591cfd8c36036821213b5ba6fbdcf263596ff0fe2b9f752d9b811812cd5",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0890.xq": {
+   "base": "6f3cfe198064c3554c936e121558c5182a5ac97d1f9e56d35e9315cd756e0218",
+   "category": "Quests",
+   "delta": 292,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0891.xq": {
+   "base": "f3b88fb586456fbb4649cc5e313ec08e8c8144031749a20078e837f64ffdea80",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0892.xq": {
+   "base": "443ab5a983e2daa37a1a4a3e158b549f0c62aa8560648f801b686f228f52a16c",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0893.xq": {
+   "base": "a6404b6da48993edf7108ea0eb606ee035f26296ae7606f8c351ed739e2f1328",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0900.xq": {
+   "base": "170d7c622751fa6f895ea50c1ad5228160e87e210ee059a3e3719c0bcb818cf6",
+   "category": "Quests",
+   "delta": 293,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0901.xq": {
+   "base": "f82768e4e6974131415435fc84ec5f0ad8d28606424fd5de1bd2284929dc5ca6",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0902.xq": {
+   "base": "8ed2e6fbfdbf5d68d21afd7973250647edb3725848de095db6a0136c8a597d53",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0903.xq": {
+   "base": "3fa9016fb03d8bca60ef27cdc71593c0ac8a12c6842751f9484d09a49c9d0466",
+   "category": "Quests",
+   "delta": 301,
+   "result": "e0d74a4d47fc23595d75629118fb38324a5ca3d606b3a22fa963ba074eb54488",
+   "size": 160
+  },
+  "ev70_0911.xq": {
+   "base": "c6b0fe675f2a747cd71bcff6071b4b74e70024d6cfc71f2440d42caa702b56b6",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0912.xq": {
+   "base": "1b0084385534971793ab78a0fe7c23a8fe920110de712239016f2eb62398da78",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0913.xq": {
+   "base": "a2c03ac8f31684910bbf00ce897889bd6e7f74e49edaccf99e0bfb503ebc02ab",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0914.xq": {
+   "base": "021cb3db9fab2e460d4f25376a22cb79fec4e03ab2e4f34d84c080186a3b6220",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0915.xq": {
+   "base": "99369d64ce96a9d950eaaa2dfb58d2a91800eca1b10919789c37532392da55c7",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0916.xq": {
+   "base": "80e90984a434d1c9af37cc2a8e339454ea3a6a56703304887d10932b97f8eb25",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0917.xq": {
+   "base": "babe7b2758c3981bf164f7dcebae291c2d650aa37f041f481898feb1f8c5f82f",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0921.xq": {
+   "base": "32b7548c36cbcb93d71ce881b995d4834bbc2314332719a23d2b437e82f9eaec",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0922.xq": {
+   "base": "00b024da582071d9f79e71e878486d976f8c619af07f653f6a7c981a805a7574",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0923.xq": {
+   "base": "ad90d8a6edf1946aadcfd30447504c00ec488fc3bfff65e4c718cb1f644f50eb",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0924.xq": {
+   "base": "eaa0bf285c69368a77a10146ff0bfc4e083ed0e4029f6d2ac61e72b9cd2fdd08",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0931.xq": {
+   "base": "f0cb0c3b2f1657190999c868f14037c453ea4bd1a10b134606f7d8e72b1d958b",
+   "category": "Quests",
+   "delta": 315,
+   "result": "79c05e773d6e772532938f613145235f89795c9ba991701ca983998337a0fe62",
+   "size": 168
+  },
+  "ev70_0941.xq": {
+   "base": "e4097dbe1b3e2b5e3f4641df075e1137faea7c39e0665af6094cba0d74a7851f",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0942.xq": {
+   "base": "a33f3c8faff55ed0da92a87d33d7b5154cac546b53bc9c59375dfccbad8dabf0",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0943.xq": {
+   "base": "b1bc612e3cf3cf9c983ec2b78c86bb743e9a3ef04556857651a39763676c748c",
+   "category": "Quests",
+   "delta": 321,
+   "result": "59c47f8f27ee8dac106a93eff6127242464f27450fdc207df9ff94c6509db6c2",
+   "size": 168
+  },
+  "ev70_0951.xq": {
+   "base": "4c5d3aad709648e8753dc4d634c9727202a42394014ff053a926100432dbcadd",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0952.xq": {
+   "base": "598aa148bd7c0492e1b0e235f3f10ec93465970b8956be73681d90cc63354a36",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0953.xq": {
+   "base": "7b50adf2b1190dd215539760a6006a7d6dd217daad55295882b86c0e7be9ff62",
+   "category": "Quests",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0961.xq": {
+   "base": "9704a784871aacfdf4f2210d2592404f3f3e85011e03c7fbefa9479f8858f3d6",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0971.xq": {
+   "base": "04f1d5d940d7ebcbd5e5dc1bd7972f73196ccc96746f51f261a0874b9d96f72c",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0981.xq": {
+   "base": "7781a315f29370174f507095d654e911f01c849b16805bbd9bd1de4fceec2357",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_0990.xq": {
+   "base": "ec6359d860f4a11d58edb6dfac0a5c20f1236de85d1081d816bd2160bf03be09",
+   "category": "Quests",
+   "delta": 289,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev70_0991.xq": {
+   "base": "181e4b4cf5805c6a8379bf09885cdf92942afb2b8c7fa76cc213e465f3e11f7b",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1001.xq": {
+   "base": "2915166464bf3dcc113b7c63c56b63a25c0beb6dccb75e8a9f06328b97cf0df7",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1002.xq": {
+   "base": "ffa11e13a926dae1921f8cd9a95256abb1a6abe645055248ac0118dba99b4199",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1003.xq": {
+   "base": "3280cfed5f2ee82f7f4a01918f6b2098d480f859346f76849c6c198546c25112",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1011.xq": {
+   "base": "6eed187b632d05c4ee4e3e351e01e0449e16ceee513cb46a9c9026ef4a8e2426",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1012.xq": {
+   "base": "1923f268b12d19896b545614368ce73f1ad38c0b662b34d4192c476b11a4bc90",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1013.xq": {
+   "base": "29d5d42284b15f8d3ab69a8b879f3e553ed4edff02dd4c647f7bd67e3fe2e75f",
+   "category": "Quests",
+   "delta": 284,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1021.xq": {
+   "base": "cec1be99f70af8afb0c05e13b85baade7f4c78c188ede4cb8f8b4c56b9698d83",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1022.xq": {
+   "base": "db93e8fa34a773291c0234b28b9082c149f6e67ca1c5f572c9ce4e43626a01a9",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1023.xq": {
+   "base": "7fd16732e975ba9458976a79fcd1f6926e09e54042e14c891f6dcf880fc9a2ca",
+   "category": "Quests",
+   "delta": 285,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1031.xq": {
+   "base": "fd1a19e3ea493057205e42af65da032ef763aeec9d33d3ebc7b7f027ca399725",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1032.xq": {
+   "base": "88aac6d09644d54b4dc123a7e28e2beff47c346d9cd7f7285c2b1a417078e6d5",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1033.xq": {
+   "base": "41f124a2a6e9c674cb6447f0c26187d16972d02e1c5fdbb85bd9fc4aab0065e5",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1034.xq": {
+   "base": "c195a43e2416837069a052760fe297bfc9f09397ec6f1aa26e5571d1bf8fb41e",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1050.xq": {
+   "base": "10bd749c0517cac74b70ad0e57c42c6afe7d1107eb9afd00e8258c8df8392e9a",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1061.xq": {
+   "base": "df1d8a6e22f74e51bf19f13f3411192cad774b771ec00377ccea8fe239583eaa",
+   "category": "Quests",
+   "delta": 316,
+   "result": "3ee2f06ff05ceb2981751b9cb6ca753dff71edf8f7bd7f5b39058978a9db8e99",
+   "size": 168
+  },
+  "ev70_1071.xq": {
+   "base": "f3c8bc0c9320074da1e89ff9210b21ffd3077be0cc619610bf5b88eb17b5b718",
+   "category": "Quests",
+   "delta": 316,
+   "result": "830e79c096dc3ef14528c6329a5f74327b044ff0a59ee56eb1f2f41623750910",
+   "size": 168
+  },
+  "ev70_1081.xq": {
+   "base": "6ef49c043493ec96e7cd72695c02d3c6f64b663a16f86c3ef815d75fff7f2fb7",
+   "category": "Quests",
+   "delta": 319,
+   "result": "a764d7b5952c89b7b0ffca13c427c7886c667647e888d6e97c44d8d7c64ef3a8",
+   "size": 168
+  },
+  "ev70_1091.xq": {
+   "base": "e3e4d195a51293b99fb3a2a0b9b9509696c7099896526b17f1646c5b79af77d0",
+   "category": "Quests",
+   "delta": 319,
+   "result": "4e8c4a5acaef6090fbdebb0b63a168757a9dbe0982f947ecb5881f350f55b2c8",
+   "size": 168
+  },
+  "ev70_1101.xq": {
+   "base": "978ed85924762058ac8bc4244b1a48b49b6bcdf8aa6bc7548a6502ed0fb67b04",
+   "category": "Quests",
+   "delta": 315,
+   "result": "ae91be984fed7af7437d41f065fc41897099da5126d9e0cc2a92b26549ebb5e8",
+   "size": 168
+  },
+  "ev70_1111.xq": {
+   "base": "363a379a9b2c3c5d4783cb4e626a9acf409ce0100e66263f378e0b9f3f9c0ec7",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1112.xq": {
+   "base": "7fbff85eed2732cce790f9186846502ac8e069c7937e0e43ef0581adc3ad0431",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1113.xq": {
+   "base": "d7b6ae6a82945be8f92563a65888832495e93969c61989d93e0b5730fe3f9cd0",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1114.xq": {
+   "base": "cdfbdb9bad564eda987d636d390fa00625f2cff1e88e19254c5da4665ec59531",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1115.xq": {
+   "base": "39af3fd22e53a9b859579b6f8bce09118b784af7deef4de7fd30cc8b2a725172",
+   "category": "Quests",
+   "delta": 271,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1121.xq": {
+   "base": "e40c6ec96c7c9657b4992ec0eca7239c84a219fd1cd993b9ec5c7ed0285ef595",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1131.xq": {
+   "base": "51125dddd003f4b6a82ece29658488885217249284e9c3e0ba9d7d039eadf254",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1141.xq": {
+   "base": "5978b43e2ed9dfa191eebfc33abf8ab24057bda8cfc6ab37f5cb7ffc05c5f139",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1151.xq": {
+   "base": "229285cd8b2d8659d3e47a432e64b25f63f9334af7123b9f7da5ea6eac1ce27a",
+   "category": "Quests",
+   "delta": 270,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_1191.xq": {
+   "base": "06916ffc5decb2bfe1b7eaf3f0ce44f85373fb6a1b53808d84ce2aeebc98fa31",
+   "category": "Quests",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev70_9001.xq": {
+   "base": "f90a4a5355a7ac4208bd02f15b6d18d145d8722d7c80d1fae2d73166b0468606",
+   "category": "Quests",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0005.xq": {
+   "base": "4c8d72eaca9fcbbce38ab23cecb2fc8fc02c00070413bd80fb3ef0b32caee907",
+   "category": "Story",
+   "delta": 267,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev89_0010.xq": {
+   "base": "49f5cef9484011ffbd4c5601514576f21895ada013ce4f59cd2d1cf716192a92",
+   "category": "Story",
+   "delta": 267,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev89_0020.xq": {
+   "base": "2e7fd261a96a01c0528ad0fa9ee8cf7903ef7b8cf4a262595c1c52645aa0f893",
+   "category": "Story",
+   "delta": 290,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0025.xq": {
+   "base": "93722d8767b5968e6959e2efa1bebb1860d8a21e378acde85a8530a9e33a36ba",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0030.xq": {
+   "base": "20daaa35ce97d89beee7cf1d3d0f6f893f4e8aad957c97d23227fc2dfb6dff0e",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0040.xq": {
+   "base": "7f715cf103e565d207dfb34a8c7eeb18fc8c6df616ddcb3f16fbef5b21aecf78",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0045.xq": {
+   "base": "032d2f8c7b4790df1e0676c718207bdf72b3769c8ccb16d959e2a002943ff3b4",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0050.xq": {
+   "base": "9f9040b9b40f76abe1473ca8b39918ad5f196e83bf4acfc9c3d3a9805725890c",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0060.xq": {
+   "base": "678aecc1402ad75c48021bc76ee32c749d9fa5c0e6d52c0929a4eff9996dca9d",
+   "category": "Story",
+   "delta": 285,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0065.xq": {
+   "base": "8a553131082e9db1261bb698f5866aad9a7cb4b07ddba9586bfa5fa0acea484c",
+   "category": "Story",
+   "delta": 285,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0070.xq": {
+   "base": "6fb346cf4246fdddb373825befdd797330a9bbbfb2575bbfeaae24be832bb549",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0072.xq": {
+   "base": "0961650e91279d283398b7ff58ffd7bd2883d15b25655092452d3b13ec17b3c1",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0080.xq": {
+   "base": "4967e26aea0f3c387252d913f32293ed74ab4a585b6254c60c28087a0daa1ead",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0085.xq": {
+   "base": "baf49c87d190f02b38a1dc11fa409841185b5501faa83d6b7ee06fcf380d5d48",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0090.xq": {
+   "base": "26287e51974e81d64bcc3a5010e879e61a8a68ff7d27c2fd9a265295a85f75a8",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0100.xq": {
+   "base": "3e28cc939ebb741297ba1da162bfe37a2efe8d920da4224ec39d45cb72e1af95",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev89_0110.xq": {
+   "base": "1321e247485f32ed00391b7288d28e79061755525ece7f235aafac78d66135b8",
+   "category": "Story",
+   "delta": 275,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0120.xq": {
+   "base": "3206e11a1f0a2f45f038859f63dad1600a92a3959be94d531bf2abc72b206f27",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev89_0130.xq": {
+   "base": "4a1d67ed5df50973a6e25ab250d64f4713455253b6e56304b804392aaf51c8bd",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev99_0010.xq": {
+   "base": "87ae9e575364f75f1f2659e048f31e2714cf6fc205a481ea19e841d1d651b577",
+   "category": "Story",
+   "delta": 262,
+   "result": "0480814da2d222170c85ce4491f70e75d3865be33661169fa8c5f62d3be580f1",
+   "size": 128
+  },
+  "ev99_0020.xq": {
+   "base": "125e21f90e19c2a4cba6fd714af386cd182af4cc8e524aa6656b2010971ed2e8",
+   "category": "Story",
+   "delta": 284,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0025.xq": {
+   "base": "40a0dbe5696b0de2f60d636ac144fcdb3d1ce5fad584cad65eb2ff9a433e1ffa",
+   "category": "Story",
+   "delta": 272,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev99_0030.xq": {
+   "base": "4fe0618352c6c066fd6441241f040835953acdb62f386cce45ebdea72ea15381",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev99_0040.xq": {
+   "base": "58c3fe434c29d6463939dcbe3db8b5a6fea278bb4623bf7b96229eec5e04667c",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0045.xq": {
+   "base": "7d00ef81b42ef7b1cbfd34a1c7c21597ad302592cdd3e915ba16457b2fa8abc6",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0050.xq": {
+   "base": "5a3686c316d1aa5b4e5454649653a36c90e65aa546779ed9c21d3363867f08b3",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev99_0060.xq": {
+   "base": "7757899538acad8353db8e471431ac339153c4dc996b6fb35192a7f93849d53f",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0065.xq": {
+   "base": "2fb39b93953e9eac1d0287bab65d1e679a1274091a7bd815e7da6a9fe1af2728",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0070.xq": {
+   "base": "6a7e6b54e1f25e260cc1fe1025284b33a854f72d4acf7c5ed8ba74179a292a86",
+   "category": "Story",
+   "delta": 274,
+   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
+   "size": 144
+  },
+  "ev99_0080.xq": {
+   "base": "bc5f3aa6955852d632ae546b1627f0f448f1c6885630d1223a4ff851e28eaa66",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0085.xq": {
+   "base": "3fe66aec8f4cfbd88fa504bb21110024fc0afeab9bcfc9a7abe9f22e732647d2",
+   "category": "Story",
+   "delta": 283,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0090.xq": {
+   "base": "7e11eb63c0365fbf428969ffb38f98cde52b6dcf74217fb82a7c2479d394f65b",
+   "category": "Story",
+   "delta": 282,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  },
+  "ev99_0100.xq": {
+   "base": "77c77c1a8dbf5319f07d5d2cee0f8d9218f270527706e559d67d8997910e06ec",
+   "category": "Story",
+   "delta": 286,
+   "result": "60b17db788083fa474f43ee1d83776daa12cddac6cac04c2b5ec5f278d10ec1f",
+   "size": 140
+  }
+ },
+ "format": 1
+}
