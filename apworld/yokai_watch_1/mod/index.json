@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08 22:34",
+ "built": "2026-12-09 23:22",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -7,11 +7,23 @@
    "result": "5a7823b45b2ab02ae407404ebbf8ccfe8c3e78e2c6c39448f9a27125fae03660",
    "size": 7804
   },
+  "EvolutionMenu.xq": {
+   "base": "c433784f7cbf5dae76e2ea5f86dc81ab12ff40bb343501be21b972564e01f578",
+   "delta": 5329,
+   "result": "d6356dc104d78ad6827c5426aa7c104cae64bdc8b6af78e404fd9093161ec26b",
+   "size": 5384
+  },
   "InfoMenu.xq": {
    "base": "0266c64ce32821ce6a6b5ed9a2555cad1ccba1bb0cc051a3f569913c7b4aa43a",
    "delta": 1707,
    "result": "e1a269df266672855ea472d080e559d4d21eb1e583175c013abadaf9e99d045d",
    "size": 1656
+  },
+  "ItemMenu_001c.xq": {
+   "base": "060119420ac943ffd74e0c58b8d18e16f10f43750f6e09b09ff1355ac19fa67e",
+   "delta": 34501,
+   "result": "8d2c759964697d8031595505cb56ba5f3e82c8726907387c968e504b751cd62b",
+   "size": 36280
   },
   "MainMenu_003a.xq": {
    "base": "feca27fbce2d90c6c77f3e9ac15b3d99b4de252d3748416f2d60dc1f5bff37ea",
@@ -67,11 +79,17 @@
    "result": "482bc3e20402c4bb35aa2d8ad7de3f028b6ca63a0c57859e0612cba350d75247",
    "size": 4252
   },
+  "c05_trigger_0.01.cfg.bin": {
+   "base": "009f414c702092c52183f7bdc5ddbc2ffefe7077cfd20b23336746a067cce84a",
+   "delta": 172,
+   "result": "31008ca7fe6c50c409b806e4bd126b789939c9b52628137dc9ecca2845a52831",
+   "size": 1392
+  },
   "c05_trigger_0.01.xq": {
    "base": "4b201cddf327edf62ff0670b946911c4c19edcb33b27605e1b2c0a00efc43b12",
-   "delta": 2012,
-   "result": "b9bcbd4e297492d81f9a6b5fe533115c8132d0ceea5270b75dc9c79c691d44ac",
-   "size": 1708
+   "delta": 2080,
+   "result": "18a9bd5286a1e316403073399f385a45b619d3788741e7e464e100cd24691761",
+   "size": 1736
   },
   "c06_trigger_0.01.xq": {
    "base": "43eeb3a8eb675ef8183d24420bc2d31632b5c946348fbde8c78bb7100088e1d6",
@@ -375,9 +393,9 @@
   },
   "system_text_en.cfg.bin": {
    "base": "34912375e77a723c35fbd9857c24ae8c88d514804dd4ce870313066922f2683c",
-   "delta": 1357,
-   "result": "f9869d35341ac0190ee26b135278dcd60412edfe8758c0684f1b20065401652f",
-   "size": 42384
+   "delta": 1405,
+   "result": "97a1185007c274b49d926cf0665c68a526afa1e0bb1d6176bd9ed7dfc5ca2da1",
+   "size": 42448
   },
   "t100d00.xq": {
    "base": "2b2f61070dc55563b0cacc1fd4acfb94c33bcb8d2f4b2a1d98b8800573f53cbe",
