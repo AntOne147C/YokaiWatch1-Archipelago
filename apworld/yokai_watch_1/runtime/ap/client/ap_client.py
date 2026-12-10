@@ -285,7 +285,7 @@ MENU_GRACE = 45.0
 # seconds - the player is walking, no menu is up - instead of waiting
 # MENU_GRACE blind. The blind wait stays for a game without the counters.
 FIELD_LIVE = 0.1
-PURCHASE_WATCH = 600.0          # how long after a purchase removals ask it
+PURCHASE_WATCH = 600.0          # (unused since 2026-12-10: removals always ask)
 
 # The bicycle: the two items (Nate's, Katie's) and the two global flags that
 # are the whole of its unlock - #40 the button exists, #39 it can be pressed.
@@ -2728,11 +2728,15 @@ class Client:
         came up empty, so it stays open for now rather than being papered over
         with another guess about the player's position.
         """
+        # Asked always, not only after a purchase the client saw (2026-12-10).
+        # A beta tester's game died at Mount Wildwood's festival stalls on a
+        # stale handle into the stackables (slot 83 zeroed, the Archipelago
+        # coin in R9) while the client's flag reads were failing: no purchase
+        # was seen, so the coin went out with a shop menu up. The field
+        # running is the one sign of "no menu" that does not depend on it.
         if not self.may_write():
             return False
         since = time.monotonic() - self.last_purchase
-        if since >= PURCHASE_WATCH:
-            return True                 # no shop about: as before
         live = self.field_live()
         if live is None:                # no counters: the blind wait
             return since >= MENU_GRACE

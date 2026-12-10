@@ -77,6 +77,14 @@ def save_point(rpc, containers):
     return raw.decode("ascii")
 
 
+def anchored(rpc, containers):
+    """Is a map id ("t101i23", "e105d411") where the save point belongs?
+    Only a block in its measured place has one there."""
+    import re
+    name = save_point(rpc, containers)
+    return bool(name and re.fullmatch(r"[a-z]\d{3}[a-z]\d{2,4}", name))
+
+
 def plausible(raw):
     """Does this look like a flag array rather than arbitrary heap?
 
@@ -106,7 +114,11 @@ def locate(rpc, containers, size=BANK_SIZE):
                          f"structure after the table starts there")
     base = min(c.address for c in containers) + CONTAINER_TO_FLAGS
     flags = ByteFlags(rpc, base, max(size, BANK_SIZE))
-    if not plausible(flags.read()):
+    # The save point's map id, in the same block, says the block is where it
+    # should be (2026-12-10): a beta tester's save at chapter 5 failed the
+    # sparseness test on the right address, every flag read was refused, and
+    # with no purchase seen the client took a coin out under a shop menu.
+    if not plausible(flags.read()) and not anchored(rpc, containers):
         raise RuntimeError(
             f"{base:#010x} does not look like the flag array — the player "
             f"block has moved, re-measure CONTAINER_TO_FLAGS")
