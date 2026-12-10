@@ -803,6 +803,10 @@ class Client:
                                   in (data.get("medallium") or {}).items()}
         self.medal_trigger = data.get("medallium_trigger") or "befriended"
         self.medal_sent = set()
+        # Boss Sanity (2026-12-11): boss page -> location id. Beating a boss
+        # fills its page in the befriended bitfield, whatever the trigger.
+        self.location_by_boss = {int(page): int(ap_id) for page, ap_id
+                                 in (data.get("bosses") or {}).items()}
         # Bug Sanity: creature item -> game id (location id - LOCATION_BASE,
         # like every other location's), read off the bag (watch_creatures).
         self.creature_game_id = {}
@@ -3249,7 +3253,7 @@ class Client:
         read that does not look like a loaded Medallium, so a title screen or
         a save still being built reports nothing.
         """
-        if not self.location_by_medal:
+        if not self.location_by_medal and not self.location_by_boss:
             return
         try:
             state = medallium.read_checked(self.rpc)
@@ -3276,6 +3280,16 @@ class Client:
                   f"({'seen' if self.medal_trigger == 'seen' else 'befriended'})")
             journal.note(f"Medallium: {len(fresh)} entry(ies) sent")
             await self.send({"cmd": "LocationChecks", "locations": fresh})
+        # Boss Sanity: a boss page reads befriended once the boss is beaten.
+        beaten = []
+        for page, ap_location in sorted(self.location_by_boss.items()):
+            if page in friends and ap_location not in self.checked:
+                self.checked.add(ap_location)
+                beaten.append(ap_location)
+        if beaten:
+            print(f"-> Boss Sanity: {len(beaten)} boss(es) beaten")
+            journal.note(f"Boss Sanity: {len(beaten)} boss(es) sent")
+            await self.send({"cmd": "LocationChecks", "locations": beaten})
 
     def goal_progress(self, friends):
         """(conditions met, conditions required, a line saying which)."""

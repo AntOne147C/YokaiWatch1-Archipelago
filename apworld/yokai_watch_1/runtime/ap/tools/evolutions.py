@@ -45,7 +45,8 @@ COMBINE = ("shop/combine_config.cfg.bin", "COMBINE_INFO")
 COMBINE_NAME = os.path.basename(COMBINE[0])
 YOKAI, ITEM = 0, 1
 RESULT_KIND, RESULT_IN_COMBINE = 4, 5
-PAIR_LEVEL = 20          # ANT, 2026-12-05 (30 before)
+PAIR_LEVEL = 20          # ANT, 2026-12-05 (30 before); the YAML's Evolution
+                         # Level since 2026-12-11, this its default
 # The logic (ANT, 2026-12-05: a tester got Sapphinyan, Jibanyan's level-30
 # evolution, in sphere 1): an evolution waits for the chapter at which a team
 # is that level, at the base game's pace - level -> chapter, the first row
@@ -97,10 +98,11 @@ def ordinary(raw):
     return out
 
 
-def decide(raw, extra, mode="off", fusion=False, seed=0):
+def decide(raw, extra, mode="off", fusion=False, seed=0, level=PAIR_LEVEL):
     """The plan's "evolve" and "fusion" parts, or {} when both are off.
     `raw`: the tables as the seed leaves them (ranks after YStR), `extra`:
-    the model's extra data (the base game's evolutions and fusions)."""
+    the model's extra data (the base game's evolutions and fusions), `level`:
+    the pairs' evolution level (the YAML's Evolution Level, 2026-12-11)."""
     out = {}
     rng = random.Random((seed or 0) ^ 0x45564F4C)        # "EVOL"
     pool = ordinary(raw)
@@ -123,7 +125,7 @@ def decide(raw, extra, mode="off", fusion=False, seed=0):
         for a, b in zip(order[0::2], order[1::2]):
             if a[2] > b[2] or (a[2] == b[2] and rng.random() < 0.5):
                 a, b = b, a                  # a: the lower rank, the base
-            evolve.append([a[0], PAIR_LEVEL, b[0]])
+            evolve.append([a[0], int(level or PAIR_LEVEL), b[0]])
         out["evolve"] = evolve
     if fusion:
         # Dulluma + Mochismo -> Darumacho stays: it is the fusion "Fusion

@@ -3043,6 +3043,34 @@ GOAL_PAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
 LOCATION_NAME_TO_ID = {n: v[0] for n, v in LOCATIONS.items()}
 LOCATION_NAME_TO_ID.update({n: v[0] for n, v in MEDALLIUM.items()})
 LOCATION_NAME_TO_ID.update({n: v[0] for n, v in CREATURES.items()})
+# Boss Sanity. location name -> (archipelago id, Medallium page,
+# chapter it can be beaten from, 'story' or 'optional', items it
+# needs, Progressive Watch count, night only)
+BOSSES = {
+    'Boss - Slimamander': (95715224, 224, 3, 'story', ('Photo of Amy',), 0, False),
+    'Boss - Sproink': (95715225, 225, 4, 'story', ('Watch Cog', 'Watch Spring', 'Watch Screw', 'Old Man Undies'), 0, True),
+    'Boss - SV Snaggerjag': (95715226, 226, 5, 'story', ('Special Ring', 'Fishing Rod'), 1, True),
+    'Boss - Massiface': (95715227, 227, 7, 'story', ("Dad's Papers",), 2, True),
+    'Boss - Phantasmurai': (95715228, 228, 8, 'story', ('Vault Key', 'Museum Ticket'), 3, False),
+    'Boss - Tarantutor': (95715229, 229, 9, 'story', ('Pretty Rib', 'Sheet Music', 'School Keys'), 3, True),
+    'Boss - Dr. Maddiman': (95715230, 230, 10, 'story', (), 4, False),
+    'Boss - McKraken': (95715231, 231, 11, 'story', (), 4, False),
+    'Boss - McKraken #2': (95715232, 232, 11, 'story', ('Blossoming Powder',), 4, False),
+    'Boss - Duwheel': (95715233, 233, 8, 'optional', ('Leadoni Wheel', 'Payn Oil', 'Signiton Engine'), 4, False),
+    'Boss - Chirpster': (95715234, 234, 11, 'optional', ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers", 'Vault Key', 'Museum Ticket', 'School Keys', 'Sheet Music', 'Pretty Rib'), 4, False),
+    'Boss - Eyedra': (95715235, 235, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Hoggles': (95715236, 236, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Styx Mk.VI': (95715237, 237, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Clipso': (95715238, 238, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Dr. Nogut': (95715239, 239, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Spooklunk': (95715240, 240, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Squisker': (95715241, 241, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Wobblewok': (95715242, 242, 4, 'optional', ('Shack Key',), 0, False),
+    'Boss - Gargaros': (95715243, 243, 5, 'filler', (), 0, True),
+    'Boss - Ogralus': (95715244, 244, 5, 'filler', (), 0, True),
+    'Boss - Orcanos': (95715245, 245, 5, 'filler', (), 0, True),
+}
+LOCATION_NAME_TO_ID.update({n: v[0] for n, v in BOSSES.items()})
 ITEM_NAME_TO_ID = {n: v[0] for n, v in ITEMS.items()}
 # Traps: item name -> (archipelago id, what the client plays)
 TRAPS = {'Terror Time Trap': (95710990, 'terror'), 'Change Time Trap': (95710991, 'time')}

@@ -83,8 +83,8 @@ class EvolutionRandomization(Choice):
     off: the base game's evolutions.
     random_targets: the same Yo-kai evolve at the same level, each into a
     random Yo-kai.
-    pairs_at_level_20: new evolutions - the Yo-kai are paired up, and in
-    each pair the lower rank one evolves into the other at level 20.
+    pairs: new evolutions - the Yo-kai are paired up, and in each pair the
+    lower rank one evolves into the other at the Evolution Level.
 
     With Medallium Sanity, an evolved Yo-kai is in logic once its base form
     is and the story is far enough for a team of that level: level 15 from
@@ -95,10 +95,23 @@ class EvolutionRandomization(Choice):
     display_name = "Evolution Randomization"
     option_off = 0
     option_random_targets = 1
-    option_pairs_at_level_20 = 2
-    # YAMLs written before 2026-12-05 still name it so
+    option_pairs = 2
+    # YAMLs written before 2026-12-11 still name it so
+    alias_pairs_at_level_20 = 2
     alias_pairs_at_level_30 = 2
     default = 2
+
+
+class EvolutionLevel(Range):
+    """The level at which a Yo-kai evolves into its pair, with Evolution
+    Randomization on pairs. The base game's own evolutions (off,
+    random_targets) keep their levels.
+    """
+
+    display_name = "Evolution Level"
+    range_start = 2
+    range_end = 99
+    default = 20
 
 
 class FusionRandomization(DefaultOnToggle):
@@ -392,6 +405,31 @@ class QuestFillerPercentage(Range):
     default = 30
 
 
+class BossSanity(Toggle):
+    """Every boss is a check, sent when you beat it (its Medallium page
+    fills). The logic knows each boss's chapter, place and what it needs; a
+    boss the story makes you fight counts from the chapter after its own.
+    Filler only: the goal boss (in logic at the very end) and the three
+    Terror Time oni.
+    """
+
+    display_name = "Boss Sanity"
+
+
+class OptionalBossFillerCount(Range):
+    """With Boss Sanity, how many of the 10 optional bosses (Duwheel,
+    Chirpster, the 8 of the Infinite Inferno with Wobblewok) only hold
+    filler, drawn at random. With the Wobblewok goal, Wobblewok is one of
+    them already. The story bosses can always hold anything; the Terror Time
+    oni always hold filler.
+    """
+
+    display_name = "Optional Boss Filler Count"
+    range_start = 0
+    range_end = 10
+    default = 5
+
+
 class StartWithBicycle(DefaultOnToggle):
     """Start with the Bicycle in your bag; it is then not placed in the
     multiworld. Off, you can ride once you receive the Bicycle, whatever the
@@ -519,6 +557,7 @@ class YokaiWatchOptions(PerGameCommonOptions):
     yokai_spawn_randomizer: YokaiSpawnRandomizer
     legendary_randomizer: LegendaryRandomizer
     evolution_randomization: EvolutionRandomization
+    evolution_level: EvolutionLevel
     fusion_randomization: FusionRandomization
     befriend_rate: BefriendRate
     experience_rate: ExperienceRate
@@ -539,6 +578,8 @@ class YokaiWatchOptions(PerGameCommonOptions):
     shop_sanity: ShopSanity
     quest_sanity: QuestSanity
     quest_filler_percentage: QuestFillerPercentage
+    boss_sanity: BossSanity
+    optional_boss_filler_count: OptionalBossFillerCount
     bug_sanity: BugSanity
     rare_forms_filler: RareFormsFiller
     bug_filler_percentage: BugFillerPercentage

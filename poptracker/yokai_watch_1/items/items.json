@@ -159,6 +159,13 @@
     "img": "images/items/bug_sanity.png"
   },
   {
+    "name": "Boss Sanity",
+    "codes": "boss_sanity",
+    "type": "toggle",
+    "initial_active_state": false,
+    "img": "images/items/boss_sanity.png"
+  },
+  {
     "name": "Photo of Amy (chapter 2)",
     "codes": "photo_of_amy",
     "type": "toggle",

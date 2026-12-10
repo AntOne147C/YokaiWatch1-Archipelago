@@ -38,6 +38,7 @@ from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
 from .data import SCENE_OBJECTS
 from .data import EXCITEMENT_COIN, GOAL_TOKENS
 from .data import NIGHT_CREATURES, CREATURE_PLACES
+from .data import BOSSES
 from .options import YW1DeathLink
 from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
@@ -497,6 +498,7 @@ class YokaiWatchWorld(World):
 
         self.create_medallium(order, regions)
         self.create_creatures(order, regions)
+        self.create_bosses(order, regions)
 
         # Leaving a chapter needs every gated item up to and including it, so
         # the requirements accumulate down the chain - and the Watch rank of
@@ -673,6 +675,55 @@ class YokaiWatchWorld(World):
                 location.progress_type = LocationProgressType.EXCLUDED
             regions[target].locations.append(location)
             self.medallium_locations[name] = (index, kind, filler_only)
+
+    def create_bosses(self, order, regions) -> None:
+        """Boss Sanity: one location per boss Medallium page (BOSSES, from
+        ANT's research/bosses.json).
+
+        A story boss is fought to get past its chapter, so it waits for the
+        chapter after (by then the chapter's own keys are held: none of them
+        can sit on the boss that guards them). An optional boss is in logic
+        from its own chapter. Night pushes it to chapter 5 at least.
+
+        Filler only: the goal boss's pages (filed with the goal event, where
+        chapter 11 has been played: ANT, "the end of the goal"), the "filler"
+        kind (the Terror Time oni), and the YAML's count of the optional
+        ones - the goal boss counting towards it when it is optional
+        (Wobblewok).
+        """
+        self.boss_locations = {}
+        if not self.options.boss_sanity.value:
+            return
+        goal_pages = set(GOAL_BOSSES.get(self.goal_boss(), ()))
+        goal_region = regions.get(GOAL_CHAPTER, regions[order[-1]])
+        optional = sorted(n for n, b in BOSSES.items() if b[3] == "optional")
+        already = [n for n in optional if BOSSES[n][1] in goal_pages]
+        free = [n for n in optional if n not in already]
+        want = self.options.optional_boss_filler_count.value - len(already)
+        drawn = set(self.random.sample(free, max(0, min(len(free), want))))
+        player = self.player
+        for name, (code, page, chapter, kind, items, watch, night)                 in BOSSES.items():
+            if kind == "story":
+                chapter += 1
+            if night:
+                chapter = max(chapter, self.NIGHT_CHAPTER)
+            target = min((c for c in order if c >= chapter),
+                         default=order[-1])
+            if page in goal_pages:
+                target = next(c for c, r in regions.items()
+                              if r is goal_region)
+            location = YokaiWatchLocation(player, name, code, regions[target])
+            if items or watch:
+                location.access_rule = (
+                    lambda state, i=items, w=watch:
+                    state.has_all(i, player)
+                    and state.has(WATCH_ITEM, player, w))
+            filler_only = (page in goal_pages or kind == "filler"
+                           or name in drawn)
+            if filler_only:
+                location.progress_type = LocationProgressType.EXCLUDED
+            regions[target].locations.append(location)
+            self.boss_locations[name] = (page, filler_only)
 
     NIGHT_CHAPTER = 5       # night opens once chapter 4 is finished
 
@@ -1206,6 +1257,8 @@ class YokaiWatchWorld(World):
             "evolution": ("off", "random", "pairs")[
                 self.options.evolution_randomization.value],
             "fusion": bool(self.options.fusion_randomization.value),
+            # the level of the pairs' evolutions (ANT, 2026-12-11)
+            "evolution_level": self.options.evolution_level.value,
         }
         # The shuffle itself, decided here, before the fill (2026-11-30): the
         # Medallium logic reads the world the player will really get, so no
@@ -1234,7 +1287,8 @@ class YokaiWatchWorld(World):
                     raw = tools.raw_from_model(model)
                     raw.update(tools.apply_plan(raw, plan, structural=False))
                     plan.update(evo.decide(raw, model["extra"], y["evolution"],
-                                           y["fusion"], y["seed"]))
+                                           y["fusion"], y["seed"],
+                                           level=y["evolution_level"]))
                     self.yokai_plan = plan
                 logic = importlib.import_module("medallium_logic")
                 self.medal_logic = logic
@@ -1539,6 +1593,11 @@ class YokaiWatchWorld(World):
                           for name, (index, _k, _f)
                           in getattr(self, "medallium_locations", {}).items()},
             "medallium_trigger": self.medallium_trigger(),
+            # Boss Sanity: boss Medallium page -> location id, read in the
+            # befriended bitfield whatever the trigger; empty off.
+            "bosses": {str(page): BOSSES[name][0]
+                       for name, (page, _f)
+                       in getattr(self, "boss_locations", {}).items()},
             # PopTracker's spawn panel (2026-11-30): with Medallium Sanity,
             # each slot of the base game ("map|zone|script") -> the location
             # of the Medallium entry whose Yo-kai holds it in this seed.

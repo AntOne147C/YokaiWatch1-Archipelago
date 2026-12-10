@@ -919,6 +919,12 @@ function onClear(slot_data)
     if bugs then
         bugs.Active = type(creatures) == "table" and next(creatures) ~= nil
     end
+    -- The boss squares: shown with Boss Sanity (the room's bosses)
+    local bosses = slot_data and slot_data["bosses"]
+    local boss_toggle = Tracker:FindObjectForCode("boss_sanity")
+    if boss_toggle then
+        boss_toggle.Active = type(bosses) == "table" and next(bosses) ~= nil
+    end
     CAUGHT = {}
     for _, list in pairs(CREATURE) do
         for _, path in ipairs(list) do

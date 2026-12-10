@@ -124,7 +124,8 @@ Yo-kai Watch 1:
   yokai_status_randomizer: ['All']
   yokai_spawn_randomizer: true
   legendary_randomizer: true
-  evolution_randomization: pairs_at_level_20
+  evolution_randomization: pairs
+  evolution_level: 20
   fusion_randomization: true
   medallium_sanity: true
   medallium_trigger: befriended
@@ -247,7 +248,7 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - one that only hides **at night** needs night;
 - **gifts** count: the Yo-kai the story's chapters and the quests always hand over;
 - an **evolution** counts once its base form does and the story is far enough for its level (level 20:
-  chapter 6, see `evolution_randomization`), a **legendary** once all eight Yo-kai of its seal do;
+  chapter 6, see `evolution_randomization` and `evolution_level`), a **legendary** once all eight Yo-kai of its seal do;
 - **Baku** (and the Old Mansion attic, and the Sproink fight after him) needs the **Old Mansion Key**:
   Watch rank D opens his door too, but that way is out of logic;
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
@@ -300,6 +301,8 @@ own patch gives you the right game.
 | `medallium_filler_percentage` | 30 | 0–100. How much of the Medallium is forced to hold filler. Lower, entries can hold items a run needs. |
 | `medallium_minimum_chance` | 15 | 0–100. An entry whose Yo-kai shows up less often than this (one search of a hiding place, at the best time and weather) only holds filler. Wanderers and gifts count as 100. |
 | `medallium_minimum_befriend_chance` | 15 | 0–100. With the `befriended` trigger, an entry whose Yo-kai is harder to befriend than this (first copy, best liked food, Befriending Rate applied: 4.6 to 50) only holds filler. |
+| `boss_sanity` | off | Each boss is a check, sent when you beat it (its Medallium page fills). A boss the story makes you fight is in logic from the chapter after its own. The goal boss and the three Terror Time oni only hold filler. |
+| `optional_boss_filler_count` | 5 | 0–10. How many of the 10 optional bosses (Duwheel, Chirpster and the 8 of the Infinite Inferno, Wobblewok included) only hold filler, drawn at random. With the Wobblewok goal, Wobblewok counts as one of them. Story bosses can always hold anything. |
 | `bug_sanity` | on | The first catch of each bug and fish species is a check (60 in all). |
 | `rare_forms_filler` | on | With Bug Sanity, the rare (star) forms only ever hold filler. |
 | `bug_filler_percentage` | 40 | 0–100. How much of Bug Sanity is forced to hold filler. |
