@@ -1,1 +1,524 @@
-[]
+[
+  {
+    "name": "Slimamander",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t101g00",
+        "x": 408,
+        "y": 299,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Slimamander",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,photo_of_amy"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SV Snaggerjag",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t102g00",
+        "x": 507,
+        "y": 504,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "SV Snaggerjag",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_6,rank_d,special_ring,fishing_rod,night"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Massiface",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t104d33",
+        "x": 511,
+        "y": 381,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Massiface",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_8,rank_c,dad_s_papers,night"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Phantasmurai",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t106d31",
+        "x": 576,
+        "y": 357,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Phantasmurai",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_9,rank_b,vault_key,museum_ticket"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tarantutor",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t101i51",
+        "x": 434,
+        "y": 486,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Tarantutor",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_10,rank_b,pretty_rib,sheet_music,school_keys,night"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dr. Maddiman",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t105d41",
+        "x": 263,
+        "y": 415,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Dr. Maddiman",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_11,rank_a"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "McKraken",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t106d42",
+        "x": 512,
+        "y": 155,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "McKraken",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_12,rank_a"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "McKraken #2",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t102g00",
+        "x": 673,
+        "y": 506,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "McKraken #2",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_12,rank_a,blossoming_powder"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Duwheel",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t102d31",
+        "x": 577,
+        "y": 451,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Duwheel",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_2,rank_a,[chapter_8],leadoni_wheel,payn_oil,signiton_engine"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chirpster",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d31",
+        "x": 602,
+        "y": 512,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Chirpster",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_11,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Eyedra",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d41",
+        "x": 282,
+        "y": 583,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Eyedra",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hoggles",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d42",
+        "x": 910,
+        "y": 291,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Hoggles",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Styx Mk.VI",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d43",
+        "x": 143,
+        "y": 470,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Styx Mk.VI",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Clipso",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d44",
+        "x": 487,
+        "y": 561,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Clipso",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dr. Nogut",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d45",
+        "x": 329,
+        "y": 600,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Dr. Nogut",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spooklunk",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d46",
+        "x": 497,
+        "y": 851,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Spooklunk",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Squisker",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d47",
+        "x": 254,
+        "y": 361,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Squisker",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,shack_key,[chapter_12]"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wobblewok",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103d48",
+        "x": 158,
+        "y": 197,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Wobblewok",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,[chapter_12],shack_key"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  }
+]

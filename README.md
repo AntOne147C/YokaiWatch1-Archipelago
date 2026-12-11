@@ -387,6 +387,9 @@ it, with when it comes out and in which zones: "Firefly - Night - Riverbank", "L
 holds both checks of the species, the normal one and the rare one, and goes grey once you have
 caught both.
 
+With Boss Sanity, each boss is a square on the map where you fight it, in logic like the apworld
+(the chapter after a story fight; an optional boss when the base game expects it beaten).
+
 With `poptracker_yokai_names` on (the default), generating also writes **a PopTracker pack of
 your own** beside your `.apyw1`: `AP_<seed>_P<n>_<name>_PopTracker.zip`. In it, each spot carries
 the Yo-kai standing there in your seed and what it hides in ("Dulluma - cars, cardboard boxes -
