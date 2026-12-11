@@ -1,5 +1,5 @@
 {
- "version": "56e42a0fd131cb1a",
+ "version": "faa88b569bfec278",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -8,6 +8,7 @@
   "ap/client/flags.py",
   "ap/client/game.py",
   "ap/client/gamepad.py",
+  "ap/client/give_item.py",
   "ap/client/gui_client.py",
   "ap/client/install.py",
   "ap/client/inventory.py",
@@ -15,6 +16,7 @@
   "ap/client/medallium.py",
   "ap/client/poc_client.py",
   "ap/client/poptracker_names.py",
+  "ap/client/remove_item.py",
   "ap/client/scriptheap.py",
   "ap/client/state.py",
   "ap/client/whereami.py",
