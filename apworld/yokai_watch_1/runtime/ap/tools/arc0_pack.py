@@ -22,10 +22,14 @@ def container(payload):
 
 
 def build(source, replacements, destination):
-    """replacements maps a file's basename to the bytes that should replace it."""
+    """replacements maps a file's basename to the bytes that should replace it
+    (every file of that name), or a full path with its folder
+    ("seq/battle/encount/ev11_btl0110.xq") to replace that one file only:
+    two folders can hold the same name (arc0.Arc0.paths)."""
     arc = Arc0(source)
     tables = arc.tables()
     names = tables["names"]
+    paths = arc.paths(tables) if any("/" in k for k in replacements) else None
 
     import zlib
     by_crc = {}
@@ -41,16 +45,23 @@ def build(source, replacements, destination):
         entries.append([crc, name_offset, offset, size])
 
     swapped = 0
+    used = set()
     payloads = []
     position = 0
-    for entry in entries:
+    for index, entry in enumerate(entries):
         name = by_crc.get(entry[0])
-        new = replacements.get(name) if name else None
+        path = paths[index] if paths else None
+        new = None
+        if path and path in replacements:
+            new, key = replacements[path], path
+        elif name and name in replacements:
+            new, key = replacements[name], name
         if new is None:
             data = arc.raw[arc.data_offset + entry[2]:arc.data_offset + entry[2] + entry[3]]
         else:
             data = new
             swapped += 1
+            used.add(key)
         entry[2] = position
         entry[3] = len(data)
         payloads.append(data)
@@ -60,8 +71,11 @@ def build(source, replacements, destination):
             payloads.append(b"\0" * padding)
             position += padding
 
-    if swapped != len(replacements):
-        missing = set(replacements) - {by_crc.get(e[0]) for e in entries}
+    # Counted by name, not by entry: a basename can stand in two folders
+    # (2026-12-11, the Inferno's battle and event scripts), and then one
+    # replacement rightly fills two entries.
+    missing = set(replacements) - used
+    if missing:
         raise SystemExit(f"these replacements matched no file: {sorted(missing)}")
 
     file_table = b"".join(struct.pack("<4I", *entry) for entry in entries)

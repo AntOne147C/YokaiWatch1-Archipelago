@@ -1,5 +1,5 @@
 {
- "version": "faa88b569bfec278",
+ "version": "24d618bede45258e",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -22,6 +22,7 @@
   "ap/client/whereami.py",
   "ap/tools/arc0.py",
   "ap/tools/arc0_pack.py",
+  "ap/tools/boss_rando.py",
   "ap/tools/cfgbin.py",
   "ap/tools/cfgbin_edit.py",
   "ap/tools/encounter_reach.py",
@@ -32,8 +33,11 @@
   "ap/tools/mod_bundle.py",
   "ap/tools/mod_files.py",
   "ap/tools/randomise_yokai.py",
+  "ap/tools/xpck.py",
+  "ap/tools/xq32.py",
   "ap/tools/encounter_kinds.json",
   "ap/tools/encounter_reach.json",
+  "ap/research/boss_rando.json",
   "ap/research/check_classes.json",
   "ap/research/chest_locations.json",
   "ap/research/cutscene_skip.json",

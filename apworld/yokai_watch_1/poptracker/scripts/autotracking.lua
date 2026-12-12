@@ -2,6 +2,8 @@
 -- Archipelago auto-tracking: see that tool for how these
 -- tables are built.
 
+BOSS_BASE = 95715000
+
 LOCATION = {
     [95710016] = "@Uptown Springdale/Item from Q-\"Detective Quest 1\"/Item from Q-\"Detective Quest 1\"",
     [95710017] = "@Uptown Springdale/Item from Q-\"Comic-Book Caper\"/Item from Q-\"Comic-Book Caper\"",
@@ -522,6 +524,25 @@ LOCATION = {
     [95710911] = "@Abandoned Tunnel East/Payn Oil - Abandoned Tunnel East/Payn Oil - Abandoned Tunnel East",
     [95710921] = "@Abandoned Tunnel West/Leadoni Wheel - Abandoned Tunnel West/Leadoni Wheel - Abandoned Tunnel West",
     [95710922] = "@Abandoned Tunnel East/Signiton Engine - Abandoned Tunnel East/Signiton Engine - Abandoned Tunnel East",
+    [95715224] = "@Slimamander/Slimamander",
+    [95715225] = "@Sproink/Sproink",
+    [95715226] = "@SV Snaggerjag/SV Snaggerjag",
+    [95715227] = "@Massiface/Massiface",
+    [95715228] = "@Phantasmurai/Phantasmurai",
+    [95715229] = "@Tarantutor/Tarantutor",
+    [95715230] = "@Dr. Maddiman/Dr. Maddiman",
+    [95715231] = "@McKraken/McKraken",
+    [95715232] = "@McKraken #2/McKraken #2",
+    [95715233] = "@Duwheel/Duwheel",
+    [95715234] = "@Chirpster/Chirpster",
+    [95715235] = "@Eyedra/Eyedra",
+    [95715236] = "@Hoggles/Hoggles",
+    [95715237] = "@Styx Mk.VI/Styx Mk.VI",
+    [95715238] = "@Clipso/Clipso",
+    [95715239] = "@Dr. Nogut/Dr. Nogut",
+    [95715240] = "@Spooklunk/Spooklunk",
+    [95715241] = "@Squisker/Squisker",
+    [95715242] = "@Wobblewok/Wobblewok",
 }
 
 ITEM = {
@@ -626,7 +647,7 @@ MAP_TAB = {
     ["t103d45"] = {"Infinite Inferno", "Infinite Inferno - 5th Circle"},
     ["t103d46"] = {"Infinite Inferno", "Infinite Inferno - 6th Circle"},
     ["t103d47"] = {"Infinite Inferno", "Infinite Inferno - 7th Circle"},
-    ["t103d48"] = {"Infinite Inferno", "Infinite Inferno - 7th Circle"},
+    ["t103d48"] = {"Infinite Inferno", "Infinite Inferno - 8th Circle"},
     ["t103g00"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i01"] = {"Blossom Heights", "Blossom Heights"},
     ["t103i02"] = {"Blossom Heights", "Blossom Heights"},
@@ -925,6 +946,16 @@ function onClear(slot_data)
     if boss_toggle then
         boss_toggle.Active = type(bosses) == "table" and next(bosses) ~= nil
     end
+    -- Boss Randomization: page of the fight's own boss -> page of the boss
+    -- fought there; that boss's check ticks the fight's square, whose rule
+    -- is the fight's (the apworld moves the logic the same way)
+    BOSS_SWAP = {}
+    local swaps = slot_data and slot_data["boss_swaps"]
+    if type(swaps) == "table" then
+        for fight, boss in pairs(swaps) do
+            BOSS_SWAP[BOSS_BASE + tonumber(boss)] = BOSS_BASE + tonumber(fight)
+        end
+    end
     CAUGHT = {}
     for _, list in pairs(CREATURE) do
         for _, path in ipairs(list) do
@@ -986,7 +1017,9 @@ function onLocation(location_id, location_name)
             end
         end
     end
-    local path = LOCATION[location_id]
+    -- Boss Randomization: a boss's check ticks the square of the fight it
+    -- stood in (slot data "boss_swaps")
+    local path = LOCATION[(BOSS_SWAP and BOSS_SWAP[location_id]) or location_id]
     if not path then
         return
     end

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 12:59",
+ "built": "2026-12-12 00:28",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -81,9 +81,9 @@
   },
   "c03_trigger_0.01.xq": {
    "base": "665847e92fc0d5368a0bed7b8a7ca8b5151d2a004358c6432798a27258c167af",
-   "delta": 2238,
-   "result": "d1900845888e469e3e94747cd01d38f8d85f5fcae9b8152bbdecfac09feadfde",
-   "size": 6401
+   "delta": 4966,
+   "result": "50a4c2ae8ad6e583ad21f6feaccd87a7f7884f8590e12670208af87c35ae3711",
+   "size": 4936
   },
   "c04_trigger_0.01.cfg.bin": {
    "base": "b85684b35c7bf20f2d95730a3a27055822d671efefd96a8ec46bd3ff8075dbb3",
@@ -165,9 +165,9 @@
   },
   "c10_trigger_0.01.xq": {
    "base": "9c6b910895bb3cea794c247dce7ba5e1937e482e14312c726a327d025f7589d3",
-   "delta": 1696,
-   "result": "026b973767a6317703b3399ac2b1223281cf24befc5d843c1553078e483cf4a0",
-   "size": 4125
+   "delta": 4438,
+   "result": "659040f8aece445730430336abdbc180100a3b422395bf728aad4955af1fb789",
+   "size": 4388
   },
   "c11_trigger_0.01.xq": {
    "base": "31dfaa111fca92fe4f48a27b841d5372dff8bf7d97a19e7ca1ec38434c8b29ec",

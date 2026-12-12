@@ -766,6 +766,10 @@ def install(patch_path, report=print):
         files.update(mod_bundle.apply_cutscenes(
             game, patch, set(data.get("skip_cutscenes") or ()),
             report=report))
+        # Boss Randomization: the scripts the shuffle may need that the game
+        # does not have (boss_rando.py picks the one it needs below)
+        built_boss_scripts = (mod_bundle.boss_scripts(game, patch)
+                              if data.get("boss_plan") else {})
 
     # Chest Sanity / Shop Sanity off: those tables as the base game has them.
     if "vanilla" not in data:
@@ -901,6 +905,42 @@ def install(patch_path, report=print):
                f"-> {len(shuffled)} table(s)")
     else:
         report("  Yo-kai: nothing randomised by this seed")
+
+    # Boss Randomization and Boss Health (ANT, 2026-12-11): on top of the
+    # Yo-kai tables just written, so the EXP and money multipliers already in
+    # the rows carry over to the fights' rewards.
+    boss_plan = data.get("boss_plan") or {}
+    boss_health = int(data.get("boss_health") or 100)
+    if boss_plan or boss_health != 100:
+        import boss_rando
+        boss_archive = mod_bundle.Archive(game)
+
+        def current(name):
+            return files[name] if name in files else boss_archive.read(name)
+
+        def variant(boss):
+            name = boss_rando.load()["variants"][boss]
+            if name not in built_boss_scripts:
+                raise SystemExit(f"the patch carries no {name}: generate "
+                                 f"the seed again with this apworld")
+            return built_boss_scripts[name]
+
+        def stub():
+            if "stub.xq" not in built_boss_scripts:
+                raise SystemExit("the patch carries no stub.xq: generate the "
+                                 "seed again with this apworld")
+            return built_boss_scripts["stub.xq"]
+
+        files.update(boss_rando.apply(
+            current(boss_rando.PARAM), current(boss_rando.COMMON_ENC),
+            boss_plan, boss_health, read=current, variant=variant,
+            stub=stub, report=report))
+        # Boss Model Swap (ANT, 2026-12-12): cutscenes and maps show the boss
+        # that took the fight; after Skip Cutscenes, so an emptied event is
+        # left empty
+        if boss_plan and data.get("boss_model_swap"):
+            files.update(boss_rando.swap_models(boss_plan, current,
+                                                report=report))
 
     install_exp(config["emulator"], exp, report=report, money=money,
                 befriend_all=bool(yokai.get("befriend_all")))

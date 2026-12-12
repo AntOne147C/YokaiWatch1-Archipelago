@@ -57,15 +57,21 @@ class Archive:
                 by_crc.setdefault(zlib.crc32(raw),
                                   raw.decode("ascii", "replace"))
         self.where = {}
+        # by full path too: a name can stand in two folders (arc0.paths)
+        self.at_path = {}
+        paths = self.arc.paths(tables)
         for i in range(self.arc.file_count):
             crc, _name, offset, size = struct.unpack_from(
                 "<4I", tables["files"], i * 16)
             name = by_crc.get(crc)
             if name:
                 self.where[name] = (offset, size)
+            if paths[i]:
+                self.at_path[paths[i]] = (offset, size)
 
     def read(self, name):
-        offset, size = self.where[name]
+        """A member by name, or by its full path when the name has a '/'."""
+        offset, size = (self.at_path if "/" in name else self.where)[name]
         start = self.arc.data_offset + offset
         return self.arc.raw[start:start + size]
 
@@ -118,6 +124,7 @@ def build(source, out, report=print):
 
     report(f"{len(index['files'])} diff(s), {total / 1024:.0f} KiB in all")
     build_cutscenes(archive, out, report=report)
+    build_boss_scripts(archive, out, report=report)
     if unchanged:
         report(f"{len(unchanged)} file(s) identical to the game, skipped: "
                f"{', '.join(unchanged[:4])}"
@@ -217,6 +224,80 @@ def apply_cutscenes(source, bundle, categories, report=print):
         raise SystemExit(f"{len(wrong)} cutscene(s) could not be rebuilt")
     report(f"  Skip Cutscenes ({', '.join(sorted(categories))}): "
            f"{len(out)} event(s) emptied")
+    return out
+
+
+# Boss Randomization (ANT, 2026-12-11; make_boss_rando.py): the compiled
+# battle scripts a shuffle may need that the game does not have - the second
+# Slimamander fight copying another boss, and the empty script for a fight
+# Dr. Maddiman takes. Deltas against a base-game script (BOSS_BASES), under
+# their own index; the installer writes the result under the fight's name.
+BOSS_BUILD = os.path.join(ROOT, "research", "boss_build")
+BOSS_INDEX = "boss_scripts.json"
+BOSS_BASES = {"stub.xq": "seq/battle/encount/ev05_btl0010.xq"}
+BOSS_VARIANT_BASE = "seq/battle/encount/ev11_btl0030.xq"
+
+
+def build_boss_scripts(archive, out, report=print):
+    import bsdiff4
+
+    if not os.path.isdir(BOSS_BUILD):
+        report("no research/boss_build: no Boss Randomization scripts "
+               "(make_boss_rando.py)")
+        return None
+    index = {"format": FORMAT, "files": {}}
+    for name in sorted(os.listdir(BOSS_BUILD)):
+        base_name = BOSS_BASES.get(name, BOSS_VARIANT_BASE)
+        vanilla = archive.read(base_name)
+        with open(os.path.join(BOSS_BUILD, name), "rb") as f:
+            new = f.read()
+        delta = bsdiff4.diff(vanilla, new)
+        with open(os.path.join(out, name + ".bsdiff4"), "wb") as f:
+            f.write(delta)
+        index["files"][name] = {"base_name": base_name,
+                                "base": digest(vanilla),
+                                "result": digest(new), "size": len(new),
+                                "delta": len(delta)}
+    with open(os.path.join(out, BOSS_INDEX), "w", encoding="utf-8") as f:
+        json.dump(index, f, indent=1, sort_keys=True)
+    report(f"Boss Randomization: {len(index['files'])} script(s)")
+    return index
+
+
+def boss_scripts(source, bundle):
+    """{built name: bytes} rebuilt from the player's game, checked both
+    ends; {} when the patch carries none."""
+    import bsdiff4
+
+    if hasattr(bundle, "read"):
+        names = {n.rsplit("/", 1)[-1]: n for n in bundle.namelist()}
+        if BOSS_INDEX not in names:
+            return {}
+        index = json.loads(bundle.read(names[BOSS_INDEX]))
+
+        def delta(name):
+            return bundle.read(names[name + ".bsdiff4"])
+    else:
+        path = os.path.join(bundle, BOSS_INDEX)
+        if not os.path.exists(path):
+            return {}
+        with open(path, encoding="utf-8") as f:
+            index = json.load(f)
+
+        def delta(name):
+            with open(os.path.join(bundle, name + ".bsdiff4"), "rb") as f:
+                return f.read()
+    archive = source if isinstance(source, Archive) else Archive(source)
+    out = {}
+    for name, want in sorted(index["files"].items()):
+        vanilla = archive.read(want["base_name"])
+        if digest(vanilla) != want["base"]:
+            raise SystemExit(f"{want['base_name']}: the game copy does not "
+                             f"match (Boss Randomization)")
+        new = bsdiff4.patch(vanilla, delta(name))
+        if digest(new) != want["result"]:
+            raise SystemExit(f"{name}: the rebuilt script does not match")
+        out[name] = new
     return out
 
 

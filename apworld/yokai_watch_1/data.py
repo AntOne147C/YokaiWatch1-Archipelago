@@ -3071,6 +3071,9 @@ BOSSES = {
     'Boss - Orcanos': (95715245, 245, 5, 'filler', (), 0, True),
 }
 LOCATION_NAME_TO_ID.update({n: v[0] for n, v in BOSSES.items()})
+# Boss Randomization: the fights the shuffle moves (battle names),
+# their Medallium pages and the two constraints (boss_rando.py)
+BOSS_RANDO = {'shuffled': ['ev03_btl0040', 'ev04_btl0020', 'ev05_btl0010', 'ev07_btl0010', 'ev08_btl0010', 'ev09_btl0010', 'ev10_btl0040', 'ev11_btl0110', 'ev11_btl0120', 'ev11_btl0130', 'ev11_btl0140', 'ev11_btl0150', 'ev11_btl0160', 'ev11_btl0170', 'ev13_btl0010', 'ev13_btl0020'], 'maddiman': 'ev10_btl0040', 'first_slimamander': 'ev03_btl0040', 'safe_without_script': ['ev05_btl0010', 'ev10_btl0040', 'ev11_btl0130'], 'copyable': ['ev03_btl0040', 'ev05_btl0010', 'ev10_btl0040', 'ev11_btl0110', 'ev11_btl0130', 'ev11_btl0150', 'ev13_btl0020'], 'pages': {'ev03_btl0040': 224, 'ev04_btl0020': 225, 'ev05_btl0010': 226, 'ev07_btl0010': 227, 'ev08_btl0010': 228, 'ev09_btl0010': 229, 'ev10_btl0040': 230, 'ev11_btl0110': 235, 'ev11_btl0120': 236, 'ev11_btl0130': 237, 'ev11_btl0140': 238, 'ev11_btl0150': 239, 'ev11_btl0160': 240, 'ev11_btl0170': 241, 'ev13_btl0010': 233, 'ev13_btl0020': 234, 'ev11_btl0020': 231, 'ev11_btl0070': 232, 'ev11_btl0180': 242}}
 ITEM_NAME_TO_ID = {n: v[0] for n, v in ITEMS.items()}
 # Traps: item name -> (archipelago id, what the client plays)
 TRAPS = {'Terror Time Trap': (95710990, 'terror'), 'Change Time Trap': (95710991, 'time')}

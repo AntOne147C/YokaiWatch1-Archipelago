@@ -29,6 +29,35 @@
     ]
   },
   {
+    "name": "Sproink",
+    "visibility_rules": [
+      "boss_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103g00",
+        "x": 725,
+        "y": 564,
+        "size": 28,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/boss_sanity.png",
+    "chest_opened_img": "images/items/boss_done.png",
+    "sections": [
+      {
+        "name": "Sproink",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_5,rank_e,watch_cog,watch_spring,watch_screw,old_man_undies,night"
+        ],
+        "visibility_rules": [
+          "boss_sanity"
+        ]
+      }
+    ]
+  },
+  {
     "name": "SV Snaggerjag",
     "visibility_rules": [
       "boss_sanity"

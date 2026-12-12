@@ -39,6 +39,7 @@ from .data import SCENE_OBJECTS
 from .data import EXCITEMENT_COIN, GOAL_TOKENS
 from .data import NIGHT_CREATURES, CREATURE_PLACES
 from .data import BOSSES
+from .data import BOSS_RANDO
 from .options import YW1DeathLink
 from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
@@ -387,6 +388,23 @@ class YokaiWatchPatch(APPatch):
                                             f"apworld")
                 opened_zipfile.writestr(member, delta,
                                         compress_type=zipfile.ZIP_STORED)
+        # Boss Randomization: the built battle scripts (second Slimamander
+        # copies, the empty one), under their own index (mod_bundle)
+        if self.data.get("boss_plan"):
+            raw = pkgutil.get_data(__name__, "mod/boss_scripts.json")
+            if raw is None:
+                raise FileNotFoundError("mod/boss_scripts.json missing from "
+                                        "the apworld: run make_boss_rando.py "
+                                        "then mod_bundle.py")
+            opened_zipfile.writestr("mod/boss_scripts.json", raw)
+            for name in sorted(json.loads(raw)["files"]):
+                member = f"mod/{name}.bsdiff4"
+                delta = pkgutil.get_data(__name__, member)
+                if delta is None:
+                    raise FileNotFoundError(f"{member} missing from the "
+                                            f"apworld")
+                opened_zipfile.writestr(member, delta,
+                                        compress_type=zipfile.ZIP_STORED)
 
 
 class YokaiWatchItem(Item):
@@ -694,15 +712,29 @@ class YokaiWatchWorld(World):
         self.boss_locations = {}
         if not self.options.boss_sanity.value:
             return
+        # Boss Randomization (ANT, 2026-12-11): a boss's check takes the
+        # logic of the fight it now stands in - Slimamander's fight put up
+        # SV Snaggerjag, so SV Snaggerjag's page is in logic as Slimamander
+        # was. Everything but the id and the page comes from that fight.
+        bosses = dict(BOSSES)
+        if self.boss_plan:
+            by_page = {row[1]: row for row in BOSSES.values()}
+            pages = BOSS_RANDO["pages"]
+            for name, row in BOSSES.items():
+                fight = next((f for f, b in self.boss_plan.items()
+                              if pages.get(b) == row[1]), None)
+                there = by_page.get(pages.get(fight)) if fight else None
+                if there is not None:
+                    bosses[name] = row[:2] + there[2:]
         goal_pages = set(GOAL_BOSSES.get(self.goal_boss(), ()))
         goal_region = regions.get(GOAL_CHAPTER, regions[order[-1]])
-        optional = sorted(n for n, b in BOSSES.items() if b[3] == "optional")
-        already = [n for n in optional if BOSSES[n][1] in goal_pages]
+        optional = sorted(n for n, b in bosses.items() if b[3] == "optional")
+        already = [n for n in optional if bosses[n][1] in goal_pages]
         free = [n for n in optional if n not in already]
         want = self.options.optional_boss_filler_count.value - len(already)
         drawn = set(self.random.sample(free, max(0, min(len(free), want))))
         player = self.player
-        for name, (code, page, chapter, kind, items, watch, night)                 in BOSSES.items():
+        for name, (code, page, chapter, kind, items, watch, night)                 in bosses.items():
             if kind == "story":
                 chapter += 1
             if night:
@@ -1233,6 +1265,25 @@ class YokaiWatchWorld(World):
             raise OptionError(
                 f"{self.player_name}: Chest Sanity and Shop Sanity cannot both "
                 f"be off - the items a run needs would have nowhere to go")
+        # Boss Randomization (ANT, 2026-12-11): which boss each fight puts
+        # up, decided here like the Yo-kai shuffle (the logic and the patch
+        # read the same draw). Same rules as boss_rando.draw: a boss that
+        # fights without its script in Dr. Maddiman's fight, a copyable one
+        # in the first Slimamander fight (the second copies it).
+        self.boss_plan = {}
+        if self.options.boss_randomization.value and BOSS_RANDO:
+            shuffled = list(BOSS_RANDO["shuffled"])
+            plan = {BOSS_RANDO["maddiman"]: self.random.choice(
+                sorted(BOSS_RANDO["safe_without_script"]))}
+            plan[BOSS_RANDO["first_slimamander"]] = self.random.choice(
+                sorted(b for b in BOSS_RANDO["copyable"]
+                       if b not in plan.values()))
+            rest = [b for b in shuffled if b not in plan.values()]
+            self.random.shuffle(rest)
+            for fight in shuffled:
+                if fight not in plan:
+                    plan[fight] = rest.pop()
+            self.boss_plan = plan
         # Decided ONCE, here, because both the slot data and the patch carry
         # it and a second draw from self.random would hand the client two
         # different worlds to build.
@@ -1511,6 +1562,13 @@ class YokaiWatchWorld(World):
                     SKIP_CATEGORIES
                     if "All" in self.options.skip_cutscenes.value
                     else self.options.skip_cutscenes.value),
+                # Boss Randomization ({fight: boss}, battle names; {} off)
+                # and Boss Health: applied by boss_rando.py at install
+                "boss_plan": self.boss_plan,
+                "boss_health": self.options.boss_health.value,
+                # Boss Model Swap: only with a shuffle (boss_plan empty else)
+                "boss_model_swap": bool(self.boss_plan
+                                        and self.options.boss_model_swap.value),
             })
         patch.write()
         self.write_poptracker_pack(output_directory, base)
@@ -1598,6 +1656,11 @@ class YokaiWatchWorld(World):
             "bosses": {str(page): BOSSES[name][0]
                        for name, (page, _f)
                        in getattr(self, "boss_locations", {}).items()},
+            # Boss Randomization: Medallium page of the fight's own boss ->
+            # page of the boss fought there (the tracker moves the squares)
+            "boss_swaps": {str(BOSS_RANDO["pages"][f]):
+                           BOSS_RANDO["pages"][b]
+                           for f, b in self.boss_plan.items() if f != b},
             # PopTracker's spawn panel (2026-11-30): with Medallium Sanity,
             # each slot of the base game ("map|zone|script") -> the location
             # of the Medallium entry whose Yo-kai holds it in this seed.

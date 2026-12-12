@@ -430,6 +430,45 @@ class OptionalBossFillerCount(Range):
     default = 5
 
 
+class BossRandomization(Toggle):
+    """Shuffle the boss fights: each fight puts up another boss, every boss
+    once. The boss comes with its helpers, parts and mechanics, scaled to the
+    fight it takes: each stat x (fight's boss total / its own total), total
+    = Strength + Spirit + Defense + Speed + HP / 25, so a tanky boss stays
+    tanky. The EXP, money and drops stay the fight's. The second Slimamander
+    fight puts up a copy of whoever took the first. The two goal bosses
+    (McKraken's two fights, Wobblewok) and the Terror Time oni stay. With
+    Boss Sanity, a boss's check is in logic where its fight now is.
+    Cutscenes still show the base game's boss.
+    """
+
+    display_name = "Boss Randomization"
+
+
+class BossModelSwap(Toggle):
+    """With Boss Randomization only: outside battles too, a boss is shown as
+    the boss that took its fight - in the cutscenes (as an actor) and where
+    it stands on a map (the Infinite Inferno's floors, Tarantutor's room,
+    Chirpster's room). A boss's extra models (Slimamander's three heads...)
+    become the new boss's or are hidden. In cutscenes the new boss plays the
+    old boss's animations on its own bones: expect ridiculous moves.
+    Dialogue portraits and the battles themselves do not change.
+    """
+
+    display_name = "Boss Model Swap"
+
+
+class BossHealth(Range):
+    """Every boss's HP (its parts and helpers too), in percent of what it
+    would have: lower makes the fights shorter, higher makes them last.
+    """
+
+    display_name = "Boss Health"
+    range_start = 25
+    range_end = 400
+    default = 100
+
+
 class StartWithBicycle(DefaultOnToggle):
     """Start with the Bicycle in your bag; it is then not placed in the
     multiworld. Off, you can ride once you receive the Bicycle, whatever the
@@ -580,6 +619,9 @@ class YokaiWatchOptions(PerGameCommonOptions):
     quest_filler_percentage: QuestFillerPercentage
     boss_sanity: BossSanity
     optional_boss_filler_count: OptionalBossFillerCount
+    boss_randomization: BossRandomization
+    boss_model_swap: BossModelSwap
+    boss_health: BossHealth
     bug_sanity: BugSanity
     rare_forms_filler: RareFormsFiller
     bug_filler_percentage: BugFillerPercentage

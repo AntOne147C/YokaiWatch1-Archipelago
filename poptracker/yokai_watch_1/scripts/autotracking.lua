@@ -2,6 +2,8 @@
 -- Archipelago auto-tracking: see that tool for how these
 -- tables are built.
 
+BOSS_BASE = 95715000
+
 LOCATION = {
     [95710016] = "@Uptown Springdale/Item from Q-\"Detective Quest 1\"/Item from Q-\"Detective Quest 1\"",
     [95710017] = "@Uptown Springdale/Item from Q-\"Comic-Book Caper\"/Item from Q-\"Comic-Book Caper\"",
@@ -523,6 +525,7 @@ LOCATION = {
     [95710921] = "@Abandoned Tunnel West/Leadoni Wheel - Abandoned Tunnel West/Leadoni Wheel - Abandoned Tunnel West",
     [95710922] = "@Abandoned Tunnel East/Signiton Engine - Abandoned Tunnel East/Signiton Engine - Abandoned Tunnel East",
     [95715224] = "@Slimamander/Slimamander",
+    [95715225] = "@Sproink/Sproink",
     [95715226] = "@SV Snaggerjag/SV Snaggerjag",
     [95715227] = "@Massiface/Massiface",
     [95715228] = "@Phantasmurai/Phantasmurai",
@@ -943,6 +946,16 @@ function onClear(slot_data)
     if boss_toggle then
         boss_toggle.Active = type(bosses) == "table" and next(bosses) ~= nil
     end
+    -- Boss Randomization: page of the fight's own boss -> page of the boss
+    -- fought there; that boss's check ticks the fight's square, whose rule
+    -- is the fight's (the apworld moves the logic the same way)
+    BOSS_SWAP = {}
+    local swaps = slot_data and slot_data["boss_swaps"]
+    if type(swaps) == "table" then
+        for fight, boss in pairs(swaps) do
+            BOSS_SWAP[BOSS_BASE + tonumber(boss)] = BOSS_BASE + tonumber(fight)
+        end
+    end
     CAUGHT = {}
     for _, list in pairs(CREATURE) do
         for _, path in ipairs(list) do
@@ -1004,7 +1017,9 @@ function onLocation(location_id, location_name)
             end
         end
     end
-    local path = LOCATION[location_id]
+    -- Boss Randomization: a boss's check ticks the square of the fight it
+    -- stood in (slot data "boss_swaps")
+    local path = LOCATION[(BOSS_SWAP and BOSS_SWAP[location_id]) or location_id]
     if not path then
         return
     end

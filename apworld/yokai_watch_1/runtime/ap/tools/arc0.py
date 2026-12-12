@@ -136,3 +136,32 @@ class Arc0:
             "files": self._table(self.file_table),
             "names": self._table(self.name_table),
         }
+
+    def paths(self, tables=None):
+        """The full path of every file entry, by index ("seq/battle/encount/
+        ev11_btl0110.xq"). Needed where two folders hold the same name: the
+        Infinite Inferno's battle scripts and their event scripts in
+        seq/event/ are both ev11_btl01x0.xq (2026-12-11).
+
+        Directory entry, 20 bytes: crc, first sub-directory, sub-directory
+        count, first file index, file count, file-name base, directory-name
+        offset - both offsets into the name table, a file's own name offset
+        counted from its directory's file-name base.
+        """
+        tables = tables or self.tables()
+        names, dirs = tables["names"], tables["directories"]
+
+        def text(offset):
+            return names[offset:names.index(b"\0", offset)].decode(
+                "ascii", "replace")
+
+        out = [None] * self.file_count
+        for k in range(self.dir_count):
+            (_crc, _fd, _dc, first, count, file_base,
+             dir_name) = struct.unpack_from("<IhhHhii", dirs, k * 20)
+            folder = text(dir_name)
+            for i in range(first, first + count):
+                name_offset = struct.unpack_from("<I", tables["files"],
+                                                 i * 16 + 4)[0]
+                out[i] = folder + text(file_base + name_offset)
+        return out

@@ -1,0 +1,753 @@
+{
+ "shuffled": [
+  "ev03_btl0040",
+  "ev04_btl0020",
+  "ev05_btl0010",
+  "ev07_btl0010",
+  "ev08_btl0010",
+  "ev09_btl0010",
+  "ev10_btl0040",
+  "ev11_btl0110",
+  "ev11_btl0120",
+  "ev11_btl0130",
+  "ev11_btl0140",
+  "ev11_btl0150",
+  "ev11_btl0160",
+  "ev11_btl0170",
+  "ev13_btl0010",
+  "ev13_btl0020"
+ ],
+ "fixed": [
+  "ev11_btl0020",
+  "ev11_btl0070",
+  "ev11_btl0180"
+ ],
+ "first_slimamander": "ev03_btl0040",
+ "second_slimamander": "ev11_btl0030",
+ "maddiman": "ev10_btl0040",
+ "safe_without_script": [
+  "ev05_btl0010",
+  "ev10_btl0040",
+  "ev11_btl0130"
+ ],
+ "copyable": [
+  "ev03_btl0040",
+  "ev05_btl0010",
+  "ev10_btl0040",
+  "ev11_btl0110",
+  "ev11_btl0130",
+  "ev11_btl0150",
+  "ev13_btl0020"
+ ],
+ "copy_helpers": [
+  3196785583,
+  775163454,
+  3381404473
+ ],
+ "variants": {
+  "ev05_btl0010": "ev11_btl0030.xq@ev05_btl0010",
+  "ev11_btl0110": "ev11_btl0030.xq@ev11_btl0110",
+  "ev11_btl0130": "ev11_btl0030.xq@ev11_btl0130",
+  "ev11_btl0150": "ev11_btl0030.xq@ev11_btl0150",
+  "ev13_btl0020": "ev11_btl0030.xq@ev13_btl0020"
+ },
+ "stub": "stub.xq",
+ "fights": {
+  "ev03_btl0040": {
+   "main": 3344411403,
+   "charas": [
+    693750311,
+    1583282865,
+    3074252676,
+    3344411403
+   ],
+   "rows": [
+    693750311,
+    1583282865,
+    3074252676,
+    3344411403
+   ],
+   "page": 224,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c03_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t101b01",
+   "model": "y851",
+   "models": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ]
+  },
+  "ev04_btl0020": {
+   "main": 4116826505,
+   "charas": [
+    4116826505
+   ],
+   "rows": [
+    4116826505,
+    635305769
+   ],
+   "page": 225,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c04_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t103b05",
+   "model": "y871",
+   "models": [
+    "y871"
+   ]
+  },
+  "ev05_btl0010": {
+   "main": 1928975686,
+   "charas": [
+    1928975686
+   ],
+   "rows": [
+    1928975686
+   ],
+   "page": 226,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c05_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t100b06",
+   "model": "y881",
+   "models": [
+    "y881"
+   ]
+  },
+  "ev07_btl0010": {
+   "main": 1810031623,
+   "charas": [
+    1810031623
+   ],
+   "rows": [
+    1810031623,
+    3305277466,
+    1544280480
+   ],
+   "page": 227,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c07_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t104b23",
+   "model": "y891",
+   "models": [
+    "y891"
+   ]
+  },
+  "ev08_btl0010": {
+   "main": 3152164217,
+   "charas": [
+    3152164217
+   ],
+   "rows": [
+    3152164217,
+    2238377504,
+    476299162,
+    1801752332,
+    453933955,
+    1812548373,
+    2181507641,
+    4110424751
+   ],
+   "page": 228,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c08_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t106b23",
+   "model": "y901",
+   "models": [
+    "y901"
+   ]
+  },
+  "ev09_btl0010": {
+   "main": 1016959387,
+   "charas": [
+    1016959387
+   ],
+   "rows": [
+    1016959387,
+    949592000,
+    2710621818,
+    3600285420,
+    1223912271
+   ],
+   "page": 229,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c09_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t101b23",
+   "model": "y916",
+   "models": [
+    "y916"
+   ]
+  },
+  "ev10_btl0040": {
+   "main": 2312394747,
+   "charas": [
+    2312394747
+   ],
+   "rows": [
+    2312394747
+   ],
+   "page": 230,
+   "script": false,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c10_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t105b23",
+   "model": "y921",
+   "models": [
+    "y921"
+   ]
+  },
+  "ev11_btl0110": {
+   "main": 3967482056,
+   "charas": [
+    41196004,
+    1970514290,
+    2618297415,
+    3967482056
+   ],
+   "rows": [
+    41196004,
+    1970514290,
+    2618297415,
+    3967482056
+   ],
+   "page": 235,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t101b25",
+   "model": "y861",
+   "models": [
+    "y861",
+    "y862",
+    "y863",
+    "y864"
+   ]
+  },
+  "ev11_btl0120": {
+   "main": 1795513386,
+   "charas": [
+    1795513386
+   ],
+   "rows": [
+    1795513386,
+    546498988
+   ],
+   "page": 236,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t103b05",
+   "model": "y876",
+   "models": [
+    "y876"
+   ]
+  },
+  "ev11_btl0130": {
+   "main": 3969728741,
+   "charas": [
+    3969728741
+   ],
+   "rows": [
+    3969728741
+   ],
+   "page": 237,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t100b06",
+   "model": "y886",
+   "models": [
+    "y886"
+   ]
+  },
+  "ev11_btl0140": {
+   "main": 4119228836,
+   "charas": [
+    4119228836
+   ],
+   "rows": [
+    4119228836,
+    3226312351,
+    1497681701
+   ],
+   "page": 238,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t104b23",
+   "model": "y896",
+   "models": [
+    "y896"
+   ]
+  },
+  "ev11_btl0150": {
+   "main": 397460056,
+   "charas": [
+    397460056
+   ],
+   "rows": [
+    397460056
+   ],
+   "page": 239,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t105b23",
+   "model": "y926",
+   "models": [
+    "y926"
+   ]
+  },
+  "ev11_btl0160": {
+   "main": 629579994,
+   "charas": [
+    629579994
+   ],
+   "rows": [
+    629579994,
+    2149972133,
+    422357279,
+    1848351113,
+    507604230,
+    1766219152,
+    2269658300,
+    4031712298
+   ],
+   "page": 240,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t106b23",
+   "model": "y906",
+   "models": [
+    "y906"
+   ]
+  },
+  "ev11_btl0170": {
+   "main": 1492210847,
+   "charas": [
+    1492210847
+   ],
+   "rows": [
+    1492210847,
+    3086682263,
+    787634477,
+    1509255611,
+    698326324,
+    1587064226,
+    2962672782,
+    3348233240
+   ],
+   "page": 241,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "c02_trigger_0.01.xq",
+     "c03_trigger_0.01.xq",
+     "c04_trigger_0.01.xq",
+     "c05_trigger_0.01.xq",
+     "c06_trigger_0.01.xq",
+     "c07_trigger_0.01.xq",
+     "c08_trigger_0.01.xq",
+     "c09_trigger_0.01.xq",
+     "c10_trigger_0.01.xq",
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": "t102b03",
+   "model": "y956",
+   "models": [
+    "y956"
+   ]
+  },
+  "ev13_btl0010": {
+   "main": 4104364990,
+   "charas": [
+    4104364990
+   ],
+   "rows": [
+    4104364990,
+    415094425,
+    2176091939,
+    4138973109,
+    1758929430,
+    533729920,
+    2262385466
+   ],
+   "page": 233,
+   "script": true,
+   "copyable": false,
+   "launch": {
+    "scripts": [
+     "t102d31.xq"
+    ]
+   },
+   "arena": "t102b21",
+   "model": "y971",
+   "models": [
+    "y971"
+   ]
+  },
+  "ev13_btl0020": {
+   "main": 1791440413,
+   "charas": [
+    1791440413,
+    499123851,
+    2373917466
+   ],
+   "rows": [
+    1791440413,
+    499123851,
+    2373917466
+   ],
+   "page": 234,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "mapenv": "t103d31_mapenv.bin",
+    "at": 1921
+   },
+   "arena": "t103b21",
+   "model": "y976",
+   "models": [
+    "y976",
+    "y977",
+    "y978"
+   ]
+  },
+  "ev11_btl0020": {
+   "main": 3750686845,
+   "charas": [
+    3750686845
+   ],
+   "rows": [
+    3750686845,
+    168327543,
+    2466326733,
+    1105880542,
+    1183293895,
+    2950956274,
+    3638768740
+   ],
+   "page": 231,
+   "script": true,
+   "copyable": false,
+   "model": "y941",
+   "models": [
+    "y941",
+    "y942",
+    "y944",
+    "y945",
+    "y946"
+   ]
+  },
+  "ev11_btl0070": {
+   "main": 3331703100,
+   "charas": [
+    3331703100
+   ],
+   "rows": [
+    3331703100,
+    2998148626,
+    733826984,
+    1555726142,
+    751864753,
+    1540864807,
+    3050953227,
+    3269388957
+   ],
+   "page": 232,
+   "script": true,
+   "copyable": false,
+   "model": "y951",
+   "models": [
+    "y951"
+   ]
+  },
+  "ev11_btl0180": {
+   "main": 3988296447,
+   "charas": [
+    3988296447
+   ],
+   "rows": [
+    3988296447,
+    2684465660,
+    956883014,
+    1309659344,
+    2808903141,
+    3496691059
+   ],
+   "page": 242,
+   "script": true,
+   "copyable": false,
+   "model": "y961",
+   "models": [
+    "y961"
+   ]
+  },
+  "ev11_btl0030": {
+   "main": 1496530600,
+   "charas": [
+    3196785583,
+    775163454,
+    3381404473,
+    1496530600
+   ],
+   "rows": [
+    3196785583,
+    775163454,
+    3381404473,
+    1496530600
+   ],
+   "page": null,
+   "script": true,
+   "copyable": true,
+   "launch": {
+    "scripts": [
+     "c11_trigger_0.01.xq"
+    ]
+   },
+   "arena": null,
+   "model": "y851",
+   "models": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ]
+  }
+ },
+ "model_uses": {
+  "events": {
+   "ev03_0140.xq": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ],
+   "ev03_0150.xq": [
+    "y901"
+   ],
+   "ev03_0150a.xq": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ],
+   "ev03_0150b.xq": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ],
+   "ev05_0060.xq": [
+    "y881"
+   ],
+   "ev05_0070.xq": [
+    "y881"
+   ],
+   "ev07_0080.xq": [
+    "y891"
+   ],
+   "ev07_0100a.xq": [
+    "y891"
+   ],
+   "ev07_0100b.xq": [
+    "y891"
+   ],
+   "ev07_0110.xq": [
+    "y891"
+   ],
+   "ev08_0130.xq": [
+    "y901"
+   ],
+   "ev08_0140.xq": [
+    "y901"
+   ],
+   "ev09_0110a.xq": [
+    "y916"
+   ],
+   "ev09_0110b.xq": [
+    "y916"
+   ],
+   "ev09_0120a.xq": [
+    "y916"
+   ],
+   "ev09_0120b.xq": [
+    "y916"
+   ],
+   "ev10_0120.xq": [
+    "y921"
+   ],
+   "ev10_0130.xq": [
+    "y921"
+   ],
+   "ev11_0090.xq": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ],
+   "ev11_0095.xq": [
+    "y851",
+    "y852",
+    "y853",
+    "y854"
+   ],
+   "ev50_0220.xq": [
+    "y971"
+   ],
+   "ev50_0225.xq": [
+    "y971"
+   ],
+   "ev70_0990.xq": [
+    "y976"
+   ]
+  },
+  "npc_sets": {
+   "t103d31_npc_set_0.02.cfg.bin": [
+    "y976"
+   ],
+   "t103d41_npc_set_0.02.cfg.bin": [
+    "y861",
+    "y862",
+    "y863",
+    "y864"
+   ],
+   "t103d42_npc_set_0.02.cfg.bin": [
+    "y876"
+   ],
+   "t103d43_npc_set_0.02.cfg.bin": [
+    "y886"
+   ],
+   "t103d44_npc_set_0.02.cfg.bin": [
+    "y896"
+   ],
+   "t103d45_npc_set_0.02.cfg.bin": [
+    "y926"
+   ],
+   "t103d46_npc_set_0.02.cfg.bin": [
+    "y906"
+   ],
+   "t103d47_npc_set_0.02.cfg.bin": [
+    "y956"
+   ],
+   "t103i28_npc_set_0.02.cfg.bin": [
+    "y871"
+   ]
+  }
+ }
+}

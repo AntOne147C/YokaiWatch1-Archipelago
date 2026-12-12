@@ -132,6 +132,12 @@
     "img": "images/maps/t103d47.png"
   },
   {
+    "name": "t103d48",
+    "location_size": 22,
+    "location_border_thickness": 2,
+    "img": "images/maps/t103d48.png"
+  },
+  {
     "name": "t101d02",
     "location_size": 22,
     "location_border_thickness": 2,
