@@ -1,5 +1,5 @@
 {
- "version": "24d618bede45258e",
+ "version": "9439f0595b053285",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -38,6 +38,7 @@
   "ap/tools/encounter_kinds.json",
   "ap/tools/encounter_reach.json",
   "ap/research/boss_rando.json",
+  "ap/research/bosses.json",
   "ap/research/check_classes.json",
   "ap/research/chest_locations.json",
   "ap/research/cutscene_skip.json",

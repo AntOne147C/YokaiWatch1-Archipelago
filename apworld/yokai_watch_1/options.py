@@ -432,8 +432,8 @@ class OptionalBossFillerCount(Range):
 
 class BossRandomization(Toggle):
     """Shuffle the boss fights: each fight puts up another boss, every boss
-    once. The boss comes with its helpers, parts and mechanics, scaled to the
-    fight it takes: each stat x (fight's boss total / its own total), total
+    once. The boss comes with its helpers, parts and mechanics, in the
+    fight's own arena, scaled to the fight it takes: each stat x (fight's boss total / its own total), total
     = Strength + Spirit + Defense + Speed + HP / 25, so a tanky boss stays
     tanky. The EXP, money and drops stay the fight's. The second Slimamander
     fight puts up a copy of whoever took the first. The two goal bosses
@@ -451,8 +451,9 @@ class BossModelSwap(Toggle):
     it stands on a map (the Infinite Inferno's floors, Tarantutor's room,
     Chirpster's room). A boss's extra models (Slimamander's three heads...)
     become the new boss's or are hidden. In cutscenes the new boss plays the
-    old boss's animations on its own bones: expect ridiculous moves.
-    Dialogue portraits and the battles themselves do not change.
+    old boss's animations on its own bones: expect ridiculous moves. Its
+    speech bubbles carry the new boss's name, and the cutscene lines
+    naming the old boss name the new one. Dialogue portraits and the battles themselves do not change.
     """
 
     display_name = "Boss Model Swap"
@@ -493,7 +494,9 @@ class PopTrackerYokaiNames(DefaultOnToggle):
     own beside your .apyw1 (..._PopTracker.zip). Its Yo-kai spots show your
     seed's Yo-kai and where they hide ("Dulluma - cars, trash cans - Rank E
     (12%)"). Put the zip in PopTracker's packs folder. Off: use the plain
-    pack.
+    pack. With Boss Randomization the pack is written anyway, its boss
+    squares and "Reward for Beating <boss>" checks named after the boss
+    each fight puts up in your seed.
     """
 
     display_name = "PopTracker Seed Pack"

@@ -1579,9 +1579,14 @@ class YokaiWatchWorld(World):
         a name and uid of its own so it sits beside the plain one, with the
         Yo-kai spots named after this seed's Yo-kai and what they hide in -
         the names PopTracker cannot change at run time, and the slot table
-        that greys them, written to match."""
-        if not (self.options.poptracker_yokai_names.value
-                and self.options.medallium_sanity.value):
+        that greys them, written to match. With Boss Randomization (ANT,
+        2026-12-13) its boss squares and "Reward for Beating <boss>" checks
+        are named after the boss each fight puts up."""
+        spots = bool(self.options.poptracker_yokai_names.value
+                     and self.options.medallium_sanity.value)
+        swaps = {BOSS_RANDO["pages"][f]: BOSS_RANDO["pages"][b]
+                 for f, b in self.boss_plan.items() if f != b}
+        if not spots and not swaps:
             return
         try:
             files = json.loads(pkgutil.get_data(__name__,
@@ -1597,25 +1602,34 @@ class YokaiWatchWorld(World):
             sys.path.insert(0, client)
         import importlib
         names = importlib.import_module("poptracker_names")
-        name_of_location = {code: name.split(" - ", 1)[-1]
-                            for name, (code, _index) in MEDALLIUM.items()}
-        tree, lua = names.build(self.yokai_slots(), name_of_location,
-                                self.slot_info())
+        texts = {rel: pkgutil.get_data(__name__, "poptracker/" + rel)
+                 .decode("utf-8") for rel in files
+                 if rel.endswith((".json", ".lua"))}
+        if spots:
+            name_of_location = {code: name.split(" - ", 1)[-1]
+                                for name, (code, _index) in MEDALLIUM.items()}
+            tree, lua = names.build(self.yokai_slots(), name_of_location,
+                                    self.slot_info())
+            texts["locations/yokai_spots.json"] = tree
+            texts["scripts/yokai_slots.lua"] = lua
+        if swaps:
+            boss_name = {page: name.split(" - ", 1)[-1]
+                         for name, (_code, page, *_rest) in BOSSES.items()}
+            texts.update(names.boss_names(swaps, boss_name, texts))
         seed = self.multiworld.seed_name
         path = os.path.join(output_directory, base + "_PopTracker.zip")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
             for rel in files:
-                data = pkgutil.get_data(__name__, "poptracker/" + rel)
                 if rel == "manifest.json":
-                    manifest = json.loads(data)
+                    manifest = json.loads(texts[rel])
                     manifest["package_uid"] = f"yokai_watch_1_{seed}_{self.player}"
                     manifest["name"] = (f"Yo-kai Watch 1 - {self.player_name} "
                                         f"({seed})")
                     data = json.dumps(manifest, indent=1).encode()
-                elif rel == "locations/yokai_spots.json":
-                    data = tree.encode("utf-8")
-                elif rel == "scripts/yokai_slots.lua":
-                    data = lua.encode("utf-8")
+                elif rel in texts:
+                    data = texts[rel].encode("utf-8")
+                else:
+                    data = pkgutil.get_data(__name__, "poptracker/" + rel)
                 z.writestr(rel, data)
 
     def fill_slot_data(self) -> Mapping[str, Any]:

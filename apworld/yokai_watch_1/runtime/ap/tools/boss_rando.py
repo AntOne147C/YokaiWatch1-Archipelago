@@ -20,8 +20,9 @@ fight ({fight: boss}, battle names). Applied here to the player's own tables:
   - the EXP, money and drops are the fight's own boss's (ANT: the end-of-fight
     menu shows the original boss's drops);
   - Boss Health: every boss row's HP x the percentage, shuffled or not;
-  - the boss's arena: the call starting the fight names it (xq32), or for
-    Chirpster's fight, a map encounter, the map's own arena changes.
+  - the arena stays the fight's (ANT, 2026-12-13; the boss's own from
+    2026-12-11, which for Chirpster's map encounter moved the whole Old
+    Mansion's). No script file and no map file is written.
 
 The second Slimamander fight follows the first: whoever took the first fight
 is copied into the second fight's own rows (see make_boss_rando.py).
@@ -120,6 +121,7 @@ NPC_MODEL = 2           # npc_set NPC_BASE: [npc id, 0, crc32(model code), ...]
 # holds: GetPhase() == 0x7FFFFFFF - the game's own GetPhase() == 90010 of
 # t103d41 with its constant changed, as make_search_points.py does.
 APPEAR_CONDITION = 3
+SPEAKER = 2             # TEXT_WASHA_MAP: [text id, 0, speaker's chara_base id, ...]
 NEVER_SHOWN = base64.b64encode(bytes.fromhex(
     "000000000f0535b91936da000100327fffffff71")).decode("ascii")
 
@@ -143,6 +145,14 @@ def model_swap(plan):
             else:
                 hidden.add(code)
     return swap, hidden
+
+
+def name_pattern(names):
+    """A regex finding these names as words in a game text, where a line
+    break is written \\n (two characters): "fought\\nSlimamander"."""
+    return re.compile(r"(?:(?<=\\n)|(?<![A-Za-z0-9]))(" + "|".join(
+        re.escape(n) for n in sorted(names, key=len, reverse=True))
+        + r")(?![A-Za-z0-9])")
 
 
 MOTION_PACK = re.compile(r"data/event/.*?(y\d{3})000[^/]*\.xc")
@@ -297,9 +307,61 @@ def swap_models(plan, read, report=print):
                 raw2 = set_strings(raw2, rows)
         if raw2 != raw:
             out[name] = raw2
+    # The speech bubbles' names (ANT, 2026-12-13: "pas le texte, juste le
+    # nom"): a text's TEXT_WASHA_MAP gives each line its speaker, a
+    # chara_base id; the old boss's becomes the new one's.
+    bases = load().get("model_bases", {})
+    speakers = {int(i): bases[swap[code]]
+                for i, code in load().get("speaker_ids", {}).items()
+                if code in swap and swap[code] in bases}
+    named = 0
+    for name, codes in uses.get("speakers", {}).items():
+        if not set(codes) & set(swap):
+            continue
+        raw = read(name)
+        buf = bytearray(raw)
+        for e in CfgBin(None, raw).by_key("TEXT_WASHA_MAP"):
+            old = e.values[SPEAKER] & NONE
+            if old in speakers:
+                values = list(e.values)
+                values[SPEAKER] = speakers[old]
+                _write(buf, e, values)
+                named += 1
+        if bytes(buf) != raw:
+            out[name] = bytes(buf)
+    # The words of the cutscene lines (ANT, 2026-12-13: "change quand même
+    # les noms des bosses dans les dialogues"): "Sproink loves a hot
+    # soak..." names the boss that took Sproink's fight.
+    names = load().get("model_names", {})
+    renames = {names[o]: names[n] for o, n in swap.items()
+               if o in names and n in names and names[o] != names[n]}
+    if renames:
+        pattern = name_pattern(renames)
+        for name, codes in uses.get("dialogue", {}).items():
+            if not set(codes) & set(swap):
+                continue
+            raw = read(name)
+            table = CfgBin(None, raw)
+            strings = table.string_map()
+            edits = []
+            for e in table.by_key("TEXT_INFO"):
+                for i, (t, v) in enumerate(zip(e.types, e.values)):
+                    text = strings.get(v) if t == 0 else None
+                    if text:
+                        new = pattern.sub(lambda m: renames[m.group(1)], text)
+                        if new != text:
+                            edits.append((e, i, new))
+            if edits:
+                out[name] = set_strings(raw, edits)
+                named += len(edits)
+    # NOT the Yo-kai Lens spot ("You found Sproink!" in the Hot Spring's
+    # tub, yokaispot_common YS_YOKAI field 0, a chara_base id too): with Dr.
+    # Maddiman's id there the lens could no longer find anything and the
+    # story was stuck (ANT, 2026-12-13). The spot keeps Sproink.
     report(f"  Boss models: {len(swap)} model(s) shown as the boss that took "
            f"their fight, {len(hidden)} hidden, {retargeted} motion pack(s) "
-           f"on the new bosses' bones, {len(out)} file(s)")
+           f"on the new bosses' bones, {named} line(s) spoken by the new "
+           f"boss, {len(out)} file(s)")
     return out
 
 
@@ -355,30 +417,10 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
             r[i] = max(1, round(r[i] * k)) if r[i] else 0
         return r
 
-    def set_arena(fight, arena):
-        """The fight is started in the boss's own arena (ANT, 2026-12-11):
-        the arena of the call that starts it, or the map's own for a fight
-        that is a map's encounter (Chirpster)."""
-        import xq32
-        launch = fights[fight]["launch"]
-        if "scripts" in launch:
-            # every script starting it: the Inferno's fights are started
-            # from each chapter 2..11
-            for name in launch["scripts"]:
-                scripts[name] = xq32.set_battle_stage(
-                    scripts[name] if name in scripts else read(name), fight,
-                    arena)
-        else:
-            name, at = launch["mapenv"], launch["at"]
-            raw = bytearray(scripts[name] if name in scripts else read(name))
-            old = fights[fight]["arena"].encode()
-            if raw[at:at + len(old)] != old or len(arena) != len(old):
-                raise SystemExit(f"{name}: not the arena this was built for")
-            raw[at:at + len(old)] = arena.encode()
-            scripts[name] = bytes(raw)
-        arenas.append(arena)
-
-    arenas = []
+    # The arena stays the fight's own (ANT, 2026-12-13). From 2026-12-11 the
+    # boss brought its arena (set in the call starting the fight, or in the
+    # map's mapenv for Chirpster's encounter, which moved every Old Mansion
+    # battle with it); ANT preferred the fight's.
     for fight, boss in plan.items():
         f, b = fights[fight], fights[boss]
         k = bts(now[f["main"]]) / bts(now[b["main"]])
@@ -390,8 +432,6 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
             # field 5 comes along: the boss's own script runs
             new_tables[fight] = [vanilla_table[fight][0]] + \
                 vanilla_table[boss][1:]
-            if b["arena"] != f["arena"]:
-                set_arena(fight, b["arena"])
     for fight in data["fixed"]:
         for s in fights[fight]["rows"]:
             new_rows[s] = scaled(s, 1.0)
@@ -438,7 +478,6 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
             scripts[script_name(second)] = variant(x)
         # else x's own script (field 5 copied): it names no chara row
         new_tables[second] = values
-        set_arena(second, xf["arena"])
 
     pbuf = bytearray(param_raw)
     for s, values in new_rows.items():
@@ -457,6 +496,5 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
     moved = sum(1 for f, b in plan.items() if f != b)
     report(f"  Bosses: {moved} fight(s) moved, health {health}%, "
            f"{len(new_rows)} row(s) scaled, {len(scripts)} file(s), "
-           f"{len(arenas)} arena(s) moved, {len(new_parts)} attack list(s) "
-           f"copied")
+           f"{len(new_parts)} attack list(s) copied")
     return out
