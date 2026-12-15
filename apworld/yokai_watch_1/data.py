@@ -329,9 +329,9 @@ LOCATIONS = {
     'Milk stand : 2nd slot': (95710537, 537, 4),
     'Milk stand : 3rd slot': (95710538, 538, 4),
     'Milk stand : 4th slot': (95710539, 539, 4),
-    'Nom Burger : 1st slot': (95710540, 540, 7),
-    'Nom Burger : 2nd slot': (95710541, 541, 7),
-    'Nom Burger : 3rd slot': (95710542, 542, 7),
+    'Nom Burger : 1st slot': (95710540, 540, 6),
+    'Nom Burger : 2nd slot': (95710541, 541, 6),
+    'Nom Burger : 3rd slot': (95710542, 542, 6),
     "Strange Doc's Shop : 1st slot": (95710543, 543, 6),
     "Strange Doc's Shop : 2nd slot": (95710544, 544, 6),
     'North Wind Ramen : 1st slot': (95710545, 545, 7),
@@ -554,11 +554,6 @@ NEEDS = {
     'Reward for Beating SV Snaggerjag (Ch.5)': ['Special Ring'],
     'Signiton Engine - Abandoned Tunnel East': ['Payn Oil'],
     'Abandoned Tunnel West : Chest 6': ['Leadoni Wheel', 'Payn Oil', 'Signiton Engine'],
-    'Old Mansion - Main House Attic : Chest 1': ['Old Mansion Key'],
-    'Old Mansion - Main House Attic : Chest 2': ['Old Mansion Key'],
-    'Old Mansion - Main House Attic : Chest 3': ['Old Mansion Key'],
-    'Old Mansion - Main House Attic : Chest 4': ['Old Mansion Key'],
-    'Old Mansion - Main House Attic : Chest 5': ['Old Mansion Key'],
     'Infinite Inferno - 1st Circle : Chest 1': ['Shack Key'],
     'Infinite Inferno - 1st Circle : Chest 2': ['Shack Key'],
     'Infinite Inferno - 1st Circle : Chest 3': ['Shack Key'],
@@ -622,6 +617,9 @@ NEEDS = {
     'Everymart 3 : 2nd slot': ["Dad's Papers"],
     'Everymart 3 : 3rd slot': ["Dad's Papers"],
     'Everymart 3 : 4th slot': ["Dad's Papers"],
+    'Nom Burger : 1st slot': ["Dad's Papers"],
+    'Nom Burger : 2nd slot': ["Dad's Papers"],
+    'Nom Burger : 3rd slot': ["Dad's Papers"],
     "Strange Doc's Shop : 1st slot": ["Dad's Papers"],
     "Strange Doc's Shop : 2nd slot": ["Dad's Papers"],
     'Quest Completed - "Chickens Take Flight!"': ['School Keys'],
@@ -692,8 +690,8 @@ WATCH_RULES = {
     'Springdale Underground Waterway : Chest 5': [(4, 1), (8, 0)],
     'Springdale Underground Waterway : Chest 6': [(12, 5)],
     'Springdale Underground Waterway : Chest 7': [(12, 5)],
-    'Springdale Underground Waterway : Chest 8': [(6, 2), (7, 0)],
-    'Springdale Underground Waterway : Chest 10': [(6, 2), (7, 0)],
+    'Springdale Underground Waterway : Chest 8': [(6, 2)],
+    'Springdale Underground Waterway : Chest 10': [(6, 2)],
     'Springdale Underground Waterway : Chest 13': [(12, 5)],
     'Springdale Underground Waterway : Chest 14': [(12, 5)],
     'Lonely Waterway : Chest 1': [(6, 2)],
@@ -717,7 +715,6 @@ WATCH_RULES = {
     'Old Mansion - Main House : Chest 8': [(4, 1)],
     'Old Mansion - Main House : Chest 9': [(4, 1)],
     'Old Mansion - Main House Attic : Chest 1': [(4, 1)],
-    'Old Mansion - Main House Attic : Chest 4': [(4, 1)],
     'Old Mansion - Main House Attic : Chest 5': [(4, 1)],
     'Springdale Business Tower - 13F : Chest 3': [(8, 4)],
     'Construction Site - 1F : Chest 1': [(6, 2)],
@@ -873,6 +870,9 @@ WATCH_RULES = {
     'Item from Q-"Get a Rare Model Kit" - Rare Model Kit': [(10, 3)],
     'Payn Oil - Abandoned Tunnel East': [(8, 4)],
 }
+# location name -> [(items, [(chapter, watch count)])]: any one
+# way opens it; replaces its NEEDS / WATCH_RULES rule
+ALT_RULES = {'Old Mansion - Main House Attic : Chest 4': [(['Photo of Amy'], [(4, 1)]), (['Photo of Amy', 'Old Mansion Key'], [(4, 0)])]}
 # chapter -> watch count needed to leave it (the story walks
 # through a lock)
 STORY_WATCH = {7: 2, 8: 3, 10: 4}
@@ -2915,7 +2915,7 @@ SHOPS = {
 }
 # Quest Sanity: quest location game id -> the code its coin's
 # quantity carries (quest_rewards.py)
-QUEST_CODES = {701: 2, 702: 3, 703: 4, 704: 5, 705: 6, 706: 7, 707: 8, 708: 9, 709: 10, 710: 11, 711: 12, 712: 13, 713: 14, 714: 15, 715: 20, 716: 23, 717: 24, 718: 26, 719: 27, 720: 28, 721: 29, 722: 30, 723: 31, 724: 32, 725: 35, 727: 36, 728: 37, 729: 38, 730: 39, 731: 40, 732: 41, 733: 46, 734: 47, 735: 48, 736: 50, 737: 51, 739: 52, 740: 53, 741: 54, 742: 55, 743: 56, 744: 72, 745: 74, 746: 75, 747: 82, 748: 83, 749: 84, 750: 85, 751: 86, 752: 87, 753: 88, 755: 89, 756: 90, 757: 91, 758: 99, 759: 100, 760: 101, 761: 102, 762: 103, 763: 104, 764: 105, 765: 106, 766: 110, 767: 111, 768: 112, 770: 113, 771: 114, 772: 115, 773: 116, 774: 117, 775: 118, 776: 119, 777: 121, 778: 122, 779: 123, 780: 124, 781: 125, 782: 126, 783: 127, 784: 128, 786: 129, 787: 130, 788: 131, 789: 134, 790: 135, 791: 136, 792: 137, 793: 138, 794: 139, 795: 143, 796: 144, 797: 145, 798: 155, 799: 156, 800: 157, 801: 159, 802: 160, 803: 161, 804: 162, 805: 163, 806: 164, 807: 165, 808: 166, 809: 167, 810: 168, 811: 169, 812: 176, 813: 181, 814: 193, 815: 194, 819: 195}
+QUEST_CODES = {701: 2, 702: 3, 703: 4, 704: 5, 705: 6, 706: 7, 707: 8, 708: 9, 709: 10, 710: 11, 711: 12, 712: 13, 713: 14, 714: 15, 715: 20, 716: 23, 717: 24, 718: 26, 719: 27, 720: 28, 721: 29, 722: 30, 723: 31, 724: 32, 725: 35, 727: 36, 728: 37, 729: 38, 730: 39, 731: 40, 732: 41, 733: 46, 734: 47, 735: 48, 736: 50, 737: 51, 739: 52, 740: 53, 741: 54, 742: 55, 743: 56, 744: 57, 745: 58, 746: 60, 747: 61, 748: 62, 749: 63, 750: 64, 751: 65, 752: 66, 753: 67, 755: 68, 756: 69, 757: 72, 758: 74, 759: 75, 760: 77, 761: 82, 762: 83, 763: 84, 764: 85, 765: 86, 766: 87, 767: 88, 768: 89, 770: 90, 771: 91, 772: 99, 773: 100, 774: 101, 775: 102, 776: 103, 777: 104, 778: 105, 779: 106, 780: 110, 781: 111, 782: 112, 783: 113, 784: 114, 786: 115, 787: 116, 788: 117, 789: 118, 790: 119, 791: 121, 792: 122, 793: 123, 794: 124, 795: 125, 796: 126, 797: 127, 798: 128, 799: 129, 800: 130, 801: 131, 802: 134, 803: 135, 804: 136, 805: 137, 806: 138, 807: 139, 808: 143, 809: 144, 810: 145, 811: 155, 812: 156, 813: 157, 814: 159, 815: 160, 819: 161}
 # Quest Sanity off: quest reward -> its base game item
 QUESTS = {
     'Quest Completed - "The Buzzkill Baker"': 'Blehgel',
@@ -3032,7 +3032,7 @@ QUESTS = {
 }
 
 # goal -> the boss Medallium pages that must all be beaten
-GOAL_BOSSES = {'mckraken': [231, 232], 'wobblewok': [242]}
+GOAL_BOSSES = {'mckraken': [231, 232], 'wobblewok': [242], 'orcanos': [245]}
 GOAL_CHAPTER = 12
 # Goal Items: the boss's own token, the Excitement Coin renamed
 GOAL_TOKENS = {'wobblewok': 'Torn Ofuda', 'mckraken': 'Blossoming Petals'}

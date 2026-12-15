@@ -40,23 +40,21 @@
                   "watch_cog",
                   "watch_screw",
                   "watch_spring",
-                  "old_mansion_key"
+                  "old_mansion_key",
+                  "old_man_undies"
                 ],
                 [
-                  "old_man_undies",
                   "fishing_rod",
                   "special_ring",
                   "dad_s_papers",
-                  "museum_ticket"
+                  "museum_ticket",
+                  "vault_key",
+                  "school_keys"
                 ],
                 [
-                  "vault_key",
-                  "school_keys",
                   "pretty_rib",
                   "sheet_music",
-                  "blossoming_powder"
-                ],
-                [
+                  "blossoming_powder",
                   "shack_key"
                 ]
               ]
@@ -76,37 +74,35 @@
                   "detective_badge_plus",
                   "detective_badge_ex",
                   "super_badge",
-                  "kd_note"
+                  "kd_note",
+                  "ultra_det_badge"
                 ],
                 [
-                  "ultra_det_badge",
                   "faded_idol_pic",
                   "shiny_idol_pic",
                   "illusion_blade",
-                  "walkappa_s_bottle"
+                  "walkappa_s_bottle",
+                  "cracked_plate",
+                  "munched_cucumber"
                 ],
                 [
-                  "cracked_plate",
-                  "munched_cucumber",
                   "dusty_charm",
                   "composer_portrait",
-                  "principal_photo"
-                ],
-                [
+                  "principal_photo",
                   "yo_kai_guide",
                   "thermometer",
-                  "frog_anatomy",
-                  "noko_dirt",
-                  "noko_skin"
+                  "frog_anatomy"
                 ],
                 [
+                  "noko_dirt",
+                  "noko_skin",
                   "noko_dung",
                   "tasty_mushroom",
                   "comic_book",
-                  "toy_missile",
-                  "busted_bucket"
+                  "toy_missile"
                 ],
                 [
+                  "busted_bucket",
                   "plastic_bottle",
                   "old_magazine",
                   "soccer_ball",
@@ -118,16 +114,14 @@
                   "rare_model_kit",
                   "empty_can",
                   "empty_bottle",
-                  "battered_boots"
+                  "battered_boots",
+                  "used_firework"
                 ],
                 [
-                  "used_firework",
                   "plastic_bag",
                   "time_capsule",
                   "leadoni_wheel",
-                  "payn_oil"
-                ],
-                [
+                  "payn_oil",
                   "signiton_engine"
                 ]
               ]
@@ -160,6 +154,15 @@
             "content": {
               "type": "tabbed",
               "tabs": [
+                {
+                  "title": "Uptown Springdale",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t101g00"
+                    ]
+                  }
+                },
                 {
                   "title": "Desolate Lane",
                   "content": {
@@ -240,15 +243,6 @@
                       "t101d03"
                     ]
                   }
-                },
-                {
-                  "title": "Uptown Springdale",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t101g00"
-                    ]
-                  }
                 }
               ]
             }
@@ -258,6 +252,15 @@
             "content": {
               "type": "tabbed",
               "tabs": [
+                {
+                  "title": "Mount Wildwood",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t102g00"
+                    ]
+                  }
+                },
                 {
                   "title": "Abandoned Tunnel East",
                   "content": {
@@ -273,15 +276,6 @@
                     "type": "map",
                     "maps": [
                       "t102d31"
-                    ]
-                  }
-                },
-                {
-                  "title": "Mount Wildwood",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t102g00"
                     ]
                   }
                 }
@@ -365,6 +359,15 @@
               "type": "tabbed",
               "tabs": [
                 {
+                  "title": "Downtown Springdale",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t104g00"
+                    ]
+                  }
+                },
+                {
                   "title": "Academy Shortcut",
                   "content": {
                     "type": "map",
@@ -419,15 +422,6 @@
                   }
                 },
                 {
-                  "title": "Downtown Springdale",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t104g00"
-                    ]
-                  }
-                },
-                {
                   "title": "Springdale Business Tower - 13F",
                   "content": {
                     "type": "map",
@@ -463,6 +457,15 @@
               "type": "tabbed",
               "tabs": [
                 {
+                  "title": "Shopper's Row",
+                  "content": {
+                    "type": "map",
+                    "maps": [
+                      "t105g00"
+                    ]
+                  }
+                },
+                {
                   "title": "Nocturne Hospital - 1F",
                   "content": {
                     "type": "map",
@@ -486,15 +489,6 @@
                     "type": "map",
                     "maps": [
                       "t105d45"
-                    ]
-                  }
-                },
-                {
-                  "title": "Shopper's Row",
-                  "content": {
-                    "type": "map",
-                    "maps": [
-                      "t105g00"
                     ]
                   }
                 },

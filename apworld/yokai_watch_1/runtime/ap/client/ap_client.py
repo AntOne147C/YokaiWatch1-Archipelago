@@ -292,6 +292,9 @@ PURCHASE_WATCH = 600.0          # (unused since 2026-12-10: removals always ask)
 # See keep_bicycle. Chapters from BICYCLE_HANDS_OFF on (89, 99) are special
 # sequences that switch the bicycle off themselves.
 BICYCLE_ITEMS = {0x5670B1D6, 0xCF79E06C}
+# Nate's copy -> Katie's, for a run as Katie (items.json: the Bicycle's two
+# ids, chapter 7's Phase1 for Nate, Phase2 for Katie)
+KATIE_ITEMS = {0x5670B1D6: 0xCF79E06C}
 BICYCLE_FLAGS = (39, 40)
 BICYCLE_HANDS_OFF = 89
 
@@ -324,6 +327,7 @@ MIRAPO_BITS = {
     "t102g00": 23, "t102d31": 24,
 }
 MIRAPO_ALWAYS = 0          # Adams House 2F, Nate's room: awake from the start
+MIRAPO_KATIE = 1           # Forester House 2F, Katie's room
 _CLASS_FLAGS = None
 
 
@@ -607,6 +611,8 @@ class Received(int):
         return self
 
 # How many of each seed's items have already been written into the game.
+WARP_SEEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                         "research", "warp_seen.json")
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                      "research", "granted.json")
 
@@ -759,6 +765,9 @@ class Client:
         })
 
     def load_slot_data(self, data):
+        # Randomize Warp: the seed's doors, for the spoiler files (/warps)
+        self.warp_links = data.get("warps") or []
+        self.warp_seen = None
         # slot_data maps archipelago id -> in-game id; we need both directions
         self.location_by_game_id = {int(game_id): int(ap_id)
                                     for ap_id, game_id in data["locations"].items()}
@@ -838,6 +847,9 @@ class Client:
         self.death_pending = None
         self.infinite_stamina = bool(data.get("infinite_stamina"))
         self.mirapo_first_visit = bool(data.get("mirapo_first_visit"))
+        # Character (ANT, 2026-12-15): "nate" or "katie", the child the
+        # player picks at the start of the game; an older seed is Nate's
+        self.character = data.get("character") or "nate"
         self.mirapo_map = None
         self.mirapo_base = None
         self.experience_rate = float(data.get("experience_rate") or 1.0)
@@ -2095,13 +2107,17 @@ class Client:
         except Exception:
             self._stamina_at = None
 
+    def mirapo_home(self):
+        """the Mirapo of the player's own room: Nate's or Katie's"""
+        return MIRAPO_KATIE if getattr(self, "character", "nate") == "katie" \
+            else MIRAPO_ALWAYS
+
     def wake_mirapo(self):
         """Mirapo on First Visit: on each new map, if a Mirapo takes you to
         it and its bit is still off, turn the bit on - the Mirapo is then in
         the warp menu, as if woken by talking to it. One byte, read then
         written with that bit only, once per map change."""
-        if not getattr(self, "mirapo_first_visit", False):
-            return
+        first_visit = getattr(self, "mirapo_first_visit", False)
         try:
             here = self.current_map()
         except Exception:
@@ -2110,11 +2126,16 @@ class Client:
             return
         if not self.may_write():
             return
-        # Adams House's (Nate's room) is awake from the start (ANT,
-        # 2026-12-04): checked on every map change, so a reload keeps it.
-        wake = {MIRAPO_ALWAYS: "from the start"}
-        if here in MIRAPO_BITS:
-            wake[MIRAPO_BITS[here]] = "first visit"
+        wake = {}
+        if first_visit:
+            # the player's own room is awake from the start (ANT,
+            # 2026-12-04): checked on every map change, so a reload keeps it
+            wake[self.mirapo_home()] = "from the start"
+            if here in MIRAPO_BITS:
+                wake[MIRAPO_BITS[here]] = "first visit"
+        if not wake:
+            self.mirapo_map = here
+            return
         try:
             if getattr(self, "mirapo_base", None) is None:
                 self.mirapo_base = min(
@@ -2125,8 +2146,8 @@ class Client:
                 value = self.rpc.read(at, 1)[0]
                 if not value >> (bit % 8) & 1:
                     self.rpc.write(at, bytes([value | 1 << (bit % 8)]))
-                    name = next(m for m, b in MIRAPO_BITS.items()
-                                if b == bit)
+                    name = next((m for m, b in MIRAPO_BITS.items()
+                                 if b == bit), f"row {bit}")
                     print(f"   Mirapo awake: {name} ({why})")
             self.mirapo_map = here
         except Exception as error:
@@ -2330,6 +2351,13 @@ class Client:
         else:
             print("   bicycle locked: no Bicycle in the bag")
 
+    def own_item(self, item_id):
+        """the player's own copy of an item the game has one of per child
+        (the Bicycle: Nate's, Katie's)"""
+        if getattr(self, "character", "nate") == "katie":
+            return KATIE_ITEMS.get(item_id, item_id)
+        return item_id
+
     def grant(self, item_id, quantity=1):
         """Put an item in the container its category belongs to.
 
@@ -2338,6 +2366,9 @@ class Client:
         makes reconnecting idempotent: Archipelago resends every item a slot has
         ever received, and without this check each reconnect added another copy.
         """
+        # Katie rides her own bicycle (ANT, 2026-12-15): the item the game
+        # gives her is the second of the two
+        item_id = self.own_item(item_id)
         containers = inventory.find_containers(self.rpc)
         kind = CATEGORY.get(item_id)
         key_item = kind == "ITEM_IMPORTANT"
@@ -2471,6 +2502,85 @@ class Client:
         except Exception as error:
             print(f"  cannot write {STATE}: {error}")
 
+    # Randomize Warp (ANT, 2026-12-13): the spoiler is two text files, the
+    # whole door graph and the part already walked. What was walked is the
+    # map changes the client saw (from map, to map), kept per seed and slot.
+    def warp_seen_key(self):
+        return f"{getattr(self, 'seed', '?')}|{SLOT}"
+
+    def load_warp_seen(self):
+        try:
+            with open(WARP_SEEN, encoding="utf-8") as f:
+                return {tuple(p) for p in
+                        json.load(f).get(self.warp_seen_key(), [])}
+        except Exception:
+            return set()
+
+    def note_warp(self, name):
+        """a map change, remembered when it may be a shuffled door"""
+        prev, self._warp_prev = getattr(self, "_warp_prev", None), name
+        if not getattr(self, "warp_links", None) or not prev or prev == name:
+            return
+        seen = getattr(self, "warp_seen", None)
+        if seen is None:
+            seen = self.warp_seen = self.load_warp_seen()
+        if (prev, name) in seen:
+            return
+        seen.add((prev, name))
+        state = {}
+        try:
+            with open(WARP_SEEN, encoding="utf-8") as f:
+                state = json.load(f)
+        except Exception:
+            pass
+        state[self.warp_seen_key()] = sorted(seen)
+        try:
+            with open(WARP_SEEN, "w", encoding="utf-8") as f:
+                json.dump(state, f, indent=1)
+        except Exception as error:
+            print(f"  cannot write {WARP_SEEN}: {error}")
+
+    def warp_spoiler(self, folder):
+        """Write the two spoiler files; returns their paths, or a reason"""
+        links = getattr(self, "warp_links", None)
+        if not links:
+            return "this seed does not shuffle its doors (Randomize Warp off)"
+        seen = getattr(self, "warp_seen", None)
+        if seen is None:
+            seen = self.warp_seen = self.load_warp_seen()
+        by_pair = {}
+        for row in links:
+            mx, my = row[0], row[2]
+            by_pair[(mx, my)] = by_pair.get((mx, my), 0) + 1
+        full, walked = [], []
+        for row in sorted(links, key=lambda r: r[4]):
+            mx, my, a, b = row[0], row[2], row[4], row[5]
+            # where the door leads in the base game (seeds from 2026-12-15)
+            base = f"   [base game: {row[6]}]" if len(row) > 6 else ""
+            full.append(f"{a}  ->  {b}{base}")
+            if (mx, my) in seen:
+                # two doors of a map leading to the same map: the client
+                # cannot tell which one was taken
+                maybe = "  (or another door of this map to it)" \
+                    if by_pair[(mx, my)] > 1 else ""
+                walked.append(f"{a}  ->  {b}{base}{maybe}")
+        os.makedirs(folder, exist_ok=True)
+        tag = "".join(c if c.isalnum() else "_" for c in
+                      f"{getattr(self, 'seed', 'seed')}_{SLOT}")
+        out = []
+        for name, lines, head in (
+                ("full", full, "Every shuffled door and where it lands"),
+                ("explored", walked, "The shuffled doors already walked "
+                                     "through")):
+            path = os.path.join(folder, f"warps_{tag}_{name}.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(f"Yo-kai Watch 1 - Randomize Warp - {head}\n")
+                f.write(f"seed {getattr(self, 'seed', '?')}, slot {SLOT}: "
+                        f"{len(lines)} of {len(links)} door(s)\n\n")
+                f.write("\n".join(lines) + "\n")
+            out.append(path)
+        return out
+
     async def watch_map(self):
         """Tell the server which map the player is on, when it changes.
 
@@ -2491,6 +2601,7 @@ class Client:
             return
         if not name:
             return
+        self.note_warp(name)
         await self.send({
             "cmd": "Set", "key": f"{self.slot_number}-yw1-map",
             "default": "", "want_reply": False,

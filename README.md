@@ -120,6 +120,7 @@ the settings below, the recommended ones for this beta:
 name: YourName
 game: Yo-kai Watch 1
 Yo-kai Watch 1:
+  character: nate
   filler_item: ['All']
   yokai_status_randomizer: ['All']
   yokai_spawn_randomizer: true
@@ -141,6 +142,7 @@ Yo-kai Watch 1:
   rare_forms_filler: true
   bug_filler_percentage: 40
   goal_boss: wobblewok
+  goal_black_oni: false
   goal_medallium: true
   goal_medallium_count: 100
   goal_items: true
@@ -155,6 +157,8 @@ Yo-kai Watch 1:
   mirapo_first_visit: true
   mirapo_warp_button: true
   skip_cutscenes: []
+  randomize_warp: false
+  area_in_logic_from_chapter: 1
   start_with_bicycle: true
   monkey_circlet_shop: true
   item_notifications: false
@@ -315,7 +319,8 @@ own patch gives you the right game.
 
 | Option | Default | Description |
 |---|---|---|
-| `goal_boss` | `wobblewok` | The boss you must beat: `mckraken` or `wobblewok`. Always required; the two below are extra conditions on top of it. |
+| `goal_boss` | `wobblewok` | The boss you must beat: `mckraken` or `wobblewok`. Always required; the options below are extra conditions on top of it. |
+| `goal_black_oni` | off | Also beat **Orcanos**, the black oni of Terror Time (its boss page in the Medallium fills once beaten). |
 | `goal_medallium` | on | Also befriend `goal_medallium_count` Yo-kai. |
 | `goal_medallium_count` | 100 | 1–223. |
 | `goal_items` | on | Also collect the boss's own tokens: **Blossoming Petals** for McKraken, **Torn Ofuda** for Wobblewok. In game they are the Excitement Coin, renamed and redrawn; they count as soon as you receive them, and the Crank-a-kai does not take them. The client shows "Collected: n/m" in its window title (and `/goal`), and puts back in your bag any lost to loading an older save. |
@@ -350,6 +355,19 @@ own patch gives you the right game.
 | `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. Empty (the default): every cutscene plays. |
 
 The Exporb and Doll descriptions in the menus show the real amounts for your seed.
+
+### Character
+
+| Option | Default | Description |
+|---|---|---|
+| `character` | `nate` | The child you play, `nate` or `katie`: pick the same one when the game asks at the start of a new save. Katie gets her own Bicycle, her room's Mirapo is the one woken first, and with `randomize_warp` the run starts from her house (Forester House) and follows her story. |
+
+### Randomize Warp
+
+| Option | Default | Description |
+|---|---|---|
+| `randomize_warp` | off | Shuffles the doors between maps: a door leads to another place, and the door there leads back. Shops, houses, back alleys, the waterway, the dungeons' main entrances and the streets' ways out all mix. Not shuffled: the floors of one building, the inside of a dungeon, Nate's and Katie's houses to Uptown, the road to Mount Wildwood (chapter 1 is the base game's), the train and Yo-kai World. Every place a door takes you to in logic has a way back home on foot. Turns `mirapo_first_visit` and `mirapo_warp_button` on: Help is the way home from anywhere. The hints of a check name the doors from your house to it ("route: Uptown Springdale door 2 -> ..."). |
+| `area_in_logic_from_chapter` | 1 | 0–11. How many chapters before the base game a place is in logic. A place the base game opens in chapter C is expected from chapter C minus this (never before chapter 2). 0: each place in its own chapter; 11: everything as soon as a door leads there. |
 
 ### Traps
 
@@ -418,6 +436,8 @@ Type these in the client window's input box:
 | `/game` | Attach again to Azahar and the save that is loaded. |
 | `/installed` | Show which patch is installed and where the game and the mod are. |
 | `/spots` | With Medallium Sanity: list the Yo-kai spots of the map you are on (trees, cars, wandering...), the Medallium check each one's Yo-kai holds in this seed, and which are done. PopTracker shows the same as a big "Yo-kai" dot in the top-left corner of each map. |
+| `/warps` | With `randomize_warp`: write the door spoiler, two text files (every shuffled door and where it lands, and the doors already walked). |
+| `/goal` | Where the goal stands: each boss, the Medallium count, the Goal Items collected. |
 | `/actual_save` | Make the save loaded in the game this seed's save, even one played with another seed (the client otherwise refuses it). What that save has already done does not count as checks. Save in game afterwards to keep it. |
 
 ## Troubleshooting
@@ -454,7 +474,6 @@ choose `yw1_a.fa` inside the folder Azahar dumped to.
   nothing when you get there. The rusty lever and the truck of the Abandoned Tunnels already ask
   for their items instead. If another step does nothing, tell me on Discord.
 - **Savestates** can leave the game and the client out of step. Use the game's own saves.
-- **Only Nate** is available in this Archipelago mod; a "Play as Katie" option will be introduced later.
 
 ## Source code
 

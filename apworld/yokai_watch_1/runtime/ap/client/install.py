@@ -986,6 +986,27 @@ def install(patch_path, report=print):
                 files[name] = new
                 lifted += 1
         report(f"  Mirapo there from the start ({lifted} map(s))")
+    # Randomize Warp (ANT, 2026-12-13): the seed's doors, written into the
+    # maps' function points (warp_patch.py: JUMP_TO, STD_POS, MoveRot)
+    warps = data.get("warps") or []
+    if warps:
+        import warp_patch
+        files.update(warp_patch.apply(warps, own, report=report))
+        # and the roads the story shuts in chapters 2-7, open
+        files.update(warp_patch.lift_blockers(data.get("warp_blockers") or [],
+                                              own, report=report))
+        # and chapter 1's, from the School Janitor's Black Syrup on
+        if data.get("warp_janitor"):
+            files.update(warp_patch.lift_after(data["warp_janitor"], own,
+                                               report=report))
+        # a place's refusals follow it to the door that leads there, and a
+        # door landing before a Watch Lock waits for its rank (read after
+        # the Janitor's edit: the gym's rows move with it)
+        if data.get("warp_gates"):
+            files.update(warp_patch.move_places(
+                data["warp_gates"],
+                lambda name: files[name] if name in files else own(name),
+                report=report))
     # The filler marker (Dancing Star) out of the search points and drops
     if archive is None:
         archive = mod_bundle.Archive(game)

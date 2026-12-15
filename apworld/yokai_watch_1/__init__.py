@@ -32,6 +32,7 @@ from .data import (CHAPTERS, CHESTS, CREATURES, EXCLUDED, FILLER_NAMES,
                    STARTER, STARTER_GRANTS, STORY_WATCH, WATCH_COPIES,
                    WATCH_ITEM, WATCH_RULES)
 from .data import TRAPS
+from .data import ALT_RULES
 from .data import MAP_COSTS, MAP_NEEDS, MEDAL_GIFTS, QUEST_YOKAI
 from .data import QUEST_LOCATIONS
 from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
@@ -48,6 +49,19 @@ from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       MirapoWarpButton, MonkeyCircletShop, SkipCutscenes,
                       StartWithBicycle, TerrorTimeTrapWeight, TrapPercentage,
                       YokaiWatchOptions)
+from .options import AreaInLogicFromChapter, RandomizeWarp
+from . import warp_logic
+
+
+_WARP_DATA = None
+
+
+def warp_data() -> dict:
+    """the door model (warp_data.json, make_warp_data.py), read once"""
+    global _WARP_DATA
+    if _WARP_DATA is None:
+        _WARP_DATA = json.loads(pkgutil.get_data(__name__, "warp_data.json"))
+    return _WARP_DATA
 
 
 CLIENT_NAME = "Yo-kai Watch 1 Client"
@@ -430,6 +444,8 @@ class YokaiWatchWeb(WebWorld):
                                         MirapoFirstVisit,
                                         MirapoWarpButton,
                                         SkipCutscenes]),
+        OptionGroup("Randomize Warp", [RandomizeWarp,
+                                       AreaInLogicFromChapter]),
         OptionGroup("Traps", [TrapPercentage, TerrorTimeTrapWeight,
                               ChangeTimeTrapWeight]),
         OptionGroup("Death Link", [YW1DeathLink]),
@@ -494,6 +510,12 @@ class YokaiWatchWorld(World):
         self.vanilla_events = {}
         for name, (code, _game_id, chapter) in LOCATIONS.items():
             region = regions[chapter]
+            # Randomize Warp: a chest or a shop line is wherever its doors
+            # are (its rule, set_rules); a quest, a person, a story reward
+            # keeps its own chapter on top of its place
+            if self.warp_graph is not None and (name in CHESTS
+                                                or name in SHOPS):
+                region = regions[order[0]]
             if name in self.vanilla_places:
                 item = self.vanilla_places[name]
                 if item in PROGRESSION:
@@ -530,14 +552,15 @@ class YokaiWatchWorld(World):
                         default=0)
             regions[earlier].connect(
                 regions[later], f"Chapter {earlier} to {later}",
-                self.edge_rule(tuple(required), watch))
+                self.edge_rule(tuple(required), watch, later - 1))
 
         finale = Region("Finale", self.player, self.multiworld)
         self.multiworld.regions.append(finale)
         everything = tuple(required + list(GATES.get(order[-1], [])))
         regions[order[-1]].connect(
             finale, "Finale",
-            self.edge_rule(everything, max(STORY_WATCH.values(), default=0)))
+            self.edge_rule(everything, max(STORY_WATCH.values(), default=0),
+                           order[-1] - 1))
 
         # The goal conditions, each an event. McKraken and Wobblewok are
         # chapter 11 fights, filed where the whole of chapter 11 has been
@@ -546,7 +569,7 @@ class YokaiWatchWorld(World):
         self.goal_events = []
         for goal in self.goal_conditions():
             label = {"mckraken": "McKraken", "wobblewok": "Wobblewok",
-                     "medallium": "Medallium"}[goal]
+                     "orcanos": "Orcanos", "medallium": "Medallium"}[goal]
             region = finale if goal == "medallium" else goal_region
             event = YokaiWatchLocation(self.player, f"Goal: {label}", None,
                                        region)
@@ -556,13 +579,179 @@ class YokaiWatchWorld(World):
             region.locations.append(event)
             self.goal_events.append(f"{label} goal")
 
-    def edge_rule(self, items: tuple, watch: int):
-        """A chapter edge: the story's keys, and the Watch rank its locks ask."""
+    def edge_rule(self, items: tuple, watch: int, done: int = 0):
+        """A chapter edge: the story's keys, and the Watch rank its locks ask.
+        Randomize Warp: the chapters before it finished on the seed's doors
+        (warp_logic: each phase at its place, its lock at its rank, each
+        chapter's keys) - `done` of them - in place of the rank."""
+        player = self.player
+        if self.warp_graph is not None:
+            return lambda state: (state.has_all(items, player)
+                                  and self.warp_result(state).done >= done)
         if not items and not watch:
             return None
-        player = self.player
         return lambda state: (state.has_all(items, player)
                               and state.has(WATCH_ITEM, player, watch))
+
+    def warp_result(self, state):
+        """Randomize Warp: what the items of this state reach on the seed's
+        doors (warp_logic.Result), worked out once per set of the items that
+        matter to it"""
+        player = self.player
+        key = (state.count(WATCH_ITEM, player),) + tuple(
+            state.has(i, player) for i in self.warp_items)
+        res = self._warp_cache.get(key)
+        if res is None:
+            items = {i for i, held in zip(self.warp_items, key[1:]) if held}
+            res = self.warp_graph.progress(min(key[0], 5), items)
+            self._warp_cache[key] = res
+        return res
+
+    def warp_spoiler(self) -> list:
+        """Randomize Warp: [[from map, from door, to map, to door, from
+        label, to label, base game label], ...], door numbers as the door
+        tool counts them (1-based, the map's MAP_JUMP order); the last says
+        where the door leads in the base game (ANT, 2026-12-15)"""
+        if not self.warp_links:
+            return []
+        data = warp_data()
+        out = []
+
+        def label(end):
+            m, _d = end.split("|", 1)
+            name = data["maps"][m]["name"]
+            return f"{name}, door {data['numbers'].get(end, '?')}"
+        for x, y in sorted(self.warp_links.items()):
+            mx, dx = x.split("|", 1)
+            my, dy = y.split("|", 1)
+            base = data["partner"].get(x)
+            out.append([mx, dx, my, dy, label(x), label(y),
+                        label(base) if base else "?"])
+        return out
+
+    def warp_routes(self) -> dict:
+        """Randomize Warp: {location code: "route: Uptown Springdale door 9
+        -> The Catwalk door 2 -> Banter Bakery"} - the fewest doors from
+        Uptown to the check's place on this seed, every item in hand, Watch
+        rank S, all by day or all by night (whichever is shorter)"""
+        if self.warp_graph is None:
+            return {}
+        g = self.warp_graph
+        data = warp_data()
+        names = {m: v["name"] for m, v in data["maps"].items()}
+        best, _maps = self.route_search()
+        out = {}
+        for name, (code, game_id, _chapter) in LOCATIONS.items():
+            spots = g.check_spots.get(str(game_id))
+            if not spots:
+                continue
+            reached = [s for s in spots if s in best]
+            if not reached:
+                continue
+            spot = min(reached, key=lambda s: len(best[s]))
+            out[code] = self.route_text(best[spot],
+                                        names.get(spot.split("|")[0], ""))
+        return out
+
+    def warp_model(self) -> dict:
+        """warp_data as this player's child sees it (Character: Katie
+        starts from her house, walks her phases)"""
+        if getattr(self, "_warp_model", None) is None:
+            self._warp_model = warp_logic.with_character(
+                warp_data(), self.character_name())
+        return self._warp_model
+
+    def character_name(self) -> str:
+        return "katie" if self.options.character.value == 1 else "nate"
+
+    def route_text(self, path, target) -> str:
+        """"route: Uptown Springdale door 9 -> ... -> <target>" """
+        data = self.warp_model()
+        names = {m: v["name"] for m, v in data["maps"].items()}
+        home = tuple(data["start"][0])[0]
+        # from Uptown: the house's way out goes without saying
+        steps = list(path[1:] if path and path[0].startswith(home + "|")
+                     else path)
+        hops = [f"{names.get(k.split('|')[0], k)} door "
+                f"{data['numbers'].get(k, '?')}" for k in steps]
+        return "route: " + " -> ".join(hops + [target]) if hops             else f"route: {target}"
+
+    def route_search(self):
+        """({spot: doors taken}, {map: doors taken}): the fewest doors from
+        the house to every place and map, every item in hand, rank S, all
+        by day or all by night"""
+        if getattr(self, "_routes", None) is not None:
+            return self._routes
+        g = self.warp_graph
+        data = self.warp_model()
+        items = set(g.items)
+        start = [tuple(s) for s in data["start"]]
+        best, best_map = {}, {}
+        for night in (False, True):
+            seen = {n: () for n in start}
+            todo = list(start)
+            while todo:
+                nxt_todo = []
+                for m, e in todo:
+                    path = seen[(m, e)]
+                    if m not in best_map or len(path) < len(best_map[m]):
+                        best_map[m] = path
+                    doors, spots = g.closure(m, e, 5, night, items)
+                    for s in spots:
+                        if s not in best or len(path) < len(best[s]):
+                            best[s] = path
+                    for d in sorted(doors):
+                        key = f"{m}|{d}"
+                        gate = g.door_items.get(key)
+                        if gate and not all(i in items for i in gate):
+                            continue
+                        to = g.lands.get(key)
+                        if not to or to in seen or                                 to[1] not in g.entries.get(to[0], ()):
+                            continue
+                        seen[to] = path + (key,)
+                        nxt_todo.append(to)
+                todo = nxt_todo
+        self._routes = (best, best_map)
+        return self._routes
+
+    def warp_gates(self):
+        """Randomize Warp: {"rows": the places' refusals, "moves": [[door,
+        door whose place it now opens, Watch Lock rank, walk-in]]} for the
+        installer (warp_patch.move_places), None without the option"""
+        if not self.warp_links:
+            return None
+        data = warp_data()
+        pockets = data.get("pockets", {})
+        moves = []
+        for x, y in sorted(self.warp_links.items()):
+            exit_ = data["exits"].get(x)
+            walk = bool(exit_ and exit_[2] is not None)
+            moves.append([x, data["partner"][y], pockets.get(y, 0), walk])
+        return {"rows": data.get("place_rows", []), "moves": moves}
+
+    def write_spoiler(self, spoiler_handle) -> None:
+        if not self.warp_links:
+            return
+        spoiler_handle.write(f"\n\nRandomize Warp ({self.player_name}):\n")
+        for row in self.warp_spoiler():
+            a, b, base = row[4], row[5], row[6]
+            spoiler_handle.write(f"    {a} -> {b}   [base game: {base}]\n")
+
+    def creature_maps_ok(self, name) -> bool:
+        """Randomize Warp: one of the maps the species lives on is reached
+        on this seed's doors, everything in hand (else its base-game rule
+        is kept: a map the door model has no door to)"""
+        full = self.warp_graph.progress(5, set(self.warp_graph.items))
+        return any(self.warp_graph.map_ok(full, m, bool(n), places=False)
+                   for m, n in CREATURE_PLACES.get(name, ()))
+
+    def warp_check(self, state, game_id: int):
+        """Randomize Warp: the check's place reached on the seed's doors
+        (and, for a quest's, every step of the quest); True for a check the
+        door model has no place for"""
+        res = self.warp_result(state)
+        ok = self.warp_graph.check_ok(res, game_id)
+        return True if ok is None else ok
 
     def chapter_reached(self, state, chapter: int) -> bool:
         """Has the player got as far as this chapter (its first region)?"""
@@ -584,6 +773,8 @@ class YokaiWatchWorld(World):
         and the Medallium count when it is on. The Goal Items are counted
         apart (goal_token)."""
         on = [self.goal_boss()]
+        if self.options.goal_black_oni.value:
+            on.append("orcanos")
         if self.options.goal_medallium.value:
             on.append("medallium")
         return on
@@ -781,10 +972,17 @@ class YokaiWatchWorld(World):
                       for name, (_code, game_id) in ITEMS.items()}
         import importlib
         evo = importlib.import_module("evolutions")
+        # Randomize Warp: a map none of whose Yo-kai places a door reaches
+        # on this seed, everything in hand, is no way to meet anyone
+        full = None
+        if self.warp_graph is not None:
+            full = self.warp_graph.progress(5, set(self.warp_graph.items))
         for index, e in info.items():
             every, kept = [], []
             for area, watch, night, chance in e["routes"]:
                 if area not in MAP_COSTS:
+                    continue
+                if full is not None and                         not self.warp_graph.map_ok(full, area, night):
                     continue
                 path = ("route", area, watch, night)
                 every.append(path)
@@ -850,38 +1048,89 @@ class YokaiWatchWorld(World):
         player = self.player
         paths = (self.medal_paths_all if every else self.medal_paths).get(
             index, ())
-        for path in paths:
-            kind = path[0]
-            if kind == "route":
-                _kind, area, watch, night = path
-                if not state.has_all(MAP_NEEDS.get(area, ()), player):
-                    continue
-                floor = self.NIGHT_CHAPTER if night else 0
-                for chapter, rank in MAP_COSTS[area]:
-                    if state.has(WATCH_ITEM, player, max(rank, watch)) and                             self.chapter_reached(state, max(chapter, floor)):
-                        return True
-            elif kind == "gift":
-                _kind, chapter, watch, items = path
-                if state.has_all(items, player) and                         state.has(WATCH_ITEM, player, watch) and                         self.chapter_reached(state, chapter):
-                    return True
-            elif depth < 6 and kind == "from":
-                if self.chapter_reached(state, path[2]) and                         self.medal_ok(state, path[1], every, depth + 1):
-                    return True
-            elif depth < 6 and kind == "seals":
-                if all(self.medal_ok(state, s, every, depth + 1)
-                       for s in path[1]):
-                    return True
-            elif depth < 6 and kind == "fuse":
-                _kind, a, b, item = path
-                if not self.fusion_open(state, depth + 1):
-                    continue
-                if item is not None and not state.has(item, player):
-                    continue
-                if self.medal_ok(state, a, every, depth + 1) and (
-                        b is None or self.medal_ok(state, b, every,
-                                                   depth + 1)):
-                    return True
+        return any(self.path_ok(state, path, every, depth) for path in paths)
+
+    def path_ok(self, state, path, every: bool = False,
+                depth: int = 0) -> bool:
+        """One way of filling an entry (build_medal_paths), in logic"""
+        player = self.player
+        kind = path[0]
+        if kind == "route":
+            return self.route_ok(state, path)
+        if kind == "gift":
+            _kind, chapter, watch, items = path
+            return state.has_all(items, player) and                 state.has(WATCH_ITEM, player, watch) and                 self.chapter_reached(state, chapter)
+        if depth >= 6:
+            return False
+        if kind == "from":
+            return self.chapter_reached(state, path[2]) and                 self.medal_ok(state, path[1], every, depth + 1)
+        if kind == "seals":
+            return all(self.medal_ok(state, s, every, depth + 1)
+                       for s in path[1])
+        if kind == "fuse":
+            _kind, a, b, item = path
+            if not self.fusion_open(state, depth + 1):
+                return False
+            if item is not None and not state.has(item, player):
+                return False
+            return self.medal_ok(state, a, every, depth + 1) and (
+                b is None or self.medal_ok(state, b, every, depth + 1))
         return False
+
+    def route_ok(self, state, path) -> bool:
+        """One ("route", map, Watch count, night) path of an entry, in
+        logic in this state"""
+        player = self.player
+        _kind, area, watch, night = path
+        if not state.has_all(MAP_NEEDS.get(area, ()), player):
+            return False
+        if self.warp_graph is not None:
+            # Randomize Warp: one of the map's Medallium places on the
+            # seed's doors (by night if it only comes out then)
+            return state.has(WATCH_ITEM, player, watch) and                 self.warp_graph.map_ok(self.warp_result(state), area, night)
+        floor = self.NIGHT_CHAPTER if night else 0
+        for chapter, rank in MAP_COSTS[area]:
+            if state.has(WATCH_ITEM, player, max(rank, watch)) and                     self.chapter_reached(state, max(chapter, floor)):
+                return True
+        return False
+
+    # within one sphere, the way a hint would rather give
+    EARLIEST_ORDER = ("route", "gift", "from", "fuse", "seals")
+
+    def earliest_routes(self) -> dict:
+        """{entry index: (sphere, path)}: the first way the logic lets the
+        player fill each entry, sphere by sphere of the finished multiworld
+        - a place to meet it, else a gift, an evolution of its base form,
+        a fusion, a legendary's seals (ANT, 2026-12-15: a Medallium hint
+        starts with it, evolutions and legendaries counted)"""
+        if getattr(self, "_earliest", None) is not None:
+            return self._earliest
+        from BaseClasses import CollectionState
+        rank = {k: n for n, k in enumerate(self.EARLIEST_ORDER)}
+        todo = {index: sorted(paths, key=lambda p: rank.get(p[0], 9))
+                for index, paths in self.medal_paths.items()}
+        todo = {i: ps for i, ps in todo.items() if ps}
+        out = {}
+        state = CollectionState(self.multiworld)
+        spheres = [()]
+        for s in self.multiworld.get_spheres():
+            if not s:
+                break               # what follows is the unreachable rest
+            spheres.append(list(s))
+        for n, sphere in enumerate(spheres):
+            for location in sphere:
+                if location.item is not None:
+                    state.collect(location.item, True, location)
+            for index in list(todo):
+                for path in todo[index]:
+                    if self.path_ok(state, path):
+                        out[index] = (n, path)
+                        del todo[index]
+                        break
+            if not todo:
+                break
+        self._earliest = out
+        return out
 
     def fusion_open(self, state, depth: int = 0) -> bool:
         """Can the player fuse? "Fusion Time!" at the Shoten Temple: its
@@ -981,6 +1230,17 @@ class YokaiWatchWorld(World):
                     state.has(WATCH_ITEM, player, r)
                     and state.has_all(i, player)
                     and self.chapter_reached(state, c) for c, r, i in p))
+            if self.warp_graph is not None and self.creature_maps_ok(name):
+                # Randomize Warp: a map it lives on, on the seed's doors
+                floor = self.CREATURE_FLOOR[bug]
+                location.access_rule = (
+                    lambda state, t=tool, f=floor,
+                    places=tuple((m, bool(n)) for m, n in
+                                 CREATURE_PLACES.get(name, ())):
+                    state.has(t, player) and self.chapter_reached(state, f)
+                    and any(self.warp_graph.map_ok(self.warp_result(state),
+                                                   m, n, places=False)
+                            for m, n in places))
             if name in self.creature_filler:
                 location.progress_type = LocationProgressType.EXCLUDED
             regions[target].locations.append(location)
@@ -1080,6 +1340,22 @@ class YokaiWatchWorld(World):
                     state.has_all(items, player)
                     and (not routes or self.watch_ok(state, routes))))
 
+        # Ways in that each ask for their own items (ALT_RULES; ANT,
+        # 2026-12-13: Old Mansion attic chest 4 opens with rank D OR the Old
+        # Mansion Key). Any one way; it replaces the rule above.
+        for name, ways in ALT_RULES.items():
+            target = name
+            if name in self.vanilla_places:
+                if name not in self.vanilla_events:
+                    continue
+                target = self.vanilla_events[name]
+            location = self.multiworld.get_location(target, player)
+            location.access_rule = (
+                lambda state, ways=tuple((tuple(i), tuple(p)) for i, p in ways): any(
+                    state.has_all(items, player)
+                    and (not routes or self.watch_ok(state, routes))
+                    for items, routes in ways))
+
         # Quest Sanity (ANT, 2026-11-30): a quest that asks for a Yo-kai is
         # in logic once that Yo-kai can be met in this seed's world - before
         # the quest or at the same time. A Yo-kai with no path at all is left
@@ -1121,6 +1397,32 @@ class YokaiWatchWorld(World):
                 location.access_rule = (
                     lambda state, old=before: old(state)
                     and self.fusion_open(state))
+
+        # Randomize Warp: every check with a place in the door model wants
+        # it reached on the seed's doors - a chest or a shop line that alone
+        # (its rank and keys are its place's, ANT 2026-12-14: "do not AND the
+        # shipped rank"), anything else on top of its own rule
+        if self.warp_graph is not None:
+            for name, (_code, game_id, _chapter) in LOCATIONS.items():
+                target = name
+                if name in self.vanilla_places:
+                    if name not in self.vanilla_events:
+                        continue
+                    target = self.vanilla_events[name]
+                try:
+                    location = self.multiworld.get_location(target, player)
+                except KeyError:
+                    continue
+                if str(game_id) not in self.warp_graph.check_spots:
+                    continue
+                if name in CHESTS or name in SHOPS:
+                    location.access_rule = (
+                        lambda state, i=game_id: self.warp_check(state, i))
+                else:
+                    before = location.access_rule
+                    location.access_rule = (
+                        lambda state, old=before, i=game_id: (
+                            old(state) and self.warp_check(state, i)))
 
         # Every goal condition (ANT, 2026-12-03): the boss, the Medallium
         # count when on, and the Goal Items when on. The client reports the
@@ -1265,6 +1567,25 @@ class YokaiWatchWorld(World):
             raise OptionError(
                 f"{self.player_name}: Chest Sanity and Shop Sanity cannot both "
                 f"be off - the items a run needs would have nowhere to go")
+        # Randomize Warp (ANT, 2026-12-13): the doors are shuffled here,
+        # before anything is placed, and the logic walks the seed's doors
+        # (warp_logic.py). The Mirapo Warp Button is the way home from
+        # anywhere, Mirapo on First Visit what it warps to: both forced on.
+        self.warp_links, self.warp_graph = None, None
+        if self.options.randomize_warp.value:
+            self.options.mirapo_warp_button.value = 1
+            self.options.mirapo_first_visit.value = 1
+            data = self.warp_model()
+            offset = self.options.area_in_logic_from_chapter.value
+            links = warp_logic.shuffle(self.random, data, offset=offset,
+                                       gates=GATES)
+            if links is None:
+                raise OptionError(f"{self.player_name}: no door shuffle "
+                                  f"found that keeps the story playable")
+            self.warp_links = links
+            self.warp_graph = warp_logic.Graph(data, links, offset, GATES)
+            self.warp_items = sorted(self.warp_graph.items)
+            self._warp_cache = {}
         # Boss Randomization (ANT, 2026-12-11): which boss each fight puts
         # up, decided here like the Yo-kai shuffle (the logic and the patch
         # read the same draw). Same rules as boss_rando.draw: a boss that
@@ -1457,24 +1778,92 @@ class YokaiWatchWorld(World):
                 by_index.setdefault(index, {}).setdefault(area, []).append(
                     spot)
         out = {}
+        earliest = self.earliest_routes()
         for name, (code, index) in MEDALLIUM.items():
-            parts = [f"{area} ({', '.join(spots)})" for area, spots in
-                     sorted(by_index.get(index, {}).items())]
+            spots_of = by_index.get(index, {})
+            # ANT, 2026-12-15: the first place the logic meets it, first
+            first = earliest.get(index)
+            head, first_area = [], None
+            if first is not None:
+                text, first_area = self.earliest_text(index, first[1],
+                                                      spots_of, name_of)
+                head = [f"earliest in logic: {text}"]
+            parts = head + [f"{area} ({', '.join(spots)})"
+                            for area, spots in sorted(spots_of.items())
+                            if area != first_area]
             e = (self.medal_info or {}).get(index) or {}
+            lead = first[1] if first is not None else ()
             for base in e.get("from") or ():
+                if lead[:2] == ("from", base):
+                    continue                 # the head says it already
                 level = (e.get("levels") or {}).get(base)
                 parts.append(f"evolves from {name_of.get(base, base)}"
                              + (f" at level {level}" if level else ""))
             for a, b, item in e.get("fused") or ():
+                if lead[:3] == ("fuse", a, b):
+                    continue
                 other = name_of.get(b, b) if b is not None else "an item"
                 parts.append(f"fusion of {name_of.get(a, a)} + {other}")
-            if e.get("seals"):
+            if e.get("seals") and lead[:1] != ("seals",):
                 parts.append("legendary (Medallium seal)")
             if not parts and MEDAL_GIFTS.get(index):
                 parts.append("given by the story or a quest")
             if parts:
                 out[code] = "; ".join(parts)
         return out
+
+    def place_text(self, area_id, night, spots_of=None):
+        """(text, area name): a map, its spots, and with Randomize Warp the
+        doors from home to it"""
+        area = MAP_NAMES.get(area_id) or MAP_NAMES.get(
+            area_id.split("@")[0], area_id)
+        spots_of = spots_of or {}
+        text = area + (f" ({', '.join(spots_of[area])})" if area in spots_of
+                       else (" (night)" if night else ""))
+        if self.warp_graph is not None:
+            _best, maps = self.route_search()
+            lift = warp_data().get("lifts", {})
+            m = area_id.split("@")[0]
+            path = maps.get(m, maps.get(lift.get(m, m)))
+            if path is not None:
+                text += " - " + self.route_text(path, area)
+        return text, area
+
+    def earliest_text(self, index, path, spots_of, name_of, depth=0):
+        """(what the hint says, the area it names or None) for the first way
+        in logic to fill this entry: a place, a gift, an evolution (and where
+        its base form is met first), a fusion, a legendary's seals"""
+        kind = path[0]
+        if kind == "route":
+            return self.place_text(path[1], path[3], spots_of)
+        if kind == "gift":
+            return f"given by the story or a quest (chapter {path[1]})", None
+        earliest = self.earliest_routes()
+
+        def first_of(other):
+            got = earliest.get(other)
+            if got is None or depth >= 2:
+                return ""
+            text, _a = self.earliest_text(other, got[1], {}, name_of,
+                                          depth + 1)
+            return f" [{name_of.get(other, other)}: {text}]"
+        if kind == "from":
+            base = path[1]
+            e = (self.medal_info or {}).get(index) or {}
+            level = (e.get("levels") or {}).get(base)
+            return (f"evolve {name_of.get(base, base)}"
+                    + (f" at level {level}" if level else "")
+                    + first_of(base)), None
+        if kind == "fuse":
+            _k, a, b, item = path
+            other = name_of.get(b, b) if b is not None else (item or
+                                                              "an item")
+            return (f"fuse {name_of.get(a, a)} + {other}" + first_of(a)
+                    + (first_of(b) if b is not None else "")), None
+        if kind == "seals":
+            return ("legendary: fill its Medallium seal ("
+                    + ", ".join(name_of.get(s, s) for s in path[1]) + ")"),                 None
+        return kind, None
 
     def extend_hint_information(self, hint_data) -> None:
         # ANT, 2026-12-01: hinting a Yo-kai's entry says every spot it
@@ -1484,6 +1873,11 @@ class YokaiWatchWorld(World):
                 if loc.address is not None}
         texts = {code: text for code, text in self.spot_hints().items()
                  if code in mine}
+        # ANT, 2026-12-15: under Randomize Warp a hinted check says the
+        # doors to take from Uptown to reach it on this seed
+        for code, route in self.warp_routes().items():
+            if code in mine:
+                texts[code] = (texts[code] + "; " + route) if code in texts                     else route
         if texts:
             hint_data.setdefault(self.player, {}).update(texts)
 
@@ -1569,6 +1963,19 @@ class YokaiWatchWorld(World):
                 # Boss Model Swap: only with a shuffle (boss_plan empty else)
                 "boss_model_swap": bool(self.boss_plan
                                         and self.options.boss_model_swap.value),
+                # Randomize Warp: the doors the installer rewrites, [map,
+                # door, JUMP_TO, STD_POS, MoveRot] each ([] off)
+                "warps": (warp_logic.exits(warp_data(), self.warp_links)
+                          if self.warp_links else []),
+                # and the road refusals of chapters 2-7 it lifts
+                "warp_blockers": (warp_data()["blockers"]
+                                  if self.warp_links else []),
+                # and chapter 1's refusals, which end at the School Janitor
+                "warp_janitor": (warp_data()["janitor"]
+                                 if self.warp_links else None),
+                # a place's refusals go with it, Watch Lock pockets refuse
+                # below their rank (place_gates, 2026-12-15)
+                "warp_gates": self.warp_gates(),
             })
         patch.write()
         self.write_poptracker_pack(output_directory, base)
@@ -1654,10 +2061,14 @@ class YokaiWatchWorld(World):
             "befriend_all": self.yokai["befriend_all"],
             "befriend_guarantee": self.yokai["befriend_guarantee"],
             "infinite_stamina": bool(self.options.infinite_stamina.value),
+            "character": self.character_name(),
             "mirapo_first_visit": bool(
                 self.options.mirapo_first_visit.value),
             "mirapo_warp_button": bool(
                 self.options.mirapo_warp_button.value),
+            # Randomize Warp: every shuffled door and where it lands, for
+            # the client's spoiler files ([] off)
+            "warps": self.warp_spoiler(),
             "yokai_seed": self.yokai["seed"],
             # Medallium index -> location id, for the entries that are
             # locations in this seed; empty without Medallium Sanity.

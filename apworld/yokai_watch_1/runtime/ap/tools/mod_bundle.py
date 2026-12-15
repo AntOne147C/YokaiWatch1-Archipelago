@@ -552,6 +552,68 @@ def scrub_quests(blob):
     for row in CfgBin(None, blob).by_key("QUEST_RSLT_ITEM"):
         if row.values[0] == SENTINEL:
             struct.pack_into("<I", out, row.values_offset, SENTINEL_STAND_IN)
+    # the quests' consumable conditions stay met with Quest Sanity off too:
+    # a quest step can hold a check of its own ("Item from Q-...")
+    return free_item_conditions(bytes(out))
+
+
+# No quest waits on a consumable any more, 2026-12-13. ANT: a player who uses
+# up (eats, sells, equips away) every copy the multiworld ever sends of what a
+# quest asks for is stuck for good - "toutes les quetes qui demandent un item
+# non item cle ne demanderont plus rien, on enleve le bloqueur" (Y-Cola to the
+# Rescue! the example). What a quest step waits on is QUEST_NECESSARY_CONDITION
+# (QUEST_PHASE [3],[4]); type 3 is "hold <count> of <item>", which the map's
+# trigger reads through CheckQuestNecessaryCondition and the step's script
+# then takes with DeleteItem / DeleteQuestItemEx. Every type-3 row whose item
+# is not a key item becomes a story condition already met: type 8, chapter 1
+# step 60 - the smallest story gate the game itself uses (the quests' own
+# availability rows), behind every save the Archipelago plays (chapter 2 on).
+# Same size, so nothing moves. Key items (the Tasty Mushroom, the Soccer
+# Ball...) stay asked for: the multiworld sends one and nothing uses it up;
+# so do insects and fish, caught again at will (non_key_items). Here rather than in patch_quests.py because the installer applies it too
+# (scrub_quests, Quest Sanity off) and only this file ships. The two
+# triggers that test a consumable themselves (Battle Beetle's Rhino Beetle,
+# Marry Me Someday?'s Fire Ring) are patch_trigger.free_item_tests.
+MET_CONDITION = (8, 0, 10060)
+
+
+def non_key_items():
+    """What a quest no longer asks for: everything but the key items and the
+    creatures. ANT, 2026-12-13: "pour les quetes qui demandent des insectes,
+    tu peux laisser le bloqueur car on peut en avoir a l'infini", then "les
+    quetes qui demandent des poissons aussi" - a bug or a fish can always be
+    caught again (Bug Net from the start, the Fishing Rod an item the logic
+    asks for). ITEM_CREATURE is exactly the insects and the fish."""
+    with open(os.path.join(ROOT, "research", "items.json"),
+              encoding="utf-8") as f:
+        data = json.load(f)
+    key = {int(r["id"], 16) for r in data["ITEM_IMPORTANT"]}
+    creatures = {int(r["id"], 16) for r in data["ITEM_CREATURE"]}
+    return {int(r["id"], 16) for rows in data.values() if isinstance(rows, list)
+            for r in rows} - key - creatures
+
+
+def free_item_conditions(raw):
+    """Every "hold N of <consumable>" a QUEST step waits on, met already.
+
+    Quests only (QUEST_CONFIG field 1 == 2): the favors (3) are no check and
+    ANT leaves them as the game has them."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    loose = non_key_items()
+    cfg = CfgBin(None, raw)
+    phases = [e.values for e in cfg.by_key("QUEST_PHASE")]
+    conds = cfg.by_key("QUEST_NECESSARY_CONDITION")
+    out = bytearray(raw)
+    for quest in cfg.by_key("QUEST_CONFIG"):
+        q = quest.values
+        if q[1] != 2:
+            continue
+        for p in phases[q[6]:q[6] + q[7]]:
+            for row in conds[p[3]:p[3] + p[4]]:
+                if row.values[0] == 3 and row.values[1] in loose:
+                    struct.pack_into("<3I", out, row.values_offset,
+                                     *MET_CONDITION)
     return bytes(out)
 
 

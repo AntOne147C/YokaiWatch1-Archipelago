@@ -208,6 +208,37 @@ class MirapoWarpButton(DefaultOnToggle):
     display_name = "Mirapo Warp Button"
 
 
+class RandomizeWarp(Toggle):
+    """Shuffles the doors between maps: a door leads to another place, and
+    the door there leads back. Shops, houses, back alleys, the waterway,
+    the dungeons' main entrances and the streets' ways out all mix. Not
+    shuffled: the floors of one building, the inside of a dungeon, Nate's
+    and Katie's houses to Uptown, the road to Mount Wildwood (chapter 1 is
+    the base game's), the train and Yo-kai World. Turns Mirapo on First
+    Visit and the Mirapo Warp Button on: Help is the way home from anywhere.
+
+    Every place a door takes you to in logic has a way back home on foot,
+    and the hints of a check name the doors from your house to it.
+    """
+
+    display_name = "Randomize Warp"
+
+
+class AreaInLogicFromChapter(Range):
+    """With Randomize Warp: how many chapters before the base game a place
+    is in logic. A place the base game opens in chapter C is expected from
+    chapter C minus this (never before chapter 2), and the logic only walks
+    through places already expected. 0: each place in its own chapter; 11:
+    everything as soon as a door leads there. The game itself lets you go
+    anywhere from chapter 2.
+    """
+
+    display_name = "Area in logic from Chapter"
+    range_start = 0
+    range_end = 11
+    default = 1
+
+
 class SkipCutscenes(OptionSet):
     """Skip these cutscenes: any of Story, Side Stories, Quests and Terror
     Time, or [All] for every one. Empty [] (the default): every cutscene
@@ -330,6 +361,15 @@ class GoalBoss(Choice):
     option_mckraken = 0
     option_wobblewok = 1
     default = 1
+
+
+class GoalBlackOni(Toggle):
+    """To win, also beat Orcanos, the black oni of Terror Time: its boss
+    page in the Medallium fills once it is beaten. On top of the Goal Boss
+    and the other conditions. In logic at the very end, with the goal boss.
+    """
+
+    display_name = "Goal: Black Oni"
 
 
 class GoalMedallium(DefaultOnToggle):
@@ -470,6 +510,19 @@ class BossHealth(Range):
     default = 100
 
 
+class Character(Choice):
+    """The child you play: pick the same one when the game asks at the start
+    of a new save. The client gives Katie her own Bicycle, and with
+    Randomize Warp the run starts from Katie's house (Forester House)
+    instead of Nate's (Adams House).
+    """
+
+    display_name = "Character"
+    option_nate = 0
+    option_katie = 1
+    default = 0
+
+
 class StartWithBicycle(DefaultOnToggle):
     """Start with the Bicycle in your bag; it is then not placed in the
     multiworld. Off, you can ride once you receive the Bicycle, whatever the
@@ -595,6 +648,7 @@ class YW1DeathLink(DeathLink):
 @dataclass
 class YokaiWatchOptions(PerGameCommonOptions):
     filler_item: FillerItem
+    character: Character
     yokai_status_randomizer: YokaiStatusRandomizer
     yokai_spawn_randomizer: YokaiSpawnRandomizer
     legendary_randomizer: LegendaryRandomizer
@@ -609,6 +663,8 @@ class YokaiWatchOptions(PerGameCommonOptions):
     infinite_stamina: InfiniteStamina
     mirapo_first_visit: MirapoFirstVisit
     mirapo_warp_button: MirapoWarpButton
+    randomize_warp: RandomizeWarp
+    area_in_logic_from_chapter: AreaInLogicFromChapter
     skip_cutscenes: SkipCutscenes
     medallium_sanity: MedalliumSanity
     medallium_trigger: MedalliumTrigger
@@ -632,6 +688,7 @@ class YokaiWatchOptions(PerGameCommonOptions):
     terror_time_trap_weight: TerrorTimeTrapWeight
     change_time_trap_weight: ChangeTimeTrapWeight
     goal_boss: GoalBoss
+    goal_black_oni: GoalBlackOni
     goal_medallium: GoalMedallium
     goal_medallium_count: GoalMedalliumCount
     goal_items: GoalItems

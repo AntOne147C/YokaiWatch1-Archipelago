@@ -573,7 +573,7 @@
   "dropped": [
    "Nasty Medicine"
   ],
-  "code": 72
+  "code": 57
  },
  {
   "id": 745,
@@ -586,7 +586,7 @@
   "vanilla_name": "Illusion Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 74
+  "code": 58
  },
  {
   "id": 746,
@@ -599,7 +599,7 @@
   "vanilla_name": "Hermes Badge",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 75
+  "code": 60
  },
  {
   "id": 747,
@@ -612,7 +612,7 @@
   "vanilla_name": "Everything Ramen",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 82
+  "code": 61
  },
  {
   "id": 748,
@@ -627,7 +627,7 @@
   "dropped": [
    "Spiritizer Y"
   ],
-  "code": 83
+  "code": 62
  },
  {
   "id": 749,
@@ -640,7 +640,7 @@
   "vanilla_name": "Nail Bat",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 84
+  "code": 63
  },
  {
   "id": 750,
@@ -655,7 +655,7 @@
   "dropped": [
    "Small Exporb"
   ],
-  "code": 85
+  "code": 64
  },
  {
   "id": 751,
@@ -670,7 +670,7 @@
   "dropped": [
    "Medium Exporb"
   ],
-  "code": 86
+  "code": 65
  },
  {
   "id": 752,
@@ -686,7 +686,7 @@
    "Fresh Urchin",
    "Ramen Cup"
   ],
-  "code": 87
+  "code": 66
  },
  {
   "id": 753,
@@ -699,7 +699,7 @@
   "vanilla_name": "Ski Mask",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 88
+  "code": 67
  },
  {
   "id": 755,
@@ -712,7 +712,7 @@
   "vanilla_name": "Dancing Star",
   "vanilla_count": 3,
   "dropped": [],
-  "code": 89
+  "code": 68
  },
  {
   "id": 756,
@@ -725,7 +725,7 @@
   "vanilla_name": "Big Bottle",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 90
+  "code": 69
  },
  {
   "id": 757,
@@ -738,7 +738,7 @@
   "vanilla_name": "Clenzall",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 91
+  "code": 72
  },
  {
   "id": 758,
@@ -753,7 +753,7 @@
   "dropped": [
    "Medium Exporb"
   ],
-  "code": 99
+  "code": 74
  },
  {
   "id": 759,
@@ -766,7 +766,7 @@
   "vanilla_name": "Dancing Star",
   "vanilla_count": 3,
   "dropped": [],
-  "code": 100
+  "code": 75
  },
  {
   "id": 760,
@@ -781,7 +781,7 @@
   "dropped": [
    "10-Cent Gum"
   ],
-  "code": 101
+  "code": 77
  },
  {
   "id": 761,
@@ -794,7 +794,7 @@
   "vanilla_name": "Crystal Shard",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 102
+  "code": 82
  },
  {
   "id": 762,
@@ -807,7 +807,7 @@
   "vanilla_name": "Bronze Doll",
   "vanilla_count": 3,
   "dropped": [],
-  "code": 103
+  "code": 83
  },
  {
   "id": 763,
@@ -820,7 +820,7 @@
   "vanilla_name": "Speed Bell",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 104
+  "code": 84
  },
  {
   "id": 764,
@@ -833,7 +833,7 @@
   "vanilla_name": "Tourmaline",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 105
+  "code": 85
  },
  {
   "id": 765,
@@ -846,7 +846,7 @@
   "vanilla_name": "Iron Plates",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 106
+  "code": 86
  },
  {
   "id": 766,
@@ -859,7 +859,7 @@
   "vanilla_name": "A Serious Life",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 110
+  "code": 87
  },
  {
   "id": 767,
@@ -872,7 +872,7 @@
   "vanilla_name": "Water Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 111
+  "code": 88
  },
  {
   "id": 768,
@@ -885,7 +885,7 @@
   "vanilla_name": "Armor Charm",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 112
+  "code": 89
  },
  {
   "id": 770,
@@ -898,7 +898,7 @@
   "vanilla_name": "Bitter Medicine",
   "vanilla_count": 2,
   "dropped": [],
-  "code": 113
+  "code": 90
  },
  {
   "id": 771,
@@ -911,7 +911,7 @@
   "vanilla_name": "Flood Charm",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 114
+  "code": 91
  },
  {
   "id": 772,
@@ -924,7 +924,7 @@
   "vanilla_name": "Sleep 'n' Study",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 115
+  "code": 99
  },
  {
   "id": 773,
@@ -937,7 +937,7 @@
   "vanilla_name": "Ritzy Studs",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 116
+  "code": 100
  },
  {
   "id": 774,
@@ -950,7 +950,7 @@
   "vanilla_name": "Aquamarine",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 117
+  "code": 101
  },
  {
   "id": 775,
@@ -963,7 +963,7 @@
   "vanilla_name": "Sticker of Hate",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 118
+  "code": 102
  },
  {
   "id": 776,
@@ -976,7 +976,7 @@
   "vanilla_name": "Opal",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 119
+  "code": 103
  },
  {
   "id": 777,
@@ -989,7 +989,7 @@
   "vanilla_name": "Lightning Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 121
+  "code": 104
  },
  {
   "id": 778,
@@ -1002,7 +1002,7 @@
   "vanilla_name": "Emerald",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 122
+  "code": 105
  },
  {
   "id": 779,
@@ -1015,7 +1015,7 @@
   "vanilla_name": "Pretty Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 123
+  "code": 106
  },
  {
   "id": 780,
@@ -1028,7 +1028,7 @@
   "vanilla_name": "Yellowed Sash",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 124
+  "code": 110
  },
  {
   "id": 781,
@@ -1041,7 +1041,7 @@
   "vanilla_name": "Thick Specs",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 125
+  "code": 111
  },
  {
   "id": 782,
@@ -1054,7 +1054,7 @@
   "vanilla_name": "Bolt Charm",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 126
+  "code": 112
  },
  {
   "id": 783,
@@ -1067,7 +1067,7 @@
   "vanilla_name": "Silver Doll",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 127
+  "code": 113
  },
  {
   "id": 784,
@@ -1080,7 +1080,7 @@
   "vanilla_name": "Meteor Badge",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 128
+  "code": 114
  },
  {
   "id": 786,
@@ -1095,7 +1095,7 @@
   "dropped": [
    "Use Karate"
   ],
-  "code": 129
+  "code": 115
  },
  {
   "id": 787,
@@ -1108,7 +1108,7 @@
   "vanilla_name": "A Serious Life",
   "vanilla_count": 2,
   "dropped": [],
-  "code": 130
+  "code": 116
  },
  {
   "id": 788,
@@ -1121,7 +1121,7 @@
   "vanilla_name": "Die of Fate",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 131
+  "code": 117
  },
  {
   "id": 789,
@@ -1134,7 +1134,7 @@
   "vanilla_name": "Cracked Crystal",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 134
+  "code": 118
  },
  {
   "id": 790,
@@ -1147,7 +1147,7 @@
   "vanilla_name": "Lunar Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 135
+  "code": 119
  },
  {
   "id": 791,
@@ -1160,7 +1160,7 @@
   "vanilla_name": "Topaz",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 136
+  "code": 121
  },
  {
   "id": 792,
@@ -1173,7 +1173,7 @@
   "vanilla_name": "Restraint Belt",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 137
+  "code": 122
  },
  {
   "id": 793,
@@ -1186,7 +1186,7 @@
   "vanilla_name": "Turnabeads",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 138
+  "code": 123
  },
  {
   "id": 794,
@@ -1199,7 +1199,7 @@
   "vanilla_name": "Reflector",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 139
+  "code": 124
  },
  {
   "id": 795,
@@ -1212,7 +1212,7 @@
   "vanilla_name": "Reversword",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 143
+  "code": 125
  },
  {
   "id": 796,
@@ -1225,7 +1225,7 @@
   "vanilla_name": "Brute Bracer",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 144
+  "code": 126
  },
  {
   "id": 797,
@@ -1238,7 +1238,7 @@
   "vanilla_name": "Ruby",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 145
+  "code": 127
  },
  {
   "id": 798,
@@ -1251,7 +1251,7 @@
   "vanilla_name": "Tattered Gauntlet",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 155
+  "code": 128
  },
  {
   "id": 799,
@@ -1264,7 +1264,7 @@
   "vanilla_name": "Galaxy Charm",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 156
+  "code": 129
  },
  {
   "id": 800,
@@ -1277,7 +1277,7 @@
   "vanilla_name": "Tough Bell",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 157
+  "code": 130
  },
  {
   "id": 801,
@@ -1290,7 +1290,7 @@
   "vanilla_name": "Cicada Sword",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 159
+  "code": 131
  },
  {
   "id": 802,
@@ -1303,7 +1303,7 @@
   "vanilla_name": "Holy Water",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 160
+  "code": 134
  },
  {
   "id": 803,
@@ -1316,7 +1316,7 @@
   "vanilla_name": "Monkey Circlet",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 161
+  "code": 135
  },
  {
   "id": 804,
@@ -1329,7 +1329,7 @@
   "vanilla_name": "Venoct Aura",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 162
+  "code": 136
  },
  {
   "id": 805,
@@ -1342,7 +1342,7 @@
   "vanilla_name": "Dancing Star",
   "vanilla_count": 3,
   "dropped": [],
-  "code": 163
+  "code": 137
  },
  {
   "id": 806,
@@ -1355,7 +1355,7 @@
   "vanilla_name": "Frost Charm",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 164
+  "code": 138
  },
  {
   "id": 807,
@@ -1368,7 +1368,7 @@
   "vanilla_name": "Earth Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 165
+  "code": 139
  },
  {
   "id": 808,
@@ -1381,7 +1381,7 @@
   "vanilla_name": "Ice Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 166
+  "code": 143
  },
  {
   "id": 809,
@@ -1394,7 +1394,7 @@
   "vanilla_name": "Wind Ring",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 167
+  "code": 144
  },
  {
   "id": 810,
@@ -1407,7 +1407,7 @@
   "vanilla_name": "Blaze Charm",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 168
+  "code": 145
  },
  {
   "id": 811,
@@ -1420,7 +1420,7 @@
   "vanilla_name": "Sleepillow",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 169
+  "code": 155
  },
  {
   "id": 812,
@@ -1433,7 +1433,7 @@
   "vanilla_name": "Vampiric Fangs",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 176
+  "code": 156
  },
  {
   "id": 813,
@@ -1446,7 +1446,7 @@
   "vanilla_name": "Tengu Fan",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 181
+  "code": 157
  },
  {
   "id": 814,
@@ -1459,7 +1459,7 @@
   "vanilla_name": "Beefy Bell",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 193
+  "code": 159
  },
  {
   "id": 815,
@@ -1472,7 +1472,7 @@
   "vanilla_name": "Dingy Scale",
   "vanilla_count": 1,
   "dropped": [],
-  "code": 194
+  "code": 160
  },
  {
   "id": 819,
@@ -1488,6 +1488,6 @@
    "Gooey Candy",
    "Giant Cracker"
   ],
-  "code": 195
+  "code": 161
  }
 ]

@@ -182,6 +182,20 @@ class YW1CommandProcessor(ClientCommandProcessor):
         for line in self.ctx.spots_report(name):
             self.output(line)
 
+    def _cmd_warps(self):
+        """Randomize Warp: write the door spoiler, two text files - every
+        shuffled door and where it lands, and the ones already walked."""
+        try:
+            folder = Utils.user_path("output")
+        except Exception:
+            folder = os.path.join(game_side_folder(), "warp_spoilers")
+        got = self.ctx.warp_spoiler(folder)
+        if isinstance(got, str):
+            self.output(got)
+            return
+        for path in got:
+            self.output(f"written: {path}")
+
     def _cmd_goal(self):
         """Where the goal stands: the boss, the Medallium, the Goal Items
         collected out of those needed."""
