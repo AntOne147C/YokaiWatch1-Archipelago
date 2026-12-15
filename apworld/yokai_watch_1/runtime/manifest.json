@@ -1,5 +1,5 @@
 {
- "version": "d9c5aa682fd7752f",
+ "version": "31965801fb339874",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -63,7 +63,6 @@
   "ap/research/shop_locations.json",
   "ap/research/state_flags.json",
   "ap/research/state_offsets.json",
-  "ap/research/warp_seen.json",
   "ap/research/watch_zones.json",
   "ap/research/waterway_regions.json",
   "ap/research/yokai_model.json"

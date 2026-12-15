@@ -18,6 +18,7 @@ next seed is one click and no questions.
 import argparse
 import json
 import os
+import shutil
 import struct
 import sys
 import time
@@ -148,6 +149,35 @@ def guess_emulator():
 
 def mods_folder(emulator):
     return os.path.join(emulator, "load", "mods", TITLE_ID, "romfs")
+
+
+STREAMS = os.path.join("snd", "product", "stream")
+
+
+def install_music(game, emulator, plan, report=print):
+    """Randomize Music (ANT, 2026-12-15): each [target, source] of the plan
+    puts the game's own `source` stream under `target`'s name in the mods
+    folder (LayeredFS reads it in place of the game's). The streams sit
+    beside the dumped archive, in snd/product/stream. What an earlier seed
+    put there goes first, so a seed without the option plays the base
+    game's music."""
+    target = os.path.join(mods_folder(emulator), STREAMS)
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+    if not plan:
+        return 0
+    source = os.path.join(os.path.dirname(game), STREAMS)
+    if not os.path.isdir(source):
+        report(f"  WARNING Randomize Music: no {STREAMS} beside {game} - "
+               f"dump the whole RomFS with Azahar (right-click the game -> "
+               f"Dump RomFS) and install again; the music stays the game's")
+        return 0
+    os.makedirs(target, exist_ok=True)
+    for played, put in plan:
+        shutil.copyfile(os.path.join(source, put),
+                        os.path.join(target, played))
+    report(f"  Randomize Music: {len(plan)} piece(s) moved")
+    return len(plan)
 
 
 # Experience Rate, 2026-11-29. The EXP a Yo-kai gives is computed in the
@@ -1028,6 +1058,8 @@ def install(patch_path, report=print):
     arc0_pack.build(game, files, scratch)
     os.replace(scratch, final)
     report(f"-> {final}")
+    install_music(game, config["emulator"], data.get("music") or [],
+                  report=report)
 
     write_json(INSTALLED, {
         "patch": os.path.basename(patch_path),

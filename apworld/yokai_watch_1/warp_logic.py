@@ -92,12 +92,14 @@ class Result:
 
 def with_character(data, character):
     """warp_data as a run of this child sees it: Katie starts from her house
-    and walks her own phases of the story (ANT, 2026-12-15)"""
+    and walks her own phases of the story (ANT, 2026-12-15). Only this
+    child's house keeps its door to Uptown: the other one's is shuffled."""
     own = data.get(character) if character != "nate" else None
-    if not own:
-        return data
     out = dict(data)
-    out.update(own)
+    if own:
+        out.update(own)
+    home = set((data.get("homes") or {}).get(character, ()))
+    out["pool"] = [k for k in data["pool"] if k not in home]
     return out
 
 

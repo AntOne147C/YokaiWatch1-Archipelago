@@ -212,9 +212,9 @@ class RandomizeWarp(Toggle):
     """Shuffles the doors between maps: a door leads to another place, and
     the door there leads back. Shops, houses, back alleys, the waterway,
     the dungeons' main entrances and the streets' ways out all mix. Not
-    shuffled: the floors of one building, the inside of a dungeon, Nate's
-    and Katie's houses to Uptown, the road to Mount Wildwood (chapter 1 is
-    the base game's), the train and Yo-kai World. Turns Mirapo on First
+    shuffled: the floors of one building, the inside of a dungeon, your
+    own house to Uptown (the other child's is shuffled), the road to Mount
+    Wildwood (chapter 1 is the base game's), the train and Yo-kai World. Turns Mirapo on First
     Visit and the Mirapo Warp Button on: Help is the way home from anywhere.
 
     Every place a door takes you to in logic has a way back home on foot,
@@ -256,6 +256,17 @@ class SkipCutscenes(OptionSet):
     valid_keys = frozenset(["Story", "Side Stories", "Quests", "Terror Time",
                             "All"])
     default = frozenset()
+
+
+class RandomizeMusic(Toggle):
+    """Shuffles the game's music: each piece plays where another one did.
+    A looping track takes the place of another looping track (towns,
+    houses, shops, battles, bosses, Terror Time...), a one-shot scene piece
+    of another (title, ending, scenes), a jingle of another jingle (item,
+    level up, quest, evolution). Voices and sound effects stay.
+    """
+
+    display_name = "Randomize Music"
 
 
 class MedalliumSanity(DefaultOnToggle):
@@ -666,6 +677,7 @@ class YokaiWatchOptions(PerGameCommonOptions):
     randomize_warp: RandomizeWarp
     area_in_logic_from_chapter: AreaInLogicFromChapter
     skip_cutscenes: SkipCutscenes
+    randomize_music: RandomizeMusic
     medallium_sanity: MedalliumSanity
     medallium_trigger: MedalliumTrigger
     medallium_filler_percentage: MedalliumFillerPercentage

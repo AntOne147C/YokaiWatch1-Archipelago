@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import pkgutil
+import random
 import subprocess
 import sys
 import zipfile
@@ -41,6 +42,7 @@ from .data import EXCITEMENT_COIN, GOAL_TOKENS
 from .data import NIGHT_CREATURES, CREATURE_PLACES
 from .data import BOSSES
 from .data import BOSS_RANDO
+from .data import MUSIC
 from .options import YW1DeathLink
 from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
@@ -50,6 +52,7 @@ from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       StartWithBicycle, TerrorTimeTrapWeight, TrapPercentage,
                       YokaiWatchOptions)
 from .options import AreaInLogicFromChapter, RandomizeWarp
+from .options import RandomizeMusic
 from . import warp_logic
 
 
@@ -443,7 +446,7 @@ class YokaiWatchWeb(WebWorld):
                                         InfiniteStamina,
                                         MirapoFirstVisit,
                                         MirapoWarpButton,
-                                        SkipCutscenes]),
+                                        SkipCutscenes, RandomizeMusic]),
         OptionGroup("Randomize Warp", [RandomizeWarp,
                                        AreaInLogicFromChapter]),
         OptionGroup("Traps", [TrapPercentage, TerrorTimeTrapWeight,
@@ -660,6 +663,22 @@ class YokaiWatchWorld(World):
             self._warp_model = warp_logic.with_character(
                 warp_data(), self.character_name())
         return self._warp_model
+
+    def music_plan(self) -> list:
+        """Randomize Music: [[target, source], ...], each pool (looping,
+        one-shot, jingles) shuffled in itself; [] off"""
+        if not self.options.randomize_music.value:
+            return []
+        if getattr(self, "_music", None) is None:
+            rng = random.Random(self.random.getrandbits(64))
+            out = []
+            for kind in sorted(MUSIC):
+                names = list(MUSIC[kind])
+                order = names[:]
+                rng.shuffle(order)
+                out += [[t, s] for t, s in zip(names, order) if t != s]
+            self._music = out
+        return self._music
 
     def character_name(self) -> str:
         return "katie" if self.options.character.value == 1 else "nate"
@@ -1956,6 +1975,9 @@ class YokaiWatchWorld(World):
                     SKIP_CATEGORIES
                     if "All" in self.options.skip_cutscenes.value
                     else self.options.skip_cutscenes.value),
+                # Randomize Music: [[stream played, stream put there], ...],
+                # the installer copies the second under the first's name
+                "music": self.music_plan(),
                 # Boss Randomization ({fight: boss}, battle names; {} off)
                 # and Boss Health: applied by boss_rando.py at install
                 "boss_plan": self.boss_plan,
