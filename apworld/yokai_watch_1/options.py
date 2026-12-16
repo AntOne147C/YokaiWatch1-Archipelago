@@ -374,13 +374,20 @@ class GoalBoss(Choice):
     default = 1
 
 
-class GoalBlackOni(Toggle):
-    """To win, also beat Orcanos, the black oni of Terror Time: its boss
-    page in the Medallium fills once it is beaten. On top of the Goal Boss
-    and the other conditions. In logic at the very end, with the goal boss.
+class GoalOni(Choice):
+    """To win, also beat one oni of Terror Time - Gargaros (red), Ogralus
+    (blue) or Orcanos (black) - or none. Its boss page in the Medallium
+    fills once it is beaten. On top of the Goal Boss and the other
+    conditions, and the Goal Boss waits for it. In logic at the very end,
+    with the goal boss.
     """
 
-    display_name = "Goal: Black Oni"
+    display_name = "Goal: Oni"
+    option_none = 0
+    option_gargaros = 1
+    option_ogralus = 2
+    option_orcanos = 3
+    default = 0
 
 
 class GoalMedallium(DefaultOnToggle):
@@ -543,16 +550,6 @@ class StartWithBicycle(DefaultOnToggle):
     display_name = "Start with Bicycle"
 
 
-class MonkeyCircletShop(DefaultOnToggle):
-    """The Black Syrup Shop (Uptown Springdale) gets a second slot that always
-    sells the Monkey Circlet, the equipment that stops a Yo-kai from
-    evolving. It is not a check, and the Monkey Circlet leaves the item pool
-    (its place gets a filler).
-    """
-
-    display_name = "Monkey Circlet Shop"
-
-
 class PopTrackerYokaiNames(DefaultOnToggle):
     """With Medallium Sanity, generating also writes a PopTracker pack of your
     own beside your .apyw1 (..._PopTracker.zip). Its Yo-kai spots show your
@@ -700,13 +697,12 @@ class YokaiWatchOptions(PerGameCommonOptions):
     terror_time_trap_weight: TerrorTimeTrapWeight
     change_time_trap_weight: ChangeTimeTrapWeight
     goal_boss: GoalBoss
-    goal_black_oni: GoalBlackOni
+    goal_oni: GoalOni
     goal_medallium: GoalMedallium
     goal_medallium_count: GoalMedalliumCount
     goal_items: GoalItems
     goal_items_placed: GoalItemsPlaced
     goal_items_required: GoalItemsRequired
     start_with_bicycle: StartWithBicycle
-    monkey_circlet_shop: MonkeyCircletShop
     item_notifications: ItemNotifications
     death_link: YW1DeathLink

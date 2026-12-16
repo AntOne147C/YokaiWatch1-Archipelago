@@ -3438,7 +3438,7 @@ class Client:
 
     def goal_others_done(self, friends):
         """Every goal condition but the fights the mod gates (Wobblewok,
-        McKraken): the Goal Items, the Medallium count, Orcanos."""
+        McKraken): the Goal Items, the Medallium count, the oni."""
         goal = self.goal or {}
         gated = goal_gate_flags()
         for boss, pages in (goal.get("bosses") or {}).items():

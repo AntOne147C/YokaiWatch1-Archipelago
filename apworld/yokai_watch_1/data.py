@@ -3032,7 +3032,8 @@ QUESTS = {
 }
 
 # goal -> the boss Medallium pages that must all be beaten
-GOAL_BOSSES = {'mckraken': [231, 232], 'wobblewok': [242], 'orcanos': [245]}
+GOAL_BOSSES = {'mckraken': [231, 232], 'wobblewok': [242], 'gargaros': [243], 'ogralus': [244], 'orcanos': [245]}
+GOAL_LABELS = {'mckraken': 'McKraken', 'wobblewok': 'Wobblewok', 'gargaros': 'Gargaros', 'ogralus': 'Ogralus', 'orcanos': 'Orcanos', 'medallium': 'Medallium'}
 GOAL_CHAPTER = 12
 # Goal Items: the boss's own token, the Excitement Coin renamed
 GOAL_TOKENS = {'wobblewok': 'Torn Ofuda', 'mckraken': 'Blossoming Petals'}

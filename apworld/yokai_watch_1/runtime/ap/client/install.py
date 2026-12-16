@@ -824,7 +824,9 @@ def install(patch_path, report=print):
 
     # Monkey Circlet Shop (ANT, 2026-12-06): the Black Syrup Shop's second
     # slot always sells the Monkey Circlet, outside Archipelago - on the
-    # randomised table or the base game's alike (Shop Sanity off)
+    # randomised table or the base game's alike (Shop Sanity off). The option
+    # is gone since v0.5.2 ("Stop asking?" keeps a Yo-kai's form instead):
+    # only a patch made before says it, and its pool has no Circlet.
     if data.get("monkey_circlet_shop"):
         name = mod_bundle.CIRCLET_SHOP
         blob = files.get(name)

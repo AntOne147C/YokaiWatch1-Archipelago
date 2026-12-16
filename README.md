@@ -76,7 +76,8 @@ This randomizer is in **beta**. Please read these points before you play:
 - **Yo-kai randomizers**: shuffle the Yo-kai's rank, befriending rate, tribe and rarity. You can also
   repopulate the wild encounters and pick five new Legendary Yo-kai with new seals.
 - **Quality of life**: befriending, EXP and money multipliers, infinite stamina, an optional
-  bicycle from the start, a Mirapo warp from the menu, anywhere, and cutscenes you can skip.
+  bicycle from the start, a Mirapo warp from the menu, anywhere, cutscenes you can skip, and a way to
+  stop a Yo-kai from ever asking to evolve again.
 - **Traps**: Terror Time Trap and Change Time Trap.
 - **Death Link**.
 - **A title screen** with the Archipelago wordmark, so you know the mod is loaded.
@@ -142,7 +143,7 @@ Yo-kai Watch 1:
   rare_forms_filler: true
   bug_filler_percentage: 40
   goal_boss: wobblewok
-  goal_black_oni: false
+  goal_oni: none
   goal_medallium: true
   goal_medallium_count: 100
   goal_items: true
@@ -161,7 +162,6 @@ Yo-kai Watch 1:
   randomize_warp: false
   area_in_logic_from_chapter: 1
   start_with_bicycle: true
-  monkey_circlet_shop: true
   item_notifications: false
   trap_percentage: 5
   terror_time_trap_weight: 30
@@ -199,6 +199,15 @@ Things to know:
   playing that seed.
 - Keep the client running while you play. If it was closed, checks found in the meantime are sent
   when it reconnects.
+- **Keeping a Yo-kai's form.** When a Yo-kai asks to evolve and you answer **No**, the game now asks
+  *"Stop asking for this Yo-kai? It will keep its form."* instead of *"Are you sure?"*.
+  - **Yes**: that Yo-kai never asks again. The lock follows that one Yo-kai only: another of the same
+    kind still evolves.
+  - **No**: it does not evolve this time and asks again at its next level, as in the base game.
+  - To let it evolve again, use an EXP item on it (an Exporb, for example). The game asks *"It is
+    keeping its form. Let it evolve again?"*, then *"Evolve it?"*.
+  - Releasing a locked Yo-kai, or losing it in a fusion, can pass its lock on to the next Yo-kai you
+    befriend.
 
 ## How the randomizer works
 
@@ -286,7 +295,7 @@ closed still counts.
 
 The goal boss waits for the rest of the goal: Wobblewok, or McKraken's second fight, says "Not yet!
 Finish your other Archipelago goals first." and turns you back until the Goal Items, the Medallium
-count and Orcanos (whichever your goal asks for) are done. The client opens the fight, so it must
+count and the oni (whichever your goal asks for) are done. The client opens the fight, so it must
 be connected. McKraken's first fight is never blocked.
 
 ### What is decided when, and why it matters
@@ -326,7 +335,7 @@ own patch gives you the right game.
 | Option | Default | Description |
 |---|---|---|
 | `goal_boss` | `wobblewok` | The boss you must beat: `mckraken` or `wobblewok`. Always required; the options below are extra conditions on top of it. |
-| `goal_black_oni` | off | Also beat **Orcanos**, the black oni of Terror Time (its boss page in the Medallium fills once beaten). |
+| `goal_oni` | `none` | Also beat one oni of Terror Time: `gargaros` (red), `ogralus` (blue), `orcanos` (black), or `none`. Its boss page in the Medallium fills once beaten. |
 | `goal_medallium` | on | Also befriend `goal_medallium_count` Yo-kai. |
 | `goal_medallium_count` | 100 | 1–223. |
 | `goal_items` | on | Also collect the boss's own tokens: **Blossoming Petals** for McKraken, **Torn Ofuda** for Wobblewok. In game they are the Excitement Coin, renamed and redrawn; they count as soon as you receive them, and the Crank-a-kai does not take them. The client shows "Collected: n/m" in its window title (and `/goal`), and puts back in your bag any lost to loading an older save. |
@@ -348,7 +357,6 @@ own patch gives you the right game.
 | Option | Default | Description |
 |---|---|---|
 | `start_with_bicycle` | on | Start with the Bicycle in your bag. It is then not placed in the multiworld. |
-| `monkey_circlet_shop` | on | The Black Syrup Shop (Uptown Springdale) gets a second slot that always sells the **Monkey Circlet** (stops a Yo-kai from evolving, 1000 yen). It is not a check, and the Monkey Circlet leaves the item pool. |
 | `item_notifications` | off | A speech bubble for every item received or sent. |
 | `befriend_rate` | 750 | 10–1000, in % of vanilla. Multiplies every befriending chance. |
 | `experience_rate` | 350 | 10–1000, in % of vanilla. Multiplies the EXP from battles and from Exporbs. |

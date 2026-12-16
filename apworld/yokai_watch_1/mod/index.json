@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16 17:54",
+ "built": "2026-12-16 19:59",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -9,9 +9,9 @@
   },
   "EvolutionMenu.xq": {
    "base": "c433784f7cbf5dae76e2ea5f86dc81ab12ff40bb343501be21b972564e01f578",
-   "delta": 5329,
-   "result": "d6356dc104d78ad6827c5426aa7c104cae64bdc8b6af78e404fd9093161ec26b",
-   "size": 5384
+   "delta": 6157,
+   "result": "5f03ae9d8876a8aa47cea39b919d3c2cee2eb71cc01ccbd74c0370b8967bc87e",
+   "size": 5916
   },
   "InfoMenu.xq": {
    "base": "0266c64ce32821ce6a6b5ed9a2555cad1ccba1bb0cc051a3f569913c7b4aa43a",
@@ -21,9 +21,9 @@
   },
   "ItemMenu_001c.xq": {
    "base": "060119420ac943ffd74e0c58b8d18e16f10f43750f6e09b09ff1355ac19fa67e",
-   "delta": 34501,
-   "result": "8d2c759964697d8031595505cb56ba5f3e82c8726907387c968e504b751cd62b",
-   "size": 36280
+   "delta": 34932,
+   "result": "df230ff067bba15639786b3b46b3f1742210a61616f2fa77622f37dbe85a2616",
+   "size": 36740
   },
   "MainMenu_003a.xq": {
    "base": "feca27fbce2d90c6c77f3e9ac15b3d99b4de252d3748416f2d60dc1f5bff37ea",
@@ -213,9 +213,9 @@
   },
   "flag_config_0.01.cfg.bin": {
    "base": "3f7e11449315728014bd8201809bf644e68e753b9bbb36eb1c830af2d6af639e",
-   "delta": 1058,
-   "result": "d02ca5672034b27c40fa92c6b5c6625095cd08f59a6f1afa60e156af6fc44db9",
-   "size": 39184
+   "delta": 2741,
+   "result": "5b2cac1d595517a71cb37521056688faa11f8e1908909ca2a8a019d0ab770a51",
+   "size": 43040
   },
   "infomenu_text_en.cfg.bin": {
    "base": "fb3b96e039d0f3e645a121d61c97d3767c0c2f524373a543ea08ef0f39b1d583",
@@ -447,9 +447,9 @@
   },
   "system_text_en.cfg.bin": {
    "base": "34912375e77a723c35fbd9857c24ae8c88d514804dd4ce870313066922f2683c",
-   "delta": 1470,
-   "result": "97e1ee2b7bd125885f4b605916fd8cd5e0b40a2e60b8725e6880fbf051729037",
-   "size": 42656
+   "delta": 1573,
+   "result": "eb48d93d744153659f6f4df5f7e603a55b22ebe598431dab6d99d772828ec82c",
+   "size": 42816
   },
   "t100d00.xq": {
    "base": "2b2f61070dc55563b0cacc1fd4acfb94c33bcb8d2f4b2a1d98b8800573f53cbe",
