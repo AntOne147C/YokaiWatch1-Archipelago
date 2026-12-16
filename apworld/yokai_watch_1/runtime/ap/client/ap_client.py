@@ -414,6 +414,18 @@ SAVE_BINDING = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
 SAVE_STEADY = 4.0
 
 
+def goal_gate_flags():
+    """{goal boss: flag number} the mod's fights test before starting
+    (quest_flags.json "goal_flags", make_goal_gates.py); {} for a mod from
+    before 2026-12-16"""
+    try:
+        with open(QUEST_FLAGS, encoding="utf-8") as f:
+            return {b: int(v[0]) for b, v
+                    in (json.load(f).get("goal_flags") or {}).items()}
+    except Exception:
+        return {}
+
+
 def stamp_flag_numbers():
     try:
         with open(QUEST_FLAGS, encoding="utf-8") as f:
@@ -3424,6 +3436,60 @@ class Client:
             said.append(f"{items.get('name', 'Goal items')} {have}/{want}")
         return met, int(goal.get("required") or 1), ", ".join(said)
 
+    def goal_others_done(self, friends):
+        """Every goal condition but the fights the mod gates (Wobblewok,
+        McKraken): the Goal Items, the Medallium count, Orcanos."""
+        goal = self.goal or {}
+        gated = goal_gate_flags()
+        for boss, pages in (goal.get("bosses") or {}).items():
+            if boss not in gated and not all(int(p) in friends
+                                             for p in pages):
+                return False
+        want = int(goal.get("medallium") or 0)
+        if want:
+            pages = {int(p) for p in goal.get("pages") or ()}
+            if len(friends & pages) < want:
+                return False
+        items = goal.get("items") or {}
+        if items and len(getattr(self, "goal_items_got", ()) or ()) \
+                < int(items.get("required") or 0):
+            return False
+        return True
+
+    def keep_goal_gates(self, friends):
+        """The goal boss waits for the other conditions (ANT, 2026-12-16: a
+        beta tester beat Wobblewok at Medallium 57/100, Torn Ofuda 21/30).
+        Each gated fight's flag is on when that boss is not this seed's goal
+        or the rest of the goal holds, off otherwise; an older save loaded
+        brings it back to what that save has."""
+        gates = goal_gate_flags()
+        if not gates or not self.may_write():
+            return
+        try:
+            if self.story is None:
+                self.story = state.locate(
+                    self.rpc, inventory.find_containers(self.rpc))
+            if self.story is None:
+                return
+            bosses = (self.goal or {}).get("bosses") or {}
+            ready = self.goal_others_done(friends)
+            for boss, number in sorted(gates.items()):
+                on = boss not in bosses or ready
+                if bool(self.story.flag(number)) == on:
+                    continue
+                self.story.set_flag(number, on)
+                if boss in bosses:
+                    name = {"mckraken": "McKraken"}.get(boss,
+                                                       boss.capitalize())
+                    print(f"<- {name} can be fought now: the other goal "
+                          f"conditions are done" if on else
+                          f"   {name} waits for the other goal conditions "
+                          f"({self.goal_said or 'see /goal'})")
+                    journal.note(f"goal fight {boss}: "
+                                 f"{'open' if on else 'locked'}")
+        except Exception as error:
+            print(f"  goal fight not updated: {error}")
+
     async def watch_goal(self):
         """Finish the game once enough goal conditions hold in the Medallium.
 
@@ -3432,13 +3498,16 @@ class Client:
         Yo-kai pages. Read behind the same guard as the Medallium checks, so
         a title screen finishes nothing. Sent once per connection.
         """
-        if not self.goal or self.goal_sent:
+        if not self.goal:
             return
         try:
             state = medallium.read_checked(self.rpc)
         except Exception:
             return
         if state is None:
+            return
+        self.keep_goal_gates(state[1])
+        if self.goal_sent:
             return
         met, need, said = self.goal_progress(state[1])
         if said != self.goal_said:

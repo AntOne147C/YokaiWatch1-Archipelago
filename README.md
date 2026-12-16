@@ -284,6 +284,11 @@ Turn on one or more goal conditions, and set **Goals Required** to how many of t
 The client reads the goal from the game's own Medallium, so a boss beaten while the client was
 closed still counts.
 
+The goal boss waits for the rest of the goal: Wobblewok, or McKraken's second fight, says "Not yet!
+Finish your other Archipelago goals first." and turns you back until the Goal Items, the Medallium
+count and Orcanos (whichever your goal asks for) are done. The client opens the fight, so it must
+be connected. McKraken's first fight is never blocked.
+
 ### What is decided when, and why it matters
 
 Some things are baked into the `.apyw1` at generation: what each chest, shop and quest holds, and
