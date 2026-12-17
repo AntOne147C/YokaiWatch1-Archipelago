@@ -287,10 +287,6 @@
    "category": "Story",
    "kept": 0
   },
-  "ev02_0118.xq": {
-   "category": "Story",
-   "kept": 0
-  },
   "ev02_0120.xq": {
    "category": "Story",
    "kept": 0
@@ -2897,6 +2893,7 @@
   }
  },
  "played": {
+  "ev02_0118.xq": "explains a refusal (Dismarelda without Jibanyan)",
   "ev11_btl0110.xq": "no Main()",
   "ev11_btl0120.xq": "no Main()",
   "ev11_btl0130.xq": "no Main()",

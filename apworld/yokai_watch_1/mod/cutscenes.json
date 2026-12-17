@@ -455,13 +455,6 @@
    "result": "c209fb62f0f891dd93351a774f2b58bac38af6df15710f5fc5031ca2b3c76879",
    "size": 144
   },
-  "ev02_0118.xq": {
-   "base": "6fe8869e424c63f9ed21ef3f0f982b6189e428ac21a9b0d1a361ab5580212ee7",
-   "category": "Story",
-   "delta": 274,
-   "result": "11afd82dfe4d362c73f3ad76ed6076616d674a2f72a00da6e556314c534fc6ab",
-   "size": 144
-  },
   "ev02_0120.xq": {
    "base": "92ea0d70b109f36d87376407ece744f91bb9f39a497046a86a8059c7b1cf3310",
    "category": "Story",

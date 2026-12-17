@@ -80,8 +80,11 @@ def build(held, name_of_location, info=None):
             name = f"{who} - {short}"
             if key in info:
                 # "Dulluma - cars, trash cans - Rank E (12.9%)"
-                objects, chance, night = info[key]
-                rank = short.split()[1] if short.startswith("Rank ") else ""
+                objects, chance, night = info[key][:3]
+                # the Yo-kai's rank this seed (4th field, since 2026-12-17:
+                # ANT wants the modded rank), else the slot's base-game one
+                rank = info[key][3] if len(info[key]) > 3 and info[key][3] \
+                    else (short.split()[1] if short.startswith("Rank ") else "")
                 name = (f"{who} - {objects} - Rank {rank} ({chance:g}%"
                         f"{', night' if night else ''})")
             section["name"] = name

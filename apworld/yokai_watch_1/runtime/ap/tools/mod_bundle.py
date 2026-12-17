@@ -436,6 +436,20 @@ def add_monkey_circlet(blob):
     return add_shop_line(blob, "shpN019_02", MONKEY_CIRCLET, CIRCLET_PRICE)
 
 
+# ANT, 2026-12-17: the Monkey Circlet's slot sells the Getaway Plush now
+# (the battle escape item), always, outside Archipelago - the Circlet's job
+# went to "Stop asking?" in v0.5.2. Same line, at the Plush's own price in
+# item_config (field 11: 500, $5.00). A patch made before v0.5.2 that says
+# monkey_circlet_shop keeps its Circlet (install.py).
+GETAWAY_PLUSH = 0x166FFC45
+PLUSH_PRICE = 500
+
+
+def add_getaway_plush(blob):
+    """The Black Syrup Shop with its Getaway Plush line."""
+    return add_shop_line(blob, "shpN019_02", GETAWAY_PLUSH, PLUSH_PRICE)
+
+
 QUEST_CONFIG = "quest_config_0.02.cfg.bin"
 ITEM_CONFIG = "item_config_0.05d.cfg.bin"
 FIVE_STAR, SPECIAL = 0xCB567D2C, 0x5BE960BD

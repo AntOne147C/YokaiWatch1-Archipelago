@@ -826,15 +826,18 @@ def install(patch_path, report=print):
     # slot always sells the Monkey Circlet, outside Archipelago - on the
     # randomised table or the base game's alike (Shop Sanity off). The option
     # is gone since v0.5.2 ("Stop asking?" keeps a Yo-kai's form instead):
-    # only a patch made before says it, and its pool has no Circlet.
+    # only a patch made before says it, and its pool has no Circlet. Any other
+    # patch gets the Getaway Plush in that slot (ANT, 2026-12-17).
+    name = mod_bundle.CIRCLET_SHOP
+    blob = files.get(name)
+    if blob is None:
+        blob = mod_bundle.Archive(game).read(name)
     if data.get("monkey_circlet_shop"):
-        name = mod_bundle.CIRCLET_SHOP
-        blob = files.get(name)
-        if blob is None:
-            blob = mod_bundle.Archive(game).read(name)
         files[name] = mod_bundle.add_monkey_circlet(blob)
-        report(f"  Monkey Circlet sold at the Black Syrup Shop "
-               f"({mod_bundle.CIRCLET_PRICE} yen)")
+        report("  Monkey Circlet sold at the Black Syrup Shop")
+    else:
+        files[name] = mod_bundle.add_getaway_plush(blob)
+        report("  Getaway Plush sold at the Black Syrup Shop")
 
     # The Yo-kai shuffle is not in the patch: it is four numbers, applied here
     # to the player's own tables. Those tables are deliberately NOT part of the

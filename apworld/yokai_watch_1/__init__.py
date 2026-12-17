@@ -622,7 +622,13 @@ class YokaiWatchWorld(World):
         def label(end):
             m, _d = end.split("|", 1)
             name = data["maps"][m]["name"]
-            return f"{name}, door {data['numbers'].get(end, '?')}"
+            text = f"{name}, door {data['numbers'].get(end, '?')}"
+            # the map this door leads to in the base game (ANT, 2026-12-17)
+            base = data["partner"].get(end)
+            to = data["maps"].get(base.split("|")[0], {}).get("name")                 if base else None
+            if to:
+                text += f" (to {to})"
+            return text
         for x, y in sorted(self.warp_links.items()):
             mx, dx = x.split("|", 1)
             my, dy = y.split("|", 1)
@@ -690,8 +696,19 @@ class YokaiWatchWorld(World):
         # from Uptown: the house's way out goes without saying
         steps = list(path[1:] if path and path[0].startswith(home + "|")
                      else path)
-        hops = [f"{names.get(k.split('|')[0], k)} door "
-                f"{data['numbers'].get(k, '?')}" for k in steps]
+        # ANT, 2026-12-17: "door 10" alone says nothing in the game - each
+        # door also names the map it leads to in the base game, which is
+        # how the player knows it ("the door to The Catwalk")
+        partner = data.get("partner") or warp_data().get("partner", {})
+
+        def hop(k):
+            text = (f"{names.get(k.split('|')[0], k)} door "
+                    f"{data['numbers'].get(k, '?')}")
+            base = partner.get(k)
+            if base:
+                text += f" (to {names.get(base.split('|')[0], '?')})"
+            return text
+        hops = [hop(k) for k in steps]
         return "route: " + " -> ".join(hops + [target]) if hops             else f"route: {target}"
 
     def route_search(self):
@@ -1727,8 +1744,18 @@ class YokaiWatchWorld(World):
                                   self.medal_logic.watch_cat(s["zone"])))
             if not seen:
                 continue
-            out[s["key"]] = list(self.objects_text(seen))
+            # the 4th field: the holder's rank THIS seed (ANT, 2026-12-17:
+            # "met le rang du Yo-kai moddé") - the slot's own rank is the
+            # base game's Yo-kai's, wrong once YStR moves ranks
+            out[s["key"]] = list(self.objects_text(seen)) + [
+                self.seed_rank(index)]
         return out
+
+    def seed_rank(self, index):
+        """A Medallium entry's rank letter this seed (after YStR), or ""."""
+        e = (self.medal_info or {}).get(index) or {}
+        rank = e.get("rank")
+        return "EDCBAS"[rank] if isinstance(rank, int) and 0 <= rank < 6             else ""
 
     def yokai_slots(self) -> dict:
         """slot key -> Medallium location id, for the tracker's panel."""
@@ -1746,9 +1773,10 @@ class YokaiWatchWorld(World):
         for s in self.spot_table()[0]:
             name = s["name"]
             if s["key"] in info:
-                objects, chance, night = info[s["key"]]
+                objects, chance, night, rank = info[s["key"]]
+                rank = rank or s["short"].split()[1]
                 name = (f"{s['where']} - {objects} - Rank "
-                        f"{s['short'].split()[1]} ({chance:g}%"
+                        f"{rank} ({chance:g}%"
                         f"{', night' if night else ''})")
             out.setdefault(s["area"], []).append(
                 [name, held.get(s["key"], 0)])
@@ -1818,7 +1846,10 @@ class YokaiWatchWorld(World):
             if not parts and MEDAL_GIFTS.get(index):
                 parts.append("given by the story or a quest")
             if parts:
-                out[code] = "; ".join(parts)
+                # its rank this seed first (ANT, 2026-12-17): the Watch rank
+                # it takes to see it, once YStR has moved it
+                rank = self.seed_rank(index)
+                out[code] = (f"Rank {rank}; " if rank else "") +                     "; ".join(parts)
         return out
 
     def place_text(self, area_id, night, spots_of=None):
