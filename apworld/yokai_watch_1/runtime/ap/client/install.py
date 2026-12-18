@@ -26,6 +26,7 @@ import zipfile
 
 import befriend
 import fieldpoll
+import sellprice
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
@@ -206,7 +207,8 @@ MONEY_LITERALS = ((0x00403FD0 - 0x00100000, 10.0),
 # seed left it in place - and the new poll never reached the game.
 OLD_OFFSETS = {0x00440A14 - 0x00100000, 0x00440A24 - 0x00100000}
 OUR_OFFSETS = ({EXP_LITERAL} | {o for o, _v in MONEY_LITERALS}
-               | befriend.OFFSETS | fieldpoll.OFFSETS | OLD_OFFSETS)
+               | befriend.OFFSETS | fieldpoll.OFFSETS | OLD_OFFSETS
+               | sellprice.OFFSETS)
 BEFRIEND_MENU = "AddMemberMenu.xq"     # the bundle's wrapped menu
 WARP_BUTTON_MENU = "InfoMenu.xq"       # Help -> the Mirapo warp menu
 WARP_BUTTON_ART = ("mm_info_d00_en.xa",  # ...drawn as "Map Warp" (Nate,
@@ -219,12 +221,16 @@ def exefs_folder(emulator):
     return os.path.join(emulator, "load", "mods", TITLE_ID, "exefs")
 
 
-def code_patch(exp=1.0, money=1.0, befriend_all=False, poll=True):
+def code_patch(exp=1.0, money=1.0, befriend_all=False, poll=True,
+               sell=False):
     """An IPS patch over the EXP and money formulas' literals, plus the
     befriend hooks when asked and the field poll (always, 2026-12-01: the
-    bubbles, traps and Death Link indoors - fieldpoll.py), or None when
-    there is nothing to change."""
+    bubbles, traps and Death Link indoors - fieldpoll.py), and the shop
+    list's doll prices with a mod that writes them coded (sellprice.py),
+    or None when there is nothing to change."""
     records = list(fieldpoll.records()) if poll else []
+    if sell:
+        records += sellprice.records()
     if exp != 1.0:
         records.append((EXP_LITERAL, struct.pack("<f", float(exp))))
     if money != 1.0:
@@ -267,7 +273,8 @@ def is_exp_patch(raw):
     return bool(recs) and all(at in OUR_OFFSETS for at, _b in recs)
 
 
-def install_exp(emulator, rate, report=print, money=1.0, befriend_all=False):
+def install_exp(emulator, rate, report=print, money=1.0, befriend_all=False,
+                sell=False):
     """Write the code patch for the Experience and Money Rates and the
     befriend hooks, or take ours away when none is wanted. A code.ips that
     is not ours is never touched."""
@@ -277,7 +284,7 @@ def install_exp(emulator, rate, report=print, money=1.0, befriend_all=False):
             old = f.read()
     except OSError:
         old = None
-    patch = code_patch(rate, money, befriend_all)
+    patch = code_patch(rate, money, befriend_all, sell=sell)
     if old is not None and not is_exp_patch(old):
         if patch:
             report(f"  WARNING {path} exists and is not ours: the "
@@ -308,10 +315,30 @@ DOLLS = (0x11665499, 0x886F0523, 0xFF6835B5)
 SELL_FIELD, EXPORB_EXP_FIELD = 10, 18
 
 
-def scale_items(raw, exp=1.0, money=1.0):
+# Doll prices past $655.35 (ANT, 2026-12-18): the game keeps a price as u16,
+# so a doll from 0x8000 cents on is written as 0x8000 | dollars, capped at
+# $9999, and the shop menu reads it back (make_sell_price.py) - only with a
+# mod that carries that menu: a patch made before writes the plain cents.
+SELL_MENU = "ShopMenu_001e.xq"
+SELL_MARK, SELL_MAX_DOLLARS = 0x8000, 9999
+
+
+def sell_stored(cents):
+    """What item_config holds for a doll worth `cents`."""
+    cents = max(1, min(int(cents), SELL_MAX_DOLLARS * 100))
+    return cents if cents < SELL_MARK else SELL_MARK | (cents // 100)
+
+
+def sell_cents(value):
+    """The price a stored sell value stands for."""
+    return (value - SELL_MARK) * 100 if value >= SELL_MARK else value
+
+
+def scale_items(raw, exp=1.0, money=1.0, encode=False):
     """item_config bytes with the Exporbs' EXP x exp and the dolls' sell
-    price x money; the same bytes when both are 1."""
-    if exp == 1.0 and money == 1.0:
+    price x money - written for the shop menu that decodes them when
+    `encode`; the same bytes when nothing changes."""
+    if exp == 1.0 and money == 1.0 and not encode:
         return raw
     from cfgbin import CfgBin
     out = bytearray(raw)
@@ -319,11 +346,13 @@ def scale_items(raw, exp=1.0, money=1.0):
         item = row.values[0] & 0xFFFFFFFF
         if item in EXPORBS and exp != 1.0:
             field, rate = EXPORB_EXP_FIELD, exp
-        elif item in DOLLS and money != 1.0:
+        elif item in DOLLS and (money != 1.0 or encode):
             field, rate = SELL_FIELD, money
         else:
             continue
         value = min(0x7FFFFFFF, max(1, int(round(row.values[field] * rate))))
+        if field == SELL_FIELD and encode:
+            value = sell_stored(value)
         struct.pack_into("<i", out, row.values_offset + field * 4, value)
     return bytes(out)
 
@@ -514,7 +543,7 @@ def dollars(value):
     return f"${whole:,}" + (f".{cents:02d}" if cents else "")
 
 
-def item_texts(raw, config, token=None):
+def item_texts(raw, config, token=None, encoded=False):
     """item_text_en bytes with the Archipelago items' names and descriptions,
     and the Exporbs' EXP and the dolls' price as `config` (item_config bytes,
     already scaled) gives them; the Excitement Coin as `token` (Goal Items)."""
@@ -536,7 +565,8 @@ def item_texts(raw, config, token=None):
             edits += [(noun, 5, one), (noun, 9, many), (desc, 2, says)]
         elif item in DOLL_TEXTS:
             edits.append((desc, 2, DOLL_TEXTS[item].format(
-                price=dollars(row.values[SELL_FIELD]))))
+                price=dollars(sell_cents(row.values[SELL_FIELD]) if encoded
+                              else row.values[SELL_FIELD]))))
         elif item in EXPORBS:
             edits.append((lines[row.values[EFFECT_FIELD] & 0xFFFFFFFF], 2,
                           f"Gain {row.values[EXPORB_EXP_FIELD]:,} EXP."))
@@ -978,7 +1008,8 @@ def install(patch_path, report=print):
                                                 report=report))
 
     install_exp(config["emulator"], exp, report=report, money=money,
-                befriend_all=bool(yokai.get("befriend_all")))
+                befriend_all=bool(yokai.get("befriend_all")),
+                sell=SELL_MENU in files)
     archive = None
 
     def own(name):
@@ -990,10 +1021,12 @@ def install(patch_path, report=print):
             archive = mod_bundle.Archive(game)
         return archive.read(name)
 
-    items = scale_items(own(ITEM_CONFIG), exp, money)
-    if exp != 1.0 or money != 1.0:
+    encode = SELL_MENU in files
+    items = scale_items(own(ITEM_CONFIG), exp, money, encode=encode)
+    if items != own(ITEM_CONFIG):
         files[ITEM_CONFIG] = items
-        report(f"  Exporbs x{exp} EXP, dolls x{money} sell price")
+        report(f"  Exporbs x{exp} EXP, dolls x{money} sell price"
+               f"{' (up to $9,999 each)' if encode else ''}")
     # Goal Items: the Excitement Coin named and drawn as the boss's token
     token = data.get("goal_token")
     if token:
@@ -1008,7 +1041,7 @@ def install(patch_path, report=print):
         report(f"  the {token} cannot be spent in the Crank-a-kai")
     # What the menus say, from the table the game will really use: the three
     # Archipelago items by class, the Exporbs' EXP and the dolls' price.
-    files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items, token)
+    files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items, token, encoded=encode)
     # Mirapo on First Visit: the Mirapo on their maps from the start
     if data.get("mirapo_first_visit"):
         if archive is None:

@@ -1,5 +1,5 @@
 {
- "version": "c7f6b6ac39695d41",
+ "version": "308ec3d8fa11466c",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -18,6 +18,7 @@
   "ap/client/poptracker_names.py",
   "ap/client/remove_item.py",
   "ap/client/scriptheap.py",
+  "ap/client/sellprice.py",
   "ap/client/state.py",
   "ap/client/whereami.py",
   "ap/tools/arc0.py",

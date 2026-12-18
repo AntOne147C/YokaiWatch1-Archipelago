@@ -360,7 +360,7 @@ own patch gives you the right game.
 | `item_notifications` | off | A speech bubble for every item received or sent. |
 | `befriend_rate` | 750 | 10–1000, in % of vanilla. Multiplies every befriending chance. |
 | `experience_rate` | 350 | 10–1000, in % of vanilla. Multiplies the EXP from battles and from Exporbs. |
-| `money_rate` | 350 | 10–1000, in % of vanilla. Multiplies the money from battles and the sale price of the Bronze, Silver and Golden Dolls. |
+| `money_rate` | 350 | 10–1000, in % of vanilla. Multiplies the money from battles and the sale price of the Bronze, Silver and Golden Dolls (up to $9,999 per doll). |
 | `all_befriending_possibilities` | on | In the base game only one Yo-kai can befriend you after a battle, even when several want to. With this on, the game gives its one and the others follow one by one when you walk again, each with a bubble and the game's "joined" message. A small patch to the game's code; needs the client running. |
 | `befriend_guarantee` | off | Every Yo-kai you beat wants to befriend you (bosses and legendaries excepted); Befriending Rate no longer matters. The game still keeps only one per battle, so turning on `all_befriending_possibilities` too is recommended. |
 | `infinite_stamina` | on | The running gauge never empties. |
