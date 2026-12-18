@@ -105,8 +105,16 @@ def build(source, out, report=print):
              "source": os.path.basename(source), "files": {}}
     total = 0
     unchanged = []
+    import cfgbin_edit
+    relaid = 0
     for name in sorted(modded):
         vanilla, new = archive.read(name), modded[name]
+        # every cfg.bin with its key table where the game reads it (older
+        # trigger edits left it inside the strings, 2026-12-18)
+        if name.endswith(".cfg.bin"):
+            fixed = cfgbin_edit.canonical(new)
+            relaid += fixed != new
+            new = fixed
         if vanilla == new:
             # A base-mod file that happens to match the game, or a table we
             # staged and then reverted. Carrying it would say the mod changes
@@ -122,7 +130,8 @@ def build(source, out, report=print):
     with open(os.path.join(out, INDEX), "w", encoding="utf-8") as f:
         json.dump(index, f, indent=1, sort_keys=True)
 
-    report(f"{len(index['files'])} diff(s), {total / 1024:.0f} KiB in all")
+    report(f"{len(index['files'])} diff(s), {total / 1024:.0f} KiB in all"
+           f"{f', {relaid} cfg.bin key table(s) put back' if relaid else ''}")
     build_cutscenes(archive, out, report=report)
     build_boss_scripts(archive, out, report=report)
     if unchanged:

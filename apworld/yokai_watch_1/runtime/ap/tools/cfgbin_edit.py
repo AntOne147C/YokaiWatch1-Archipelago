@@ -128,6 +128,83 @@ def verify(before, after, expected_added, reader):
     return problems
 
 
+FOOTER = b"\x01t2b"
+
+
+def _key_table_at(raw, p, footer_at):
+    """The key table's size if one starts at `p` (its names' crc32 match the
+    crcs it lists), else 0."""
+    import zlib
+    if p < 0 or p + 16 > footer_at:
+        return 0
+    size, count, names_at, names_len = struct.unpack_from("<4I", raw, p)
+    if not (16 + 8 * count <= size and p + size <= footer_at and count
+            and names_at + names_len <= size and names_at >= 16 + 8 * count):
+        return 0
+    names = raw[p + names_at:p + names_at + names_len].split(b"\0")
+    if len(names) < count:
+        return 0
+    for i in range(count):
+        crc, _off = struct.unpack_from("<2I", raw, p + 16 + 8 * i)
+        if zlib.crc32(names[i]) != crc:
+            return 0
+    return size
+
+
+def tail_parts(raw):
+    """(value strings, key table, footer) of a cfg.bin. The value strings are
+    the header's own count of bytes from the string offset; the key table is
+    looked for where the game reads it - right after them, on 16 - and
+    otherwise anywhere before the footer (a file an older tool wrote with
+    the key table caught inside its strings)."""
+    _count, start, length, _n = struct.unpack_from("<4I", raw, 0)
+    footer_at = raw.rfind(FOOTER)
+    if footer_at == -1:
+        raise ValueError("no t2b footer")
+    end = start + length
+    want = end + (-end) % ALIGN
+    size = _key_table_at(raw, want, footer_at)
+    if size:
+        return raw[start:end], raw[want:want + size], raw[footer_at:]
+    for p in range(footer_at - 16, start - 1, -4):
+        size = _key_table_at(raw, p, footer_at)
+        if size:
+            return raw[start:end], raw[p:p + size], raw[footer_at:]
+    raise ValueError("no key table")
+
+
+def with_strings(source, count, body, strings, string_count):
+    """A cfg.bin of `count` entries (`body`, the bytes from 0x10) and these
+    value strings, with `source`'s key table and footer, laid out as every
+    file of the game is: entries, 0xFF to 16, the strings, 0xFF to 16, the
+    key table, the footer - the header saying where the strings start and
+    how long they are, which is how the game finds the key table (ANT,
+    2026-12-18: Mount Wildwood's quest never started after Randomize Warp
+    had left 16 bytes of padding where the key table belongs)."""
+    _strings, key, footer = tail_parts(source)
+    out = bytearray(16) + body
+    out += b"\xff" * ((-len(out)) % ALIGN)
+    start = len(out)
+    out += strings
+    out += b"\xff" * ((-len(out)) % ALIGN)
+    struct.pack_into("<4I", out, 0, count, start, len(strings), string_count)
+    return bytes(out + key + footer)
+
+
+def canonical(raw):
+    """The same file with its key table where the game reads it; `raw`
+    itself when it is there already."""
+    _c, start, length, _n = struct.unpack_from("<4I", raw, 0)
+    footer_at = raw.rfind(FOOTER)
+    end = start + length
+    if footer_at == -1 or _key_table_at(raw, end + (-end) % ALIGN, footer_at):
+        return raw
+    strings, key, footer = tail_parts(raw)
+    out = bytearray(raw[:end])
+    out += b"\xff" * ((-len(out)) % ALIGN)
+    return bytes(out + key + footer)
+
+
 def set_strings(raw, edits):
     """Point string fields at new text, which is appended to the value strings.
 

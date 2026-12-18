@@ -283,13 +283,14 @@ def insert_rows(raw, rows):
     appended to the strings, the footer kept)"""
     import base64
     from cfgbin import CfgBin
+    import cfgbin_edit
     import patch_trigger
     config = CfgBin(None, raw)
-    stop = raw.find(patch_trigger.FOOTER, config.string_offset)
-    if stop == -1:
-        raise ValueError("no t2b footer")
-    strings = raw[config.string_offset:stop].rstrip(b"\xff")
-    footer = raw[stop:]
+    # the value strings only: the key table and the footer stay after them
+    # (2026-12-18: they used to be taken for strings, which left the key
+    # table where the game does not read it - Mount Wildwood's quest trigger
+    # was never found)
+    strings, _key, _footer = cfgbin_edit.tail_parts(raw)
     triggers = [e for e in config.entries if len(e.values) >= 6]
     counters = [e for e in config.entries if len(e.values) == 1]
     if not triggers or len(counters) != 1 or \
@@ -306,20 +307,14 @@ def insert_rows(raw, rows):
     for kind, crc, cond, number in rows:
         at = len(added)
         added += base64.b64encode(cond) + b"\0"
-        body += patch_trigger.entry_bytes(
-            model.crc, [kind, crc, 0, at, 0, 0, number])
+        # typed as the game types a row with a condition: the condition a
+        # string ([1, 1, 1, 0, 1, 1, 1] on every map), not an int
+        body += cfgbin_edit.encode_entry(
+            model.crc, [1, 1, 1, 0, 1, 1, 1], [kind, crc, 0, at, 0, 0, number])
     struct.pack_into("<I", body, counters[0].values_offset - 0x10,
                      len(triggers) + len(rows))
-    string_offset = 0x10 + len(body)
-    string_offset += (-string_offset) % 16
-    out = bytearray(struct.pack("<4I", len(config.entries) + len(rows),
-                                string_offset, len(added), added.count(0)))
-    out += body
-    out += b"\xff" * (string_offset - len(out))
-    out += added
-    out += b"\xff"
-    out += b"\xff" * ((-len(out)) % 16)
-    return bytes(out + footer)
+    return cfgbin_edit.with_strings(raw, len(config.entries) + len(rows),
+                                    bytes(body), bytes(added), added.count(0))
 
 
 def move_places(gates, read, report=print):

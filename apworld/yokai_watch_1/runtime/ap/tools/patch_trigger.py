@@ -139,13 +139,18 @@ def combine(existing, extra):
 
 
 def read(path):
+    """(config, raw, value strings, key table + footer). 2026-12-18: the
+    strings are the header's own length; they used to run to the footer,
+    swallowing the key table, which every write then left inside the strings
+    and not where the game reads it (cfgbin_edit.tail_parts)."""
+    import cfgbin_edit
     config = CfgBin(path)
     raw = config.raw
-    end = raw.find(FOOTER, config.string_offset)
-    if end == -1:
-        raise SystemExit(f"{os.path.basename(path)}: pas de pied de page t2b")
-    strings = raw[config.string_offset:end].rstrip(b"\xff")
-    return config, raw, strings, raw[end:]
+    try:
+        strings, key, footer = cfgbin_edit.tail_parts(raw)
+    except ValueError as e:
+        raise SystemExit(f"{os.path.basename(path)}: {e}")
+    return config, raw, strings, key + footer
 
 
 def offsets(strings):
@@ -218,7 +223,6 @@ def patch(map_id, number, slot, items, write, replace=None):
     out += body
     out += b"\xff" * (config.string_offset - len(out))
     out += added
-    out += b"\xff"
     out += b"\xff" * ((-len(out)) % 16)
     out += footer
 
@@ -331,7 +335,6 @@ def insert(map_id, object_name, items, join, write):
     out += body
     out += b"\xff" * (string_offset - len(out))
     out += added
-    out += b"\xff"
     out += b"\xff" * ((-len(out)) % 16)
     out += footer
 
