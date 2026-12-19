@@ -98,6 +98,35 @@ def set_battle_stage(raw, battle, stage):
     return _rebuild(raw, head, args, strings)
 
 
+def set_jump(raw, name, area, where):
+    """The script with every jump to the map "<name>" (a placeholder: its
+    four numbers written as floats in the source) made to `area`, `where` =
+    [x, y, z, rotation] (Randomize Warp's lift, warp_patch.move_lift)."""
+    raw = replace_strings(raw, {name: area})
+    head, (_f, _j, _i, args, strings) = tables(raw)
+    args = bytearray(args)
+    wanted, changed = area.encode("ascii"), 0
+    for n in range(len(args) // 8 - 4):
+        kind, value = struct.unpack_from("<II", args, n * 8)
+        if kind != STRING or \
+                strings[value:strings.index(b"\0", value)] != wanted:
+            continue
+        now = [struct.unpack_from("<f", args, (n + 1 + i) * 8 + 4)[0]
+               for i in range(4)]
+        if now != list(JUMP_HERE):
+            continue
+        for i, v in enumerate(where):
+            struct.pack_into("<f", args, (n + 1 + i) * 8 + 4, v)
+        changed += 1
+    if not changed:
+        raise ValueError(f"no jump to {name} in this script")
+    return _rebuild(raw, head, args, strings)
+
+
+# the placeholder numbers of such a jump
+JUMP_HERE = (7001.5, 7002.5, 7003.5, 7004.5)
+
+
 def replace_strings(raw, mapping):
     """The script with every string argument equal to a key of `mapping`
     made its value (Boss Model Swap: an event's actor "y851" -> "y926").

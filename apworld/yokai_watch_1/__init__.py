@@ -622,7 +622,9 @@ class YokaiWatchWorld(World):
         def label(end):
             m, _d = end.split("|", 1)
             name = data["maps"][m]["name"]
-            text = f"{name}, door {data['numbers'].get(end, '?')}"
+            n = data["numbers"].get(end, "?")
+            # Yo-kai World's lift has no number (warp_patch.LIFT)
+            text = f"{name}, " + ("the lift" if n == "lift" else f"door {n}")
             # the map this door leads to in the base game (ANT, 2026-12-17)
             base = data["partner"].get(end)
             to = data["maps"].get(base.split("|")[0], {}).get("name")                 if base else None
@@ -702,8 +704,9 @@ class YokaiWatchWorld(World):
         partner = data.get("partner") or warp_data().get("partner", {})
 
         def hop(k):
-            text = (f"{names.get(k.split('|')[0], k)} door "
-                    f"{data['numbers'].get(k, '?')}")
+            n = data["numbers"].get(k, "?")
+            text = (f"{names.get(k.split('|')[0], k)} "
+                    + ("the lift" if n == "lift" else f"door {n}"))
             base = partner.get(k)
             if base:
                 text += f" (to {names.get(base.split('|')[0], '?')})"
@@ -1452,8 +1455,15 @@ class YokaiWatchWorld(World):
                 if str(game_id) not in self.warp_graph.check_spots:
                     continue
                 if name in CHESTS or name in SHOPS:
+                    # ... and what it asks for itself, which no door knows:
+                    # Duwheel's three parts for Abandoned Tunnel West's
+                    # chest 6 (2026-12-19)
+                    own = tuple(i for i in NEEDS.get(name, ())
+                                if not any(i in g for g in GATES.values()))
                     location.access_rule = (
-                        lambda state, i=game_id: self.warp_check(state, i))
+                        lambda state, i=game_id, own=own:
+                        state.has_all(own, player)
+                        and self.warp_check(state, i))
                 else:
                     before = location.access_rule
                     location.access_rule = (
@@ -2109,6 +2119,10 @@ class YokaiWatchWorld(World):
             # Randomize Warp: every shuffled door and where it lands, for
             # the client's spoiler files ([] off)
             "warps": self.warp_spoiler(),
+            # ... and how far ahead a place is in logic, for PopTracker
+            # (tracker_warps.py, 2026-12-19)
+            "area_in_logic_from_chapter":
+                int(self.options.area_in_logic_from_chapter.value),
             "yokai_seed": self.yokai["seed"],
             # Medallium index -> location id, for the entries that are
             # locations in this seed; empty without Medallium Sanity.

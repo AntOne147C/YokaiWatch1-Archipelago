@@ -20,7 +20,7 @@
         "name": "Slimamander",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,photo_of_amy"
+          "chapter_4,photo_of_amy,^$area_too|t101g00"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -49,7 +49,7 @@
         "name": "Sproink",
         "item_count": 1,
         "access_rules": [
-          "chapter_5,rank_e,watch_cog,watch_spring,watch_screw,old_man_undies,night"
+          "chapter_5,rank_e,watch_cog,watch_spring,watch_screw,old_man_undies,night,^$area_too|t103g00"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -78,7 +78,7 @@
         "name": "SV Snaggerjag",
         "item_count": 1,
         "access_rules": [
-          "chapter_6,rank_d,special_ring,fishing_rod,night"
+          "chapter_6,rank_d,special_ring,fishing_rod,night,^$area_too|t102g00"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -107,7 +107,7 @@
         "name": "Massiface",
         "item_count": 1,
         "access_rules": [
-          "chapter_8,rank_c,dad_s_papers,night"
+          "chapter_8,rank_c,dad_s_papers,night,^$area_too|t104d33"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -136,7 +136,7 @@
         "name": "Phantasmurai",
         "item_count": 1,
         "access_rules": [
-          "chapter_9,rank_b,vault_key,museum_ticket"
+          "chapter_9,rank_b,vault_key,museum_ticket,^$area_too|t106d31"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -165,7 +165,7 @@
         "name": "Tarantutor",
         "item_count": 1,
         "access_rules": [
-          "chapter_10,rank_b,pretty_rib,sheet_music,school_keys,night"
+          "chapter_10,rank_b,pretty_rib,sheet_music,school_keys,night,^$area_too|t101i51"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -194,7 +194,7 @@
         "name": "Dr. Maddiman",
         "item_count": 1,
         "access_rules": [
-          "chapter_11,rank_a"
+          "chapter_11,rank_a,^$area_too|t105d41"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -223,7 +223,7 @@
         "name": "McKraken",
         "item_count": 1,
         "access_rules": [
-          "chapter_12,rank_a"
+          "chapter_12,rank_a,^$area_too|t106d42"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -252,7 +252,7 @@
         "name": "McKraken #2",
         "item_count": 1,
         "access_rules": [
-          "chapter_12,rank_a,blossoming_powder"
+          "chapter_12,rank_a,blossoming_powder,^$area_too|t102g00"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -281,7 +281,7 @@
         "name": "Duwheel",
         "item_count": 1,
         "access_rules": [
-          "chapter_2,rank_a,[chapter_8],leadoni_wheel,payn_oil,signiton_engine"
+          "chapter_2,rank_a,[chapter_8],leadoni_wheel,payn_oil,signiton_engine,^$area_too|t102d31"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -310,7 +310,7 @@
         "name": "Chirpster",
         "item_count": 1,
         "access_rules": [
-          "chapter_11,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib"
+          "chapter_11,rank_a,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,sheet_music,pretty_rib,^$area_too|t103d31"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -339,7 +339,7 @@
         "name": "Eyedra",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d41"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -368,7 +368,7 @@
         "name": "Hoggles",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d42"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -397,7 +397,7 @@
         "name": "Styx Mk.VI",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d43"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -426,7 +426,7 @@
         "name": "Clipso",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d44"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -455,7 +455,7 @@
         "name": "Dr. Nogut",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d45"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -484,7 +484,7 @@
         "name": "Spooklunk",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d46"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -513,7 +513,7 @@
         "name": "Squisker",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,shack_key,[chapter_12]"
+          "chapter_4,shack_key,[chapter_12],^$area_too|t103d47"
         ],
         "visibility_rules": [
           "boss_sanity"
@@ -542,7 +542,7 @@
         "name": "Wobblewok",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,[chapter_12],shack_key"
+          "chapter_4,[chapter_12],shack_key,^$area_too|t103d48"
         ],
         "visibility_rules": [
           "boss_sanity"

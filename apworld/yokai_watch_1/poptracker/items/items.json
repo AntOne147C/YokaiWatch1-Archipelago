@@ -152,6 +152,13 @@
     "img": "images/items/medallium_sanity.png"
   },
   {
+    "name": "Randomize Warp",
+    "codes": "randomize_warp",
+    "type": "toggle",
+    "initial_active_state": false,
+    "img": "images/items/randomize_warp.png"
+  },
+  {
     "name": "Bug Sanity",
     "codes": "bug_sanity",
     "type": "toggle",

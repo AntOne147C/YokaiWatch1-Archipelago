@@ -124,6 +124,7 @@
 "images/items/principal_photo.png",
 "images/items/quest_sanity.png",
 "images/items/rain.png",
+"images/items/randomize_warp.png",
 "images/items/rank_a.png",
 "images/items/rank_b.png",
 "images/items/rank_c.png",
@@ -220,5 +221,7 @@
 "maps/maps.json",
 "scripts/autotracking.lua",
 "scripts/init.lua",
+"scripts/warp_data.lua",
+"scripts/warp_logic.lua",
 "scripts/yokai_slots.lua"
 ]

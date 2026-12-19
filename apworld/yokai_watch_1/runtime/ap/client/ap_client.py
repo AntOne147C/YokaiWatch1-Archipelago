@@ -473,6 +473,11 @@ PASSIVE_TAKE = 1.0
 # so the client never writes it: pulse_on/pulse_off do nothing unless this
 # is turned back on.
 PULSE_ALLOWED = False
+# A Death Link is taken by the field within a frame or two; still armed after
+# this long, it is put down and tried again at the next walk (2026-12-19).
+DEATH_TAKE = 1.0
+# The defeat counter rises within this long of the battle's last sight.
+BATTLE_RECENT = 120.0
 # 2026-12-04 (ANT): a second Terror Time Trap cut the first short - taken a
 # second after it (journal 20:52:27/28), during its intro, before the game
 # raises in_orge_time. So after a Terror Time Trap (or the intro map
@@ -933,6 +938,12 @@ class Client:
                   f"({done.get('patch')})\n"
                   f"    the room : {self.seed}\n"
                   f"    install this room's .apyw1.")
+            # One line among fifty was missed for an hour (2026-12-19)
+            warn = getattr(self, "warn_window", None)
+            if warn and not getattr(self, "installing", False):
+                warn("Wrong patch installed",
+                     "The installed mod comes from another seed. Install "
+                     "this room's .apyw1 (Open Patch), then restart Azahar.")
             return
         want = {"status": status_list(data.get("yokai_status")),
                 "spawns": bool(data.get("yokai_spawns")),
@@ -1127,7 +1138,7 @@ class Client:
         # not work").
         if data.get("time") == getattr(self, "own_death_time", None):
             return
-        self.death_pending = data
+        self.death_pending, self.death_wait_said = data, False
         cause = data.get("cause") or f"{data.get('source', '?')} died"
         print(f"-> DEATH LINK received: {cause}")
         journal.note(f"death link received: {cause}")
@@ -1169,6 +1180,12 @@ class Client:
         reading only sets the baseline, so connecting with a save that has
         lost before sends nothing; and a defeat this client caused itself
         (suffer_death) is not sent back to the room it came from.
+
+        2026-12-19 (ANT: "the server sent a Death Link when I just quit the
+        game"): back at the title the save block is zeroed, counter included,
+        and the save loaded again took it from 0 to its real value - a rise,
+        read as a defeat. A rise now counts only if it is by one and a battle
+        was seen since the save was last (re)loaded.
         """
         spec = self.death_spec()
         if not spec or self.story is None:
@@ -1178,17 +1195,33 @@ class Client:
                 int.from_bytes(self.rpc.read(state.SAVE_ROOT, 4), "little")
                 + 0x10, 4), "little")
             count = self.rpc.read(save + spec["defeat_counter"], 1)[0]
+            if self.ally_hp(spec):
+                self.battle_at = time.monotonic()
         except Exception:
             return False
         seen = getattr(self, "defeats_seen", None)
+        if seen is not None and count < seen:
+            self.forget_defeats()         # the title, or another save
         self.defeats_seen = count
         if seen is None or count <= seen:
             return False
+        fought = getattr(self, "battle_at", None)
+        if count != seen + 1 or fought is None \
+                or time.monotonic() - fought > BATTLE_RECENT:
+            journal.note(f"defeat counter {seen} -> {count} without a battle "
+                         f"seen (a save loaded?): no death link sent")
+            return False
+        self.battle_at = None
         if getattr(self, "death_caused", 0) > 0:
             self.death_caused -= 1
             print("   defeat caused by the Death Link: not sent back")
             return False
         return True
+
+    def forget_defeats(self):
+        """The save is not in memory for sure (title, loading): the next
+        counter read is a new baseline, and no battle has been seen."""
+        self.defeats_seen = self.battle_at = None
 
     # The death a lost battle plays, without the battle (ANT, 2026-11-27:
     # "I want the lost-battle event to play, not to actually lose the
@@ -1198,8 +1231,8 @@ class Client:
     # state by hand crashed it.
     #
     # The mod's prog_common does the playing (make_death_hook.py); this side
-    # arms it - the return point, the map's number, the flag - and makes the
-    # engine run it by greying the buttons for a moment (flag #17).
+    # arms it - the return point, the map's number, the flag - and the field's
+    # own update (fieldpoll.py, WatchUpdateAura) runs it.
 
     def death_maps(self):
         if getattr(self, "_death_maps", None) is None:
@@ -1391,11 +1424,17 @@ class Client:
     def suffer_death(self):
         """Play the lost-battle event in the field. True once it has run.
 
-        Three steps a few ticks apart: arm (return point, map number, flag
-        #1531, #17 on), let the buttons be recomputed (#17 off), and check
-        that the hook cleared #1531. In a battle, in an event (#17 already
-        on) or before the save has settled, it waits; a death is never
-        dropped, only put off.
+        Arm (return point, map number, flag #1531), then check that the hook
+        cleared the flag. A death is never dropped, only put off.
+
+        2026-12-19 (ANT): a death sent while the other player was in a
+        cutscene (Whisper's first appearance, t102g00) left them on a black
+        screen, "back to the entrance of t102g00" coming round for ever. Only
+        battles were waited out, and a death the game did not take stayed
+        armed: the flag up, the return point written again every 6 s, in the
+        middle of the event. Now, like the bubbles and the traps, it is armed
+        only while the player WALKS (no cutscene, talk or menu), and put down
+        as soon as they stop or DEATH_TAKE has passed.
         """
         spec = self.death_spec()
         maps = self.death_maps()
@@ -1403,73 +1442,71 @@ class Client:
         if not spec or not maps or death_flag is None or self.story is None:
             return False
         try:
-            if self.ally_hp(spec):
-                return False                      # a battle: after it
-            step = getattr(self, "death_step", None)
             now = time.monotonic()
-            if step is None:
-                if self.story.flag(PULSE_FLAG) or \
-                        getattr(self, "notice_step", None) is not None or \
-                        getattr(self, "trap_step", None) is not None:
-                    return False                  # an event, a bubble, a trap
-                here = self.current_map()
-                block = self.player_block()
-                spot = getattr(self, "entry_points", {}).get(here)
-                # No mark on this map yet (the client joined mid-map): no
-                # warp at all - a stale position is how ANT ended up under
-                # Breezy Hills. Number 0 plays the bubble and the fade only.
-                number = maps.index(here) + 1 if here in maps and spot else 0
-                spot = spot or self.live_position()
-                self.rpc.write(block + RETURN_POINT,
-                               zlib.crc32((here or "").encode()).to_bytes(
-                                   4, "little") + spot)
-                for bit, flag in enumerate(index_flags):
-                    self.story.set_flag(flag, bool(number >> bit & 1))
-                self.story.set_flag(death_flag, True)
-                # 2026-12-01: the hook now also runs in WatchUpdateAura, which
-                # the game calls on its own in the field (dungeons too): the
-                # flag alone, and #17 only if it is not taken (PASSIVE_TAKE).
-                self.death_step, self.death_at = 0, now
-                if PASSIVE_TAKE <= 0:
-                    self.pulse_on()
-                    self.death_step = 1
-                print(f"-> Death Link: back to the entrance of "
-                      f"{here or 'this map'}")
-                return False
-            if step == 0:
+            if getattr(self, "death_step", None) is not None:
                 if not self.story.flag(death_flag):
                     self.death_step = None
                     journal.note("death link played: You lost..., back "
                                  "to the zone's entrance")
                     return True
-                if now - self.death_at > PASSIVE_TAKE:
-                    self.pulse_on()
-                    self.death_step, self.death_at = 1, now
+                if now - self.death_at > DEATH_TAKE \
+                        or not self.player_walking(now):
+                    self.story.set_flag(death_flag, False)
+                    self.death_step, self.walk_since = None, None
+                    journal.note(f"death link put down in {self.map_said()}: "
+                                 f"not taken by the game, tried again when "
+                                 f"the player walks")
                 return False
-            if step == 1 and now - self.death_at > 0.6:
-                self.pulse_off()
-                self.death_step, self.death_at = 2, now
+            if not self.player_walking(now) or self.ally_hp(spec) \
+                    or self.story.flag(PULSE_FLAG) \
+                    or getattr(self, "notice_step", None) is not None \
+                    or getattr(self, "trap_step", None) is not None:
+                # a cutscene, a menu, a battle, Terror Time, a bubble, a trap
+                if not getattr(self, "death_wait_said", False):
+                    self.death_wait_said = True
+                    print("   Death Link: it waits until you walk (no "
+                          "cutscene, battle or menu)")
                 return False
-            if step == 2:
-                if not self.story.flag(death_flag):
-                    self.death_step = None
-                    journal.note("death link played: You lost..., back "
-                                 "to the zone's entrance")
-                    return True
-                if now - self.death_at > 4.0:
-                    # the hook did not run (a menu?): try again later
-                    self.death_step = None
-                    print("   Death Link: the game did not take the death, "
-                          "trying again")
+            here = self.current_map()
+            block = self.player_block()
+            spot = getattr(self, "entry_points", {}).get(here)
+            # No mark on this map yet (the client joined mid-map): no
+            # warp at all - a stale position is how ANT ended up under
+            # Breezy Hills. Number 0 plays the bubble and the fade only.
+            number = maps.index(here) + 1 if here in maps and spot else 0
+            spot = spot or self.live_position()
+            self.rpc.write(block + RETURN_POINT,
+                           zlib.crc32((here or "").encode()).to_bytes(
+                               4, "little") + spot)
+            for bit, flag in enumerate(index_flags):
+                self.story.set_flag(flag, bool(number >> bit & 1))
+            self.death_step, self.death_at = 0, now
+            self.story.set_flag(death_flag, True)
+            print(f"-> Death Link: back to the entrance of "
+                  f"{here or 'this map'}")
             return False
         except Exception as error:
             print(f"  Death Link not applied: {error}")
             self.death_step = None
-            try:
-                self.pulse_off()
-            except Exception:
-                pass
             return False
+
+    def drop_stray_death(self):
+        """The death flag on with nothing armed (a client closed at the wrong
+        moment, a save made with it on): put it out before the game plays a
+        death nobody sent."""
+        if getattr(self, "death_step", None) is not None \
+                or self.story is None or not self.may_write():
+            return
+        self.death_maps()
+        flag = self._death_flags[0]
+        if flag is None:
+            return
+        try:
+            if self.story.flag(flag):
+                self.story.set_flag(flag, False)
+                journal.note("death flag on without being asked: turned off")
+        except Exception:
+            pass
 
     async def watch_death(self):
         if not self.death_link:
@@ -1477,6 +1514,7 @@ class Client:
         self.track_entry()
         if self.detect_defeat():
             await self.report_death(f"{SLOT} a perdu un combat")
+        self.drop_stray_death()
         if self.death_pending and self.may_write() and self.suffer_death():
             self.death_pending = None
 
@@ -3546,6 +3584,7 @@ class Client:
         # And before all of it: is this the seed's save? A save from another
         # run reported every check it had already done (ANT, 2026-11-27).
         if not self.guard_save():
+            self.forget_defeats()
             self.ticks += 1
             return
         await self.watch_flags()

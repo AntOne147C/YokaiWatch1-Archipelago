@@ -366,7 +366,7 @@ own patch gives you the right game.
 | `infinite_stamina` | on | The running gauge never empties. |
 | `mirapo_first_visit` | on | The Mirapo stand on their maps from the start (chapter 8 in the base game), the one in your room is awake from the start, and each other one wakes up the first time you set foot on the map it takes you to, so it is in the warp menu without talking to it. Needs the client running. |
 | `mirapo_warp_button` | on | The **Help** button of the Info menu becomes **Map Warp** and opens the Mirapo warp menu, from any map: pick an awake Mirapo and you warp to it, as if you had talked to one. Not during Terror Time. Off: Help shows the game's help pages. |
-| `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. Empty (the default): every cutscene plays. |
+| `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. With `Story`, Yo-kai World's three Oni skip their lines and questions too: they let you through, or drop you in the area behind the gate, and the gate is open from then on. Empty (the default): every cutscene plays. |
 
 | `randomize_music` | off | Shuffles the game's music: a looping track (towns, houses, shops, battles, bosses, Terror Time...) plays in place of another looping track, a one-shot scene piece (title, ending, scenes) in place of another, a jingle (item, level up, quest, evolution) in place of another. Voices and sound effects stay. The client copies the music from your RomFS dump (`snd/product/stream`, beside `yw1_a.fa`) into Azahar's mods folder. |
 
@@ -382,7 +382,7 @@ The Exporb and Doll descriptions in the menus show the real amounts for your see
 
 | Option | Default | Description |
 |---|---|---|
-| `randomize_warp` | off | Shuffles the doors between maps: a door leads to another place, and the door there leads back. Shops, houses, back alleys, the waterway, the dungeons' main entrances and the streets' ways out all mix. Not shuffled: the floors of one building, the inside of a dungeon, your own house to Uptown (the other child's is shuffled), the road to Mount Wildwood (chapter 1 is the base game's), the train and Yo-kai World. Every place a door takes you to in logic has a way back home on foot. Turns `mirapo_first_visit` and `mirapo_warp_button` on: Help is the way home from anywhere. The hints of a check name the doors from your house to it ("route: Uptown Springdale door 2 -> ..."). |
+| `randomize_warp` | off | Shuffles the doors between maps: a door leads to another place, and the door there leads back. Shops, houses, back alleys, the waterway, the dungeons' main entrances and the streets' ways out all mix. Not shuffled: the floors of one building, the inside of a dungeon, your own house to Uptown (the other child's is shuffled), the road to Mount Wildwood (chapter 1 is the base game's) and the train. Yo-kai World's lift is a door like the others: another door may lead to Yo-kai World, the Yo-kai by its gate takes you back out, and Mount Wildwood's lift, which runs from chapter 11, goes somewhere else. Its three Oni guard their gates in every chapter: talk to each to go on. Every place a door takes you to in logic has a way back home on foot. Turns `mirapo_first_visit` and `mirapo_warp_button` on: Help is the way home from anywhere. The hints of a check name the doors from your house to it ("route: Uptown Springdale door 2 -> ..."). |
 | `area_in_logic_from_chapter` | 1 | 0–11. How many chapters before the base game a place is in logic. A place the base game opens in chapter C is expected from chapter C minus this (never before chapter 2). 0: each place in its own chapter; 11: everything as soon as a door leads there. |
 
 ### Traps
@@ -426,6 +426,11 @@ caught both.
 
 With Boss Sanity, each boss is a square on the map where you fight it, in logic like the apworld
 (the chapter after a story fight; an optional boss when the base game expects it beaten).
+
+With `randomize_warp`, the maps follow the doors of your seed. A check is green when you can walk to
+it through places that are in logic at your chapter (see `area_in_logic_from_chapter`), yellow when
+the only way there crosses a place of a later chapter, and red when no road leads there yet. This
+needs PopTracker 0.25.6 or newer.
 
 With `poptracker_yokai_names` on (the default), generating also writes **a PopTracker pack of
 your own** beside your `.apyw1`: `AP_<seed>_P<n>_<name>_PopTracker.zip`. In it, each spot carries

@@ -156,6 +156,8 @@ def apply(warps, read, report=print):
     std_pos, rot] each); `read(member)` gives a member's current bytes"""
     by_map = {}
     for area, door, jump_to, std_pos, rot in warps:
+        if door.startswith(LIFT):
+            continue                    # no door of the map: move_lift
         by_map.setdefault(area, {})[door] = (jump_to, std_pos, rot)
     files = {}
     for area, doors in sorted(by_map.items()):
@@ -172,7 +174,69 @@ def apply(warps, read, report=print):
             if text != jump_to:
                 raise ValueError(f"{area} {door}: reads {text}, not {jump_to}")
         files[name] = after
-    report(f"  Randomize Warp: {len(warps)} door(s) in {len(files)} map(s)")
+    report(f"  Randomize Warp: "
+           f"{sum(len(v) for v in by_map.values())} door(s) in "
+           f"{len(files)} map(s)")
+    return files
+
+
+# Yo-kai World's lift (ANT, 2026-12-19: "on va essayer de mettre le yokai
+# world dans le randomizer (et donc l'ascenceur aussi)"). Not a door: at Mount
+# Wildwood two rows of chapter 11's table ride it (4 the first time, 97 from
+# the question after), at World's Edge the Yo-kai that asks "Return to the
+# human realm?" runs row 92 of that same table, so only in chapter 11. The
+# mod's scripts carry a jump to nowhere for each way, filled in here:
+#   Wildwood    rows 4 and 97 run RunCmd_Phase102 / 101 (the ride's scene,
+#               then the jump; the arrival's scenes belong to World's Edge)
+#   World's Edge  a row of the map's own table runs RunCmd_Map3, in any
+#               chapter, and chapter 11's row 92 lets go of the Yo-kai
+LIFT = "AP_LIFT"
+LIFT_TABLE, LIFT_SCRIPT = "c11_trigger_0.01.cfg.bin", "c11_trigger_0.01.xq"
+EDGE_TABLE, EDGE_SCRIPT = "t106d41_trigger.cfg.bin", "t106d41.xq"
+LIFT_ROWS = {4: (21, 0xD4156ABB, 102), 97: (50, 0x34CA4C95, 101)}
+EDGE_ROW = (92, 13, 0xA89153CE)
+EDGE_FUNCTION = 3
+# "GetPhase() >= 1", as World's Edge's own row 1 spells GetPhase. 0x71 is
+# ">=" (2026-12-19: read as "<=" with a huge number, it was never true and
+# the Yo-kai's "Yes" did nothing)
+ALWAYS = bytes.fromhex("000000000f0535b91936da000100320000000171")
+
+
+def move_lift(warps, read, report=print):
+    """{member: new bytes} for the lift's two ends among the seed's doors"""
+    from cfgbin import CfgBin
+    import xq32
+    ends = {area: (jump_to, std_pos) for area, door, jump_to, std_pos, _rot
+            in warps if door.startswith(LIFT)}
+    if not ends:
+        return {}
+    if set(ends) != {"t102g00", "t106d41"}:
+        raise ValueError(f"the lift's ends: {sorted(ends)}")
+    files = {}
+    for area, script in (("t102g00", LIFT_SCRIPT), ("t106d41", EDGE_SCRIPT)):
+        files[script] = xq32.set_jump(read(script), "ap_lift", *ends[area])
+    raw, done = bytearray(read(LIFT_TABLE)), set()
+    for e in CfgBin(None, bytes(raw)).entries:
+        if e.key != "DATA_ITEM":
+            continue
+        number, at = e.values[-1], e.values_offset
+        if number in LIFT_ROWS:
+            kind, param, function = LIFT_ROWS[number]
+            if (e.values[0], e.values[1]) == (kind, param):
+                struct.pack_into("<I", raw, at + 4 * (len(e.values) - 1),
+                                 function)
+                done.add(number)
+        elif (number, e.values[0], e.values[1]) == EDGE_ROW:
+            struct.pack_into("<I", raw, at + 4, NO_ROUTE)
+            done.add(number)
+    if done != {*LIFT_ROWS, EDGE_ROW[0]}:
+        raise ValueError(f"{LIFT_TABLE}: only rows {sorted(done)} of the lift")
+    files[LIFT_TABLE] = bytes(raw)
+    files[EDGE_TABLE] = insert_rows(
+        read(EDGE_TABLE), [(EDGE_ROW[1], EDGE_ROW[2], ALWAYS, EDGE_FUNCTION)])
+    report(f"  Randomize Warp: Mount Wildwood's lift goes to "
+           f"{ends['t102g00'][0]}, Yo-kai World's way back to "
+           f"{ends['t106d41'][0]}")
     return files
 
 
@@ -276,15 +340,19 @@ def _row_size(entry):
     return 4 + descriptor + len(entry.values) * 4
 
 
+# a trigger table's entries, for the four maps whose table is empty
+TRIGGER_NAMES = ("DATA_COUNT", "DATA_ITEM")
+
+
 def insert_rows(raw, rows):
     """a trigger table with more rows: [(type, object crc, condition bytes,
     function number)], each copying the table's last row's shape - the way
     patch_trigger.insert lays one (the count entry bumped, the conditions
     appended to the strings, the footer kept)"""
     import base64
+    import zlib
     from cfgbin import CfgBin
     import cfgbin_edit
-    import patch_trigger
     config = CfgBin(None, raw)
     # the value strings only: the key table and the footer stay after them
     # (2026-12-18: they used to be taken for strings, which left the key
@@ -293,12 +361,17 @@ def insert_rows(raw, rows):
     strings, _key, _footer = cfgbin_edit.tail_parts(raw)
     triggers = [e for e in config.entries if len(e.values) >= 6]
     counters = [e for e in config.entries if len(e.values) == 1]
-    if not triggers or len(counters) != 1 or \
-            counters[0].values[0] != len(triggers):
+    if len(counters) != 1 or counters[0].values[0] != len(triggers) or \
+            len(config.entries) != len(triggers) + 1:
         raise ValueError("unexpected trigger table shape")
-    model = triggers[-1]
-    if len(model.values) != 7:
-        raise ValueError(f"a {len(model.values)}-value row")
+    if triggers and len(triggers[-1].values) != 7:
+        raise ValueError(f"a {len(triggers[-1].values)}-value row")
+    # 2026-12-19 (ANT's O&A_Test would not install): t101i23, t103i25,
+    # t105i25 and t106i21 have a table with no row at all, whose key table
+    # does not name DATA_ITEM either: it gets the one every other map has.
+    key = None if triggers else cfgbin_edit.key_table(TRIGGER_NAMES)
+    crc_row = triggers[-1].crc if triggers \
+        else zlib.crc32(TRIGGER_NAMES[1].encode())
     end = max(e.offset + _row_size(e) for e in config.entries)
     body = bytearray(raw[0x10:end])
     added = bytearray(strings)
@@ -310,11 +383,12 @@ def insert_rows(raw, rows):
         # typed as the game types a row with a condition: the condition a
         # string ([1, 1, 1, 0, 1, 1, 1] on every map), not an int
         body += cfgbin_edit.encode_entry(
-            model.crc, [1, 1, 1, 0, 1, 1, 1], [kind, crc, 0, at, 0, 0, number])
+            crc_row, [1, 1, 1, 0, 1, 1, 1], [kind, crc, 0, at, 0, 0, number])
     struct.pack_into("<I", body, counters[0].values_offset - 0x10,
                      len(triggers) + len(rows))
     return cfgbin_edit.with_strings(raw, len(config.entries) + len(rows),
-                                    bytes(body), bytes(added), added.count(0))
+                                    bytes(body), bytes(added), added.count(0),
+                                    key)
 
 
 def move_places(gates, read, report=print):

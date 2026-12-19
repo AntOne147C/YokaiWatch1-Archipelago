@@ -1007,9 +1007,6 @@ def install(patch_path, report=print):
             files.update(boss_rando.swap_models(boss_plan, current,
                                                 report=report))
 
-    install_exp(config["emulator"], exp, report=report, money=money,
-                befriend_all=bool(yokai.get("befriend_all")),
-                sell=SELL_MENU in files)
     archive = None
 
     def own(name):
@@ -1060,6 +1057,8 @@ def install(patch_path, report=print):
     if warps:
         import warp_patch
         files.update(warp_patch.apply(warps, own, report=report))
+        # Yo-kai World's lift, no door of any map (an older seed has none)
+        files.update(warp_patch.move_lift(warps, own, report=report))
         # and the roads the story shuts in chapters 2-7, open
         files.update(warp_patch.lift_blockers(data.get("warp_blockers") or [],
                                               own, report=report))
@@ -1096,6 +1095,11 @@ def install(patch_path, report=print):
     arc0_pack.build(game, files, scratch)
     os.replace(scratch, final)
     report(f"-> {final}")
+    # after the archive (2026-12-19): an install that failed half-way left
+    # the new seed's code over the old seed's mod
+    install_exp(config["emulator"], exp, report=report, money=money,
+                befriend_all=bool(yokai.get("befriend_all")),
+                sell=SELL_MENU in files)
     install_music(game, config["emulator"], data.get("music") or [],
                   report=report)
 

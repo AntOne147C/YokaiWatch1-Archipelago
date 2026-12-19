@@ -293,15 +293,19 @@ class YW1Context(CommonContext, ap_client.Client):
         while the game is being built.
         """
         logger.info(f"installing {os.path.basename(path)}...")
+        self.installing = True
         try:
             done = await asyncio.to_thread(install.install, path,
                                            report=logger.info)
         except SystemExit as refused:
-            logger.error(f"patch not installed: {refused}")
+            self.install_refused(path, refused)
             return
         except Exception as error:
-            logger.error(f"the install failed: {error}")
+            logger.exception("the install failed")
+            self.install_refused(path, error)
             return
+        finally:
+            self.installing = False
         logger.info(f"installed: seed {done.get('seed_name')}, "
                     f"slot {done.get('slot')}")
         logger.info("restart Azahar so it reads the new mod, "
@@ -310,6 +314,25 @@ class YW1Context(CommonContext, ap_client.Client):
         # to type it.
         if not self.auth and done.get("slot"):
             self.username = done["slot"]
+
+    def install_refused(self, path, why):
+        """2026-12-19 (ANT): an install that failed said so in one line, then
+        Azahar started on the OLD seed's mod - played for an hour before the
+        doors gave it away. Now a window says it and the game is not started
+        (/azahar still does)."""
+        self.launched = True
+        text = (f"{os.path.basename(path)} was NOT installed: {why}\n\n"
+                f"The game still has the previous seed's mod. Do not play "
+                f"this seed until its patch is installed.")
+        logger.error(text)
+        self.warn_window("Patch not installed", text)
+
+    def warn_window(self, title, text):
+        try:
+            if getattr(self, "ui", None):
+                self.gui_error(title, text)
+        except Exception:
+            pass
 
     def on_deathlink(self, data: dict):
         """A death from the room: CommonContext logs it, the game owes it."""

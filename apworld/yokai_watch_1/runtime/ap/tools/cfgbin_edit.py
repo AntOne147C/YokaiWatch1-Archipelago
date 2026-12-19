@@ -173,7 +173,23 @@ def tail_parts(raw):
     raise ValueError("no key table")
 
 
-def with_strings(source, count, body, strings, string_count):
+def key_table(names):
+    """The key table listing these entry names, as the game lays it."""
+    import zlib
+    text, rows = b"", b""
+    for name in names:
+        raw = name.encode("ascii")
+        rows += struct.pack("<2I", zlib.crc32(raw), len(text))
+        text += raw + b"\0"
+    rows += b"\xff" * ((-len(rows)) % ALIGN)
+    names_at = 16 + len(rows)
+    out = rows + text
+    out += b"\xff" * ((-len(out)) % ALIGN)
+    return struct.pack("<4I", 16 + len(out), len(names), names_at,
+                       len(text)) + out
+
+
+def with_strings(source, count, body, strings, string_count, key=None):
     """A cfg.bin of `count` entries (`body`, the bytes from 0x10) and these
     value strings, with `source`'s key table and footer, laid out as every
     file of the game is: entries, 0xFF to 16, the strings, 0xFF to 16, the
@@ -181,7 +197,8 @@ def with_strings(source, count, body, strings, string_count):
     how long they are, which is how the game finds the key table (ANT,
     2026-12-18: Mount Wildwood's quest never started after Randomize Warp
     had left 16 bytes of padding where the key table belongs)."""
-    _strings, key, footer = tail_parts(source)
+    _strings, own_key, footer = tail_parts(source)
+    key = key or own_key
     out = bytearray(16) + body
     out += b"\xff" * ((-len(out)) % ALIGN)
     start = len(out)

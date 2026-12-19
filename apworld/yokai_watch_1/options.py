@@ -214,7 +214,10 @@ class RandomizeWarp(Toggle):
     the dungeons' main entrances and the streets' ways out all mix. Not
     shuffled: the floors of one building, the inside of a dungeon, your
     own house to Uptown (the other child's is shuffled), the road to Mount
-    Wildwood (chapter 1 is the base game's), the train and Yo-kai World. Turns Mirapo on First
+    Wildwood (chapter 1 is the base game's) and the train. Yo-kai World's
+    lift is a door like the others: another door may lead to Yo-kai World,
+    the Yo-kai by its gate takes you back out, and Mount Wildwood's lift,
+    which runs from chapter 11, goes somewhere else. Turns Mirapo on First
     Visit and the Mirapo Warp Button on: Help is the way home from anywhere.
 
     Every place a door takes you to in logic has a way back home on foot,

@@ -893,6 +893,15 @@ end
 function onClear(slot_data)
     -- one logic pass at the end rather than one per check, with 406 of them
     Tracker.BulkUpdate = true
+    -- Randomize Warp: the seed's doors (scripts/warp_logic.lua). The toggle
+    -- shows nothing: flipping it has the rules read again, which a change of
+    -- doors alone would not
+    local warped = warp_setup(slot_data)
+    local warps = Tracker:FindObjectForCode("randomize_warp")
+    if warps then
+        warps.Active = not warps.Active
+        warps.Active = warped
+    end
     MAP_KEY = Archipelago.PlayerNumber .. "-yw1-map"
     WATCHED = {
         [MAP_KEY] = onMap,

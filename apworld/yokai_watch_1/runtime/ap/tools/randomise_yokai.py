@@ -160,6 +160,15 @@ STORY_RANK = {0xADF03F88: "Buhu", 0x871F067C: "Dulluma",
               0xAFB681D1: "Mochismo"}
 STORY_ZONES = {0xADF03F88: ("t102g00",), 0x871F067C: ("t101d03",),
                0xAFB681D1: ("t103d11",)}
+# 2026-12-19 (ANT and a beta tester had the same Yo-kai in Uptown): their
+# rank pinned to E, Buhu and Dulluma were candidates for Uptown's eight rank E
+# hiding places on EVERY seed - there 55 and 47 times out of 60, the others
+# 19 at most. Each already has a zone of its own (STORY_ZONES), so Uptown
+# takes them freely on one seed in SELDOM_ODDS only, and otherwise just where
+# nobody else can stand: five of the eight places want objects only 3 or 4
+# rank E Yo-kai a seed hide in, these two among them (43 and 25 of 60 now).
+SELDOM_ZONES = {0xADF03F88: ("t101g00",), 0x871F067C: ("t101g00",)}
+SELDOM_ODDS = 4
 NEVER_LEGENDARY = set(GIVEN_YOKAI) | set(STORY_RANK)
 # YKW's wild pool: only these script ids are ever replaced, or used as a
 # replacement, in the encounter tables. The others are scripted variants -
@@ -452,6 +461,14 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     on_spots = set(kwargs.get("on_spots") or ())
     # area -> shared ids kept in that zone only (STORY_ZONES)
     keep_in = {a: set(v) for a, v in (kwargs.get("keep_in") or {}).items()}
+    # area -> shared ids this seed does not put there, unless nobody else
+    # can take the place (SELDOM_ZONES)
+    seldom = {a: {s for s in sorted(v) if rng.randrange(SELDOM_ODDS)}
+              for a, v in sorted((kwargs.get("seldom") or {}).items())}
+
+    def unwanted(taker, area):
+        return bool(shared_of) and shared_of.get(taker) in seldom.get(area, ())
+
     # script ids that may be replaced or replace (YKW's wild pool); None = all
     pool_ok = kwargs.get("pool")
     repopulate = kwargs.get("repopulate", True)
@@ -672,6 +689,7 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             pick = None
             if wild_place(area, held):
                 pick = next((t for t in first if t not in used[area]
+                             and not unwanted(t, area)
                              and shared_of.get(t) not in held_shared[area]
                              and fits(t, area, held)),
                             None)
@@ -685,9 +703,10 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
         # ...then every other place, drawn freely, never twice in one zone,
         # the tightest first so they are not left with nobody.
         def choices_for(area, held):
-            return [t for t in takers if t not in used[area]
-                    and shared_of.get(t) not in held_shared[area]
-                    and fits(t, area, held)]
+            out = [t for t in takers if t not in used[area]
+                   and shared_of.get(t) not in held_shared[area]
+                   and fits(t, area, held)]
+            return [t for t in out if not unwanted(t, area)] or out
         rest.sort(key=lambda p: len(choices_for(*p)))
         for area, held in rest:
             choices = choices_for(area, held)
@@ -740,7 +759,7 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
                 for area, held in common:
                     if replacement[area].get(held) != other:
                         continue      # a place left as it was, not drawn
-                    if taker in used[area] or \
+                    if taker in used[area] or unwanted(taker, area) or \
                             shared_of.get(taker) in held_shared[area] or \
                             not fits(taker, area, held):
                         continue
@@ -1145,8 +1164,12 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
         for shared, areas in STORY_ZONES.items():
             for area in areas:
                 keep_in.setdefault(area, set()).add(shared)
+        seldom = {}
+        for shared, areas in SELDOM_ZONES.items():
+            for area in areas:
+                seldom.setdefault(area, set()).add(shared)
         wild.update(encounters(raw, rank_now, vanilla_rank, rng, report,
-                               shared_of=shared_of,
+                               shared_of=shared_of, seldom=seldom,
                                keep=special_all | forced,
                                on_spots=on_spot,
                                reach=encounter_reach.load(),
@@ -1202,6 +1225,13 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
                                      {shared_of.get(i) for i in wanders})
         if swap:
             # Wherever a new legendary stood, the Yo-kai it replaced stands.
+            # Who heads which hiding table NOW: the base game's list knew
+            # nobody of the shuffled zones, so a stand-in could be put at the
+            # head of a table whose objects it never hides in, and the table
+            # was never met - 11 seeds out of 61 (2026-12-19).
+            if hiding:
+                import medallium_logic
+                hiding = (hiding[0], medallium_logic.heads(current, hiding[0]))
             wild.update(encounters(current, rank_now, vanilla_rank, rng,
                                    report, shared_of=shared_of, swap=swap,
                                    repopulate=False, pool=pool_ok,

@@ -147,6 +147,9 @@ class Graph:
         # a door the mod gates by an item (the museum's, the Museum Ticket)
         self.door_items = {k: tuple(v) for k, v in
                            data.get("door_items", {}).items()}
+        # a door that opens with a chapter of the story, wherever it leads:
+        # Mount Wildwood's lift (2026-12-19)
+        self.door_chapter = data.get("door_chapter", {})
         # Randomize Warp: a place's hours and item gate go with it, to the
         # door that leads there now; a door landing before a Watch Lock asks
         # for its rank (place_gates, ANT 2026-12-15)
@@ -222,12 +225,19 @@ class Graph:
             max(1, v["chapter"] - self.offset)
         return want <= chapter and all(i in items for i in v["needs"])
 
+    def event_starts(self, chapter, items):
+        """Yo-kai World, from its lift scene: the story takes the player
+        there, at its own chapter whatever "Area in logic from Chapter" says
+        - no door leads there earlier (2026-12-19)"""
+        return [tuple(s) for s in self.data["event_starts"]
+                if self.maps[s[0]]["chapter"] <= chapter
+                and self.enterable(s[0], chapter, items)]
+
     def walk(self, rank, night, items, chapter):
         """(maps, spots) one walk reaches, all by day or all by night, from
         Nate's house (and Yo-kai World's lift scene, once in logic)"""
         start = [tuple(s) for s in self.data["start"]]
-        start += [tuple(s) for s in self.data["event_starts"]
-                  if self.enterable(s[0], chapter, items)]
+        start += self.event_starts(chapter, items)
         # a Mirapo woken at its chapter: the warp button goes there
         start += [(m, e) for m, e, c in self.data.get("mirapo_starts", ())
                   if chapter >= c and self.enterable(m, chapter, items)]
@@ -241,7 +251,8 @@ class Graph:
                 gate = self.door_items.get(f"{m}|{d}")
                 if gate and not all(i in items for i in gate):
                     continue
-                if self.door_rank.get(f"{m}|{d}", 0) > rank:
+                if self.door_rank.get(f"{m}|{d}", 0) > rank or \
+                        self.door_chapter.get(f"{m}|{d}", 0) > chapter:
                     continue
                 nxt = self.lands.get(f"{m}|{d}")
                 if nxt and nxt not in seen and nxt[1] in self.entries.get(
@@ -259,8 +270,7 @@ class Graph:
         entry of a map, also one walked to inside the map (standing at a
         door one reached on foot is standing at that door's entry)."""
         start = [tuple(s) for s in self.data["start"]]
-        start += [tuple(s) for s in self.data["event_starts"]
-                  if self.enterable(s[0], chapter, items)]
+        start += self.event_starts(chapter, items)
         seen, todo, rev = set(start), list(start), {}
         while todo:
             node = todo.pop()
@@ -273,7 +283,8 @@ class Graph:
                 gate = self.door_items.get(f"{m}|{d}")
                 if gate and not all(i in items for i in gate):
                     continue
-                if self.door_rank.get(f"{m}|{d}", 0) > rank:
+                if self.door_rank.get(f"{m}|{d}", 0) > rank or \
+                        self.door_chapter.get(f"{m}|{d}", 0) > chapter:
                     continue
                 nxt = self.lands.get(f"{m}|{d}")
                 if nxt and nxt[1] in self.entries.get(nxt[0], ()) and \
@@ -529,6 +540,11 @@ def shuffle(rng, data, offset=0, gates=None, tries=200, why=None):
     fixed = {k: v for k, v in g.lands.items() if k not in shuffled}
     start = tuple(data["start"][0])
     level = {m: layer(data, m, offset) for m in data["maps"]}
+    # an end only a chapter opens is no way on before it
+    late = data.get("door_chapter", {})
+
+    def end_level(x):
+        return max(level[x.split("|")[0]], late.get(x, 0))
     all_checks = [int(i) for i in data["checks"]]
 
     def to_node(x):
@@ -557,11 +573,14 @@ def shuffle(rng, data, offset=0, gates=None, tries=200, why=None):
     gated |= set(data.get("pockets", {}))
     can_refuse = set(data.get("gateable", ())) if "gateable" in data \
         else {k.split("|")[0] for k in ends}
+    no_refusal = set(data.get("no_refusal", ()))
+
+    def refuses(x):
+        return x.split("|")[0] in can_refuse and x not in no_refusal
 
     def fits(x, y):
-        return (y not in gated or x.split("|")[0] in can_refuse) and \
-            (x not in gated or y.split("|")[0] in can_refuse) and \
-            partner.get(x) != y
+        return (y not in gated or refuses(x)) and \
+            (x not in gated or refuses(y)) and partner.get(x) != y
 
     def walk_in(links, nodes, chapter):
         """nodes reached from `nodes` through maps in logic"""
@@ -571,6 +590,8 @@ def shuffle(rng, data, offset=0, gates=None, tries=200, why=None):
             a, e = todo.pop()
             for d in here[a].get(e, ()):
                 x = f"{a}|{d}"
+                if late.get(x, 0) > chapter:
+                    continue
                 nxt = links.get(x)
                 nxt = arr.get(nxt, nxt) if nxt else fixed.get(x)
                 if nxt and nxt not in seen and \
@@ -583,12 +604,13 @@ def shuffle(rng, data, offset=0, gates=None, tries=200, why=None):
     def opened_from(nodes, chapter=12):
         here = by_chapter[chapter]
         return {f"{a}|{d}" for a, e in nodes for d in here[a].get(e, ())
-                if f"{a}|{d}" in shuffled}
+                if f"{a}|{d}" in shuffled
+                and late.get(f"{a}|{d}", 0) <= chapter}
 
     # what each end opens without a shuffled door, in maps of its chapter
     comp = {}
     for x in ends:
-        c = level[x.split("|")[0]]
+        c = end_level(x)
         seen = walk_in({}, {land(x)}, c)
         comp[x] = opened_from(seen, c) - {x}
 
@@ -600,7 +622,7 @@ def shuffle(rng, data, offset=0, gates=None, tries=200, why=None):
         for chapter in range(1, 13):
             nodes = walk_in(links, nodes, chapter)
             opened |= opened_from(nodes, chapter)
-            todo = {x for x in ends if level[x.split("|")[0]] <= chapter
+            todo = {x for x in ends if end_level(x) <= chapter
                     and x not in opened}
             # a chapter whose ends cannot all be hung on its open ones (the
             # waterway's sections, dead ends at rank E) leaves the rest to

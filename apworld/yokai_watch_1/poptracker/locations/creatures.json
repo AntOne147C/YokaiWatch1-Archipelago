@@ -29,7 +29,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/brown_cicada.png",
-            "chest_opened_img": "images/creatures/brown_cicada_done.png"
+            "chest_opened_img": "images/creatures/brown_cicada_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Firefly - Night - Riverbank, Fish Place",
@@ -40,7 +44,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t101g00|1"
             ]
           },
           {
@@ -50,7 +55,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/flower_scarab.png",
-            "chest_opened_img": "images/creatures/flower_scarab_done.png"
+            "chest_opened_img": "images/creatures/flower_scarab_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Grasshopper - Day & Night - all zones but Triangle Park, Little Buds Preschool",
@@ -59,7 +68,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/grasshopper.png",
-            "chest_opened_img": "images/creatures/grasshopper_done.png"
+            "chest_opened_img": "images/creatures/grasshopper_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Green Cicada - Day & Night - all zones",
@@ -68,7 +81,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/green_cicada.png",
-            "chest_opened_img": "images/creatures/green_cicada_done.png"
+            "chest_opened_img": "images/creatures/green_cicada_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Ladybug - Day & Night - all zones but Triangle Park, Little Buds Preschool",
@@ -77,7 +94,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/ladybug.png",
-            "chest_opened_img": "images/creatures/ladybug_done.png"
+            "chest_opened_img": "images/creatures/ladybug_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Locust - Day - all zones but Triangle Park, Little Buds Preschool",
@@ -86,7 +107,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/locust.png",
-            "chest_opened_img": "images/creatures/locust_done.png"
+            "chest_opened_img": "images/creatures/locust_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Long-Horn - Day & Night - all zones",
@@ -95,7 +120,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/long_horn.png",
-            "chest_opened_img": "images/creatures/long_horn_done.png"
+            "chest_opened_img": "images/creatures/long_horn_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Praying Mantis - Day & Night - all zones but Triangle Park, Little Buds Preschool",
@@ -104,7 +133,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/praying_mantis.png",
-            "chest_opened_img": "images/creatures/praying_mantis_done.png"
+            "chest_opened_img": "images/creatures/praying_mantis_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           },
           {
             "name": "Rhino Beetle - Night - Riverbank, Fish Place",
@@ -115,7 +148,8 @@
             "chest_unopened_img": "images/creatures/rhino_beetle.png",
             "chest_opened_img": "images/creatures/rhino_beetle_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t101g00|1"
             ]
           },
           {
@@ -127,7 +161,8 @@
             "chest_unopened_img": "images/creatures/sawtooth_stag.png",
             "chest_opened_img": "images/creatures/sawtooth_stag_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t101g00|1"
             ]
           },
           {
@@ -137,7 +172,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/swallowtail.png",
-            "chest_opened_img": "images/creatures/swallowtail_done.png"
+            "chest_opened_img": "images/creatures/swallowtail_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t101g00|0"
+            ]
           }
         ]
       }
@@ -175,7 +214,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t101g00|0,fishing_rod"
             ]
           },
           {
@@ -187,7 +227,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t101g00|0,fishing_rod"
             ]
           },
           {
@@ -199,7 +240,8 @@
             "chest_unopened_img": "images/creatures/snakehead.png",
             "chest_opened_img": "images/creatures/snakehead_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t101g00|0,fishing_rod"
             ]
           },
           {
@@ -211,7 +253,8 @@
             "chest_unopened_img": "images/creatures/sweetfish.png",
             "chest_opened_img": "images/creatures/sweetfish_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t101g00|0,fishing_rod"
             ]
           }
         ]
@@ -248,7 +291,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/brown_cicada.png",
-            "chest_opened_img": "images/creatures/brown_cicada_done.png"
+            "chest_opened_img": "images/creatures/brown_cicada_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Dorcus Stag - Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House",
@@ -259,7 +306,8 @@
             "chest_unopened_img": "images/creatures/dorcus_stag.png",
             "chest_opened_img": "images/creatures/dorcus_stag_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t102g00|1"
             ]
           },
           {
@@ -271,7 +319,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t102g00|1"
             ]
           },
           {
@@ -281,7 +330,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/flower_scarab.png",
-            "chest_opened_img": "images/creatures/flower_scarab_done.png"
+            "chest_opened_img": "images/creatures/flower_scarab_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Grasshopper - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
@@ -290,7 +343,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/grasshopper.png",
-            "chest_opened_img": "images/creatures/grasshopper_done.png"
+            "chest_opened_img": "images/creatures/grasshopper_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Green Cicada - Day & Night - all zones",
@@ -299,7 +356,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/green_cicada.png",
-            "chest_opened_img": "images/creatures/green_cicada_done.png"
+            "chest_opened_img": "images/creatures/green_cicada_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Ladybug - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
@@ -308,7 +369,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/ladybug.png",
-            "chest_opened_img": "images/creatures/ladybug_done.png"
+            "chest_opened_img": "images/creatures/ladybug_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Locust - Day - all zones but Catfish Pond, Spirit Falls Stream",
@@ -317,7 +382,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/locust.png",
-            "chest_opened_img": "images/creatures/locust_done.png"
+            "chest_opened_img": "images/creatures/locust_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Long-Horn - Day & Night - all zones",
@@ -326,7 +395,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/long_horn.png",
-            "chest_opened_img": "images/creatures/long_horn_done.png"
+            "chest_opened_img": "images/creatures/long_horn_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Praying Mantis - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
@@ -335,7 +408,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/praying_mantis.png",
-            "chest_opened_img": "images/creatures/praying_mantis_done.png"
+            "chest_opened_img": "images/creatures/praying_mantis_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Rhino Beetle - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House",
@@ -344,7 +421,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/rhino_beetle.png",
-            "chest_opened_img": "images/creatures/rhino_beetle_done.png"
+            "chest_opened_img": "images/creatures/rhino_beetle_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Sawtooth Stag - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House",
@@ -353,7 +434,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/sawtooth_stag.png",
-            "chest_opened_img": "images/creatures/sawtooth_stag_done.png"
+            "chest_opened_img": "images/creatures/sawtooth_stag_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           },
           {
             "name": "Swallowtail - Day & Night - all zones",
@@ -362,7 +447,11 @@
               "bug_sanity"
             ],
             "chest_unopened_img": "images/creatures/swallowtail.png",
-            "chest_opened_img": "images/creatures/swallowtail_done.png"
+            "chest_opened_img": "images/creatures/swallowtail_done.png",
+            "access_rules": [
+              "$doors_off",
+              "^$area|t102g00|0"
+            ]
           }
         ]
       }
@@ -400,7 +489,8 @@
             "chest_unopened_img": "images/creatures/black_bass.png",
             "chest_opened_img": "images/creatures/black_bass_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t102g00|0,fishing_rod"
             ]
           },
           {
@@ -412,7 +502,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t102g00|0,fishing_rod"
             ]
           },
           {
@@ -424,7 +515,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t102g00|0,fishing_rod"
             ]
           },
           {
@@ -436,7 +528,8 @@
             "chest_unopened_img": "images/creatures/giant_huchen.png",
             "chest_opened_img": "images/creatures/giant_huchen_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t102g00|0,fishing_rod"
             ]
           },
           {
@@ -448,7 +541,8 @@
             "chest_unopened_img": "images/creatures/turtle.png",
             "chest_opened_img": "images/creatures/turtle_done.png",
             "access_rules": [
-              "fishing_rod"
+              "fishing_rod,$doors_off",
+              "^$area|t102g00|0,fishing_rod"
             ]
           }
         ]
@@ -487,7 +581,8 @@
             "chest_unopened_img": "images/creatures/brown_cicada.png",
             "chest_opened_img": "images/creatures/brown_cicada_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -499,7 +594,8 @@
             "chest_unopened_img": "images/creatures/evening_cicada.png",
             "chest_opened_img": "images/creatures/evening_cicada_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -511,7 +607,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t103g00|1"
             ]
           },
           {
@@ -523,7 +620,8 @@
             "chest_unopened_img": "images/creatures/flower_scarab.png",
             "chest_opened_img": "images/creatures/flower_scarab_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -535,7 +633,8 @@
             "chest_unopened_img": "images/creatures/grasshopper.png",
             "chest_opened_img": "images/creatures/grasshopper_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -547,7 +646,8 @@
             "chest_unopened_img": "images/creatures/green_cicada.png",
             "chest_opened_img": "images/creatures/green_cicada_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -559,7 +659,8 @@
             "chest_unopened_img": "images/creatures/ladybug.png",
             "chest_opened_img": "images/creatures/ladybug_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -571,7 +672,8 @@
             "chest_unopened_img": "images/creatures/long_horn.png",
             "chest_opened_img": "images/creatures/long_horn_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -583,7 +685,8 @@
             "chest_unopened_img": "images/creatures/praying_mantis.png",
             "chest_opened_img": "images/creatures/praying_mantis_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           },
           {
@@ -595,7 +698,8 @@
             "chest_unopened_img": "images/creatures/rhino_beetle.png",
             "chest_opened_img": "images/creatures/rhino_beetle_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t103g00|1"
             ]
           },
           {
@@ -607,7 +711,8 @@
             "chest_unopened_img": "images/creatures/sawtooth_stag.png",
             "chest_opened_img": "images/creatures/sawtooth_stag_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t103g00|1"
             ]
           },
           {
@@ -619,7 +724,8 @@
             "chest_unopened_img": "images/creatures/swallowtail.png",
             "chest_opened_img": "images/creatures/swallowtail_done.png",
             "access_rules": [
-              "chapter_4"
+              "chapter_4,$doors_off",
+              "^$area|t103g00|0"
             ]
           }
         ]
@@ -658,7 +764,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103g00|0,fishing_rod"
             ]
           },
           {
@@ -670,7 +777,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103g00|0,fishing_rod"
             ]
           },
           {
@@ -682,7 +790,8 @@
             "chest_unopened_img": "images/creatures/snakehead.png",
             "chest_opened_img": "images/creatures/snakehead_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103g00|0,fishing_rod"
             ]
           },
           {
@@ -694,7 +803,8 @@
             "chest_unopened_img": "images/creatures/sweetfish.png",
             "chest_opened_img": "images/creatures/sweetfish_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103g00|0,fishing_rod"
             ]
           }
         ]
@@ -733,7 +843,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_5,night"
+              "chapter_5,night,$doors_off",
+              "^$area|t103i33|1"
             ]
           }
         ]
@@ -772,7 +883,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103i33|0,fishing_rod"
             ]
           },
           {
@@ -784,7 +896,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103i33|0,fishing_rod"
             ]
           },
           {
@@ -796,7 +909,8 @@
             "chest_unopened_img": "images/creatures/snakehead.png",
             "chest_opened_img": "images/creatures/snakehead_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103i33|0,fishing_rod"
             ]
           },
           {
@@ -808,7 +922,8 @@
             "chest_unopened_img": "images/creatures/sweetfish.png",
             "chest_opened_img": "images/creatures/sweetfish_done.png",
             "access_rules": [
-              "chapter_4,fishing_rod"
+              "chapter_4,fishing_rod,$doors_off",
+              "^$area|t103i33|0,fishing_rod"
             ]
           }
         ]
@@ -847,7 +962,8 @@
             "chest_unopened_img": "images/creatures/brown_cicada.png",
             "chest_opened_img": "images/creatures/brown_cicada_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -859,7 +975,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_6,night,dad_s_papers"
+              "chapter_6,night,dad_s_papers,$doors_off",
+              "^$area|t104g00|1"
             ]
           },
           {
@@ -871,7 +988,8 @@
             "chest_unopened_img": "images/creatures/flower_scarab.png",
             "chest_opened_img": "images/creatures/flower_scarab_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -883,7 +1001,8 @@
             "chest_unopened_img": "images/creatures/grasshopper.png",
             "chest_opened_img": "images/creatures/grasshopper_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -895,7 +1014,8 @@
             "chest_unopened_img": "images/creatures/green_cicada.png",
             "chest_opened_img": "images/creatures/green_cicada_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -907,7 +1027,8 @@
             "chest_unopened_img": "images/creatures/ladybug.png",
             "chest_opened_img": "images/creatures/ladybug_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -919,7 +1040,8 @@
             "chest_unopened_img": "images/creatures/long_horn.png",
             "chest_opened_img": "images/creatures/long_horn_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -931,7 +1053,8 @@
             "chest_unopened_img": "images/creatures/praying_mantis.png",
             "chest_opened_img": "images/creatures/praying_mantis_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           },
           {
@@ -943,7 +1066,8 @@
             "chest_unopened_img": "images/creatures/rhino_beetle.png",
             "chest_opened_img": "images/creatures/rhino_beetle_done.png",
             "access_rules": [
-              "chapter_6,night,dad_s_papers"
+              "chapter_6,night,dad_s_papers,$doors_off",
+              "^$area|t104g00|1"
             ]
           },
           {
@@ -955,7 +1079,8 @@
             "chest_unopened_img": "images/creatures/sawtooth_stag.png",
             "chest_opened_img": "images/creatures/sawtooth_stag_done.png",
             "access_rules": [
-              "chapter_6,night,dad_s_papers"
+              "chapter_6,night,dad_s_papers,$doors_off",
+              "^$area|t104g00|1"
             ]
           },
           {
@@ -967,7 +1092,8 @@
             "chest_unopened_img": "images/creatures/swallowtail.png",
             "chest_opened_img": "images/creatures/swallowtail_done.png",
             "access_rules": [
-              "chapter_6,dad_s_papers"
+              "chapter_6,dad_s_papers,$doors_off",
+              "^$area|t104g00|0"
             ]
           }
         ]
@@ -1006,7 +1132,8 @@
             "chest_unopened_img": "images/creatures/anglerfish.png",
             "chest_opened_img": "images/creatures/anglerfish_done.png",
             "access_rules": [
-              "chapter_6,night,fishing_rod,dad_s_papers"
+              "chapter_6,night,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|1,fishing_rod"
             ]
           },
           {
@@ -1018,7 +1145,8 @@
             "chest_unopened_img": "images/creatures/beakfish.png",
             "chest_opened_img": "images/creatures/beakfish_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1030,7 +1158,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1042,7 +1171,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1054,7 +1184,8 @@
             "chest_unopened_img": "images/creatures/cowfish.png",
             "chest_opened_img": "images/creatures/cowfish_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1066,7 +1197,8 @@
             "chest_unopened_img": "images/creatures/firefly_squid.png",
             "chest_opened_img": "images/creatures/firefly_squid_done.png",
             "access_rules": [
-              "chapter_6,night,fishing_rod,dad_s_papers"
+              "chapter_6,night,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|1,fishing_rod"
             ]
           },
           {
@@ -1078,7 +1210,8 @@
             "chest_unopened_img": "images/creatures/jellyfish.png",
             "chest_opened_img": "images/creatures/jellyfish_done.png",
             "access_rules": [
-              "chapter_6,night,fishing_rod,dad_s_papers"
+              "chapter_6,night,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|1,fishing_rod"
             ]
           },
           {
@@ -1090,7 +1223,8 @@
             "chest_unopened_img": "images/creatures/mackerel.png",
             "chest_opened_img": "images/creatures/mackerel_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1102,7 +1236,8 @@
             "chest_unopened_img": "images/creatures/marlin.png",
             "chest_opened_img": "images/creatures/marlin_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1114,7 +1249,8 @@
             "chest_unopened_img": "images/creatures/red_snapper.png",
             "chest_opened_img": "images/creatures/red_snapper_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1126,7 +1262,8 @@
             "chest_unopened_img": "images/creatures/rockfish.png",
             "chest_opened_img": "images/creatures/rockfish_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           },
           {
@@ -1138,7 +1275,8 @@
             "chest_unopened_img": "images/creatures/sweetfish.png",
             "chest_opened_img": "images/creatures/sweetfish_done.png",
             "access_rules": [
-              "chapter_6,fishing_rod,dad_s_papers"
+              "chapter_6,fishing_rod,dad_s_papers,$doors_off",
+              "^$area|t104g00|0,fishing_rod"
             ]
           }
         ]
@@ -1177,7 +1315,8 @@
             "chest_unopened_img": "images/creatures/brown_cicada.png",
             "chest_opened_img": "images/creatures/brown_cicada_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1189,7 +1328,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_7,night"
+              "chapter_7,night,$doors_off",
+              "^$area|t105g00|1"
             ]
           },
           {
@@ -1201,7 +1341,8 @@
             "chest_unopened_img": "images/creatures/flower_scarab.png",
             "chest_opened_img": "images/creatures/flower_scarab_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1213,7 +1354,8 @@
             "chest_unopened_img": "images/creatures/grasshopper.png",
             "chest_opened_img": "images/creatures/grasshopper_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1225,7 +1367,8 @@
             "chest_unopened_img": "images/creatures/green_cicada.png",
             "chest_opened_img": "images/creatures/green_cicada_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1237,7 +1380,8 @@
             "chest_unopened_img": "images/creatures/ladybug.png",
             "chest_opened_img": "images/creatures/ladybug_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1249,7 +1393,8 @@
             "chest_unopened_img": "images/creatures/long_horn.png",
             "chest_opened_img": "images/creatures/long_horn_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1261,7 +1406,8 @@
             "chest_unopened_img": "images/creatures/praying_mantis.png",
             "chest_opened_img": "images/creatures/praying_mantis_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           },
           {
@@ -1273,7 +1419,8 @@
             "chest_unopened_img": "images/creatures/rhino_beetle.png",
             "chest_opened_img": "images/creatures/rhino_beetle_done.png",
             "access_rules": [
-              "chapter_7,night"
+              "chapter_7,night,$doors_off",
+              "^$area|t105g00|1"
             ]
           },
           {
@@ -1285,7 +1432,8 @@
             "chest_unopened_img": "images/creatures/sawtooth_stag.png",
             "chest_opened_img": "images/creatures/sawtooth_stag_done.png",
             "access_rules": [
-              "chapter_7,night"
+              "chapter_7,night,$doors_off",
+              "^$area|t105g00|1"
             ]
           },
           {
@@ -1297,7 +1445,8 @@
             "chest_unopened_img": "images/creatures/swallowtail.png",
             "chest_opened_img": "images/creatures/swallowtail_done.png",
             "access_rules": [
-              "chapter_7"
+              "chapter_7,$doors_off",
+              "^$area|t105g00|0"
             ]
           }
         ]
@@ -1336,7 +1485,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "chapter_7,fishing_rod"
+              "chapter_7,fishing_rod,$doors_off",
+              "^$area|t105g00|0,fishing_rod"
             ]
           },
           {
@@ -1348,7 +1498,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "chapter_7,fishing_rod"
+              "chapter_7,fishing_rod,$doors_off",
+              "^$area|t105g00|0,fishing_rod"
             ]
           },
           {
@@ -1360,7 +1511,8 @@
             "chest_unopened_img": "images/creatures/sweetfish.png",
             "chest_opened_img": "images/creatures/sweetfish_done.png",
             "access_rules": [
-              "chapter_7,fishing_rod"
+              "chapter_7,fishing_rod,$doors_off",
+              "^$area|t105g00|0,fishing_rod"
             ]
           }
         ]
@@ -1399,7 +1551,8 @@
             "chest_unopened_img": "images/creatures/brown_cicada.png",
             "chest_opened_img": "images/creatures/brown_cicada_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1411,7 +1564,8 @@
             "chest_unopened_img": "images/creatures/evening_cicada.png",
             "chest_opened_img": "images/creatures/evening_cicada_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1423,7 +1577,8 @@
             "chest_unopened_img": "images/creatures/firefly.png",
             "chest_opened_img": "images/creatures/firefly_done.png",
             "access_rules": [
-              "chapter_8,night"
+              "chapter_8,night,$doors_off",
+              "^$area|t106g00|1"
             ]
           },
           {
@@ -1435,7 +1590,8 @@
             "chest_unopened_img": "images/creatures/flower_scarab.png",
             "chest_opened_img": "images/creatures/flower_scarab_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1447,7 +1603,8 @@
             "chest_unopened_img": "images/creatures/grasshopper.png",
             "chest_opened_img": "images/creatures/grasshopper_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1459,7 +1616,8 @@
             "chest_unopened_img": "images/creatures/green_cicada.png",
             "chest_opened_img": "images/creatures/green_cicada_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1471,7 +1629,8 @@
             "chest_unopened_img": "images/creatures/ladybug.png",
             "chest_opened_img": "images/creatures/ladybug_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1483,7 +1642,8 @@
             "chest_unopened_img": "images/creatures/locust.png",
             "chest_opened_img": "images/creatures/locust_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1495,7 +1655,8 @@
             "chest_unopened_img": "images/creatures/long_horn.png",
             "chest_opened_img": "images/creatures/long_horn_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1507,7 +1668,8 @@
             "chest_unopened_img": "images/creatures/praying_mantis.png",
             "chest_opened_img": "images/creatures/praying_mantis_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           },
           {
@@ -1519,7 +1681,8 @@
             "chest_unopened_img": "images/creatures/rhino_beetle.png",
             "chest_opened_img": "images/creatures/rhino_beetle_done.png",
             "access_rules": [
-              "chapter_8,night"
+              "chapter_8,night,$doors_off",
+              "^$area|t106g00|1"
             ]
           },
           {
@@ -1531,7 +1694,8 @@
             "chest_unopened_img": "images/creatures/sawtooth_stag.png",
             "chest_opened_img": "images/creatures/sawtooth_stag_done.png",
             "access_rules": [
-              "chapter_8,night"
+              "chapter_8,night,$doors_off",
+              "^$area|t106g00|1"
             ]
           },
           {
@@ -1543,7 +1707,8 @@
             "chest_unopened_img": "images/creatures/swallowtail.png",
             "chest_opened_img": "images/creatures/swallowtail_done.png",
             "access_rules": [
-              "chapter_8"
+              "chapter_8,$doors_off",
+              "^$area|t106g00|0"
             ]
           }
         ]
@@ -1582,7 +1747,8 @@
             "chest_unopened_img": "images/creatures/carp.png",
             "chest_opened_img": "images/creatures/carp_done.png",
             "access_rules": [
-              "chapter_8,fishing_rod"
+              "chapter_8,fishing_rod,$doors_off",
+              "^$area|t106g00|0,fishing_rod"
             ]
           },
           {
@@ -1594,7 +1760,8 @@
             "chest_unopened_img": "images/creatures/catfish.png",
             "chest_opened_img": "images/creatures/catfish_done.png",
             "access_rules": [
-              "chapter_8,fishing_rod"
+              "chapter_8,fishing_rod,$doors_off",
+              "^$area|t106g00|0,fishing_rod"
             ]
           },
           {
@@ -1606,7 +1773,8 @@
             "chest_unopened_img": "images/creatures/sweetfish.png",
             "chest_opened_img": "images/creatures/sweetfish_done.png",
             "access_rules": [
-              "chapter_8,fishing_rod"
+              "chapter_8,fishing_rod,$doors_off",
+              "^$area|t106g00|0,fishing_rod"
             ]
           }
         ]

@@ -1,5 +1,5 @@
 {
- "version": "308ec3d8fa11466c",
+ "version": "15cff3e13f0c9d82",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -34,7 +34,6 @@
   "ap/tools/medallium_logic.py",
   "ap/tools/mod_bundle.py",
   "ap/tools/mod_files.py",
-  "ap/tools/patch_trigger.py",
   "ap/tools/place_gates.py",
   "ap/tools/randomise_yokai.py",
   "ap/tools/warp_patch.py",
@@ -58,7 +57,6 @@
   "ap/research/path_locks.json",
   "ap/research/poptracker_spots.json",
   "ap/research/quest_flags.json",
-  "ap/research/quest_locks.json",
   "ap/research/quest_rewards.json",
   "ap/research/sentinels.json",
   "ap/research/shop_locations.json",
