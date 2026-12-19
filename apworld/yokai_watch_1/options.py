@@ -279,7 +279,7 @@ class MedalliumSanity(DefaultOnToggle):
     The logic follows your seed's own Yo-kai: a Yo-kai that wanders a map is
     in logic once you can reach that map, one that hides needs the Watch at
     its rank, one that only appears at night needs night. Story and quest
-    gifts, evolutions, fusions and legendary seals count. Inspirited people,
+    gifts, evolutions, fusions and legendary seals count. The Yo-kai Spots,
     the Crank-a-kai and the crosswalk fight (ten red lights crossed) do not:
     an entry only reachable that way only holds filler.
 

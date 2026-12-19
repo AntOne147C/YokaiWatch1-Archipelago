@@ -9,7 +9,8 @@ the world the player will really get. ANT's rules:
   hiding        trees, cars...: the Watch must reach the Yo-kai's rank AFTER
                 YStR - Rank, and a table only in the watchmap's night presets
                 wants night (chapter 4 finished)
-  inspirited    people (yokaispot_common): left out of the logic
+  Yo-kai Spots  (yokaispot_common) seen through the lens, never befriended:
+                left out of the logic
   evolution     in logic as soon as its base form is
   legendary     in logic once all eight Yo-kai of its seal are
   gifts         the story's chapters and the quests that always hand a

@@ -540,6 +540,18 @@ class YokaiWatchWorld(World):
             region.locations.append(location)
 
         self.create_medallium(order, regions)
+        # A quest whose Yo-kai has no way at all on this seed holds filler
+        # only (2026-12-19: ANT's room had his Pretty Rib behind Peckpocket,
+        # which stood nowhere). build_medal_paths has just run.
+        self.impossible_quests = set()
+        if self.medal_info is not None:
+            self.impossible_quests = {
+                name for name, indexes in QUEST_YOKAI.items()
+                if not all(self.medal_paths_all.get(i) for i in indexes)}
+            for region in regions.values():
+                for location in region.locations:
+                    if location.name in self.impossible_quests:
+                        location.progress_type = LocationProgressType.EXCLUDED
         self.create_creatures(order, regions)
         self.create_bosses(order, regions)
 
@@ -1059,27 +1071,35 @@ class YokaiWatchWorld(World):
             self.medal_paths_all[index] = every
             self.medal_paths[index] = kept
         # An evolution, a legendary or a fusion is only as good as what it
-        # stands on: drop a path whose entries have no kept path.
+        # stands on: drop a path whose entries have no kept path. Built up
+        # from the places and gifts, so two entries that only lead to each
+        # other are no way (2026-12-19) - and no fusion at all on a seed
+        # where Dulluma or Mochismo stands nowhere: "Fusion Time!" cannot be
+        # done, so nothing may wait on a fusion.
 
-        def stands(table, p):
+        def stands(had, p, fusing):
             if p[0] == "from":
-                return bool(table.get(p[1]))
+                return p[1] in had
             if p[0] == "seals":
-                return all(table.get(i) for i in p[1])
+                return all(i in had for i in p[1])
             if p[0] == "fuse":
-                return bool(table.get(p[1])) and (
-                    p[2] is None or bool(table.get(p[2])))
+                return fusing and p[1] in had and (
+                    p[2] is None or p[2] in had)
             return True
 
+        def ground_up(table, fusing):
+            had, before = set(), -1
+            while len(had) != before:
+                before = len(had)
+                had |= {index for index, paths in table.items()
+                        if any(stands(had, p, fusing) for p in paths)}
+            return had
+
+        fusing = ground_up(self.medal_paths_all, False) >= set(FUSION_YOKAI)
         for table in (self.medal_paths, self.medal_paths_all):
-            changed = True
-            while changed:
-                changed = False
-                for index, paths in table.items():
-                    keep = [p for p in paths if stands(table, p)]
-                    if len(keep) != len(paths):
-                        table[index] = keep
-                        changed = True
+            had = ground_up(table, fusing)
+            for index, paths in table.items():
+                table[index] = [p for p in paths if stands(had, p, fusing)]
 
     def medal_ok(self, state, index: int, every: bool = False,
                  depth: int = 0) -> bool:
@@ -1136,18 +1156,22 @@ class YokaiWatchWorld(World):
     # within one sphere, the way a hint would rather give
     EARLIEST_ORDER = ("route", "gift", "from", "fuse", "seals")
 
-    def earliest_routes(self) -> dict:
+    def earliest_routes(self, every: bool = False) -> dict:
         """{entry index: (sphere, path)}: the first way the logic lets the
         player fill each entry, sphere by sphere of the finished multiworld
         - a place to meet it, else a gift, an evolution of its base form,
         a fusion, a legendary's seals (ANT, 2026-12-15: a Medallium hint
-        starts with it, evolutions and legendaries counted)"""
-        if getattr(self, "_earliest", None) is not None:
-            return self._earliest
+        starts with it, evolutions and legendaries counted). `every`: the
+        ways below the YAML's minimum chances too, as a quest that asks for
+        a Yo-kai takes them"""
+        kept = self.__dict__.setdefault("_earliest", {})
+        if every in kept:
+            return kept[every]
         from BaseClasses import CollectionState
         rank = {k: n for n, k in enumerate(self.EARLIEST_ORDER)}
         todo = {index: sorted(paths, key=lambda p: rank.get(p[0], 9))
-                for index, paths in self.medal_paths.items()}
+                for index, paths in (self.medal_paths_all if every
+                                     else self.medal_paths).items()}
         todo = {i: ps for i, ps in todo.items() if ps}
         out = {}
         state = CollectionState(self.multiworld)
@@ -1162,13 +1186,13 @@ class YokaiWatchWorld(World):
                     state.collect(location.item, True, location)
             for index in list(todo):
                 for path in todo[index]:
-                    if self.path_ok(state, path):
+                    if self.path_ok(state, path, every):
                         out[index] = (n, path)
                         del todo[index]
                         break
             if not todo:
                 break
-        self._earliest = out
+        kept[every] = out
         return out
 
     def fusion_open(self, state, depth: int = 0) -> bool:
@@ -1792,16 +1816,12 @@ class YokaiWatchWorld(World):
                 [name, held.get(s["key"], 0)])
         return out
 
-    def spot_hints(self) -> dict:
-        """Medallium location id -> where that Yo-kai is met this seed:
-        every spot it holds (map, zone, chance, night), else how else it
-        comes (an evolution, a fusion, a gift)."""
+    def spots_by_yokai(self) -> dict:
+        """Medallium index -> {area name: [spot, ...]}, this seed"""
         slot_list, holders = self.spot_table()
-        if not slot_list:
-            return {}
-        name_of = {index: name.split(" - ", 1)[-1]
-                   for name, (_code, index) in MEDALLIUM.items()}
         by_index = {}
+        if not slot_list:
+            return by_index
         zone_name = {(s["area"], self.medal_logic.watch_cat(s["zone"])):
                      s.get("where") or f"Zone {s['zone']}"
                      for s in slot_list if s["zone"]}
@@ -1824,6 +1844,58 @@ class YokaiWatchWorld(World):
                 area = MAP_NAMES.get(area_id, area_id)
                 by_index.setdefault(index, {}).setdefault(area, []).append(
                     spot)
+        return by_index
+
+    @staticmethod
+    def yokai_names() -> dict:
+        """Medallium index -> name"""
+        return {index: name.split(" - ", 1)[-1]
+                for name, (_code, index) in MEDALLIUM.items()}
+
+    def nowhere_text(self, index) -> str:
+        """What a hint says of a Yo-kai the logic never meets on this seed:
+        that, and the crosswalk fight, which the logic leaves out"""
+        e = (self.medal_info or {}).get(index) or {}
+        return "nowhere in logic this seed" + (
+            ", only the crosswalk fight (ten red lights crossed)"
+            if any(r[0] == "crosswalk" for r in e.get("routes") or ())
+            else "")
+
+    def quest_hints(self) -> dict:
+        """{location code: "needs Dimmy (Rank E; Downtown Springdale (...) -
+        route: ...)"}: a quest with a "Yo-kai power" step says whose, and
+        the first place in logic to meet it (ANT, 2026-12-19, hinting a
+        quest: "ca ne met pas Need Dimmy route :")"""
+        if self.medal_info is None:
+            return {}
+        name_of = self.yokai_names()
+        by_index = self.spots_by_yokai()
+        earliest = self.earliest_routes(True)
+
+        def who(index):
+            rank = self.seed_rank(index)
+            facts = [f"Rank {rank}"] if rank else []
+            first = earliest.get(index)
+            if first is not None:
+                facts.append(self.earliest_text(
+                    index, first[1], by_index.get(index, {}), name_of,
+                    every=True)[0])
+            else:
+                facts.append(self.nowhere_text(index))
+            return name_of.get(index, str(index)) + (
+                f" ({'; '.join(facts)})" if facts else "")
+        return {LOCATIONS[name][0]:
+                "needs " + " and ".join(who(i) for i in indexes)
+                for name, indexes in QUEST_YOKAI.items() if name in LOCATIONS}
+
+    def spot_hints(self) -> dict:
+        """Medallium location id -> where that Yo-kai is met this seed:
+        every spot it holds (map, zone, chance, night), else how else it
+        comes (an evolution, a fusion, a gift)."""
+        if not self.spot_table()[0]:
+            return {}
+        name_of = self.yokai_names()
+        by_index = self.spots_by_yokai()
         out = {}
         earliest = self.earliest_routes()
         for name, (code, index) in MEDALLIUM.items():
@@ -1855,6 +1927,8 @@ class YokaiWatchWorld(World):
                 parts.append("legendary (Medallium seal)")
             if not parts and MEDAL_GIFTS.get(index):
                 parts.append("given by the story or a quest")
+            if not parts:
+                parts.append(self.nowhere_text(index))
             if parts:
                 # its rank this seed first (ANT, 2026-12-17): the Watch rank
                 # it takes to see it, once YStR has moved it
@@ -1879,7 +1953,8 @@ class YokaiWatchWorld(World):
                 text += " - " + self.route_text(path, area)
         return text, area
 
-    def earliest_text(self, index, path, spots_of, name_of, depth=0):
+    def earliest_text(self, index, path, spots_of, name_of, depth=0,
+                      every=False):
         """(what the hint says, the area it names or None) for the first way
         in logic to fill this entry: a place, a gift, an evolution (and where
         its base form is met first), a fusion, a legendary's seals"""
@@ -1888,14 +1963,14 @@ class YokaiWatchWorld(World):
             return self.place_text(path[1], path[3], spots_of)
         if kind == "gift":
             return f"given by the story or a quest (chapter {path[1]})", None
-        earliest = self.earliest_routes()
+        earliest = self.earliest_routes(every)
 
         def first_of(other):
             got = earliest.get(other)
             if got is None or depth >= 2:
                 return ""
             text, _a = self.earliest_text(other, got[1], {}, name_of,
-                                          depth + 1)
+                                          depth + 1, every)
             return f" [{name_of.get(other, other)}: {text}]"
         if kind == "from":
             base = path[1]
@@ -1921,7 +1996,8 @@ class YokaiWatchWorld(World):
         mine = {loc.address for loc in
                 self.multiworld.get_locations(self.player)
                 if loc.address is not None}
-        texts = {code: text for code, text in self.spot_hints().items()
+        texts = {code: text for code, text in
+                 {**self.spot_hints(), **self.quest_hints()}.items()
                  if code in mine}
         # ANT, 2026-12-15: under Randomize Warp a hinted check says the
         # doors to take from Uptown to reach it on this seed

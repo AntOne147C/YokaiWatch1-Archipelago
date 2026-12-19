@@ -132,6 +132,13 @@ GIVEN_YOKAI = {
     0xE63CD5FD: "Chatalie", 0xF82E4C60: "Tattletell", 0xF9EC2657: "Chansin",
     0xFBAA980E: "Walkappa", 0xFD615AE5: "Dismarelda",
 }
+# Those of them a CHAPTER hands over, whatever the player does (ANT,
+# 2026-12-19): the encounter draw keeps no place for them, so that everybody
+# else gets one. The others are a quest's, or a counter's (Frostina, Almi),
+# and need a place like anybody. test_fixes.py compares with medallium.json.
+STORY_GIVEN = {0x2C203544, 0x490D4E9F, 0x8559B825, 0x86DD6C4B, 0xADF03F88,
+               0xB3E2A615, 0xB4EB0EC9, 0xD3031FA3, 0xE1357D21, 0xE2B1A94F,
+               0xF82E4C60, 0xFBAA980E, 0xFD615AE5}
 # NO Yo-kai is held in place for a quest, and this is measured, not assumed.
 # A quest names a Yo-kai in quest/quest_config: QUEST_CONFIG [6],[7] give its
 # phases, QUEST_PHASE [3],[4] its conditions, and a QUEST_NECESSARY_CONDITION
@@ -458,7 +465,6 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     """
     # Neither replaced nor replacing: the special Yo-kai.
     keep = set(kwargs.get("keep") or ())
-    on_spots = set(kwargs.get("on_spots") or ())
     # area -> shared ids kept in that zone only (STORY_ZONES)
     keep_in = {a: set(v) for a, v in (kwargs.get("keep_in") or {}).items()}
     # area -> shared ids this seed does not put there, unless nobody else
@@ -601,6 +607,14 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             wild_at[area] = None
         else:
             wild_at[area] = wild_rows(raw[files[area]], reach.get(area, set()))
+            # ... by a spawn path or a hiding place: t105d17's and t105d20's
+            # first rows are in the list and no path nor zone leads to them
+            # (2026-12-19: whoever was placed there alone was met nowhere)
+            if kwargs.get("kinds") is not None:
+                met = row_tags(raw[files[area]],
+                               kwargs["kinds"][0].get(area, {}))
+                wild_at[area] = {n for n in wild_at[area] if met.get(n)
+                                 and area not in NO_LOGIC_AREAS}
 
     def wild_place(area, held):
         if wild_at[area] is None:
@@ -657,9 +671,16 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             places.setdefault(rank, []).extend((area, i) for i in group)
         wild_somewhere |= {i for i in here if wild_place(area, i)}
     # Who must be drawn at least once, onto a WILD place: every Yo-kai met in
-    # the wild in the base game that stands on no spot.
-    must = {i for i in known if shared_of[i] not in on_spots
-            and i in wild_somewhere}
+    # the wild in the base game, but those a chapter hands over and those that
+    # keep a zone of their own. Until 2026-12-19 the 106 of yokaispot_common
+    # were left out too, as met there - but a Yo-kai Spot only shows a Yo-kai
+    # through the lens, nobody is befriended there (ANT), and some 18 Yo-kai a
+    # seed stood nowhere.
+    at_home = {shared_of.get(i) for area, held in held_back.items()
+               for i in held if wild_place(area, i)}
+    must = {i for i in known if i in wild_somewhere
+            and shared_of[i] not in STORY_GIVEN
+            and shared_of[i] not in at_home}
 
     replacement = {area: {} for area in rows_of}
     # A Yo-kai held in its zone already stands there, so no other Yo-kai of
@@ -684,22 +705,40 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
                 used[area].add(held)
                 todo.remove((area, held))
                 stuck.append((area, RANKS[rank]))
-        # First the ones that would otherwise vanish, one WILD place each...
+        # First the ones that would otherwise vanish, one WILD place each: a
+        # matching, so a Yo-kai with few places that fit moves another one
+        # along instead of going without. An unwanted zone only when nothing
+        # else does.
+        open_to = [p for p in todo if wild_place(*p)]
+        taken = {}                       # place -> who it is kept for
+
+        def settle(taker, seen, anywhere):
+            for place in options[taker]:
+                if place in seen or (not anywhere
+                                     and unwanted(taker, place[0])):
+                    continue
+                seen.add(place)
+                if place not in taken or settle(taken[place], seen, anywhere):
+                    taken[place] = taker
+                    return True
+            return False
+
+        options = {}
+        for t in first:
+            options[t] = [(area, held) for area, held in open_to
+                          if t not in used[area]
+                          and shared_of.get(t) not in held_shared[area]
+                          and fits(t, area, held)]
+            rng.shuffle(options[t])
+        left = [t for t in first if not settle(t, set(), False)]
+        missed += [t for t in left if not settle(t, set(), True)]
         for area, held in todo:
-            pick = None
-            if wild_place(area, held):
-                pick = next((t for t in first if t not in used[area]
-                             and not unwanted(t, area)
-                             and shared_of.get(t) not in held_shared[area]
-                             and fits(t, area, held)),
-                            None)
+            pick = taken.get((area, held))
             if pick is None:
                 rest.append((area, held))
                 continue
-            first.remove(pick)
             replacement[area][held] = pick
             used[area].add(pick)
-        missed += first
         # ...then every other place, drawn freely, never twice in one zone,
         # the tightest first so they are not left with nobody.
         def choices_for(area, held):
@@ -775,6 +814,8 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             rescued += 1
             places_now = owners()
 
+    if kwargs.get("lost") is not None:
+        kwargs["lost"].extend(missed)
     moved_rows = 0
     for area, rows in rows_of.items():
         for entry in rows:
@@ -791,7 +832,7 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     report(f"   YSpR: {moved_rows} physical encounter(s) out of "
            f"{sum(len(r) for r in rows_of.values())} in "
            f"{len(tables)} zone(s), one Yo-kai per Yo-kai and per zone, "
-           f"{len(must) - len(missed)}/{len(must)} wild Yo-kai off the spots "
+           f"{len(must) - len(missed)}/{len(must)} Yo-kai no chapter gives "
            f"placed at least once in the wild"
            + ("" if reach is not None else
               " (no encounter_reach.json: every table counted)"))
@@ -807,6 +848,10 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             if t.data != t.config.raw}
 
 
+RANK_TRIES = 30
+# Maps with wild tables the logic does not know (no MAP_COSTS entry): filled
+# like any other, but standing there alone is no way to be met (2026-12-19).
+NO_LOGIC_AREAS = {"t100d01", "t103d30"}
 RARE_SPOT = 10.0      # percent a search: under it, a place is a rare one
 
 
@@ -959,7 +1004,7 @@ def befriend_boost(param, friend_rows, boost):
 
 def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
             seed=0, report=print, forced=(), exp=1.0, money=1.0,
-            chances=None, guarantee=False, hiding=None, boost=()):
+            chances=None, guarantee=False, hiding=None, boost=(), attempt=0):
     """Randomise the Yo-kai in tables handed over AS BYTES.
 
     Two independent things, which is ANT's design:
@@ -990,11 +1035,14 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
 
     `boost` is the shared ids of the Yo-kai made easy to befriend, at least
     1 in 2 (befriend_boost), applied after the multiplier and the guarantee.
+
+    `attempt`: the draw's own count of its new tries (RANK_TRIES).
     """
     forced = set(forced or ())
+    status_was = status
     parts = status_parts(status)
     status = bool(parts)
-    rng = random.Random(seed)
+    rng = random.Random(f"{seed}-{attempt}" if attempt else seed)
     param = Table(PARAM[0], PARAM[1], raw=raw[os.path.basename(PARAM[0])])
     base = Table(BASE[0], BASE[1], raw=raw[os.path.basename(BASE[0])])
     spot = Table(SPOT[0], SPOT[1], raw=raw[os.path.basename(SPOT[0])])
@@ -1168,14 +1216,22 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
         for shared, areas in SELDOM_ZONES.items():
             for area in areas:
                 seldom.setdefault(area, set()).add(shared)
+        lost = []
         wild.update(encounters(raw, rank_now, vanilla_rank, rng, report,
-                               shared_of=shared_of, seldom=seldom,
+                               shared_of=shared_of, seldom=seldom, lost=lost,
                                keep=special_all | forced,
-                               on_spots=on_spot,
                                reach=encounter_reach.load(),
                                kinds=encounter_reach.load_kinds(),
                                keep_in=keep_in, pool=pool_ok,
                                chance=chances, hiding=hiding))
+        # YStR can leave a rank with one Yo-kai more than the places of that
+        # rank can show (3 seeds in 20): the ranks are drawn again.
+        if lost and "rank" in parts and attempt < RANK_TRIES:
+            return shuffle(raw, status=status_was, spawns=spawns,
+                           legendary=legendary, friend=friend, seed=seed,
+                           report=report, forced=forced, exp=exp, money=money,
+                           chances=chances, guarantee=guarantee,
+                           hiding=hiding, boost=boost, attempt=attempt + 1)
 
     # ---- The legendary Yo-kai and their seals, LAST, over whatever the spawn
     # work left. That is safe for the rank rule because the swap exchanges the
@@ -1189,22 +1245,27 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
         # Met in the WILD only: a seal Yo-kai or a new legendary's
         # stand-in whose only place is a quest battle would not be.
         reach = encounter_reach.load()
+        kinds = encounter_reach.load_kinds()
         in_world = set()
         for area, name in encounter_names(current).items():
             rows = _enc_rows(current, name)
             live = (None if reach is None
                     else wild_rows(current[name], reach.get(area, set())))
+            if live is not None and kinds is not None:
+                met = row_tags(current[name], kinds[0].get(area, {}))
+                live = {n for n in live if met.get(n)
+                        and area not in NO_LOGIC_AREAS}
             in_world |= {e.values[YOKAI_IN_ENC] for n, e in enumerate(rows)
                          if live is None or n in live}
-        in_world |= {script_of[spot.get(e, SHARED_IN_SPOT)] for e in spot.rows
-                     if spot.get(e, SHARED_IN_SPOT) in script_of}
+        # ... or from a chapter. Not from a Yo-kai Spot (2026-12-19): nobody
+        # is befriended there, and a seal that asked for one was never filled.
+        in_world |= {script_of[i] for i in STORY_GIVEN if i in script_of}
         # A new legendary must stand on NO spot (the spots are the base
         # game's and stay so) and must WANDER somewhere now: the former
         # legendary, who hides and wanders nowhere in the base game, takes
         # its wandering places - a field Yo-kai shows whoever it is, as far
         # as anything seen so far says - while its hiding places go to a
         # same-rank hider (encounters(repopulate=False)).
-        kinds = encounter_reach.load_kinds()
         wanders = set()
         if kinds is not None:
             for area, name in encounter_names(current).items():
