@@ -190,7 +190,7 @@ local function reach(far)
     if not got then
         got = {walk(far, false, chapter, rank, held),
                night and walk(far, true, chapter, rank, held) or NOWHERE,
-               night = night}
+               night = night, chapter = chapter}
         walks[far] = got
     end
     return got
@@ -244,6 +244,10 @@ end
 
 local function check_ok(got, row)
     if row.night and not got.night then
+        return false
+    end
+    -- the festival's stands are not there before their chapter, at all
+    if row.chapter and got.chapter < row.chapter then
         return false
     end
     local there

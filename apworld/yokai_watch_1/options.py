@@ -235,7 +235,8 @@ class AreaInLogicFromChapter(Range):
     chapter C minus this (never before chapter 2), and the logic only walks
     through places already expected. 0: each place in its own chapter; 11:
     everything as soon as a door leads there. The game itself lets you go
-    anywhere from chapter 2.
+    anywhere from chapter 2. The festival's stands always wait for chapter
+    9, and the Talisman Man's for his quest.
     """
 
     display_name = "Area in logic from Chapter"

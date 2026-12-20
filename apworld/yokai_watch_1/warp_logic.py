@@ -176,6 +176,8 @@ class Graph:
         self.check_spots = data["checks"]
         self.check_time = {int(k): v for k, v in data["check_time"].items()}
         self.needs_night = set(data["needs_night"])
+        self.check_chapter = {int(k): v for k, v in
+                              data.get("check_chapter", {}).items()}
         self.quest_of = {}
         for n, (ids, _steps) in enumerate(data["quests"]):
             for i in ids:
@@ -393,13 +395,18 @@ class Graph:
         return Result(done, sd, sn, md, mn, self.quests_ok(sd | sn, md | mn))
 
     # --- what a check wants ------------------------------------------------
-    def check_ok(self, res, game_id):
+    def check_ok(self, res, game_id, chapter=None):
         """the check's place is reached at its time, and, for a quest's
-        check, every step of the quest. None: the check has no place in the
-        door model (the caller keeps its own rule)."""
+        check, every step of the quest; a stand an event puts there (the
+        festival's) waits for its chapter, whatever "Area in logic from
+        Chapter" says. None: the check has no place in the door model (the
+        caller keeps its own rule). `chapter`: the one the player is in, when
+        it is not the one after those finished."""
         where = self.check_spots.get(str(game_id))
         if where is None:
             return None
+        if self.check_chapter.get(game_id, 0) > (chapter or res.done + 1):
+            return False
         t = self.check_time.get(game_id)
         pool = res.day if t == "day" else res.night if t == "night" \
             else res.any
