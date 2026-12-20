@@ -2,7 +2,8 @@
 
 ANT's design, 2026-11-25, as two YAML options:
 
-    --status    Yo-kai Status Randomizer (YStR). Each Yo-kai takes another's
+    --status    Yo-kai Status Randomizer (YStR). Each of the 218 Yo-kai that
+                can be befriended takes another's
                 rank, befriending tier and rarity, 1:1, so the modded game has
                 as many rank S Yo-kai as the base game. The tribe alone is
                 drawn freely, one of the eight real ones per Yo-kai.
@@ -24,11 +25,9 @@ Roughraff's. One permutation preserves every count by construction - as many
 rank S as vanilla, as many of each tier, no arithmetic to check - and leaves
 nobody holding their own, which independent draws would not.
 
-YSpR pairs, per rank, the Yo-kai that HELD spots at that rank with the Yo-kai
-that END UP at that rank. Those two sets are the same size exactly because
-YStR is 1:1, which is why the two options compose instead of fighting. A rank
-with only one Yo-kai on the spots - rank S has exactly one - cannot move, and
-that is reported rather than hidden.
+YSpR gives every place a Yo-kai that ENDS UP at the rank the place had. The
+two options compose: where the ranks drawn would leave a wild Yo-kai without a
+place of its rank, it trades its rank with another one (make_room).
 
 EVERY YO-KAI STAYS OBTAINABLE: see GIVEN_YOKAI, the legendary swap and the
 encounter draw, which gives every wild Yo-kai at least one place.
@@ -592,9 +591,6 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
                f"rank - encounters left as they are")
         return {}
 
-    by_effective = {}
-    for i in known:
-        by_effective.setdefault(rank_now[shared_of[i]], []).append(i)
     # A place is WILD when at least one of its rows is reached by a table the
     # world really uses for wild encounters (encounter_reach.py): the files
     # also list quest battles, scripted fights and treasure-box ambushes, and
@@ -690,6 +686,22 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     held_shared = {area: {shared_of.get(i) for i in held_back[area]}
                    for area in rows_of}
     stuck, missed = [], []
+    if kwargs.get("trade"):
+        traded = make_room(
+            rank_now, sorted(kwargs["trade"]), rng,
+            {shared_of[t]: {(area, held) for rank in places
+                            for area, held in places[rank]
+                            if wild_place(area, held)
+                            and t not in used[area]
+                            and shared_of[t] not in held_shared[area]
+                            and fits(t, area, held)} for t in sorted(must)},
+            {p: rank for rank in places for p in places[rank]})
+        if traded:
+            report(f"   YStR: {traded} more rank trade(s), so that every wild "
+                   f"Yo-kai finds a place of its rank")
+    by_effective = {}
+    for i in known:
+        by_effective.setdefault(rank_now[shared_of[i]], []).append(i)
     for rank in sorted(places):
         todo = list(places[rank])
         rng.shuffle(todo)
@@ -846,6 +858,61 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
         report(f"      {len(missed)} Yo-kai with no place at all: {missed[:6]}")
     return {t.name: bytes(t.data) for t in tables.values()
             if t.data != t.config.raw}
+
+
+def make_room(rank_now, trade, rng, options, rank_of_place):
+    """Trade ranks until every wild Yo-kai can stand somewhere, in place.
+
+    Since YStR covers all 218 Yo-kai (ANT, 2026-12-20), the 38 that are never
+    wild in the base game - 29 of them rank A or S - trade with the wild ones,
+    so a rank can end up with more wild Yo-kai than it has places: 37 Yo-kai
+    are rank S and the world has 23 rank S places. Left alone, 4 to 13 Yo-kai a
+    seed stood nowhere, and drawing every rank again (RANK_TRIES) almost never
+    fell on a good one. So only the ones in trouble move: each trades its rank
+    with another Yo-kai, which keeps the counts of every rank.
+
+    trade           who may trade (shared ids)
+    options         shared id of every Yo-kai that must stand -> its places
+    rank_of_place   place -> the rank it asks for
+    Returns the number of trades."""
+    def nowhere(rank):
+        """The Yo-kai of this rank left without a place: a matching."""
+        taken = {}
+
+        def settle(who, seen):
+            for place in sorted(options[who]):
+                if rank_of_place[place] != rank or place in seen:
+                    continue
+                seen.add(place)
+                if place not in taken or settle(taken[place], seen):
+                    taken[place] = who
+                    return True
+            return False
+        return [w for w in sorted(options) if rank_now[w] == rank
+                and not settle(w, set())]
+
+    lost = {rank: nowhere(rank) for rank in sorted(set(rank_of_place.values()))}
+    trades = 0
+    for _ in range(400):
+        stuck = [(r, w) for r in sorted(lost) for w in lost[r] if w in trade]
+        if not stuck:
+            break
+        rank, who = rng.choice(stuck)
+        others = [o for o in trade if rank_now[o] != rank]
+        rng.shuffle(others)
+        for other in others:
+            there = rank_now[other]
+            rank_now[who], rank_now[other] = there, rank
+            now = {r: nowhere(r) for r in (rank, there) if r in lost}
+            if sum(map(len, now.values())) < len(lost[rank]) + len(
+                    lost.get(there, ())):
+                lost.update(now)
+                trades += 1
+                break
+            rank_now[who], rank_now[other] = rank, there
+        else:
+            break                    # no single trade helps: drawn again
+    return trades
 
 
 RANK_TRIES = 30
@@ -1066,7 +1133,12 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
             catchable.add(e.values[SHARED_IN_PARAM])
     ordinary = {s for s, e in first_param.items()
                 if e.values[TRIBE_IN_PARAM] and s in catchable}
-    movable = [i for i in on_spot if i in by_base and i in ordinary]
+    # ALL of them, whether a spot names them or not (ANT, 2026-12-20). This
+    # list was `on_spot` until then, left over from the days the spots
+    # themselves were shuffled: 105 Yo-kai traded their rank, classes and
+    # rarity while the other 113 - Castelius Max, Kyubi, Tengu... - kept
+    # the base game's, and nobody knew.
+    movable = sorted(i for i in ordinary if i in by_base)
     special = [i for i in on_spot if i in by_base and i not in ordinary]
     # The forced ones take no part in the rank, tier and rarity cycles nor in
     # the spot pairing. Leaving them out of BOTH sides of the pairing keeps
@@ -1115,6 +1187,7 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
     # together, and because they travel in ONE permutation every count is
     # preserved by construction - as many rank S as vanilla, as many of each
     # tier, no arithmetic to check.
+    tradable = []
     if parts:
         moved = cycle(placed, rng)
     if "rank" in parts:
@@ -1130,6 +1203,7 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
         for i in rank_set:
             base.set(by_base[i], RANK_IN_BASE, source[ranked[i]])
             rank_now[i] = source[ranked[i]]
+        tradable = rank_set
 
     tiers = {}
     for e in param.rows:
@@ -1223,9 +1297,11 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
                                reach=encounter_reach.load(),
                                kinds=encounter_reach.load_kinds(),
                                keep_in=keep_in, pool=pool_ok,
-                               chance=chances, hiding=hiding))
-        # YStR can leave a rank with one Yo-kai more than the places of that
-        # rank can show (3 seeds in 20): the ranks are drawn again.
+                               chance=chances, hiding=hiding,
+                               trade=tradable))
+        for i in tradable:              # make_room may have traded some
+            base.set(by_base[i], RANK_IN_BASE, rank_now[i])
+        # Should the trades not be enough, the ranks are drawn again.
         if lost and "rank" in parts and attempt < RANK_TRIES:
             return shuffle(raw, status=status_was, spawns=spawns,
                            legendary=legendary, friend=friend, seed=seed,

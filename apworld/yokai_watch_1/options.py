@@ -38,9 +38,10 @@ class YokaiStatusRandomizer(OptionSet):
     """Shuffle these stats between Yo-kai: any of Rank, Befriend Rate, Tribe
     and Rarity, or [All] for the four. An empty list [] turns it off.
 
-    Rank, Befriend Rate and Rarity are swapped between Yo-kai, so the game
-    keeps as many of each (as many rank S Yo-kai, for example). Tribe is
-    drawn freely among the eight tribes.
+    The 218 Yo-kai you can befriend trade their Rank, Befriend Rate and
+    Rarity, so the game keeps as many of each (as many rank S Yo-kai, for
+    example). Tribe is drawn freely among the eight tribes. Battle stats and
+    moves never change.
     """
 
     display_name = "Yo-kai Status Randomizer"
@@ -84,7 +85,8 @@ class EvolutionRandomization(Choice):
     random_targets: the same Yo-kai evolve at the same level, each into a
     random Yo-kai.
     pairs: new evolutions - the Yo-kai are paired up, and in each pair the
-    lower rank one evolves into the other at the Evolution Level.
+    lower rank one evolves into the other at the Evolution Level. A Yo-kai
+    never met in the wild always evolves from one you can meet.
 
     With Medallium Sanity, an evolved Yo-kai is in logic once its base form
     is and the story is far enough for a team of that level: level 15 from

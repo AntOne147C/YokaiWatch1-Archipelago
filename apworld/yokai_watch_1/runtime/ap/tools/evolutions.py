@@ -5,7 +5,11 @@
               level, but into a Yo-kai drawn at random (each one once)
       pairs   the base game's evolutions are gone; the ordinary Yo-kai are
               paired up, and in each pair the lower rank one evolves into the
-              other at level PAIR_LEVEL (the same rank: either way round)
+              other at level PAIR_LEVEL (the same rank: either way round).
+              A Yo-kai met nowhere in the wild is always the evolved one of a
+              pair whose base is met (ANT, 2026-12-20: with the pairs "on a
+              beaucoup plus de place que normalement"), so every Yo-kai has a
+              way
     Fusion Randomization
       the fusions that give a Yo-kai keep their ingredients (a Yo-kai and a
       Yo-kai, or a Yo-kai and an item) but give a Yo-kai drawn among those
@@ -98,6 +102,18 @@ def ordinary(raw):
     return out
 
 
+def met(raw, extra):
+    """The shared ids of the Yo-kai the world shows, or a chapter hands over:
+    those a pair can start from with somebody else depending on it."""
+    import medallium_logic
+    yr = _yr()
+    out = set(yr.STORY_GIVEN)
+    for e in medallium_logic.world_entries(raw, extra).values():
+        if any(r[0] != medallium_logic.CROSSWALK for r in e["routes"]):
+            out.add(e["shared"])
+    return out
+
+
 def decide(raw, extra, mode="off", fusion=False, seed=0, level=PAIR_LEVEL):
     """The plan's "evolve" and "fusion" parts, or {} when both are off.
     `raw`: the tables as the seed leaves them (ranks after YStR), `extra`:
@@ -122,6 +138,17 @@ def decide(raw, extra, mode="off", fusion=False, seed=0, level=PAIR_LEVEL):
         order = pool[:]
         rng.shuffle(order)
         evolve = []
+        # First those nobody meets, the lowest ranks first: each evolves from
+        # a Yo-kai that is met, of its rank or below.
+        here = met(raw, extra)
+        for b in sorted((p for p in order if p[1] not in here),
+                        key=lambda p: p[2]):
+            a = next((p for p in order if p[1] in here and p[2] <= b[2]), None)
+            if a is None:
+                continue
+            order.remove(a)
+            order.remove(b)
+            evolve.append([a[0], int(level or PAIR_LEVEL), b[0]])
         for a, b in zip(order[0::2], order[1::2]):
             if a[2] > b[2] or (a[2] == b[2] and rng.random() < 0.5):
                 a, b = b, a                  # a: the lower rank, the base

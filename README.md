@@ -269,6 +269,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
 - the **Infinite Inferno** needs the **Shack Key** and counts after the ending; with the key you can
   enter it from chapter 4 (Blossom Heights), out of logic, and PopTracker shows it that way;
+- with `evolution_randomization` on pairs, every Yo-kai never met in the wild is the evolved form of one
+  you can meet, so no Yo-kai is out of reach;
 - Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
   holds filler (Yokai spots and Crank-a-kai aren't randomized at all);
 - nor does the **crosswalk fight**, though you can befriend its Yo-kai: cross on a red light ten
@@ -347,10 +349,10 @@ own patch gives you the right game.
 
 | Option | Default | Description |
 |---|---|---|
-| `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are traded one for one between 105 Yo-kai; each tribe is drawn freely among the eight. An empty list turns YStR off. Details: [What YStR changes](#what-ystr-changes). |
+| `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are traded one for one between the 218 Yo-kai you can befriend; each tribe is drawn freely among the eight. An empty list turns YStR off. Details: [What YStR changes](#what-ystr-changes). |
 | `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
-| `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
+| `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). A Yo-kai never met in the wild always evolves from one you can meet, so every Yo-kai can be had. With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
 | `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
 
 #### What YStR changes
@@ -360,37 +362,21 @@ its own terms:
 
 | Stat | What happens | What you notice |
 |---|---|---|
-| `Rank` | 105 Yo-kai trade their rank (E to S) with each other. Buhu, Dulluma and Mochismo keep theirs, because the story needs it. | A Yo-kai that hides needs your Watch at its **new** rank to be found. With YSpR on, it also takes a place of its new rank: a rank E spot can hold a Yo-kai that was rank A. |
-| `Befriend Rate` | The same 105 trade their befriending classes, all six copies at once. | An easy Yo-kai can become a hard one, and the other way round (see [Befriending difficulty](#befriending-difficulty)). Its favorite food does not change. |
-| `Tribe` | All 218 Yo-kai you can befriend draw one of the eight tribes at random. | A tribe can have more or fewer Yo-kai than in the base game, and a Yo-kai can draw its own tribe again. |
-| `Rarity` | The same 105 trade their "rare" mark. Only four of them have one: Skranny, Bananose, Grainpa and Bruff. | Very little: the mark moves to four other Yo-kai. It does not change how often you meet them. |
+| `Rank` | The 218 Yo-kai you can befriend trade their rank (E to S) with each other. Buhu, Dulluma and Mochismo keep theirs, because the story needs it. | A Yo-kai that hides needs your Watch at its **new** rank to be found. With YSpR on, it also takes a place of its new rank: a rank E spot can hold a Yo-kai that was rank S. |
+| `Befriend Rate` | The same 218 trade their befriending classes, all six copies at once. | An easy Yo-kai can become a hard one, and the other way round (see [Befriending difficulty](#befriending-difficulty)). Its favorite food does not change. |
+| `Tribe` | The same 218 each draw one of the eight tribes at random. | A tribe can have more or fewer Yo-kai than in the base game, and a Yo-kai can draw its own tribe again. |
+| `Rarity` | The same 218 trade their "rare" mark; 53 have one. | The mark moves to other Yo-kai. It does not change how often you meet them. |
 
 Rank, befriending classes and rarity are **traded one for one**, so the game keeps exactly as many of each.
 
 **What never changes:** HP and the other battle stats, moves, favorite food, and the EXP and money a Yo-kai
-gives. A Yo-kai that goes from rank A to rank E hits as hard as before.
+gives. A Yo-kai that goes from rank S to rank E hits as hard as before.
 
-**Who is left out:** the other 113 Yo-kai you can befriend keep the rank, befriending classes and rarity
-of the base game, and only their tribe changes. The bosses and the base game's five legendary Yo-kai
-are not touched by YStR at all.
+**With YSpR on, nobody is lost:** a wild Yo-kai whose new rank has no place left for it trades ranks once
+more, so every wild Yo-kai still stands somewhere.
 
-<details>
-<summary><b>The 105 Yo-kai that trade their rank, befriending classes and rarity</b></summary>
-
-Abodabat, Ake, Alloo, Armsman, Babblong, Baddinyan, Badude, Bananose, Beetler, Benkei, Blandon, Blazion,
-Blips, Blowkade, Bruff, Buhu, Cadin, Casanono, Casanuva, Castelius I, Castelius II, Chansin, Chatalie,
-Cheeksqueek, Chippa, Chummer, Compunzer, Confuze, Coughkoff, Croonger, Cupistol, Cutta-nah, Cynake,
-D'wanna, Daiz, Darumacho, Dimmy, Dismarelda, Draggie, Droplette, Dulluma, Dummkap, Elloo, Fidgephant,
-Fishpicable, Frostina, Grainpa, Grubsnitch, Grumples, Heheheel, Helmsman, Hidabat, Hungorge, Hungramps,
-Illoo, Impass, Jibanyan, Komasan, Lafalotta, Lava Lord, Leadoni, Ledballoon, Lodo, Mad Mountain, Mama
-Aura, Manjimutt, Multimutt, Nagatha, Negatibuzz, Noway, Nul, Ol' Saint Trick, Pandle, Papa Bolt, Payn,
-Peckpocket, Pupsicle, Quaken, Rageon, Rattelle, Reuknight, Reversa, Rhinoggin, Rockabelly, Rollen,
-Roughraff, Shmoopie, Shrook, Signibble, Skranny, Snee, Snotsolong, Spenp, Steppa, Sushiyama, Suspicioni,
-Tantroni, Tattlecast, Tattletell, Thornyan, Undy, Walkappa, Wantston, Wazzat, Wiglin.
-
-They are the ones the game can put on possessed people (the Yo-kai Spots).
-
-</details>
+**Who is left out:** the bosses and the base game's five legendary Yo-kai (Shogunyan, Komashura, Dandoodle,
+Elder Bloom, Gilgaros) are not touched by YStR.
 
 ### Quality of life
 
