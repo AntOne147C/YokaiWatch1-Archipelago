@@ -4,10 +4,10 @@
   "first_hp": 588,
   "stride": 712,
   "allies": 6,
-  "defeat_counter": 413
+  "defeat_counter": 337
  },
  "rank": {
-  "offset": 12232,
+  "offset": 88,
   "width": 1,
   "range": [
    0,
@@ -20,7 +20,6 @@
    "3": "B",
    "4": "A",
    "5": "S"
-  },
-  "companion": 3
+  }
  }
 }

@@ -50,6 +50,7 @@ This randomizer is in **beta**. Please read these points before you play:
 - [Playing](#playing)
 - [How the randomizer works](#how-the-randomizer-works)
 - [Options](#options)
+- [Befriending difficulty](#befriending-difficulty)
 - [PopTracker](#poptracker)
 - [Client commands](#client-commands)
 - [Troubleshooting](#troubleshooting)
@@ -346,11 +347,50 @@ own patch gives you the right game.
 
 | Option | Default | Description |
 |---|---|---|
-| `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are swapped 1:1, so the game keeps as many rank S Yo-kai, for example. Each tribe is drawn freely among the eight. An empty list turns YStR off. |
+| `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are traded one for one between 105 Yo-kai; each tribe is drawn freely among the eight. An empty list turns YStR off. Details: [What YStR changes](#what-ystr-changes). |
 | `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
 | `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
 | `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
+
+#### What YStR changes
+
+YStR changes what a Yo-kai **is**, not where it stands (that is YSpR). Each stat you list is shuffled on
+its own terms:
+
+| Stat | What happens | What you notice |
+|---|---|---|
+| `Rank` | 105 Yo-kai trade their rank (E to S) with each other. Buhu, Dulluma and Mochismo keep theirs, because the story needs it. | A Yo-kai that hides needs your Watch at its **new** rank to be found. With YSpR on, it also takes a place of its new rank: a rank E spot can hold a Yo-kai that was rank A. |
+| `Befriend Rate` | The same 105 trade their befriending classes, all six copies at once. | An easy Yo-kai can become a hard one, and the other way round (see [Befriending difficulty](#befriending-difficulty)). Its favorite food does not change. |
+| `Tribe` | All 218 Yo-kai you can befriend draw one of the eight tribes at random. | A tribe can have more or fewer Yo-kai than in the base game, and a Yo-kai can draw its own tribe again. |
+| `Rarity` | The same 105 trade their "rare" mark. Only four of them have one: Skranny, Bananose, Grainpa and Bruff. | Very little: the mark moves to four other Yo-kai. It does not change how often you meet them. |
+
+Rank, befriending classes and rarity are **traded one for one**, so the game keeps exactly as many of each.
+
+**What never changes:** HP and the other battle stats, moves, favorite food, and the EXP and money a Yo-kai
+gives. A Yo-kai that goes from rank A to rank E hits as hard as before.
+
+**Who is left out:** the other 113 Yo-kai you can befriend keep the rank, befriending classes and rarity
+of the base game, and only their tribe changes. The bosses and the base game's five legendary Yo-kai
+are not touched by YStR at all.
+
+<details>
+<summary><b>The 105 Yo-kai that trade their rank, befriending classes and rarity</b></summary>
+
+Abodabat, Ake, Alloo, Armsman, Babblong, Baddinyan, Badude, Bananose, Beetler, Benkei, Blandon, Blazion,
+Blips, Blowkade, Bruff, Buhu, Cadin, Casanono, Casanuva, Castelius I, Castelius II, Chansin, Chatalie,
+Cheeksqueek, Chippa, Chummer, Compunzer, Confuze, Coughkoff, Croonger, Cupistol, Cutta-nah, Cynake,
+D'wanna, Daiz, Darumacho, Dimmy, Dismarelda, Draggie, Droplette, Dulluma, Dummkap, Elloo, Fidgephant,
+Fishpicable, Frostina, Grainpa, Grubsnitch, Grumples, Heheheel, Helmsman, Hidabat, Hungorge, Hungramps,
+Illoo, Impass, Jibanyan, Komasan, Lafalotta, Lava Lord, Leadoni, Ledballoon, Lodo, Mad Mountain, Mama
+Aura, Manjimutt, Multimutt, Nagatha, Negatibuzz, Noway, Nul, Ol' Saint Trick, Pandle, Papa Bolt, Payn,
+Peckpocket, Pupsicle, Quaken, Rageon, Rattelle, Reuknight, Reversa, Rhinoggin, Rockabelly, Rollen,
+Roughraff, Shmoopie, Shrook, Signibble, Skranny, Snee, Snotsolong, Spenp, Steppa, Sushiyama, Suspicioni,
+Tantroni, Tattlecast, Tattletell, Thornyan, Undy, Walkappa, Wantston, Wazzat, Wiglin.
+
+They are the ones the game can put on possessed people (the Yo-kai Spots).
+
+</details>
 
 ### Quality of life
 
@@ -382,7 +422,7 @@ The Exporb and Doll descriptions in the menus show the real amounts for your see
 
 | Option | Default | Description |
 |---|---|---|
-| `randomize_warp` | off | Shuffles the doors between maps: a door leads to another place, and the door there leads back. Shops, houses, back alleys, the waterway, the dungeons' main entrances and the streets' ways out all mix. Not shuffled: the floors of one building, the inside of a dungeon, your own house to Uptown (the other child's is shuffled), the road to Mount Wildwood (chapter 1 is the base game's) and the train. Yo-kai World's lift is a door like the others: another door may lead to Yo-kai World, the Yo-kai by its gate takes you back out, and Mount Wildwood's lift, which runs from chapter 11, goes somewhere else. Its three Oni guard their gates in every chapter: talk to each to go on. Every place a door takes you to in logic has a way back home on foot. Turns `mirapo_first_visit` and `mirapo_warp_button` on: Help is the way home from anywhere. The hints of a check name the doors from your house to it ("route: Uptown Springdale door 2 -> ..."). |
+| `randomize_warp` | off | Shuffles the doors between maps: a door leads to another place, and the door there leads back. Shops, houses, back alleys, the waterway, the dungeons' main entrances, the Old Mansion's two back doors and the streets' ways out all mix. Not shuffled: the floors of one building, the inside of a dungeon, your own house to Uptown (the other child's is shuffled) and the train. Yo-kai World's lift is a door like the others: another door may lead to Yo-kai World, the Yo-kai by its gate takes you back out, and Mount Wildwood's lift, which runs from chapter 11, goes somewhere else. Its three Oni guard their gates in every chapter: talk to each to go on. Every place a door takes you to in logic has a way back home on foot. Turns `mirapo_first_visit` and `mirapo_warp_button` on: Help is the way home from anywhere. The hints of a check name the doors from your house to it ("route: Uptown Springdale door 2 -> ..."). |
 | `area_in_logic_from_chapter` | 1 | 0–11. How many chapters before the base game a place is in logic. A place the base game opens in chapter C is expected from chapter C minus this (never before chapter 2). 0: each place in its own chapter; 11: everything as soon as a door leads there. |
 
 ### Traps
@@ -401,6 +441,597 @@ never in a battle, a cutscene or a menu.
 | Option | Default | Description |
 |---|---|---|
 | `death_link` | on | When your team is defeated, everyone with Death Link on dies too, and the other way round. |
+
+## Befriending difficulty
+
+How hard each Yo-kai is to befriend **in the base game**, before any option. A beaten Yo-kai wants to
+join you with a chance of:
+
+> **1/N + food bonus + Popularity bonus**
+
+- **Class**: 1 (easy) to 8 (very hard). It sets N and the bonuses, and can get harder with each copy
+  you own (6 at most).
+- **Food**: only the first one you give counts. Its bonus is multiplied by 1.5 if it is the Yo-kai's
+  favorite kind, by 0.4 if it is the kind it dislikes.
+- **Popularity**: a small bonus if a Yo-kai of your team has that skill. It counts once.
+
+| Class | Base | No food | Rank 1 food | Rank 4 food | Rank 4 favorite |
+|---|---|---|---|---|---|
+| 1 | 1/8 | 12.50% | 22.50% | 37.50% | 50.00% |
+| 2 | 1/16 | 6.25% | 11.25% | 20.25% | 27.25% |
+| 3 | 1/32 | 3.13% | 7.13% | 13.13% | 18.13% |
+| 4 | 1/64 | 1.56% | 5.56% | 8.56% | 12.06% |
+| 5 | 1/128 | 0.78% | 3.78% | 6.78% | 9.78% |
+| 6 | 1/256 | 0.39% | 2.39% | 5.39% | 7.89% |
+| 7 | 1/512 | 0.20% | 1.20% | 4.20% | 6.20% |
+| 8 | 1/1024 | 0.10% | 1.10% | 3.10% | 4.60% |
+
+In a seed, three options change this:
+
+- `befriend_rate` multiplies the base chance and the bonuses. At the default 750, a class 7 Yo-kai given
+  its favorite rank 4 food goes from 6.20% to 46.5%;
+- `yokai_status_randomizer` with `Befriend Rate` gives a Yo-kai the classes of another one
+  (see [What YStR changes](#what-ystr-changes));
+- with Medallium Sanity, a Yo-kai whose entry holds an important item says yes at least one time in
+  two (see [The Medallium](#the-medallium)).
+
+In the lists, **\*** marks a Yo-kai never found in the wild in the base game (evolution, fusion,
+Crank-a-kai...), and *Copies 1 to 6* is the class of your first to your sixth copy.
+
+<details>
+<summary><b>All the Yo-kai, easiest to hardest</b></summary>
+
+**Class 1 - 1/8 (20 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 32 | D'wanna | E | 1/8 | 1-3-3-4-4-5 |
+| 1 | Pandle | E | 1/8 | 1-3-3-4-5-6 |
+| 7 | Mochismo | D | 1/8 | 1-3-3-4-5-6 |
+| 28 | Snotsolong | E | 1/8 | 1-3-3-4-5-6 |
+| 30 | Wazzat | E | 1/8 | 1-3-3-4-5-6 |
+| 57 | Dulluma | E | 1/8 | 1-3-3-4-5-6 |
+| 162 | Coughkoff | E | 1/8 | 1-3-3-4-5-6 |
+| 116 | Hungramps \* | E | 1/8 | 1-3-4-4-5-6 |
+| 151 | Tantroni | D | 1/8 | 1-3-4-4-5-6 |
+| 166 | Buhu | E | 1/8 | 1-3-4-4-5-6 |
+| 172 | Droplette | E | 1/8 | 1-3-4-4-5-6 |
+| 112 | Steppa | E | 1/8 | 1-3-4-5-5-6 |
+| 119 | Lodo | D | 1/8 | 1-3-4-5-5-6 |
+| 141 | Negatibuzz | E | 1/8 | 1-3-4-5-5-6 |
+| 205 | Spenp | C | 1/8 | 1-3-4-5-5-6 |
+| 114 | Wantston | E | 1/8 | 1-3-4-5-6-6 |
+| 164 | Peckpocket | E | 1/8 | 1-3-4-5-6-6 |
+| 180 | Cheeksqueek | C | 1/8 | 1-3-4-5-6-6 |
+| 138 | Ake | E | 1/8 | 1-3-5-5-6-6 |
+| 169 | Manjimutt | E | 1/8 | 1-4-5-5-6-6 |
+
+**Class 2 - 1/16 (23 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 33 | N'more | C | 1/16 | 2-3-3-4-5-6 |
+| 40 | Cupistol | D | 1/16 | 2-3-3-4-5-6 |
+| 43 | Signibble | D | 1/16 | 2-3-3-4-5-6 |
+| 48 | Illoo | C | 1/16 | 2-3-3-4-5-6 |
+| 35 | Lafalotta | D | 1/16 | 2-3-4-4-5-6 |
+| 64 | Fidgephant | C | 1/16 | 2-3-4-4-5-6 |
+| 163 | Hurchin | D | 1/16 | 2-3-4-4-5-6 |
+| 195 | Fishpicable | D | 1/16 | 2-3-4-4-5-6 |
+| 87 | Cadin | E | 1/16 | 2-3-4-5-5-6 |
+| 136 | Leadoni | E | 1/16 | 2-3-4-5-5-6 |
+| 203 | Chummer | C | 1/16 | 2-3-4-5-5-6 |
+| 192 | Heheheel | D | 1/16 | 2-3-4-5-6-6 |
+| 177 | Chatalie | D | 1/16 | 2-3-5-5-6-7 |
+| 70 | Roughraff | E | 1/16 | 2-3-5-6-6-6 |
+| 84 | Dazzabel | E | 1/16 | 2-4-4-4-5-6 |
+| 105 | Shmoopie | C | 1/16 | 2-4-4-5-5-6 |
+| 147 | Hidabat | D | 1/16 | 2-4-4-5-5-6 |
+| 174 | Slush | E | 1/16 | 2-4-4-5-6-6 |
+| 165 | Rockabelly | D | 1/16 | 2-4-4-5-6-7 |
+| 111 | Wiglin | E | 1/16 | 2-4-5-5-6-6 |
+| 120 | Chippa \* | C | 1/16 | 2-4-5-5-6-6 |
+| 144 | Dimmy | E | 1/16 | 2-4-5-5-6-7 |
+| 115 | Grubsnitch | D | 1/16 | 2-4-5-6-6-7 |
+
+**Class 3 - 1/32 (30 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 8 | Minochi | D | 1/32 | 3-3-3-4-5-6 |
+| 29 | Duchoo | D | 1/32 | 3-3-4-4-5-6 |
+| 49 | Elloo | C | 1/32 | 3-3-4-4-5-6 |
+| 4 | Cutta-nah | E | 1/32 | 3-3-4-5-6-6 |
+| 12 | Blazion | C | 1/32 | 3-3-4-5-6-7 |
+| 21 | Sushiyama | B | 1/32 | 3-3-4-5-6-7 |
+| 37 | Tattletell | D | 1/32 | 3-4-4-4-5-6 |
+| 65 | Touphant | C | 1/32 | 3-4-4-5-5-6 |
+| 153 | Tengloom | C | 1/32 | 3-4-4-5-5-6 |
+| 36 | Blips | C | 1/32 | 3-4-4-5-6-7 |
+| 51 | Espy | B | 1/32 | 3-4-4-5-6-7 |
+| 60 | Noway | E | 1/32 | 3-4-4-5-6-7 |
+| 66 | Blowkade | D | 1/32 | 3-4-4-5-6-7 |
+| 68 | Mad Mountain | C | 1/32 | 3-4-4-5-6-7 |
+| 167 | Flumpy | C | 1/32 | 3-4-4-5-6-7 |
+| 207 | Babblong | C | 1/32 | 3-4-4-5-6-7 |
+| 209 | Copperled | B | 1/32 | 3-4-4-5-6-7 |
+| 157 | Timidevil | A | 1/32 | 3-4-5-5-5-6 |
+| 90 | Pupsicle | E | 1/32 | 3-4-5-5-6-6 |
+| 137 | Mynimo | D | 1/32 | 3-4-5-5-6-6 |
+| 150 | Suspicioni | D | 1/32 | 3-4-5-5-6-6 |
+| 125 | Happierre | C | 1/32 | 3-4-5-5-6-7 |
+| 204 | Shrook | B | 1/32 | 3-4-5-5-6-7 |
+| 101 | Komajiro | D | 1/32 | 3-4-5-6-6-7 |
+| 193 | Croonger | C | 1/32 | 3-4-5-6-6-7 |
+| 178 | Nagatha | C | 1/32 | 3-4-5-6-7-7 |
+| 179 | Dismarelda | D | 1/32 | 3-4-6-6-7-7 |
+| 113 | Rhyth | D | 1/32 | 3-5-5-6-6-7 |
+| 121 | Enerfly | D | 1/32 | 3-5-6-6-7-8 |
+| 122 | Enefly | D | 1/32 | 3-6-6-6-7-8 |
+
+**Class 4 - 1/64 (40 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 31 | Dummkap | E | 1/64 | 4-4-4-5-5-6 |
+| 206 | Almi | B | 1/64 | 4-4-4-5-6-6 |
+| 2 | Undy | C | 1/64 | 4-4-4-5-6-7 |
+| 5 | Cutta-nah-nah | C | 1/64 | 4-4-4-5-6-7 |
+| 13 | Quaken | B | 1/64 | 4-4-4-5-6-7 |
+| 23 | Beetler | B | 1/64 | 4-4-4-5-6-7 |
+| 38 | Tattlecast \* | B | 1/64 | 4-4-4-5-6-7 |
+| 46 | Mirapo | C | 1/64 | 4-4-4-5-6-7 |
+| 50 | Alloo | B | 1/64 | 4-4-4-5-6-7 |
+| 52 | Infour | B | 1/64 | 4-4-4-5-6-7 |
+| 69 | Lava Lord | B | 1/64 | 4-4-4-5-6-7 |
+| 129 | Ol' Fortune | B | 1/64 | 4-4-4-5-6-7 |
+| 39 | Skranny \* | C | 1/64 | 4-4-5-5-6-6 |
+| 103 | Baku | D | 1/64 | 4-4-5-5-6-6 |
+| 15 | Chansin | C | 1/64 | 4-4-5-5-6-7 |
+| 58 | Darumacho | B | 1/64 | 4-4-5-5-6-7 |
+| 67 | Ledballoon | D | 1/64 | 4-4-5-5-6-7 |
+| 73 | Rhinoggin | B | 1/64 | 4-4-5-5-6-7 |
+| 88 | Cadable | C | 1/64 | 4-4-5-5-6-7 |
+| 170 | Multimutt | B | 1/64 | 4-4-5-5-6-7 |
+| 173 | Drizzle | B | 1/64 | 4-4-5-5-6-7 |
+| 196 | Rageon | B | 1/64 | 4-4-5-5-6-7 |
+| 198 | Draggie | D | 1/64 | 4-4-5-5-6-7 |
+| 139 | Payn | C | 1/64 | 4-4-5-6-6-7 |
+| 145 | Blandon | B | 1/64 | 4-4-5-6-6-7 |
+| 194 | Urnaconda | C | 1/64 | 4-4-5-6-7-7 |
+| 71 | Badude | B | 1/64 | 4-5-5-5-6-7 |
+| 142 | Moskevil | C | 1/64 | 4-5-5-5-6-7 |
+| 210 | Cynake | B | 1/64 | 4-5-5-5-6-7 |
+| 76 | Castelius III | C | 1/64 | 4-5-5-6-6-7 |
+| 96 | Walkappa | D | 1/64 | 4-5-5-6-6-7 |
+| 117 | Hungorge | B | 1/64 | 4-5-5-6-6-7 |
+| 152 | Contrarioni | B | 1/64 | 4-5-5-6-6-7 |
+| 154 | Nird | B | 1/64 | 4-5-5-6-6-7 |
+| 176 | Gush | D | 1/64 | 4-5-5-6-6-7 |
+| 85 | Rattelle | C | 1/64 | 4-5-5-6-7-8 |
+| 93 | Jibanyan | D | 1/64 | 4-5-6-6-6-7 |
+| 99 | Komasan | D | 1/64 | 4-5-6-6-6-7 |
+| 191 | Pandanoko \* | A | 1/64 | 4-5-6-6-7-7 |
+| 202 | Confuze | B | 1/64 | 4-5-6-6-7-7 |
+
+**Class 5 - 1/128 (51 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 3 | Tanbo | B | 1/128 | 5-5-5-5-6-7 |
+| 6 | Slacka-slash | B | 1/128 | 5-5-5-5-6-7 |
+| 34 | Q'wit | C | 1/128 | 5-5-5-5-6-7 |
+| 59 | Goruma | B | 1/128 | 5-5-5-5-6-7 |
+| 104 | Whapir | C | 1/128 | 5-5-5-5-6-7 |
+| 108 | Frostina | B | 1/128 | 5-5-5-5-6-7 |
+| 168 | Skreek \* | A | 1/128 | 5-5-5-6-6-7 |
+| 44 | Signiton | A | 1/128 | 5-5-5-6-7-7 |
+| 14 | Siro | A | 1/128 | 5-5-5-6-7-8 |
+| 17 | Snee \* | A | 1/128 | 5-5-5-6-7-8 |
+| 22 | Kapunki | A | 1/128 | 5-5-5-6-7-8 |
+| 72 | Bruff \* | A | 1/128 | 5-5-5-6-7-8 |
+| 128 | Ol' Saint Trick | B | 1/128 | 5-5-5-6-7-8 |
+| 143 | Scritchy | A | 1/128 | 5-5-5-6-7-8 |
+| 155 | Negasus | A | 1/128 | 5-5-5-6-7-8 |
+| 158 | Beelzebold | S | 1/128 | 5-5-5-6-7-8 |
+| 86 | Skelebella | B | 1/128 | 5-5-6-6-6-7 |
+| 89 | Singcada | B | 1/128 | 5-5-6-6-6-7 |
+| 118 | Grainpa \* | B | 1/128 | 5-5-6-6-6-7 |
+| 140 | Agon | B | 1/128 | 5-5-6-6-6-7 |
+| 197 | Tunatic | A | 1/128 | 5-5-6-6-6-7 |
+| 41 | Casanuva | A | 1/128 | 5-5-6-6-7-7 |
+| 77 | Castelius II | B | 1/128 | 5-5-6-6-7-7 |
+| 175 | Alhail | B | 1/128 | 5-5-6-6-7-7 |
+| 181 | Cuttincheez | A | 1/128 | 5-5-6-6-7-7 |
+| 182 | Compunzer | A | 1/128 | 5-5-6-6-7-7 |
+| 201 | Daiz | C | 1/128 | 5-5-6-6-7-7 |
+| 9 | Helmsman | D | 1/128 | 5-5-6-6-7-8 |
+| 47 | Mircle | A | 1/128 | 5-5-6-6-7-8 |
+| 106 | Pinkipoo | B | 1/128 | 5-5-6-6-7-8 |
+| 126 | Reversa | A | 1/128 | 5-5-6-6-7-8 |
+| 130 | Rollen | A | 1/128 | 5-5-6-6-7-8 |
+| 146 | Nul | A | 1/128 | 5-5-6-6-7-8 |
+| 148 | Abodabat | A | 1/128 | 5-5-6-6-7-8 |
+| 171 | Sir Berus | A | 1/128 | 5-5-6-6-7-8 |
+| 184 | Grumples | B | 1/128 | 5-5-6-6-7-8 |
+| 208 | Bananose | A | 1/128 | 5-5-6-6-7-8 |
+| 189 | Noko | E | 1/128 | 5-6-6-6-6-7 |
+| 63 | Armsman | D | 1/128 | 5-6-6-6-7-8 |
+| 94 | Thornyan \* | B | 1/128 | 5-6-6-6-7-8 |
+| 102 | Komiger | A | 1/128 | 5-6-6-6-7-8 |
+| 132 | Papa Bolt | A | 1/128 | 5-6-6-6-7-8 |
+| 219 | Sapphinyan \* | A | 1/128 | 5-6-6-6-7-8 |
+| 220 | Emenyan \* | A | 1/128 | 5-6-6-6-7-8 |
+| 221 | Rubinyan \* | A | 1/128 | 5-6-6-6-7-8 |
+| 222 | Topanyan \* | A | 1/128 | 5-6-6-6-7-8 |
+| 223 | Dianyan \* | A | 1/128 | 5-6-6-6-7-8 |
+| 97 | Appak | A | 1/128 | 5-6-6-7-7-8 |
+| 211 | Slitheref | A | 1/128 | 5-6-6-7-7-8 |
+| 19 | Benkei | B | 1/128 | 5-6-7-7-7-7 |
+| 187 | Insomni | S | 1/128 | 5-6-7-7-7-8 |
+
+**Class 6 - 1/256 (34 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 42 | Casanono | A | 1/256 | 6-6-6-6-7-7 |
+| 16 | Sheen \* | A | 1/256 | 6-6-6-6-7-8 |
+| 24 | Beetall | S | 1/256 | 6-6-6-6-7-8 |
+| 45 | Statiking | S | 1/256 | 6-6-6-6-7-8 |
+| 156 | Neighfarious | A | 1/256 | 6-6-6-6-7-8 |
+| 183 | Lamedian | A | 1/256 | 6-6-6-7-7-7 |
+| 190 | Bloominoko | A | 1/256 | 6-6-6-7-7-7 |
+| 53 | Tengu | S | 1/256 | 6-6-6-7-7-8 |
+| 91 | Chilhuahua | S | 1/256 | 6-6-6-7-7-8 |
+| 95 | Baddinyan \* | B | 1/256 | 6-6-6-7-7-8 |
+| 100 | Komane | A | 1/256 | 6-6-6-7-7-8 |
+| 107 | Pookivil | A | 1/256 | 6-6-6-7-7-8 |
+| 109 | Blizzaria \* | S | 1/256 | 6-6-6-7-7-8 |
+| 127 | Reversette | A | 1/256 | 6-6-6-7-7-8 |
+| 131 | Dubbles | A | 1/256 | 6-6-6-7-7-8 |
+| 133 | Uncle Infinite | S | 1/256 | 6-6-6-7-7-8 |
+| 134 | Mama Aura | S | 1/256 | 6-6-6-7-7-8 |
+| 149 | Belfree | A | 1/256 | 6-6-6-7-7-8 |
+| 160 | Greesel | S | 1/256 | 6-6-6-7-7-8 |
+| 185 | Everfore \* | S | 1/256 | 6-6-6-7-7-8 |
+| 212 | Venoct | S | 1/256 | 6-6-6-7-7-8 |
+| 55 | Kyubi | S | 1/256 | 6-6-7-7-7-8 |
+| 61 | Impass | A | 1/256 | 6-6-7-7-7-8 |
+| 74 | Rhinormous | S | 1/256 | 6-6-7-7-7-8 |
+| 78 | Castelius I \* | A | 1/256 | 6-6-7-7-7-8 |
+| 82 | Dromp | S | 1/256 | 6-6-7-7-7-8 |
+| 98 | Supyo | A | 1/256 | 6-6-7-7-7-8 |
+| 159 | Count Cavity \* | S | 1/256 | 6-6-7-7-7-8 |
+| 199 | Dragon Lord | S | 1/256 | 6-6-7-7-7-8 |
+| 20 | B3-NK1 | B | 1/256 | 6-7-7-7-7-7 |
+| 80 | Robonyan \* | A | 1/256 | 6-7-7-7-7-8 |
+| 83 | Swosh | S | 1/256 | 6-7-7-7-7-8 |
+| 161 | Awevil \* | S | 1/256 | 6-7-7-7-7-8 |
+| 188 | Sandi | S | 1/256 | 6-7-7-7-7-8 |
+
+**Class 7 - 1/512 (19 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 10 | Reuknight | A | 1/512 | 7-7-7-7-7-8 |
+| 54 | Flengu | S | 1/512 | 7-7-7-7-7-8 |
+| 56 | Frostail \* | S | 1/512 | 7-7-7-7-7-8 |
+| 62 | Walldin | A | 1/512 | 7-7-7-7-7-8 |
+| 75 | Hornaplenty | S | 1/512 | 7-7-7-7-7-8 |
+| 79 | Castelius Max | S | 1/512 | 7-7-7-7-7-8 |
+| 92 | Swelterrier | S | 1/512 | 7-7-7-7-7-8 |
+| 110 | Damona \* | S | 1/512 | 7-7-7-7-7-8 |
+| 123 | Betterfly | A | 1/512 | 7-7-7-7-7-8 |
+| 135 | Auntie Heart \* | S | 1/512 | 7-7-7-7-7-8 |
+| 186 | Eterna \* | S | 1/512 | 7-7-7-7-7-8 |
+| 200 | Azure Dragon | S | 1/512 | 7-7-7-7-7-8 |
+| 213 | Shad. Venoct \* | S | 1/512 | 7-7-7-7-7-8 |
+| 11 | Corptain \* | S | 1/512 | 7-7-7-7-8-8 |
+| 18 | Gleam \* | S | 1/512 | 7-7-7-7-8-8 |
+| 25 | Cruncha \* | S | 1/512 | 7-7-7-7-8-8 |
+| 26 | Zerberker | S | 1/512 | 7-7-7-7-8-8 |
+| 81 | Goldenyan \* | S | 1/512 | 7-8-8-8-8-8 |
+| 124 | Peppillon | S | 1/512 | 7-8-8-8-8-8 |
+
+**Class 8 - 1/1024 (1 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 27 | Snartle | S | 1/1024 | 8-8-8-8-8-8 |
+
+**Class 0 - bosses, cannot be befriended (22 entries)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 224 | Slimamander | - | never | - |
+| 225 | Sproink | - | never | - |
+| 226 | SV Snaggerjag | - | never | - |
+| 227 | Massiface | - | never | - |
+| 228 | Phantasmurai | - | never | - |
+| 229 | Tarantutor | - | never | - |
+| 230 | Dr. Maddiman | - | never | - |
+| 231 | McKraken | - | never | - |
+| 232 | McKraken | - | never | - |
+| 233 | Duwheel | - | never | - |
+| 234 | Chirpster | - | never | - |
+| 235 | Eyedra | - | never | - |
+| 236 | Hoggles | - | never | - |
+| 237 | Styx Mk.VI | - | never | - |
+| 238 | Clipso | - | never | - |
+| 239 | Dr. Nogut | - | never | - |
+| 240 | Spooklunk | - | never | - |
+| 241 | Squisker | - | never | - |
+| 242 | Wobblewok | - | never | - |
+| 243 | Gargaros | - | never | - |
+| 244 | Ogralus | - | never | - |
+| 245 | Orcanos | - | never | - |
+
+**Class 0 - never befriended in battle (5 Yo-kai)**
+
+| No. | Yo-kai | Rank | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|
+| 214 | Shogunyan | S | never | - |
+| 215 | Komashura | S | never | - |
+| 216 | Dandoodle | S | never | - |
+| 217 | Elder Bloom | S | never | - |
+| 218 | Gilgaros | S | never | - |
+
+</details>
+
+<details>
+<summary><b>All the Yo-kai, in Medallium order</b></summary>
+
+| No. | Yo-kai | Rank | Class | 1st copy | Copies 1 to 6 |
+|---|---|---|---|---|---|
+| 1 | Pandle | E | 1 | 1/8 | 1-3-3-4-5-6 |
+| 2 | Undy | C | 4 | 1/64 | 4-4-4-5-6-7 |
+| 3 | Tanbo | B | 5 | 1/128 | 5-5-5-5-6-7 |
+| 4 | Cutta-nah | E | 3 | 1/32 | 3-3-4-5-6-6 |
+| 5 | Cutta-nah-nah | C | 4 | 1/64 | 4-4-4-5-6-7 |
+| 6 | Slacka-slash | B | 5 | 1/128 | 5-5-5-5-6-7 |
+| 7 | Mochismo | D | 1 | 1/8 | 1-3-3-4-5-6 |
+| 8 | Minochi | D | 3 | 1/32 | 3-3-3-4-5-6 |
+| 9 | Helmsman | D | 5 | 1/128 | 5-5-6-6-7-8 |
+| 10 | Reuknight | A | 7 | 1/512 | 7-7-7-7-7-8 |
+| 11 | Corptain \* | S | 7 | 1/512 | 7-7-7-7-8-8 |
+| 12 | Blazion | C | 3 | 1/32 | 3-3-4-5-6-7 |
+| 13 | Quaken | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 14 | Siro | A | 5 | 1/128 | 5-5-5-6-7-8 |
+| 15 | Chansin | C | 4 | 1/64 | 4-4-5-5-6-7 |
+| 16 | Sheen \* | A | 6 | 1/256 | 6-6-6-6-7-8 |
+| 17 | Snee \* | A | 5 | 1/128 | 5-5-5-6-7-8 |
+| 18 | Gleam \* | S | 7 | 1/512 | 7-7-7-7-8-8 |
+| 19 | Benkei | B | 5 | 1/128 | 5-6-7-7-7-7 |
+| 20 | B3-NK1 | B | 6 | 1/256 | 6-7-7-7-7-7 |
+| 21 | Sushiyama | B | 3 | 1/32 | 3-3-4-5-6-7 |
+| 22 | Kapunki | A | 5 | 1/128 | 5-5-5-6-7-8 |
+| 23 | Beetler | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 24 | Beetall | S | 6 | 1/256 | 6-6-6-6-7-8 |
+| 25 | Cruncha \* | S | 7 | 1/512 | 7-7-7-7-8-8 |
+| 26 | Zerberker | S | 7 | 1/512 | 7-7-7-7-8-8 |
+| 27 | Snartle | S | 8 | 1/1024 | 8-8-8-8-8-8 |
+| 28 | Snotsolong | E | 1 | 1/8 | 1-3-3-4-5-6 |
+| 29 | Duchoo | D | 3 | 1/32 | 3-3-4-4-5-6 |
+| 30 | Wazzat | E | 1 | 1/8 | 1-3-3-4-5-6 |
+| 31 | Dummkap | E | 4 | 1/64 | 4-4-4-5-5-6 |
+| 32 | D'wanna | E | 1 | 1/8 | 1-3-3-4-4-5 |
+| 33 | N'more | C | 2 | 1/16 | 2-3-3-4-5-6 |
+| 34 | Q'wit | C | 5 | 1/128 | 5-5-5-5-6-7 |
+| 35 | Lafalotta | D | 2 | 1/16 | 2-3-4-4-5-6 |
+| 36 | Blips | C | 3 | 1/32 | 3-4-4-5-6-7 |
+| 37 | Tattletell | D | 3 | 1/32 | 3-4-4-4-5-6 |
+| 38 | Tattlecast \* | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 39 | Skranny \* | C | 4 | 1/64 | 4-4-5-5-6-6 |
+| 40 | Cupistol | D | 2 | 1/16 | 2-3-3-4-5-6 |
+| 41 | Casanuva | A | 5 | 1/128 | 5-5-6-6-7-7 |
+| 42 | Casanono | A | 6 | 1/256 | 6-6-6-6-7-7 |
+| 43 | Signibble | D | 2 | 1/16 | 2-3-3-4-5-6 |
+| 44 | Signiton | A | 5 | 1/128 | 5-5-5-6-7-7 |
+| 45 | Statiking | S | 6 | 1/256 | 6-6-6-6-7-8 |
+| 46 | Mirapo | C | 4 | 1/64 | 4-4-4-5-6-7 |
+| 47 | Mircle | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 48 | Illoo | C | 2 | 1/16 | 2-3-3-4-5-6 |
+| 49 | Elloo | C | 3 | 1/32 | 3-3-4-4-5-6 |
+| 50 | Alloo | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 51 | Espy | B | 3 | 1/32 | 3-4-4-5-6-7 |
+| 52 | Infour | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 53 | Tengu | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 54 | Flengu | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 55 | Kyubi | S | 6 | 1/256 | 6-6-7-7-7-8 |
+| 56 | Frostail \* | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 57 | Dulluma | E | 1 | 1/8 | 1-3-3-4-5-6 |
+| 58 | Darumacho | B | 4 | 1/64 | 4-4-5-5-6-7 |
+| 59 | Goruma | B | 5 | 1/128 | 5-5-5-5-6-7 |
+| 60 | Noway | E | 3 | 1/32 | 3-4-4-5-6-7 |
+| 61 | Impass | A | 6 | 1/256 | 6-6-7-7-7-8 |
+| 62 | Walldin | A | 7 | 1/512 | 7-7-7-7-7-8 |
+| 63 | Armsman | D | 5 | 1/128 | 5-6-6-6-7-8 |
+| 64 | Fidgephant | C | 2 | 1/16 | 2-3-4-4-5-6 |
+| 65 | Touphant | C | 3 | 1/32 | 3-4-4-5-5-6 |
+| 66 | Blowkade | D | 3 | 1/32 | 3-4-4-5-6-7 |
+| 67 | Ledballoon | D | 4 | 1/64 | 4-4-5-5-6-7 |
+| 68 | Mad Mountain | C | 3 | 1/32 | 3-4-4-5-6-7 |
+| 69 | Lava Lord | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 70 | Roughraff | E | 2 | 1/16 | 2-3-5-6-6-6 |
+| 71 | Badude | B | 4 | 1/64 | 4-5-5-5-6-7 |
+| 72 | Bruff \* | A | 5 | 1/128 | 5-5-5-6-7-8 |
+| 73 | Rhinoggin | B | 4 | 1/64 | 4-4-5-5-6-7 |
+| 74 | Rhinormous | S | 6 | 1/256 | 6-6-7-7-7-8 |
+| 75 | Hornaplenty | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 76 | Castelius III | C | 4 | 1/64 | 4-5-5-6-6-7 |
+| 77 | Castelius II | B | 5 | 1/128 | 5-5-6-6-7-7 |
+| 78 | Castelius I \* | A | 6 | 1/256 | 6-6-7-7-7-8 |
+| 79 | Castelius Max | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 80 | Robonyan \* | A | 6 | 1/256 | 6-7-7-7-7-8 |
+| 81 | Goldenyan \* | S | 7 | 1/512 | 7-8-8-8-8-8 |
+| 82 | Dromp | S | 6 | 1/256 | 6-6-7-7-7-8 |
+| 83 | Swosh | S | 6 | 1/256 | 6-7-7-7-7-8 |
+| 84 | Dazzabel | E | 2 | 1/16 | 2-4-4-4-5-6 |
+| 85 | Rattelle | C | 4 | 1/64 | 4-5-5-6-7-8 |
+| 86 | Skelebella | B | 5 | 1/128 | 5-5-6-6-6-7 |
+| 87 | Cadin | E | 2 | 1/16 | 2-3-4-5-5-6 |
+| 88 | Cadable | C | 4 | 1/64 | 4-4-5-5-6-7 |
+| 89 | Singcada | B | 5 | 1/128 | 5-5-6-6-6-7 |
+| 90 | Pupsicle | E | 3 | 1/32 | 3-4-5-5-6-6 |
+| 91 | Chilhuahua | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 92 | Swelterrier | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 93 | Jibanyan | D | 4 | 1/64 | 4-5-6-6-6-7 |
+| 94 | Thornyan \* | B | 5 | 1/128 | 5-6-6-6-7-8 |
+| 95 | Baddinyan \* | B | 6 | 1/256 | 6-6-6-7-7-8 |
+| 96 | Walkappa | D | 4 | 1/64 | 4-5-5-6-6-7 |
+| 97 | Appak | A | 5 | 1/128 | 5-6-6-7-7-8 |
+| 98 | Supyo | A | 6 | 1/256 | 6-6-7-7-7-8 |
+| 99 | Komasan | D | 4 | 1/64 | 4-5-6-6-6-7 |
+| 100 | Komane | A | 6 | 1/256 | 6-6-6-7-7-8 |
+| 101 | Komajiro | D | 3 | 1/32 | 3-4-5-6-6-7 |
+| 102 | Komiger | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 103 | Baku | D | 4 | 1/64 | 4-4-5-5-6-6 |
+| 104 | Whapir | C | 5 | 1/128 | 5-5-5-5-6-7 |
+| 105 | Shmoopie | C | 2 | 1/16 | 2-4-4-5-5-6 |
+| 106 | Pinkipoo | B | 5 | 1/128 | 5-5-6-6-7-8 |
+| 107 | Pookivil | A | 6 | 1/256 | 6-6-6-7-7-8 |
+| 108 | Frostina | B | 5 | 1/128 | 5-5-5-5-6-7 |
+| 109 | Blizzaria \* | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 110 | Damona \* | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 111 | Wiglin | E | 2 | 1/16 | 2-4-5-5-6-6 |
+| 112 | Steppa | E | 1 | 1/8 | 1-3-4-5-5-6 |
+| 113 | Rhyth | D | 3 | 1/32 | 3-5-5-6-6-7 |
+| 114 | Wantston | E | 1 | 1/8 | 1-3-4-5-6-6 |
+| 115 | Grubsnitch | D | 2 | 1/16 | 2-4-5-6-6-7 |
+| 116 | Hungramps \* | E | 1 | 1/8 | 1-3-4-4-5-6 |
+| 117 | Hungorge | B | 4 | 1/64 | 4-5-5-6-6-7 |
+| 118 | Grainpa \* | B | 5 | 1/128 | 5-5-6-6-6-7 |
+| 119 | Lodo | D | 1 | 1/8 | 1-3-4-5-5-6 |
+| 120 | Chippa \* | C | 2 | 1/16 | 2-4-5-5-6-6 |
+| 121 | Enerfly | D | 3 | 1/32 | 3-5-6-6-7-8 |
+| 122 | Enefly | D | 3 | 1/32 | 3-6-6-6-7-8 |
+| 123 | Betterfly | A | 7 | 1/512 | 7-7-7-7-7-8 |
+| 124 | Peppillon | S | 7 | 1/512 | 7-8-8-8-8-8 |
+| 125 | Happierre | C | 3 | 1/32 | 3-4-5-5-6-7 |
+| 126 | Reversa | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 127 | Reversette | A | 6 | 1/256 | 6-6-6-7-7-8 |
+| 128 | Ol' Saint Trick | B | 5 | 1/128 | 5-5-5-6-7-8 |
+| 129 | Ol' Fortune | B | 4 | 1/64 | 4-4-4-5-6-7 |
+| 130 | Rollen | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 131 | Dubbles | A | 6 | 1/256 | 6-6-6-7-7-8 |
+| 132 | Papa Bolt | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 133 | Uncle Infinite | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 134 | Mama Aura | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 135 | Auntie Heart \* | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 136 | Leadoni | E | 2 | 1/16 | 2-3-4-5-5-6 |
+| 137 | Mynimo | D | 3 | 1/32 | 3-4-5-5-6-6 |
+| 138 | Ake | E | 1 | 1/8 | 1-3-5-5-6-6 |
+| 139 | Payn | C | 4 | 1/64 | 4-4-5-6-6-7 |
+| 140 | Agon | B | 5 | 1/128 | 5-5-6-6-6-7 |
+| 141 | Negatibuzz | E | 1 | 1/8 | 1-3-4-5-5-6 |
+| 142 | Moskevil | C | 4 | 1/64 | 4-5-5-5-6-7 |
+| 143 | Scritchy | A | 5 | 1/128 | 5-5-5-6-7-8 |
+| 144 | Dimmy | E | 2 | 1/16 | 2-4-5-5-6-7 |
+| 145 | Blandon | B | 4 | 1/64 | 4-4-5-6-6-7 |
+| 146 | Nul | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 147 | Hidabat | D | 2 | 1/16 | 2-4-4-5-5-6 |
+| 148 | Abodabat | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 149 | Belfree | A | 6 | 1/256 | 6-6-6-7-7-8 |
+| 150 | Suspicioni | D | 3 | 1/32 | 3-4-5-5-6-6 |
+| 151 | Tantroni | D | 1 | 1/8 | 1-3-4-4-5-6 |
+| 152 | Contrarioni | B | 4 | 1/64 | 4-5-5-6-6-7 |
+| 153 | Tengloom | C | 3 | 1/32 | 3-4-4-5-5-6 |
+| 154 | Nird | B | 4 | 1/64 | 4-5-5-6-6-7 |
+| 155 | Negasus | A | 5 | 1/128 | 5-5-5-6-7-8 |
+| 156 | Neighfarious | A | 6 | 1/256 | 6-6-6-6-7-8 |
+| 157 | Timidevil | A | 3 | 1/32 | 3-4-5-5-5-6 |
+| 158 | Beelzebold | S | 5 | 1/128 | 5-5-5-6-7-8 |
+| 159 | Count Cavity \* | S | 6 | 1/256 | 6-6-7-7-7-8 |
+| 160 | Greesel | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 161 | Awevil \* | S | 6 | 1/256 | 6-7-7-7-7-8 |
+| 162 | Coughkoff | E | 1 | 1/8 | 1-3-3-4-5-6 |
+| 163 | Hurchin | D | 2 | 1/16 | 2-3-4-4-5-6 |
+| 164 | Peckpocket | E | 1 | 1/8 | 1-3-4-5-6-6 |
+| 165 | Rockabelly | D | 2 | 1/16 | 2-4-4-5-6-7 |
+| 166 | Buhu | E | 1 | 1/8 | 1-3-4-4-5-6 |
+| 167 | Flumpy | C | 3 | 1/32 | 3-4-4-5-6-7 |
+| 168 | Skreek \* | A | 5 | 1/128 | 5-5-5-6-6-7 |
+| 169 | Manjimutt | E | 1 | 1/8 | 1-4-5-5-6-6 |
+| 170 | Multimutt | B | 4 | 1/64 | 4-4-5-5-6-7 |
+| 171 | Sir Berus | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 172 | Droplette | E | 1 | 1/8 | 1-3-4-4-5-6 |
+| 173 | Drizzle | B | 4 | 1/64 | 4-4-5-5-6-7 |
+| 174 | Slush | E | 2 | 1/16 | 2-4-4-5-6-6 |
+| 175 | Alhail | B | 5 | 1/128 | 5-5-6-6-7-7 |
+| 176 | Gush | D | 4 | 1/64 | 4-5-5-6-6-7 |
+| 177 | Chatalie | D | 2 | 1/16 | 2-3-5-5-6-7 |
+| 178 | Nagatha | C | 3 | 1/32 | 3-4-5-6-7-7 |
+| 179 | Dismarelda | D | 3 | 1/32 | 3-4-6-6-7-7 |
+| 180 | Cheeksqueek | C | 1 | 1/8 | 1-3-4-5-6-6 |
+| 181 | Cuttincheez | A | 5 | 1/128 | 5-5-6-6-7-7 |
+| 182 | Compunzer | A | 5 | 1/128 | 5-5-6-6-7-7 |
+| 183 | Lamedian | A | 6 | 1/256 | 6-6-6-7-7-7 |
+| 184 | Grumples | B | 5 | 1/128 | 5-5-6-6-7-8 |
+| 185 | Everfore \* | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 186 | Eterna \* | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 187 | Insomni | S | 5 | 1/128 | 5-6-7-7-7-8 |
+| 188 | Sandi | S | 6 | 1/256 | 6-7-7-7-7-8 |
+| 189 | Noko | E | 5 | 1/128 | 5-6-6-6-6-7 |
+| 190 | Bloominoko | A | 6 | 1/256 | 6-6-6-7-7-7 |
+| 191 | Pandanoko \* | A | 4 | 1/64 | 4-5-6-6-7-7 |
+| 192 | Heheheel | D | 2 | 1/16 | 2-3-4-5-6-6 |
+| 193 | Croonger | C | 3 | 1/32 | 3-4-5-6-6-7 |
+| 194 | Urnaconda | C | 4 | 1/64 | 4-4-5-6-7-7 |
+| 195 | Fishpicable | D | 2 | 1/16 | 2-3-4-4-5-6 |
+| 196 | Rageon | B | 4 | 1/64 | 4-4-5-5-6-7 |
+| 197 | Tunatic | A | 5 | 1/128 | 5-5-6-6-6-7 |
+| 198 | Draggie | D | 4 | 1/64 | 4-4-5-5-6-7 |
+| 199 | Dragon Lord | S | 6 | 1/256 | 6-6-7-7-7-8 |
+| 200 | Azure Dragon | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 201 | Daiz | C | 5 | 1/128 | 5-5-6-6-7-7 |
+| 202 | Confuze | B | 4 | 1/64 | 4-5-6-6-7-7 |
+| 203 | Chummer | C | 2 | 1/16 | 2-3-4-5-5-6 |
+| 204 | Shrook | B | 3 | 1/32 | 3-4-5-5-6-7 |
+| 205 | Spenp | C | 1 | 1/8 | 1-3-4-5-5-6 |
+| 206 | Almi | B | 4 | 1/64 | 4-4-4-5-6-6 |
+| 207 | Babblong | C | 3 | 1/32 | 3-4-4-5-6-7 |
+| 208 | Bananose | A | 5 | 1/128 | 5-5-6-6-7-8 |
+| 209 | Copperled | B | 3 | 1/32 | 3-4-4-5-6-7 |
+| 210 | Cynake | B | 4 | 1/64 | 4-5-5-5-6-7 |
+| 211 | Slitheref | A | 5 | 1/128 | 5-6-6-7-7-8 |
+| 212 | Venoct | S | 6 | 1/256 | 6-6-6-7-7-8 |
+| 213 | Shad. Venoct \* | S | 7 | 1/512 | 7-7-7-7-7-8 |
+| 214 | Shogunyan | S | 0 | never | - |
+| 215 | Komashura | S | 0 | never | - |
+| 216 | Dandoodle | S | 0 | never | - |
+| 217 | Elder Bloom | S | 0 | never | - |
+| 218 | Gilgaros | S | 0 | never | - |
+| 219 | Sapphinyan \* | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 220 | Emenyan \* | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 221 | Rubinyan \* | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 222 | Topanyan \* | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 223 | Dianyan \* | A | 5 | 1/128 | 5-6-6-6-7-8 |
+| 224 | Slimamander | - | 0 | never | - |
+| 225 | Sproink | - | 0 | never | - |
+| 226 | SV Snaggerjag | - | 0 | never | - |
+| 227 | Massiface | - | 0 | never | - |
+| 228 | Phantasmurai | - | 0 | never | - |
+| 229 | Tarantutor | - | 0 | never | - |
+| 230 | Dr. Maddiman | - | 0 | never | - |
+| 231 | McKraken | - | 0 | never | - |
+| 232 | McKraken | - | 0 | never | - |
+| 233 | Duwheel | - | 0 | never | - |
+| 234 | Chirpster | - | 0 | never | - |
+| 235 | Eyedra | - | 0 | never | - |
+| 236 | Hoggles | - | 0 | never | - |
+| 237 | Styx Mk.VI | - | 0 | never | - |
+| 238 | Clipso | - | 0 | never | - |
+| 239 | Dr. Nogut | - | 0 | never | - |
+| 240 | Spooklunk | - | 0 | never | - |
+| 241 | Squisker | - | 0 | never | - |
+| 242 | Wobblewok | - | 0 | never | - |
+| 243 | Gargaros | - | 0 | never | - |
+| 244 | Ogralus | - | 0 | never | - |
+| 245 | Orcanos | - | 0 | never | - |
+
+</details>
+
+The classes come from the game's files; the formula comes from [mtwildwood.net](https://mtwildwood.net/yw1).
 
 ## PopTracker
 

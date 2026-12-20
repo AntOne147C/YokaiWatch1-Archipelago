@@ -1191,10 +1191,12 @@ class Client:
         if not spec or self.story is None:
             return False
         try:
-            save = int.from_bytes(self.rpc.read(
-                int.from_bytes(self.rpc.read(state.SAVE_ROOT, 4), "little")
-                + 0x10, 4), "little")
-            count = self.rpc.read(save + spec["defeat_counter"], 1)[0]
+            # in the flags' block: counted from the chapter's, which a load
+            # may put elsewhere, until 2026-12-20
+            at = state.block(self.rpc, state.FLAGS_ROOT)
+            if at is None:
+                return False
+            count = self.rpc.read(at + spec["defeat_counter"], 1)[0]
             if self.ally_hp(spec):
                 self.battle_at = time.monotonic()
         except Exception:

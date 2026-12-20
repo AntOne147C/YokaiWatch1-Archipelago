@@ -29,13 +29,14 @@ chapter 4 — Phase14/15 shows a `system_night_act` notice and sets no flag — 
 this is late rather than early, which costs a tracker dot staying dark slightly
 longer and never the other way round.
 
-THE WATCH RANK IS AN OFFSET, and the only one left. It is not an event flag, so
-it was measured the hard way: ANT snapshotted the save block at rank D on
-2026-11-21, finished the rank C quest, and two bytes in 8 KiB moved by one.
-+0x2FC8 is the one taken, because E=0 makes D=1 and C=2. The reasoning and the
-runner-up are in `research/state_offsets.json`; a null offset there still reads
-as unknown, so the tracker's rank stays where the player put it rather than
-being driven by a byte nobody measured.
+THE WATCH RANK IS AN OFFSET, and the only one left: byte +0x58 of the player's
+status block, the one the game's own GetWatchRank (0x29F42C) reads, through a
+pointer. It used to be read at a fixed distance from the inventory (+0x2FC8,
+measured on 2026-11-21), and that was the bug of 2026-12-20 (ANT: "the watch
+rank does not come at once, I generally have to leave the save and come
+back"): loading a save makes the status block anew, at one address or another,
+while the inventory never moves. The rank was then written in the block the
+game had left behind. See `research/state_offsets.json`.
 
 The flag banks sit at a measured distance from the first inventory container,
 the same anchor flags.py uses, so they survive a restart.
@@ -63,6 +64,20 @@ MANAGER_SIZE = 0x24
 # Where the save block hangs: *(*(SAVE_ROOT) + 0x10). Read off the native
 # GetChapter on 2026-11-27.
 SAVE_ROOT = 0x005C69F8
+# Two more blocks of the save, held the same way. The status block (Watch rank,
+# quests done, position) is made anew on every load like the one above; the
+# flags' is not, but is asked for its address all the same.
+STATUS_ROOT = 0x005C6A08
+FLAGS_ROOT = 0x005C6A00
+
+
+def block(rpc, root):
+    """Where the game keeps this block of the save now, None for nowhere."""
+    for at in (0, 0x10):
+        root = int.from_bytes(rpc.read(root + at, 4), "little")
+        if not 0x08000000 <= root < 0x0C000000:
+            return None
+    return root
 
 
 def load(path, default):
@@ -129,11 +144,11 @@ class Story:
         """The stored Watch rank, 0 (E) .. 5 (S), or None if unreadable."""
         spec = self.config.get("rank") or {}
         offset = spec.get("offset")
-        if offset is None:
+        status = None if offset is None else block(self.rpc, STATUS_ROOT)
+        if status is None:
             return None
         width = spec.get("width", 1)
-        value = int.from_bytes(
-            self.rpc.read(self.container + offset, width), "little")
+        value = int.from_bytes(self.rpc.read(status + offset, width), "little")
         low, high = spec.get("range", (0, 5))
         if not low <= value <= high:
             return None
@@ -175,22 +190,22 @@ class Story:
         """Set the Watch rank, as the game's own rank-up does.
 
         Progressive Watch: the mod no longer raises the rank, the client does.
-        Two bytes moved on the one rank-up ever measured (state_offsets.json):
-        the rank itself, and three bytes along the same value plus one. Both
-        are written, so the save stays the shape the game leaves it in.
-        Returns False when the offset is unknown and nothing was written.
+        That one byte and no other, as the game's SetWatchRank (0x370868)
+        does: the byte three further on, written beside it until 2026-12-20,
+        is the number of quests done (GetQuestCompNum), which the measured
+        rank-up had moved because it was a quest.
+        Returns False when there is nowhere to write and nothing was written.
         """
         spec = self.config.get("rank") or {}
         offset = spec.get("offset")
         if offset is None or spec.get("width", 1) != 1:
             return False
+        status = block(self.rpc, STATUS_ROOT)
+        if status is None:
+            return False
         low, high = spec.get("range", (0, 5))
         value = max(low, min(high, int(value)))
-        self.rpc.write(self.container + offset, bytes([value]))
-        companion = spec.get("companion")
-        if companion is not None:
-            self.rpc.write(self.container + offset + companion,
-                           bytes([value + 1]))
+        self.rpc.write(status + offset, bytes([value]))
         return True
 
     def read(self):
