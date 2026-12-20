@@ -27,7 +27,9 @@ nobody holding their own, which independent draws would not.
 
 YSpR gives every place a Yo-kai that ENDS UP at the rank the place had. The
 two options compose: where the ranks drawn would leave a wild Yo-kai without a
-place of its rank, it trades its rank with another one (make_room).
+place of its rank, it trades its rank with another one (make_room). The 23
+Yo-kai the base game only gives in the Crank-a-kai stand in the wild too, in
+the room the others leave (encounter_reach.EXCLUSIVE_YOKAI).
 
 EVERY YO-KAI STAYS OBTAINABLE: see GIVEN_YOKAI, the legendary swap and the
 encounter draw, which gives every wild Yo-kai at least one place.
@@ -523,6 +525,15 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
              and shared_of[i] in vanilla_rank
              and shared_of[i] not in keep
              and (pool_ok is None or i in pool_ok)]
+    # The exclusive Yo-kai, met nowhere in the base game (ANT, 2026-12-20):
+    # takers like the others, but only for the room the wild ones leave.
+    guests = [i for i in sorted(kwargs.get("guests") or ())
+              if shared_of and shared_of.get(i) in vanilla_rank
+              and shared_of[i] not in keep
+              and (pool_ok is None or i in pool_ok)]
+    if known:
+        # Chippa is in the tables already, in scripted fights only
+        known = sorted(set(known) | set(guests))
     if not repopulate:
         # Only the legendary swap: a new legendary leaves the world and the
         # Yo-kai it replaced takes its place, so nothing becomes unobtainable.
@@ -686,6 +697,24 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     held_shared = {area: {shared_of.get(i) for i in held_back[area]}
                    for area in rows_of}
     stuck, missed = [], []
+    no_room = []                    # exclusive Yo-kai no place is left for
+    # The map shows a wandering party's FIRST member, the others are only met
+    # in the fight (ANT, 2026-12-20, could not find Damona: third of a party
+    # Ledballoon led). An exclusive Yo-kai leads, as long as it can.
+    leads = set()
+    if kinds is not None and guests:
+        for area in rows_of:
+            chara = [e.values[YOKAI_IN_ENC] for e in rows_of[area]]
+            for e in CfgBin(None, raw[files[area]]).by_key("ENCOUNT_TABLE"):
+                key, first = e.values[0], e.values[1]
+                if "pos" in kinds[0].get(area, {}).get(key, ()) and \
+                        (reach is None or key in reach.get(area, ())) and \
+                        first < len(chara):
+                    leads.add((area, chara[first]))
+
+    def seen_at(taker, place):
+        return taker not in guests or not leads or place in leads
+
     if kwargs.get("trade"):
         traded = make_room(
             rank_now, sorted(kwargs["trade"]), rng,
@@ -694,8 +723,11 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
                             if wild_place(area, held)
                             and t not in used[area]
                             and shared_of[t] not in held_shared[area]
-                            and fits(t, area, held)} for t in sorted(must)},
-            {p: rank for rank in places for p in places[rank]})
+                            and seen_at(t, (area, held))
+                            and fits(t, area, held)}
+             for t in sorted(must) + guests},
+            {p: rank for rank in places for p in places[rank]},
+            extra={shared_of[t] for t in guests})
         if traded:
             report(f"   YStR: {traded} more rank trade(s), so that every wild "
                    f"Yo-kai finds a place of its rank")
@@ -735,8 +767,10 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
                     return True
             return False
 
+        more = [t for t in takers if t in guests]
+        rng.shuffle(more)
         options = {}
-        for t in first:
+        for t in first + more:
             options[t] = [(area, held) for area, held in open_to
                           if t not in used[area]
                           and shared_of.get(t) not in held_shared[area]
@@ -744,6 +778,15 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
             rng.shuffle(options[t])
         left = [t for t in first if not settle(t, set(), False)]
         missed += [t for t in left if not settle(t, set(), True)]
+        # Then the exclusive ones, in what is left: a place moved along never
+        # leaves the one who had it without.
+        anywhere_for = {t: options[t] for t in more}
+        for t in more:
+            options[t] = [p for p in options[t] if seen_at(t, p)]
+        behind = [t for t in more if not settle(t, set(), False)]
+        for t in behind:
+            options[t] = anywhere_for[t]
+        no_room += [t for t in behind if not settle(t, set(), False)]
         for area, held in todo:
             pick = taken.get((area, held))
             if pick is None:
@@ -854,13 +897,16 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     if stuck:
         report(f"      {len(stuck)} place(s) left as they are for lack of "
                f"candidates of the right rank: {stuck[:4]}")
+    if guests:
+        report(f"      {len(guests) - len(no_room)}/{len(guests)} Yo-kai the "
+               f"base game only gives in the Crank-a-kai placed in the wild")
     if missed:
         report(f"      {len(missed)} Yo-kai with no place at all: {missed[:6]}")
     return {t.name: bytes(t.data) for t in tables.values()
             if t.data != t.config.raw}
 
 
-def make_room(rank_now, trade, rng, options, rank_of_place):
+def make_room(rank_now, trade, rng, options, rank_of_place, extra=()):
     """Trade ranks until every wild Yo-kai can stand somewhere, in place.
 
     Since YStR covers all 218 Yo-kai (ANT, 2026-12-20), the 38 that are never
@@ -874,7 +920,15 @@ def make_room(rank_now, trade, rng, options, rank_of_place):
     trade           who may trade (shared ids)
     options         shared id of every Yo-kai that must stand -> its places
     rank_of_place   place -> the rank it asks for
+    extra           those of `options` that stand only if there is room (the
+                    exclusive Yo-kai): served after the others, and never at
+                    the cost of one of them
     Returns the number of trades."""
+    order = sorted(options, key=lambda w: (w in extra, w))
+
+    def cost(who):
+        return sum(1 if w in extra else len(options) for w in who)
+
     def nowhere(rank):
         """The Yo-kai of this rank left without a place: a matching."""
         taken = {}
@@ -888,13 +942,16 @@ def make_room(rank_now, trade, rng, options, rank_of_place):
                     taken[place] = who
                     return True
             return False
-        return [w for w in sorted(options) if rank_now[w] == rank
+        return [w for w in order if rank_now[w] == rank
                 and not settle(w, set())]
 
     lost = {rank: nowhere(rank) for rank in sorted(set(rank_of_place.values()))}
     trades = 0
+    hopeless = set()
     for _ in range(400):
-        stuck = [(r, w) for r in sorted(lost) for w in lost[r] if w in trade]
+        stuck = [(r, w) for r in sorted(lost) for w in lost[r]
+                 if w in trade and w not in hopeless]
+        stuck = [x for x in stuck if x[1] not in extra] or stuck
         if not stuck:
             break
         rank, who = rng.choice(stuck)
@@ -904,14 +961,16 @@ def make_room(rank_now, trade, rng, options, rank_of_place):
             there = rank_now[other]
             rank_now[who], rank_now[other] = there, rank
             now = {r: nowhere(r) for r in (rank, there) if r in lost}
-            if sum(map(len, now.values())) < len(lost[rank]) + len(
+            if sum(map(cost, now.values())) < cost(lost[rank]) + cost(
                     lost.get(there, ())):
                 lost.update(now)
                 trades += 1
                 break
             rank_now[who], rank_now[other] = rank, there
         else:
-            break                    # no single trade helps: drawn again
+            if who not in extra:
+                break                # no single trade helps: drawn again
+            hopeless.add(who)
     return trades
 
 
@@ -1298,6 +1357,7 @@ def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
                                kinds=encounter_reach.load_kinds(),
                                keep_in=keep_in, pool=pool_ok,
                                chance=chances, hiding=hiding,
+                               guests=encounter_reach.EXCLUSIVE_YOKAI,
                                trade=tradable))
         for i in tradable:              # make_room may have traded some
             base.set(by_base[i], RANK_IN_BASE, rank_now[i])

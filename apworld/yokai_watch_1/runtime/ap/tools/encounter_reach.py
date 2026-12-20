@@ -123,8 +123,29 @@ def measure_kinds(romfs, encounter_files):
             "caps": {f"{k:#010x}": sorted(v) for k, v in caps.items()}}
 
 
+# The Yo-kai the base game only ever gives through the Crank-a-kai, a code or a
+# coin: befriendable, and met nowhere, given by nobody, evolved or fused from
+# nothing. YSpR puts them in the wild too (ANT, 2026-12-20: "Pandanoko,
+# Saphirnyan (et les Orenyan en generale)... les yokais qu'on a que au Bingo
+# Kai qui nous servent normalement a ouvrir le sceau gilgaros" - eight of them
+# ARE Gilgaros' seal). Their own places, the machine's, stay as they are.
+# test_fixes.py measures the list again.
+EXCLUSIVE_YOKAI = {
+    0x274A9B9F: "Corptain", 0x157CF91D: "Cruncha", 0x3F93C0E9: "Skranny",
+    0x2EBE8B22: "Frostail", 0x93A55B0D: "Bruff", 0xED3217E3: "Robonyan",
+    0x9A352775: "Goldenyan", 0x8A3DBEA4: "Damona", 0xAA21976B: "Hungramps",
+    0x442FF647: "Grainpa", 0x88F8D415: "Chippa", 0xFBF14CD9: "Auntie Heart",
+    0x5F72795F: "Count Cavity", 0x316E7888: "Awevil", 0x6A4DB301: "Skreek",
+    0x942F2739: "Eterna", 0x6D441BDD: "Pandanoko", 0xF9B7F280: "Shad. Venoct",
+    0x743B4659: "Sapphinyan", 0xE4845BC8: "Emenyan", 0x93836B5E: "Rubinyan",
+    0xA51E453D: "Topanyan", 0x033C76CF: "Dianyan",
+}
+
+
 def load_kinds():
-    """(tags: area -> {table key: set}, caps: script id -> set), or None."""
+    """(tags: area -> {table key: set}, caps: script id -> set), or None.
+    The exclusive Yo-kai wander: their field model and their motions are the
+    files every wanderer has. Nothing shows they can hide, so they do not."""
     try:
         with open(KINDS, encoding="utf-8") as f:
             raw = json.load(f)
@@ -133,6 +154,8 @@ def load_kinds():
     tags = {a: {int(k, 16): set(v) for k, v in t.items()}
             for a, t in raw["tags"].items()}
     caps = {int(k, 16): set(v) for k, v in raw["caps"].items()}
+    for script in EXCLUSIVE_YOKAI:
+        caps.setdefault(script, set()).add("pos")
     return tags, caps
 
 

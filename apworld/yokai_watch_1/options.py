@@ -60,6 +60,12 @@ class YokaiSpawnRandomizer(DefaultOnToggle):
 
     The crosswalk fight (cross on a red light ten times) also puts up
     another Yo-kai than Snartle.
+
+    The 23 Yo-kai the base game only gives in the Crank-a-kai (Pandanoko,
+    Sapphinyan and the other gem cats, Gilgaros' seal...) can stand in the
+    wild too, in the room the others leave: all of them with the Status
+    Randomizer's Rank, about 16 without it. The Crank-a-kai itself does not
+    change.
     """
 
     display_name = "Yo-kai Spawn Randomizer"

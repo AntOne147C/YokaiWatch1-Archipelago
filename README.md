@@ -272,7 +272,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - with `evolution_randomization` on pairs, every Yo-kai never met in the wild is the evolved form of one
   you can meet, so no Yo-kai is out of reach;
 - Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
-  holds filler (Yokai spots and Crank-a-kai aren't randomized at all);
+  holds filler (Yokai spots and Crank-a-kai aren't randomized at all). With YSpR, a Yo-kai of the
+  Crank-a-kai that stands in the wild counts like any other;
 - nor does the **crosswalk fight**, though you can befriend its Yo-kai: cross on a red light ten
   times (without pressing the button) and it attacks - Snartle in the base game, another Yo-kai with
   the Spawn Randomizer.
@@ -350,7 +351,7 @@ own patch gives you the right game.
 | Option | Default | Description |
 |---|---|---|
 | `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are traded one for one between the 218 Yo-kai you can befriend; each tribe is drawn freely among the eight. An empty list turns YStR off. Details: [What YStR changes](#what-ystr-changes). |
-| `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
+| `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The 23 Yo-kai of the Crank-a-kai can be met too, see [Crank-a-kai Yo-kai in the wild](#crank-a-kai-yo-kai-in-the-wild). The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
 | `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). A Yo-kai never met in the wild always evolves from one you can meet, so every Yo-kai can be had. With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
 | `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
@@ -374,6 +375,26 @@ gives. A Yo-kai that goes from rank S to rank E hits as hard as before.
 
 **With YSpR on, nobody is lost:** a wild Yo-kai whose new rank has no place left for it trades ranks once
 more, so every wild Yo-kai still stands somewhere.
+
+#### Crank-a-kai Yo-kai in the wild
+
+In the base game, 23 Yo-kai only come from the Crank-a-kai or a code. With YSpR on, they can **wander the maps**
+like the others, and you can befriend them there:
+
+- **Pandanoko**, and the five gem cats: **Sapphinyan, Emenyan, Rubinyan, Topanyan, Dianyan**;
+- the eight Yo-kai of **Gilgaros' seal**: Cruncha, Frostail, Goldenyan, Damona, Auntie Heart, Count Cavity,
+  Eterna, Shad. Venoct;
+- Corptain, Skranny, Bruff, Robonyan, Hungramps, Grainpa, Chippa, Awevil, Skreek.
+
+They only take the room the wild Yo-kai leave, so nobody else loses a place:
+
+- with the `Rank` of YStR, **all 23** stand somewhere (but the few that `legendary_randomizer` may turn into
+  legendaries: those come from their seal);
+- without it, **about 16** do: the base game has few places for rank S Yo-kai. With `evolution_randomization` on
+  pairs, the others evolve from a Yo-kai you can meet.
+
+They wander, each at the head of a group somewhere, so you can see them on the map (the map only shows the
+first Yo-kai of a group). They never hide in a tree or under a car. The Crank-a-kai itself keeps its prizes.
 
 **Who is left out:** the bosses and the base game's five legendary Yo-kai (Shogunyan, Komashura, Dandoodle,
 Elder Bloom, Gilgaros) are not touched by YStR.
