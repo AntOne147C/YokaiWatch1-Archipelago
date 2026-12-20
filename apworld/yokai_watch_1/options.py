@@ -227,6 +227,9 @@ class RandomizeWarp(Toggle):
     the Yo-kai by its gate takes you back out, and Mount Wildwood's lift,
     which runs from chapter 11, goes somewhere else. Turns Mirapo on First
     Visit and the Mirapo Warp Button on: Help is the way home from anywhere.
+    The Shack Key only opens the shack of Prayer's Peak Tunnel, and Dad's
+    Papers the train: a door that leads to the Infinite Inferno or Downtown
+    asks for neither.
 
     Every place a door takes you to in logic has a way back home on foot,
     and the hints of a check name the doors from your house to it.
@@ -242,7 +245,8 @@ class AreaInLogicFromChapter(Range):
     through places already expected. 0: each place in its own chapter; 11:
     everything as soon as a door leads there. The game itself lets you go
     anywhere from chapter 2. The festival's stands always wait for chapter
-    9, and the Talisman Man's for his quest.
+    9, and the Talisman Man's for his quest. The school is open by day; by
+    night it always waits for chapter 9 and the School Keys.
     """
 
     display_name = "Area in logic from Chapter"

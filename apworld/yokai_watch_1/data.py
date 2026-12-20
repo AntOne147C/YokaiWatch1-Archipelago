@@ -622,8 +622,6 @@ NEEDS = {
     'Nom Burger : 3rd slot': ["Dad's Papers"],
     "Strange Doc's Shop : 1st slot": ["Dad's Papers"],
     "Strange Doc's Shop : 2nd slot": ["Dad's Papers"],
-    'Quest Completed - "Chickens Take Flight!"': ['School Keys'],
-    'Quest Completed - "School Pranks"': ['School Keys'],
     'Quest Completed - "The Giant Huchen"': ['Fishing Rod'],
     'Quest Completed - "Officer Slacker"': ["Dad's Papers"],
     'Quest Completed - "Hyper Hide-and-Seek"': ["Dad's Papers"],

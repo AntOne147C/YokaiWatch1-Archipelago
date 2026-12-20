@@ -33,6 +33,7 @@ import inventory  # noqa: E402
 import medallium  # noqa: E402
 import scriptheap  # noqa: E402
 import state  # noqa: E402
+import teleport  # noqa: E402
 import whereami  # noqa: E402
 
 _MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
@@ -476,6 +477,10 @@ PULSE_ALLOWED = False
 # A Death Link is taken by the field within a frame or two; still armed after
 # this long, it is put down and tried again at the next walk (2026-12-19).
 DEATH_TAKE = 1.0
+# /tp: given up when the player has not walked within this long; the arrival
+# is waited for (an older mod first shows "You lost...", to be closed).
+TP_WAIT = 60.0
+TP_ARRIVE = 60.0
 # The defeat counter rises within this long of the battle's last sight.
 BATTLE_RECENT = 120.0
 # 2026-12-04 (ANT): a second Terror Time Trap cut the first short - taken a
@@ -1247,6 +1252,9 @@ class Client:
                 self._notice_busy = data.get("notice_busy_flag")
                 self._trap_flags = (data.get("trap_flag"),
                                     data.get("trap_kind_flag"))
+                # /tp: the flag that keeps "You lost..." quiet (AP_Warp's
+                # "menu asked for")
+                self._quiet_flag = (data.get("warp_stage_flags") or [None])[0]
                 self._terror_maps = set(data.get("terror_maps") or ())
                 # None: a death_maps.json from before 2026-12-05, no limit
                 self._time_maps = (set(data["time_maps"])
@@ -1255,6 +1263,7 @@ class Client:
                 self._death_maps, self._death_flags = [], (None, [])
                 self._notice_flag = self._notice_busy = None
                 self._trap_flags, self._terror_maps = (None, None), set()
+                self._quiet_flag = None
         return self._death_maps
 
     def player_block(self):
@@ -1462,8 +1471,10 @@ class Client:
             if not self.player_walking(now) or self.ally_hp(spec) \
                     or self.story.flag(PULSE_FLAG) \
                     or getattr(self, "notice_step", None) is not None \
-                    or getattr(self, "trap_step", None) is not None:
-                # a cutscene, a menu, a battle, Terror Time, a bubble, a trap
+                    or getattr(self, "trap_step", None) is not None \
+                    or getattr(self, "tp_step", None) is not None:
+                # a cutscene, a menu, a battle, Terror Time, a bubble, a
+                # trap, a /tp on its way
                 if not getattr(self, "death_wait_said", False):
                     self.death_wait_said = True
                     print("   Death Link: it waits until you walk (no "
@@ -1497,6 +1508,7 @@ class Client:
         moment, a save made with it on): put it out before the game plays a
         death nobody sent."""
         if getattr(self, "death_step", None) is not None \
+                or getattr(self, "tp_step", None) is not None \
                 or self.story is None or not self.may_write():
             return
         self.death_maps()
@@ -1519,6 +1531,107 @@ class Client:
         self.drop_stray_death()
         if self.death_pending and self.may_write() and self.suffer_death():
             self.death_pending = None
+
+    # -- /tp (2026-12-20) ----------------------------------------------------
+    #
+    # ANT: "a debug tool in the client, /tp: type the name of a zone and one is
+    # teleported to its main door (or the warp's number if given)". The jump
+    # is the Death Link's: the return point holds the door's arrival point
+    # (teleport.py, from the game's own doors) and the map's number is the
+    # target's, not the one the player is on. Same cautions: armed only while
+    # the player walks, out of battles and Terror Time, put down if not taken.
+
+    def teleport_to(self, text):
+        """Ask for a jump; the lines to show."""
+        try:
+            got = teleport.parse(text)
+        except Exception as error:
+            return [f"/tp: the list of places cannot be read ({error})"]
+        if isinstance(got, list):
+            return got
+        if self.rpc is None or self.story is None or self.slot_number is None:
+            return ["/tp: connect to the room and load your save first"]
+        if getattr(self, "tp_step", None) == 0:
+            return ["/tp: the last one is leaving, wait a second"]
+        area, _number, at, label = got
+        if area not in self.death_maps():
+            return [f"/tp: the installed mod cannot go to {label}"]
+        self.tp_want = (area, at, label)
+        self.tp_asked_at = time.monotonic()
+        return [f"/tp: {label} - walk a few steps in the game and you leave"]
+
+    def run_teleport(self):
+        """Once a tick: arm the jump asked for, then see it taken."""
+        want = getattr(self, "tp_want", None)
+        step = getattr(self, "tp_step", None)
+        if self.story is not None and self.may_write() \
+                and getattr(self, "tp_swept", None) is not self.story:
+            # once a save: a jump left armed by a client closed right then
+            self.tp_swept = self.story
+            self.drop_stray_death()
+        if (want is None and step is None) or self.story is None:
+            return
+        maps = self.death_maps()
+        flag, index_flags = self._death_flags
+        quiet = getattr(self, "_quiet_flag", None)
+        now = time.monotonic()
+        try:
+            if step == 0:                         # armed
+                if not self.story.flag(flag):
+                    self.tp_step, self.tp_left_at = 1, now
+                    journal.note(f"/tp taken in {self.map_said()}: to "
+                                 f"{self.tp_to[2]}")
+                elif now - self.tp_at > DEATH_TAKE \
+                        or not self.player_walking(now):
+                    self.story.set_flag(flag, False)
+                    if quiet is not None:
+                        self.story.set_flag(quiet, False)
+                    self.tp_want, self.tp_step = self.tp_to, None
+                    self.walk_since = None
+                return
+            if step == 1:                         # taken: the arrival
+                here = self.current_map()
+                if here == self.tp_to[0] and now - self.tp_left_at > 1:
+                    print(f"   /tp: arrived, {self.tp_to[2]}")
+                elif now - self.tp_left_at <= TP_ARRIVE:
+                    return
+                else:
+                    print(f"   /tp: {self.tp_to[2]} not reached")
+                    journal.note(f"/tp: {self.tp_to[2]} not reached, still in "
+                                 f"{here}")
+                # an older mod does not put it out itself
+                if quiet is not None:
+                    self.story.set_flag(quiet, False)
+                self.tp_step = None
+                return
+            if now - self.tp_asked_at > TP_WAIT:
+                self.tp_want = None
+                print("   /tp given up: no walking seen (a menu, a cutscene, "
+                      "a battle or Terror Time?). Type it again.")
+                return
+            if not self.may_write() or not self.player_walking(now) \
+                    or any(getattr(self, k, None) is not None for k in
+                           ("death_step", "notice_step", "trap_step")):
+                return
+            spec = self.death_spec()
+            if (spec and self.ally_hp(spec)) or self.story.flag(PULSE_FLAG) \
+                    or getattr(self, "terror_since", None) is not None:
+                return
+            area, at, _label = want
+            self.rpc.write(self.player_block() + RETURN_POINT,
+                           zlib.crc32(area.encode()).to_bytes(4, "little")
+                           + struct.pack("<4f", *at))
+            number = maps.index(area) + 1
+            for bit, index in enumerate(index_flags):
+                self.story.set_flag(index, bool(number >> bit & 1))
+            if quiet is not None:
+                self.story.set_flag(quiet, True)
+            self.tp_to, self.tp_want = want, None
+            self.tp_step, self.tp_at = 0, now
+            self.story.set_flag(flag, True)
+        except Exception as error:
+            print(f"  /tp failed: {error}")
+            self.tp_want = self.tp_step = None
 
     # -- Item notices (2026-11-28) ------------------------------------------
     #
@@ -1603,6 +1716,7 @@ class Client:
                 or self.story is None or not self.may_write()
                 or self.death_pending
                 or getattr(self, "death_step", None) is not None
+                or getattr(self, "tp_step", None) is not None
                 or getattr(self, "trap_step", None) is not None):
             return False
         now = time.monotonic()
@@ -1801,6 +1915,7 @@ class Client:
         if now < getattr(self, "trap_retry_at", 0):
             return False
         if self.death_pending or getattr(self, "death_step", None) is not None \
+                or getattr(self, "tp_step", None) is not None \
                 or getattr(self, "notice_step", None) is not None \
                 or getattr(self, "notices", None):
             return False              # its bubble first, then the trap
@@ -2573,6 +2688,9 @@ class Client:
         prev, self._warp_prev = getattr(self, "_warp_prev", None), name
         if not getattr(self, "warp_links", None) or not prev or prev == name:
             return
+        if getattr(self, "tp_step", None) is not None \
+                and name == self.tp_to[0]:
+            return                        # /tp, not a door
         seen = getattr(self, "warp_seen", None)
         if seen is None:
             seen = self.warp_seen = self.load_warp_seen()
@@ -3598,6 +3716,7 @@ class Client:
         self.show_notice()
         self.watch_terror()
         self.run_trap()
+        self.run_teleport()
         self.watch_befriends()
         self.note_field_poll()
         self.watch_script_heap()

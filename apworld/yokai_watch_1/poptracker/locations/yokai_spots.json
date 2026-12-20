@@ -6657,7 +6657,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0"
+              "^$yokai|t103d35|0,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6668,7 +6668,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0"
+              "^$yokai|t103d35|0,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6679,7 +6679,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0"
+              "^$yokai|t103d35|0,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6690,7 +6690,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0"
+              "^$yokai|t103d35|0,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6721,7 +6721,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,rank_d,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0,rank_d"
+              "^$yokai|t103d35|0,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6732,7 +6732,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,rank_d,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0,rank_d"
+              "^$yokai|t103d35|0,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6743,7 +6743,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,rank_d,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0,rank_d"
+              "^$yokai|t103d35|0,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -6754,7 +6754,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_4,rank_d,old_mansion_key,$doors_off",
-              "^$yokai|t103d35|0,rank_d"
+              "^$yokai|t103d35|0,rank_d,old_mansion_key"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -7964,7 +7964,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d13|0,dad_s_papers"
+              "^$yokai|t104d13|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -7975,7 +7975,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d13|0,dad_s_papers"
+              "^$yokai|t104d13|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -7986,7 +7986,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d13|0,dad_s_papers"
+              "^$yokai|t104d13|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -7997,7 +7997,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d13|0,dad_s_papers"
+              "^$yokai|t104d13|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -8125,7 +8125,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d11|0,dad_s_papers"
+              "^$yokai|t104d11|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -8136,7 +8136,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d11|0,dad_s_papers"
+              "^$yokai|t104d11|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -8147,7 +8147,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d11|0,dad_s_papers"
+              "^$yokai|t104d11|0"
             ],
             "visibility_rules": [
               "medallium_sanity"
@@ -8158,7 +8158,7 @@
             "item_count": 1,
             "access_rules": [
               "chapter_6,dad_s_papers,$doors_off",
-              "^$yokai|t104d11|0,dad_s_papers"
+              "^$yokai|t104d11|0"
             ],
             "visibility_rules": [
               "medallium_sanity"

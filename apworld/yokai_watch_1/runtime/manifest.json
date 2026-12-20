@@ -1,5 +1,5 @@
 {
- "version": "70ae4bbaff59f246",
+ "version": "3448ac9c3969cce6",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -20,6 +20,7 @@
   "ap/client/scriptheap.py",
   "ap/client/sellprice.py",
   "ap/client/state.py",
+  "ap/client/teleport.py",
   "ap/client/whereami.py",
   "ap/tools/arc0.py",
   "ap/tools/arc0_pack.py",
@@ -62,6 +63,7 @@
   "ap/research/shop_locations.json",
   "ap/research/state_flags.json",
   "ap/research/state_offsets.json",
+  "ap/research/tp_spots.json",
   "ap/research/watch_zones.json",
   "ap/research/waterway_regions.json",
   "ap/research/yokai_model.json"

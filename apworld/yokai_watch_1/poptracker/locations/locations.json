@@ -2440,7 +2440,8 @@
             "name": "Item from Q-\"Toy Nabber\" Cheeksqueek",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|92"
+              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "$doors_on,chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,^$door_too|92"
             ]
           }
         ],
@@ -2651,7 +2652,8 @@
             "name": "Quest Completed - \"Officer Slacker\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|732"
+              "chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "$doors_on,chapter_6,rank_d,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,^$door_too|732"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -2828,14 +2830,16 @@
             "name": "Item from Tantroni",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|109"
+              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "$doors_on,chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,^$door_too|109"
             ]
           },
           {
             "name": "Quest Completed - \"Hyper Hide-and-Seek\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|737"
+              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "$doors_on,chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,^$door_too|737"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -2845,7 +2849,8 @@
             "name": "Quest Completed - \"Crane-Game Mania\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|741"
+              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "$doors_on,chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,^$door_too|741"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -6794,7 +6799,7 @@
             "name": "Quest Completed - \"Chickens Take Flight!\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_3,photo_of_amy,school_keys,^$door_too|707"
+              "chapter_3,photo_of_amy,^$door_too|707"
             ],
             "visibility_rules": [
               "quest_sanity"
@@ -6819,7 +6824,7 @@
             "name": "Quest Completed - \"School Pranks\"",
             "item_count": 1,
             "access_rules": [
-              "chapter_3,photo_of_amy,school_keys,composer_portrait,frog_anatomy,yo_kai_guide,thermometer,^$door_too|708"
+              "chapter_3,photo_of_amy,composer_portrait,frog_anatomy,yo_kai_guide,thermometer,^$door_too|708"
             ],
             "visibility_rules": [
               "quest_sanity"

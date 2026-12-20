@@ -16,6 +16,8 @@ Commands, in the window's input box:
     /game                  re-attach to Azahar and the save that is loaded
     /patch <file>           install a .apyw1 (no argument: a file dialog)
     /installed             which patch is installed, and where things are
+    /warps <folder>        the door spoiler (no argument: the output folder)
+    /tp <place> <door>     debug: go to a place (its main door, or that one)
 
 The two connections are kept apart on purpose. The room is Archipelago's to
 manage, and it reconnects on its own; the emulator is ours, and it comes and
@@ -64,6 +66,9 @@ except ModuleNotFoundError:
 
 from CommonClient import (ClientCommandProcessor, CommonContext, get_base_parser,
                           gui_enabled, logger, server_loop)
+# a command that takes a path gets its text as typed: the ordinary split eats
+# the backslashes of a Windows path
+from MultiServer import mark_raw
 
 
 def game_side_folder():
@@ -154,9 +159,10 @@ class YW1CommandProcessor(ClientCommandProcessor):
         self.ctx.waiting_said = False
         self.output("reconnecting to the game...")
 
-    def _cmd_patch(self, *path: str):
+    @mark_raw
+    def _cmd_patch(self, path: str = ""):
         """Install a .apyw1. Without an argument, opens a file dialog."""
-        chosen = " ".join(path).strip().strip('"')
+        chosen = path.strip().strip('"')
         if not chosen:
             try:
                 chosen = Utils.open_filename(
@@ -182,19 +188,39 @@ class YW1CommandProcessor(ClientCommandProcessor):
         for line in self.ctx.spots_report(name):
             self.output(line)
 
-    def _cmd_warps(self):
+    @mark_raw
+    def _cmd_warps(self, folder: str = ""):
         """Randomize Warp: write the door spoiler, two text files - every
-        shuffled door and where it lands, and the ones already walked."""
+        shuffled door and where it lands, and the ones already walked - in
+        Archipelago's output folder, or in the folder given (created if it
+        does not exist; a name alone goes inside the output folder)."""
         try:
-            folder = Utils.user_path("output")
+            output = Utils.user_path("output")
         except Exception:
-            folder = os.path.join(game_side_folder(), "warp_spoilers")
-        got = self.ctx.warp_spoiler(folder)
+            output = os.path.join(game_side_folder(), "warp_spoilers")
+        chosen = os.path.expandvars(os.path.expanduser(
+            folder.strip().strip('"').strip()))
+        # a full path stands on its own, anything else starts at output
+        where = os.path.normpath(os.path.join(output, chosen))
+        try:
+            got = self.ctx.warp_spoiler(where)
+        except OSError as error:
+            self.output(f"cannot write in {where}: {error}")
+            return
         if isinstance(got, str):
             self.output(got)
             return
         for path in got:
             self.output(f"written: {path}")
+
+    @mark_raw
+    def _cmd_tp(self, place: str = ""):
+        """Debug: teleport to a place's main door, or to the door whose
+        number follows (/tp Downtown Springdale 12). /tp list names every
+        place. It ignores the logic and the story: it can take you where you
+        are not meant to be yet."""
+        for line in self.ctx.teleport_to(place):
+            self.output(line)
 
     def _cmd_goal(self):
         """Where the goal stands: the boss, the Medallium, the Goal Items

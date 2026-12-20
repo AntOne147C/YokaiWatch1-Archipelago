@@ -118,8 +118,11 @@ local function walk(far, night, chapter, rank, held)
     end
     local open = {}
     for m, map in ipairs(D.maps) do
-        if far then
-            open[m] = all_held(map.hard, held)
+        if night and map.late then
+            -- the school: the game shuts it at night until its own chapter
+            open[m] = map.late <= chapter and all_held(map.late_needs, held)
+        elseif far then
+            open[m] = true
         else
             open[m] = math.max(1, map.chapter - W.offset) <= chapter
                 and all_held(map.needs, held)
@@ -273,6 +276,11 @@ function doors_off()
     return WARPS == nil and 1 or 0
 end
 
+-- $doors_on: the seed shuffles them
+function doors_on()
+    return WARPS ~= nil and 1 or 0
+end
+
 -- ^$door|<check>: a chest or a shop line, whose place is its whole rule
 function door(id)
     if WARPS == nil then
@@ -296,6 +304,12 @@ local function yokai_ok(got, p, night)
     return either(got, p)
 end
 
+-- met by night only: says the rule, or the school, empty by day
+local function by_night(map, night)
+    local m = WARP_DATA.maps[WARP_DATA.map[map] or 0]
+    return night == "1" or (m ~= nil and m.late ~= nil)
+end
+
 -- ^$yokai|<map>|<1 at night only>: one of the map's Yo-kai places
 function yokai(map, night)
     local p = WARP_DATA.yokai[map]
@@ -304,7 +318,7 @@ function yokai(map, night)
     elseif p == nil then
         return area(map, night)
     end
-    return level(yokai_ok, p, night == "1")
+    return level(yokai_ok, p, by_night(map, night))
 end
 
 local function area_ok(got, m, night)
@@ -314,12 +328,17 @@ local function area_ok(got, m, night)
     return on_map(got, m) == true
 end
 
--- ^$area|<map>|<1 at night only>: the map at all (bugs, fish)
+-- ^$area|<map>|<1 at night only>: the map at all (bugs, fish), or the part of
+-- it they are in
 function area(map, night)
     if WARPS == nil then
         return NONE
     end
-    return level(area_ok, WARP_DATA.map[map], night == "1")
+    local part = WARP_DATA.creatures[map]
+    if part then
+        return level(yokai_ok, part, by_night(map, night))
+    end
+    return level(area_ok, WARP_DATA.map[map], by_night(map, night))
 end
 
 -- ^$area_too|<map>: a boss, the map it stands on on top of its own rule

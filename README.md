@@ -249,6 +249,8 @@ it was.
 - **Key items**: keys, badges and the other story items open the places and story steps they open
   in the base game.
 - **Night**: places and Yo-kai that only appear at night are in logic once night is open.
+- **The school**: open by day without any key (School Pranks, Chickens Take Flight!). At night, its
+  chests and its Yo-kai wait for the **School Keys** and chapter 9.
 - **Bicycle and Fishing Rod**: the bicycle works only while you have the item. Fishing needs the
   Fishing Rod in your bag, and nothing else: with it you can fish from chapter 1. Without it a
   fishing spot only shows the game's "assuming you have a fishing rod" bubble.
@@ -268,7 +270,10 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
   Watch rank D opens his door too, but that way is out of logic;
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
 - the **Infinite Inferno** needs the **Shack Key** and counts after the ending; with the key you can
-  enter it from chapter 4 (Blossom Heights), out of logic, and PopTracker shows it that way;
+  enter it from chapter 4 (Blossom Heights), out of logic, and PopTracker shows it that way. With
+  `randomize_warp` the key only opens the shack of Prayer's Peak Tunnel, where the Inferno's usual
+  entrance is: a door that leads straight to the Inferno asks for no key. In the same way,
+  **Dad's Papers** only open the train: a door that leads to Downtown asks for nothing;
 - with `evolution_randomization` on pairs, every Yo-kai never met in the wild is the evolved form of one
   you can meet, so no Yo-kai is out of reach;
 - Yokai spots and the Crank-a-kai do not count: an entry only reachable that way only
@@ -430,7 +435,7 @@ The Exporb and Doll descriptions in the menus show the real amounts for your see
 | Option | Default | Description |
 |---|---|---|
 | `randomize_warp` | off | Shuffles the doors between maps: a door leads to another place, and the door there leads back. Shops, houses, back alleys, the waterway, the dungeons' main entrances, the Old Mansion's two back doors and the streets' ways out all mix. Not shuffled: the floors of one building, the inside of a dungeon, your own house to Uptown (the other child's is shuffled) and the train. Yo-kai World's lift is a door like the others: another door may lead to Yo-kai World, the Yo-kai by its gate takes you back out, and Mount Wildwood's lift, which runs from chapter 11, goes somewhere else. Its three Oni guard their gates in every chapter: talk to each to go on. Every place a door takes you to in logic has a way back home on foot. Turns `mirapo_first_visit` and `mirapo_warp_button` on: Help is the way home from anywhere. The hints of a check name the doors from your house to it ("route: Uptown Springdale door 2 -> ..."). |
-| `area_in_logic_from_chapter` | 1 | 0–11. How many chapters before the base game a place is in logic. A place the base game opens in chapter C is expected from chapter C minus this (never before chapter 2). 0: each place in its own chapter; 11: everything as soon as a door leads there. Two kinds of stands are not there before an event, so they keep it whatever this says: the festival's on Mount Wildwood (chapter 9) and the Talisman Man's (chapter 4, once his quest is done). |
+| `area_in_logic_from_chapter` | 1 | 0–11. How many chapters before the base game a place is in logic. A place the base game opens in chapter C is expected from chapter C minus this (never before chapter 2). 0: each place in its own chapter; 11: everything as soon as a door leads there. Two kinds of stands are not there before an event, so they keep it whatever this says: the festival's on Mount Wildwood (chapter 9) and the Talisman Man's (chapter 4, once his quest is done). The school is open by day, and by night the game shuts it until chapter 9 whatever this says. |
 
 ### Traps
 
@@ -1095,7 +1100,8 @@ Type these in the client window's input box:
 | `/game` | Attach again to Azahar and the save that is loaded. |
 | `/installed` | Show which patch is installed and where the game and the mod are. |
 | `/spots` | With Medallium Sanity: list the Yo-kai spots of the map you are on (trees, cars, wandering...), the Medallium check each one's Yo-kai holds in this seed, and which are done. PopTracker shows the same as a big "Yo-kai" dot in the top-left corner of each map. |
-| `/warps` | With `randomize_warp`: write the door spoiler, two text files (every shuffled door and where it lands, and the doors already walked). |
+| `/warps [folder]` | With `randomize_warp`: write the door spoiler, two text files (every shuffled door and where it lands, and the doors already walked). Without a folder they go into Archipelago's `output` folder; with one (`/warps C:\My folder`, created if it does not exist) they go there. A name alone (`/warps spoilers`) is a folder inside `output`. |
+| `/tp <place> [door]` | Debug tool: teleports you to a place's main door, or to the door whose number you add (`/tp Downtown Springdale`, `/tp Downtown Springdale 12`). Walk a few steps in the game and you leave. The numbers are the ones of `/warps` and the hints; a wrong number lists the place's doors, `/tp list` every place. It ignores the logic and the story, so it can put you somewhere you are not meant to be yet: save first. |
 | `/goal` | Where the goal stands: each boss, the Medallium count, the Goal Items collected. |
 | `/actual_save` | Make the save loaded in the game this seed's save, even one played with another seed (the client otherwise refuses it). What that save has already done does not count as checks. Save in game afterwards to keep it. |
 

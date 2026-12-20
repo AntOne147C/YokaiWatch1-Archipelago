@@ -590,6 +590,12 @@ class YokaiWatchWorld(World):
             event.place_locked_item(YokaiWatchItem(
                 f"{label} goal", ItemClassification.progression, None,
                 self.player))
+            if goal == "wobblewok":
+                # he stands at the bottom of the Infinite Inferno, which
+                # nothing asked for here before (2026-12-20)
+                row = next(r for r in BOSSES.values()
+                           if r[1] in GOAL_BOSSES[goal])
+                event.access_rule = self.boss_rule(row[4], row[5], row[0])
             region.locations.append(event)
             self.goal_events.append(f"{label} goal")
 
@@ -959,8 +965,9 @@ class YokaiWatchWorld(World):
         # SV Snaggerjag, so SV Snaggerjag's page is in logic as Slimamander
         # was. Everything but the id and the page comes from that fight.
         bosses = dict(BOSSES)
+        by_page = {row[1]: row for row in BOSSES.values()}
+        place = {name: row[0] for name, row in BOSSES.items()}
         if self.boss_plan:
-            by_page = {row[1]: row for row in BOSSES.values()}
             pages = BOSS_RANDO["pages"]
             for name, row in BOSSES.items():
                 fight = next((f for f, b in self.boss_plan.items()
@@ -968,6 +975,7 @@ class YokaiWatchWorld(World):
                 there = by_page.get(pages.get(fight)) if fight else None
                 if there is not None:
                     bosses[name] = row[:2] + there[2:]
+                    place[name] = there[0]
         goal_pages = set(GOAL_BOSSES.get(self.goal_boss(), ()))
         goal_region = regions.get(GOAL_CHAPTER, regions[order[-1]])
         optional = sorted(n for n, b in bosses.items() if b[3] == "optional")
@@ -987,17 +995,34 @@ class YokaiWatchWorld(World):
                 target = next(c for c, r in regions.items()
                               if r is goal_region)
             location = YokaiWatchLocation(player, name, code, regions[target])
-            if items or watch:
-                location.access_rule = (
-                    lambda state, i=items, w=watch:
-                    state.has_all(i, player)
-                    and state.has(WATCH_ITEM, player, w))
+            rule = self.boss_rule(items, watch, place[name]
+                                  if kind == "optional" else None)
+            if rule is not None:
+                location.access_rule = rule
             filler_only = (page in goal_pages or kind == "filler"
                            or name in drawn)
             if filler_only:
                 location.progress_type = LocationProgressType.EXCLUDED
             regions[target].locations.append(location)
             self.boss_locations[name] = (page, filler_only)
+
+    def boss_rule(self, items, watch, place=None):
+        """what a boss's fight asks for, None for nothing. Randomize Warp: an
+        optional one (`place`, its id in the door model) is walked to on the
+        seed's doors, and a key that only opens a door on the base game's way
+        (the Infinite Inferno's Shack Key) is that door's business (ANT,
+        2026-12-20)"""
+        player = self.player
+        if self.warp_graph is not None and place is not None:
+            roads = warp_data()["road_keys"]
+            own = tuple(i for i in items if i not in roads)
+            return lambda state: (state.has_all(own, player)
+                                  and state.has(WATCH_ITEM, player, watch)
+                                  and self.warp_check(state, place))
+        if not items and not watch:
+            return None
+        return lambda state: (state.has_all(items, player)
+                              and state.has(WATCH_ITEM, player, watch))
 
     NIGHT_CHAPTER = 5       # night opens once chapter 4 is finished
 
@@ -1136,12 +1161,22 @@ class YokaiWatchWorld(World):
                 b is None or self.medal_ok(state, b, every, depth + 1))
         return False
 
+    def yokai_needs(self, area) -> tuple:
+        """the items meeting a map's Yo-kai asks for beyond the way there.
+        Randomize Warp: the keys of a map the door model has are its business
+        (a door's, a place's by night), but for the Old Mansion's attic"""
+        if self.warp_graph is not None:
+            base = area.split("@", 1)[0]
+            if warp_data()["lifts"].get(base, base) in self.warp_graph.maps:
+                return tuple(warp_data()["yokai_needs"].get(base, ()))
+        return tuple(MAP_NEEDS.get(area, ()))
+
     def route_ok(self, state, path) -> bool:
         """One ("route", map, Watch count, night) path of an entry, in
         logic in this state"""
         player = self.player
         _kind, area, watch, night = path
-        if not state.has_all(MAP_NEEDS.get(area, ()), player):
+        if not state.has_all(self.yokai_needs(area), player):
             return False
         if self.warp_graph is not None:
             # Randomize Warp: one of the map's Medallium places on the
@@ -1387,10 +1422,14 @@ class YokaiWatchWorld(World):
         # Quest Sanity: a quest's check also wants the key items the quest
         # takes back. Off, the quest is the game's own and asks nothing here
         # (QUEST_ITEMS are not progression then, and a state never holds them).
+        # Randomize Warp: a key of the base game's road (the train's papers)
+        # is not the check's (ANT, 2026-12-20)
+        roads = set(warp_data()["road_keys"]) if self.warp_graph is not None             else ()
         quest_needs = QUEST_NEEDS if self.options.quest_sanity.value else {}
         for name in sorted(set(NEEDS) | set(WATCH_RULES) | set(quest_needs)):
             needed = tuple(dict.fromkeys(
-                list(NEEDS.get(name, ())) + list(quest_needs.get(name, ()))))
+                [i for i in NEEDS.get(name, ()) if i not in roads]
+                + list(quest_needs.get(name, ()))))
             pairs = tuple(WATCH_RULES.get(name, ()))
             target = name
             if name in self.vanilla_places:

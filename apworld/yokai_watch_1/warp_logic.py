@@ -19,7 +19,9 @@ each at its place, a story lock at its rank; a quest's checks want every
 step. On top of that, for a seed (ANT, 2026-12-13): a map is walked only
 once its chapter is in logic, its base-game chapter minus the YAML's
 "Area in logic from Chapter" (never below 1; chapter 1 itself is the base
-game's own), and only with the items no way into it goes without.
+game's own), and only with the items no way into it goes without. The school
+is two places (ANT, 2026-12-20): open by day, and by night shut by the game
+until its own chapter, whatever the YAML says, its keys asked for.
 """
 RANKS = "EDCBAS"
 OLD_MANSION_KEY = "Old Mansion Key"
@@ -142,6 +144,7 @@ class Graph:
         self.items = set(i for v in self.items_of.values() for i in v)
         for v in self.maps.values():
             self.items |= set(v["needs"])
+            self.items |= set(v.get("night", {}).get("needs", ()))
         for v in self.gates.values():
             self.items |= set(v)
         # a door the mod gates by an item (the museum's, the Museum Ticket)
@@ -183,6 +186,7 @@ class Graph:
             for i in ids:
                 self.quest_of[i] = n
         self.medal = data["medallium"]
+        self.creature_spots = data.get("creature_spots", {})
 
     # --- inside one map --------------------------------------------------
     def closure(self, m, e, rank, night, items):
@@ -221,28 +225,33 @@ class Graph:
         return hit
 
     # --- the whole town ----------------------------------------------------
-    def enterable(self, m, chapter, items):
+    def enterable(self, m, chapter, items, night=False):
         v = self.maps[m]
+        if night and "night" in v:
+            v = v["night"]
+            return v["chapter"] <= chapter and \
+                all(i in items for i in v["needs"])
         want = v["chapter"] if chapter <= 1 else \
             max(1, v["chapter"] - self.offset)
         return want <= chapter and all(i in items for i in v["needs"])
 
-    def event_starts(self, chapter, items):
+    def event_starts(self, chapter, items, night=False):
         """Yo-kai World, from its lift scene: the story takes the player
         there, at its own chapter whatever "Area in logic from Chapter" says
         - no door leads there earlier (2026-12-19)"""
         return [tuple(s) for s in self.data["event_starts"]
                 if self.maps[s[0]]["chapter"] <= chapter
-                and self.enterable(s[0], chapter, items)]
+                and self.enterable(s[0], chapter, items, night)]
 
     def walk(self, rank, night, items, chapter):
         """(maps, spots) one walk reaches, all by day or all by night, from
         Nate's house (and Yo-kai World's lift scene, once in logic)"""
         start = [tuple(s) for s in self.data["start"]]
-        start += self.event_starts(chapter, items)
+        start += self.event_starts(chapter, items, night)
         # a Mirapo woken at its chapter: the warp button goes there
         start += [(m, e) for m, e, c in self.data.get("mirapo_starts", ())
-                  if chapter >= c and self.enterable(m, chapter, items)]
+                  if chapter >= c and self.enterable(m, chapter, items,
+                                                     night)]
         seen, todo = set(start), list(start)
         spots = set()
         while todo:
@@ -259,7 +268,7 @@ class Graph:
                 nxt = self.lands.get(f"{m}|{d}")
                 if nxt and nxt not in seen and nxt[1] in self.entries.get(
                         nxt[0], ()) and self.enterable(nxt[0], chapter,
-                                                       items):
+                                                       items, night):
                     seen.add(nxt)
                     todo.append(nxt)
         return frozenset(m for m, _e in seen), frozenset(spots)
@@ -272,7 +281,7 @@ class Graph:
         entry of a map, also one walked to inside the map (standing at a
         door one reached on foot is standing at that door's entry)."""
         start = [tuple(s) for s in self.data["start"]]
-        start += self.event_starts(chapter, items)
+        start += self.event_starts(chapter, items, night)
         seen, todo, rev = set(start), list(start), {}
         while todo:
             node = todo.pop()
@@ -290,7 +299,7 @@ class Graph:
                     continue
                 nxt = self.lands.get(f"{m}|{d}")
                 if nxt and nxt[1] in self.entries.get(nxt[0], ()) and \
-                        self.enterable(nxt[0], chapter, items):
+                        self.enterable(nxt[0], chapter, items, night):
                     nxts.add(nxt)
             for nxt in nxts:
                 rev.setdefault(nxt, set()).add(node)
@@ -321,11 +330,13 @@ class Graph:
             for full in (False, True):
                 items = self.items if full else least
                 # chapters that open the same maps walk the same
-                maps = frozenset(m for m in self.maps
-                                 if self.enterable(m, chapter, items))
+                opens = [frozenset(m for m in self.maps
+                                   if self.enterable(m, chapter, items, n))
+                         for n in (False, True)]
                 for rank in range(story_rank(chapter), 6):
                     for night in (False, True) if chapter > NIGHT_AFTER \
                             else (False,):
+                        maps = opens[night]
                         key = (maps, rank, night, frozenset(items))
                         if key not in done:
                             done[key] = self.traps(rank, night, items,
@@ -420,12 +431,16 @@ class Graph:
 
     def map_ok(self, res, area, night, places=True):
         """a Yo-kai of this map: one of its Medallium places (`places`), else
-        the map at all - a bug's way; by night when it only comes out then.
+        the map at all - a bug's way, or the part of it the bugs and fish are
+        in (creature_spots); by night when it only comes out then.
         "t100d00@east", a part of the waterway in the Medallium logic, is
-        the waterway (any of its places: the door model does not split it)"""
+        the waterway (any of its places: the door model does not split it).
+        A place that is another one by night (the school) has its Yo-kai
+        then: by day there is nobody to meet"""
+        night = night or "night" in self.maps.get(area.split("@", 1)[0], ())
         spots = res.night if night else res.any
         maps = res.maps_night if night else (res.maps_day | res.maps_night)
-        mine = self.medal.get(area) if places else None
+        mine = (self.medal if places else self.creature_spots).get(area)
         if mine is None and "@" in area:
             area = area.split("@", 1)[0]
             mine = self.medal.get(area) if places else None
