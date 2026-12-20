@@ -1,0 +1,2983 @@
+{
+ "skip_flag": 1543,
+ "skip_crc": 3238241930,
+ "bedrooms": {
+  "nate": "t101i02",
+  "katie": "t101i04"
+ },
+ "chapters": {
+  "1": [
+   {
+    "step": 3,
+    "done": 359,
+    "after": [
+     91
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 4,
+    "done": 92,
+    "after": [
+     91
+    ],
+    "kind": "talking to someone in Adams House - 1F",
+    "events": [
+     "ev01_0030"
+    ],
+    "map": "t101i01"
+   },
+   {
+    "step": 5,
+    "done": 92,
+    "after": [
+     91
+    ],
+    "kind": "talking to someone in Forester House - 1F",
+    "events": [
+     "ev01_0030"
+    ],
+    "map": "t101i03"
+   },
+   {
+    "step": 6,
+    "done": 93,
+    "after": [
+     92
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [
+     "ev98_0050",
+     "ev01_0040"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 7,
+    "done": 94,
+    "after": [
+     93
+    ],
+    "kind": "a path in Uptown Springdale",
+    "events": [
+     "ev01_0050"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 8,
+    "done": 98,
+    "after": [
+     94
+    ],
+    "kind": "something in Uptown Springdale",
+    "events": [
+     "ev01_0060"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 9,
+    "done": 98,
+    "after": [
+     94
+    ],
+    "kind": "something in Uptown Springdale",
+    "events": [
+     "ev01_0060"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 10,
+    "done": 98,
+    "after": [
+     94
+    ],
+    "kind": "something in Uptown Springdale",
+    "events": [
+     "ev01_0060"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 11,
+    "done": 99,
+    "after": [
+     98,
+     95,
+     96,
+     97
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev01_0070"
+    ],
+    "map": null
+   },
+   {
+    "step": 12,
+    "done": 100,
+    "after": [
+     99
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev01_0080"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 13,
+    "done": 101,
+    "after": [
+     100
+    ],
+    "kind": "entering Mount Wildwood",
+    "events": [
+     "ev01_0090"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 14,
+    "done": 112,
+    "after": [
+     101
+    ],
+    "kind": "a path in Mount Wildwood",
+    "events": [
+     "ev01_0095"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 15,
+    "done": 113,
+    "after": [
+     112
+    ],
+    "kind": "something in Mount Wildwood",
+    "events": [],
+    "map": "t102g00"
+   },
+   {
+    "step": 16,
+    "done": 113,
+    "after": [
+     112
+    ],
+    "kind": "something in Mount Wildwood",
+    "events": [],
+    "map": "t102g00"
+   },
+   {
+    "step": 17,
+    "done": 113,
+    "after": [
+     112
+    ],
+    "kind": "something in Mount Wildwood",
+    "events": [],
+    "map": "t102g00"
+   },
+   {
+    "step": 18,
+    "done": 103,
+    "after": [
+     113
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev01_0100"
+    ],
+    "map": null
+   },
+   {
+    "step": 19,
+    "done": 104,
+    "after": [
+     103
+    ],
+    "kind": "a path in Mount Wildwood",
+    "events": [
+     "ev01_0110",
+     "ev01_0120"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 20,
+    "done": 104,
+    "after": [
+     103
+    ],
+    "kind": "a path in Mount Wildwood",
+    "events": [
+     "ev01_0110",
+     "ev01_0120"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 21,
+    "done": 364,
+    "after": [
+     105
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 22,
+    "done": 106,
+    "after": [
+     364
+    ],
+    "kind": "something in Mount Wildwood",
+    "events": [
+     "ev01_0130"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 23,
+    "done": 108,
+    "after": [
+     107
+    ],
+    "kind": "talking to someone in Mount Wildwood",
+    "events": [
+     "ev01_0140",
+     "ev01_btl0010"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 24,
+    "done": 109,
+    "after": [
+     108
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 25,
+    "done": 109,
+    "after": [
+     108
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 27,
+    "done": 110,
+    "after": [
+     109
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev01_0150",
+     "ev01_0151",
+     "ev01_0160"
+    ],
+    "map": null
+   }
+  ],
+  "2": [
+   {
+    "step": 1,
+    "done": 116,
+    "after": [
+     114
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [
+     "ev02_0010",
+     "ev98_0050",
+     "ev02_0020"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 2,
+    "done": 116,
+    "after": [
+     114
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [
+     "ev02_0010",
+     "ev98_0050",
+     "ev02_0020"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 3,
+    "done": 118,
+    "after": [
+     117
+    ],
+    "kind": "talking to someone in Adams House - 1F",
+    "events": [
+     "ev02_0030"
+    ],
+    "map": "t101i01"
+   },
+   {
+    "step": 4,
+    "done": 118,
+    "after": [
+     117
+    ],
+    "kind": "talking to someone in Adams House - 1F",
+    "events": [
+     "ev02_0030"
+    ],
+    "map": "t101i01"
+   },
+   {
+    "step": 5,
+    "done": 119,
+    "after": [
+     118
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [
+     "ev02_0035"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 6,
+    "done": 388,
+    "after": [
+     118
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 7,
+    "done": 388,
+    "after": [
+     118
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 8,
+    "done": 383,
+    "after": [
+     388
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev02_0036"
+    ],
+    "map": null
+   },
+   {
+    "step": 9,
+    "done": 389,
+    "after": [
+     388
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 10,
+    "done": 389,
+    "after": [
+     388
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 11,
+    "done": 367,
+    "after": [
+     389
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev02_0037"
+    ],
+    "map": null
+   },
+   {
+    "step": 12,
+    "done": 390,
+    "after": [
+     389
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 13,
+    "done": 390,
+    "after": [
+     389
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 14,
+    "done": 120,
+    "after": [
+     118
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev02_0040"
+    ],
+    "map": null
+   },
+   {
+    "step": 15,
+    "done": 376,
+    "after": [
+     120
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev02_0038"
+    ],
+    "map": null
+   },
+   {
+    "step": 16,
+    "done": 135,
+    "after": [
+     120
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev02_0045"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 17,
+    "done": 121,
+    "after": [
+     135
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev02_0050",
+     "ev02_0060",
+     "ev02_0070"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 23,
+    "done": 125,
+    "after": [
+     123
+    ],
+    "kind": "talking to someone in Shady Back Alley",
+    "events": [
+     "ev02_0090",
+     "ev02_btl0010"
+    ],
+    "map": "t101d01"
+   },
+   {
+    "step": 24,
+    "done": 126,
+    "after": [
+     125
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 27,
+    "done": 127,
+    "after": [
+     126
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev02_0100"
+    ],
+    "map": null
+   },
+   {
+    "step": 28,
+    "done": 136,
+    "after": [
+     127
+    ],
+    "kind": "a path in Shady Back Alley",
+    "events": [
+     "ev02_0105",
+     "ev02_0106"
+    ],
+    "map": "t101d01"
+   },
+   {
+    "step": 29,
+    "done": 128,
+    "after": [
+     136
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev98_0020",
+     "ev02_0110"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 30,
+    "done": 568,
+    "after": [
+     128
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 31,
+    "done": 129,
+    "after": [
+     128
+    ],
+    "kind": "talking to someone in Adams House - 1F",
+    "events": [
+     "ev02_0118"
+    ],
+    "map": "t101i01"
+   },
+   {
+    "step": 32,
+    "done": 129,
+    "after": [
+     128
+    ],
+    "kind": "talking to someone in Adams House - 1F",
+    "events": [
+     "ev02_0120",
+     "ev02_0123",
+     "ev02_0126"
+    ],
+    "map": "t101i01"
+   },
+   {
+    "step": 33,
+    "done": 129,
+    "after": [
+     128
+    ],
+    "kind": "talking to someone in Adams House - 1F",
+    "events": [
+     "ev02_0120",
+     "ev02_0123",
+     "ev02_0126"
+    ],
+    "map": "t101i01"
+   },
+   {
+    "step": 35,
+    "done": 132,
+    "after": [
+     129
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 38,
+    "done": 133,
+    "after": [
+     132
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev02_0130",
+     "ev02_0140"
+    ],
+    "map": null
+   }
+  ],
+  "3": [
+   {
+    "step": 1,
+    "done": 139,
+    "after": [
+     137
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev03_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 139,
+    "after": [
+     137
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev03_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 140,
+    "after": [
+     139
+    ],
+    "kind": "a path in Adams House - 1F -> Uptown Springdale",
+    "events": [
+     "ev03_0015"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 4,
+    "done": 140,
+    "after": [
+     139
+    ],
+    "kind": "a path in Forester House - 1F -> Uptown Springdale",
+    "events": [
+     "ev03_0015"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 5,
+    "done": 373,
+    "after": [
+     140
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [],
+    "map": "t101g00"
+   },
+   {
+    "step": 6,
+    "done": 141,
+    "after": [
+     140
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev03_0020"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 7,
+    "done": 141,
+    "after": [
+     140
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev03_0020"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 8,
+    "done": 142,
+    "after": [
+     141
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev03_0030"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 9,
+    "done": 143,
+    "after": [
+     142
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev03_0040",
+     "ev50_0010",
+     "ev03_0055"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 10,
+    "done": 143,
+    "after": [
+     142
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev03_0040",
+     "ev50_0010",
+     "ev03_0055"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 12,
+    "done": 147,
+    "after": [
+     145
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev03_0060",
+     "ev03_btl0010"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 13,
+    "done": 148,
+    "after": [
+     147
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 14,
+    "done": 148,
+    "after": [
+     147
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 17,
+    "done": 149,
+    "after": [
+     148
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev03_0070"
+    ],
+    "map": null
+   },
+   {
+    "step": 18,
+    "done": 150,
+    "after": [
+     149
+    ],
+    "kind": "something in Uptown Springdale",
+    "events": [
+     "ev03_0080",
+     "ev03_btl0020"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 19,
+    "done": 399,
+    "after": [
+     150
+    ],
+    "kind": "something in ?",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 20,
+    "done": 152,
+    "after": [
+     150
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev03_0090"
+    ],
+    "map": null
+   },
+   {
+    "step": 23,
+    "done": 153,
+    "after": [
+     149
+    ],
+    "kind": "something in Uptown Springdale",
+    "events": [
+     "ev03_0100",
+     "ev03_btl0030"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 24,
+    "done": 155,
+    "after": [
+     153
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev03_0110"
+    ],
+    "map": null
+   },
+   {
+    "step": 28,
+    "done": 157,
+    "after": [
+     156
+    ],
+    "kind": "a path in Uptown Springdale",
+    "events": [
+     "ev03_0130"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 29,
+    "done": 157,
+    "after": [
+     156
+    ],
+    "kind": "a path in Uptown Springdale",
+    "events": [
+     "ev03_0130"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 30,
+    "done": 157,
+    "after": [
+     156
+    ],
+    "kind": "a path in Uptown Springdale",
+    "events": [
+     "ev03_0130"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 31,
+    "done": 158,
+    "after": [
+     157
+    ],
+    "kind": "something in Uptown Springdale",
+    "events": [
+     "ev03_0140",
+     "ev03_btl0040"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 33,
+    "done": 159,
+    "after": [
+     158
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 36,
+    "done": 160,
+    "after": [
+     159
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev03_0150",
+     "ev03_0160"
+    ],
+    "map": null
+   }
+  ],
+  "4": [
+   {
+    "step": 1,
+    "done": 166,
+    "after": [
+     164
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev04_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 166,
+    "after": [
+     164
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev04_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 167,
+    "after": [
+     166
+    ],
+    "kind": "entering Timers & More",
+    "events": [
+     "ev04_0020"
+    ],
+    "map": "t103i21"
+   },
+   {
+    "step": 4,
+    "done": 168,
+    "after": [
+     167
+    ],
+    "kind": "entering Old Mansion - Main House",
+    "events": [
+     "ev04_0030"
+    ],
+    "map": "t103d31"
+   },
+   {
+    "step": 5,
+    "done": 169,
+    "after": [
+     168
+    ],
+    "kind": "a path in Old Mansion - Main House",
+    "events": [
+     "ev04_0032"
+    ],
+    "map": "t103d31"
+   },
+   {
+    "step": 6,
+    "done": 170,
+    "after": [
+     168
+    ],
+    "kind": "a chest in Old Mansion - Main House",
+    "events": [
+     "ev04_0034"
+    ],
+    "map": "t103d31"
+   },
+   {
+    "step": 7,
+    "done": 171,
+    "after": [
+     168
+    ],
+    "kind": "talking to someone in Old Mansion - Main House",
+    "events": [
+     "ev98_0020",
+     "ev04_0036",
+     "ev04_btl0010"
+    ],
+    "map": "t103d31"
+   },
+   {
+    "step": 8,
+    "done": 172,
+    "after": [
+     171
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 11,
+    "done": 173,
+    "after": [
+     172
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev04_0040"
+    ],
+    "map": null
+   },
+   {
+    "step": 12,
+    "done": 174,
+    "after": [
+     167
+    ],
+    "kind": "talking to someone in Blossom Heights",
+    "events": [
+     "ev04_0045"
+    ],
+    "map": "t103g00"
+   },
+   {
+    "step": 13,
+    "done": 187,
+    "after": [
+     167
+    ],
+    "kind": "talking to someone in Blossom Heights",
+    "events": [
+     "ev04_0048"
+    ],
+    "map": "t103g00"
+   },
+   {
+    "step": 14,
+    "done": 175,
+    "after": [
+     173,
+     174,
+     187
+    ],
+    "kind": "entering Timers & More",
+    "events": [
+     "ev98_0020",
+     "ev98_0020",
+     "ev98_0020"
+    ],
+    "map": "t103i21"
+   },
+   {
+    "step": 15,
+    "done": 175,
+    "after": [
+     173,
+     174,
+     187
+    ],
+    "kind": "entering Timers & More",
+    "events": [
+     "ev98_0020",
+     "ev98_0020",
+     "ev98_0020"
+    ],
+    "map": "t103i21"
+   },
+   {
+    "step": 16,
+    "done": 177,
+    "after": [
+     176
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [
+     "ev04_0070"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 17,
+    "done": 178,
+    "after": [
+     177
+    ],
+    "kind": "Terror Time",
+    "events": [
+     "ev04_0072",
+     "ev04_0073",
+     "ev04_0074"
+    ],
+    "map": null
+   },
+   {
+    "step": 20,
+    "done": 181,
+    "after": [
+     180
+    ],
+    "kind": "a path in Uptown Springdale",
+    "events": [
+     "ev04_0080"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 21,
+    "done": 182,
+    "after": [
+     181
+    ],
+    "kind": "entering Hot Springs - Lobby",
+    "events": [
+     "ev04_0100"
+    ],
+    "map": "t103i27"
+   },
+   {
+    "step": 23,
+    "done": 183,
+    "after": [
+     182
+    ],
+    "kind": "something in Hot Springs - Baths",
+    "events": [
+     "ev04_0110",
+     "ev04_btl0020"
+    ],
+    "map": "t103i28"
+   },
+   {
+    "step": 24,
+    "done": 184,
+    "after": [
+     183
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 27,
+    "done": 185,
+    "after": [
+     184
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev98_0020",
+     "ev04_0120",
+     "ev04_0130"
+    ],
+    "map": null
+   },
+   {
+    "step": 28,
+    "done": 185,
+    "after": [
+     184
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev98_0020",
+     "ev04_0120",
+     "ev04_0130"
+    ],
+    "map": null
+   }
+  ],
+  "5": [
+   {
+    "step": 1,
+    "done": 191,
+    "after": [
+     189
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev05_0010",
+     "ev05_0020",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 194,
+    "after": [
+     192
+    ],
+    "kind": "a path in Uptown Springdale",
+    "events": [
+     "ev05_0028",
+     "ev05_0030"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 3,
+    "done": 195,
+    "after": [
+     194
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev05_0040"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 4,
+    "done": 196,
+    "after": [
+     195
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev98_0020",
+     "ev05_0050"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 5,
+    "done": 197,
+    "after": [
+     196
+    ],
+    "kind": "a path in Mount Wildwood",
+    "events": [
+     "ev98_0020",
+     "ev05_0060",
+     "ev05_btl0010"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 6,
+    "done": 198,
+    "after": [
+     197
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 8,
+    "done": 199,
+    "after": [
+     198
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev05_0070"
+    ],
+    "map": null
+   },
+   {
+    "step": 9,
+    "done": 200,
+    "after": [
+     199
+    ],
+    "kind": "a path in Mount Wildwood -> Uptown Springdale",
+    "events": [
+     "ev05_0080"
+    ],
+    "map": "t101g00"
+   }
+  ],
+  "6": [
+   {
+    "step": 1,
+    "done": 206,
+    "after": [
+     204
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev06_0010",
+     "ev06_0020",
+     "ev06_0030"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 206,
+    "after": [
+     204
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev06_0010",
+     "ev06_0020",
+     "ev06_0030"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 209,
+    "after": [
+     208
+    ],
+    "kind": "talking to someone in Blossom Heights",
+    "events": [
+     "ev06_0040"
+    ],
+    "map": "t103g00"
+   },
+   {
+    "step": 5,
+    "done": 210,
+    "after": [
+     209
+    ],
+    "kind": "a path in Springdale Central Station -> Downtown Springdale",
+    "events": [
+     "ev98_0020",
+     "ev06_0050"
+    ],
+    "map": "t104g00"
+   },
+   {
+    "step": 7,
+    "done": 211,
+    "after": [
+     210
+    ],
+    "kind": "a path in Springdale Central Station -> Downtown Springdale",
+    "events": [
+     "ev06_0063"
+    ],
+    "map": "t104g00"
+   },
+   {
+    "step": 8,
+    "done": 212,
+    "after": [
+     211
+    ],
+    "kind": "a path in Springdale Central Station -> Downtown Springdale",
+    "events": [
+     "ev06_0063"
+    ],
+    "map": "t104g00"
+   },
+   {
+    "step": 13,
+    "done": 211,
+    "after": [
+     210
+    ],
+    "kind": "entering Springdale Business Tower - 1F",
+    "events": [
+     "ev06_0060"
+    ],
+    "map": "t104i51"
+   },
+   {
+    "step": 14,
+    "done": 212,
+    "after": [
+     211
+    ],
+    "kind": "something in Springdale Business Tower - 1F",
+    "events": [
+     "ev06_0065"
+    ],
+    "map": "t104i51"
+   },
+   {
+    "step": 15,
+    "done": 212,
+    "after": [
+     211
+    ],
+    "kind": "something in Springdale Business Tower - 1F",
+    "events": [
+     "ev06_0065"
+    ],
+    "map": "t104i51"
+   },
+   {
+    "step": 16,
+    "done": 213,
+    "after": [
+     212
+    ],
+    "kind": "entering Springdale Business Tower - 7F",
+    "events": [
+     "ev06_0070",
+     "ev06_0080"
+    ],
+    "map": "t104i53"
+   },
+   {
+    "step": 17,
+    "done": 215,
+    "after": [
+     214
+    ],
+    "kind": "entering Downtown Springdale",
+    "events": [
+     "ev06_0090"
+    ],
+    "map": "t104g00"
+   },
+   {
+    "step": 18,
+    "done": 216,
+    "after": [
+     215
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev06_0100"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 19,
+    "done": 217,
+    "after": [
+     216
+    ],
+    "kind": "entering Uptown Springdale",
+    "events": [
+     "ev06_0110"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 20,
+    "done": 218,
+    "after": [
+     217
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev06_0120"
+    ],
+    "map": "t101g00"
+   }
+  ],
+  "7": [
+   {
+    "step": 1,
+    "done": 223,
+    "after": [
+     221
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev07_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 223,
+    "after": [
+     221
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev07_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 224,
+    "after": [
+     223
+    ],
+    "kind": "entering Springdale Flower Road",
+    "events": [
+     "ev07_0020"
+    ],
+    "map": "t105i20"
+   },
+   {
+    "step": 4,
+    "done": 225,
+    "after": [
+     224
+    ],
+    "kind": "entering Settle In Bookstore",
+    "events": [
+     "ev07_0030"
+    ],
+    "map": "t105i21"
+   },
+   {
+    "step": 5,
+    "done": 226,
+    "after": [
+     225
+    ],
+    "kind": "talking to someone in Springdale Elementary - 1F South",
+    "events": [
+     "ev07_0040"
+    ],
+    "map": "t101i51"
+   },
+   {
+    "step": 6,
+    "done": 235,
+    "after": [
+     226
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev07_0045"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 7,
+    "done": 227,
+    "after": [
+     235
+    ],
+    "kind": "a path in Shopper's Row",
+    "events": [
+     "ev07_0050"
+    ],
+    "map": "t105g00"
+   },
+   {
+    "step": 9,
+    "done": 228,
+    "after": [
+     227
+    ],
+    "kind": "something in Downtown Springdale",
+    "events": [
+     "ev07_0055"
+    ],
+    "map": "t104g00"
+   },
+   {
+    "step": 10,
+    "done": 228,
+    "after": [
+     227
+    ],
+    "kind": "talking to someone in Downtown Springdale",
+    "events": [
+     "ev07_0060"
+    ],
+    "map": "t104g00"
+   },
+   {
+    "step": 11,
+    "done": 229,
+    "after": [
+     228
+    ],
+    "kind": "entering Construction Site - 2F",
+    "events": [
+     "ev07_0070"
+    ],
+    "map": "t104d32"
+   },
+   {
+    "step": 12,
+    "done": 230,
+    "after": [
+     229
+    ],
+    "kind": "a path in Construction Site - 3F",
+    "events": [
+     "ev07_0080"
+    ],
+    "map": "t104d33"
+   },
+   {
+    "step": 13,
+    "done": 231,
+    "after": [
+     230
+    ],
+    "kind": "a path in Construction Site - 3F",
+    "events": [
+     "ev07_0090",
+     "ev07_0100",
+     "ev07_btl0010"
+    ],
+    "map": "t104d33"
+   },
+   {
+    "step": 14,
+    "done": 233,
+    "after": [
+     232
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 16,
+    "done": 234,
+    "after": [
+     233
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev07_0110"
+    ],
+    "map": null
+   }
+  ],
+  "8": [
+   {
+    "step": 1,
+    "done": 239,
+    "after": [
+     237
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev08_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 239,
+    "after": [
+     237
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev08_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 240,
+    "after": [
+     239
+    ],
+    "kind": "something in Breezy Hills",
+    "events": [
+     "ev08_0015"
+    ],
+    "map": "t106g00"
+   },
+   {
+    "step": 4,
+    "done": 240,
+    "after": [
+     239
+    ],
+    "kind": "something in Breezy Hills",
+    "events": [
+     "ev08_0020"
+    ],
+    "map": "t106g00"
+   },
+   {
+    "step": 6,
+    "done": 241,
+    "after": [
+     240
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0030"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 7,
+    "done": 242,
+    "after": [
+     241
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0040"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 8,
+    "done": 243,
+    "after": [
+     242
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0050"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 9,
+    "done": 244,
+    "after": [
+     243
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0060"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 10,
+    "done": 245,
+    "after": [
+     244
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0070"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 11,
+    "done": 246,
+    "after": [
+     245
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0080"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 12,
+    "done": 247,
+    "after": [
+     246
+    ],
+    "kind": "talking to someone in Mount Wildwood",
+    "events": [
+     "ev08_0090",
+     "ev08_0095"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 13,
+    "done": 249,
+    "after": [
+     247
+    ],
+    "kind": "a path in Gourd Pond Museum - 1F",
+    "events": [
+     "ev08_0100"
+    ],
+    "map": "t106d31"
+   },
+   {
+    "step": 14,
+    "done": 250,
+    "after": [
+     249
+    ],
+    "kind": "something in Gourd Pond Museum - 2F",
+    "events": [
+     "ev08_0110"
+    ],
+    "map": "t106d32"
+   },
+   {
+    "step": 15,
+    "done": 251,
+    "after": [
+     250
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev08_0120"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 16,
+    "done": 252,
+    "after": [
+     251
+    ],
+    "kind": "something in Gourd Pond Museum - Vault",
+    "events": [
+     "ev08_0130",
+     "ev08_btl0010"
+    ],
+    "map": "t106d33"
+   },
+   {
+    "step": 17,
+    "done": 253,
+    "after": [
+     252
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 19,
+    "done": 254,
+    "after": [
+     253
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev08_0140",
+     "ev08_0150"
+    ],
+    "map": null
+   }
+  ],
+  "9": [
+   {
+    "step": 1,
+    "done": 260,
+    "after": [
+     258
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev09_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 261,
+    "after": [
+     260
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev09_0020"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 3,
+    "done": 262,
+    "after": [
+     261
+    ],
+    "kind": "something in Springdale Elementary - 1F South",
+    "events": [
+     "ev09_0030"
+    ],
+    "map": "t101i51"
+   },
+   {
+    "step": 4,
+    "done": 263,
+    "after": [
+     262
+    ],
+    "kind": "a path in Springdale Elementary - 1F South",
+    "events": [
+     "ev09_0040"
+    ],
+    "map": "t101i51"
+   },
+   {
+    "step": 5,
+    "done": 264,
+    "after": [
+     263
+    ],
+    "kind": "a path in Springdale Elementary - 2F",
+    "events": [
+     "ev09_0050"
+    ],
+    "map": "t101i53"
+   },
+   {
+    "step": 6,
+    "done": 265,
+    "after": [
+     264
+    ],
+    "kind": "talking to someone in Springdale Elementary - 2F",
+    "events": [
+     "ev09_0060"
+    ],
+    "map": "t101i53"
+   },
+   {
+    "step": 7,
+    "done": 266,
+    "after": [
+     265
+    ],
+    "kind": "something in Springdale Elementary - 2F",
+    "events": [
+     "ev09_0065"
+    ],
+    "map": "t101i53"
+   },
+   {
+    "step": 8,
+    "done": 267,
+    "after": [
+     266
+    ],
+    "kind": "talking to someone in Springdale Elementary - 2F",
+    "events": [
+     "ev98_0020",
+     "ev09_0070"
+    ],
+    "map": "t101i53"
+   },
+   {
+    "step": 9,
+    "done": 268,
+    "after": [
+     267
+    ],
+    "kind": "a path in Springdale Elementary - 3F",
+    "events": [
+     "ev09_0075"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 10,
+    "done": 269,
+    "after": [
+     268
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev09_0080"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 11,
+    "done": 270,
+    "after": [
+     269
+    ],
+    "kind": "something in Springdale Elementary - 3F",
+    "events": [
+     "ev09_0085"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 12,
+    "done": 271,
+    "after": [
+     270
+    ],
+    "kind": "talking to someone in Springdale Elementary - 3F",
+    "events": [
+     "ev98_0020",
+     "ev09_0090"
+    ],
+    "map": "t101i55"
+   },
+   {
+    "step": 13,
+    "done": 272,
+    "after": [
+     271
+    ],
+    "kind": "a path in Springdale Elementary - 1F South",
+    "events": [
+     "ev09_0100"
+    ],
+    "map": "t101i51"
+   },
+   {
+    "step": 14,
+    "done": 273,
+    "after": [
+     272
+    ],
+    "kind": "a path in Springdale Elementary - 1F South",
+    "events": [
+     "ev09_0110",
+     "ev09_btl0010"
+    ],
+    "map": "t101i51"
+   },
+   {
+    "step": 15,
+    "done": 274,
+    "after": [
+     273
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 17,
+    "done": 275,
+    "after": [
+     274
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev09_0120"
+    ],
+    "map": null
+   },
+   {
+    "step": 18,
+    "done": 276,
+    "after": [
+     275
+    ],
+    "kind": "a path in Springdale Elementary - Roof",
+    "events": [
+     "ev98_0020",
+     "ev09_0125",
+     "ev09_0130"
+    ],
+    "map": "t101i58"
+   }
+  ],
+  "10": [
+   {
+    "step": 1,
+    "done": 282,
+    "after": [
+     280
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev10_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 282,
+    "after": [
+     280
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev10_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 283,
+    "after": [
+     282
+    ],
+    "kind": "talking to someone in Springdale Elementary - 1F South",
+    "events": [
+     "ev10_0020"
+    ],
+    "map": "t101i51"
+   },
+   {
+    "step": 4,
+    "done": 284,
+    "after": [
+     283
+    ],
+    "kind": "something in Shoten Temple",
+    "events": [
+     "ev10_0030"
+    ],
+    "map": "t103i31"
+   },
+   {
+    "step": 5,
+    "done": 285,
+    "after": [
+     284
+    ],
+    "kind": "talking to someone in Shoten Temple",
+    "events": [
+     "ev10_0040"
+    ],
+    "map": "t103i31"
+   },
+   {
+    "step": 6,
+    "done": 287,
+    "after": [
+     285
+    ],
+    "kind": "something in Shopper's Row",
+    "events": [
+     "ev10_0045"
+    ],
+    "map": "t105g00"
+   },
+   {
+    "step": 7,
+    "done": 286,
+    "after": [
+     285
+    ],
+    "kind": "a path in Shopper's Row",
+    "events": [
+     "ev10_0050"
+    ],
+    "map": "t105g00"
+   },
+   {
+    "step": 8,
+    "done": 287,
+    "after": [
+     286
+    ],
+    "kind": "a path in Nocturne Hospital - 1F",
+    "events": [
+     "ev10_0060"
+    ],
+    "map": "t105d41"
+   },
+   {
+    "step": 9,
+    "done": 288,
+    "after": [
+     287
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev10_0070",
+     "ev10_btl0010"
+    ],
+    "map": null
+   },
+   {
+    "step": 10,
+    "done": 291,
+    "after": [
+     288
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev10_0076"
+    ],
+    "map": null
+   },
+   {
+    "step": 12,
+    "done": 293,
+    "after": [
+     288
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev10_0080",
+     "ev10_btl0020"
+    ],
+    "map": null
+   },
+   {
+    "step": 13,
+    "done": 296,
+    "after": [
+     293
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev10_0086"
+    ],
+    "map": null
+   },
+   {
+    "step": 15,
+    "done": 298,
+    "after": [
+     293
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev10_0090",
+     "ev10_btl0030"
+    ],
+    "map": null
+   },
+   {
+    "step": 16,
+    "done": 301,
+    "after": [
+     298
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev10_0096"
+    ],
+    "map": null
+   },
+   {
+    "step": 18,
+    "done": 303,
+    "after": [
+     298
+    ],
+    "kind": "something in Nocturne Hospital - 2F",
+    "events": [
+     "ev10_0100"
+    ],
+    "map": "t105d43"
+   },
+   {
+    "step": 20,
+    "done": 304,
+    "after": [
+     303
+    ],
+    "kind": "something in Nocturne Hospital - 1F",
+    "events": [
+     "ev10_0110",
+     "ev10_0120",
+     "ev10_btl0040"
+    ],
+    "map": "t105d41"
+   },
+   {
+    "step": 21,
+    "done": 306,
+    "after": [
+     305
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 23,
+    "done": 307,
+    "after": [
+     306
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev10_0130",
+     "ev10_0140",
+     "ev10_0150"
+    ],
+    "map": null
+   }
+  ],
+  "11": [
+   {
+    "step": 1,
+    "done": 314,
+    "after": [
+     312
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 2,
+    "done": 314,
+    "after": [
+     280
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0010",
+     "ev98_0050"
+    ],
+    "map": null
+   },
+   {
+    "step": 3,
+    "done": 315,
+    "after": [
+     314
+    ],
+    "kind": "a path in Mount Wildwood",
+    "events": [
+     "ev11_0015"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 4,
+    "done": 316,
+    "after": [
+     315
+    ],
+    "kind": "a path in Mount Wildwood",
+    "events": [
+     "ev11_0020",
+     "ev11_0025"
+    ],
+    "map": "t102g00"
+   },
+   {
+    "step": 5,
+    "done": 318,
+    "after": [
+     316
+    ],
+    "kind": "a path in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0030",
+     "ev11_btl0010"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 6,
+    "done": 319,
+    "after": [
+     318
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 8,
+    "done": 320,
+    "after": [
+     319
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0035"
+    ],
+    "map": null
+   },
+   {
+    "step": 9,
+    "done": 321,
+    "after": [
+     320
+    ],
+    "kind": "talking to someone in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0040",
+     "ev11_0041"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 10,
+    "done": 321,
+    "after": [
+     320
+    ],
+    "kind": "talking to someone in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0040",
+     "ev11_0042"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 11,
+    "done": 324,
+    "after": [
+     321
+    ],
+    "kind": "talking to someone in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0050"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 12,
+    "done": 347,
+    "after": [
+     324
+    ],
+    "kind": "talking to someone in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0060",
+     "ev11_0061"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 13,
+    "done": 347,
+    "after": [
+     324
+    ],
+    "kind": "talking to someone in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0060",
+     "ev11_0062"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 14,
+    "done": 325,
+    "after": [
+     347
+    ],
+    "kind": "something in Yo-kai World - Entry Hall",
+    "events": [
+     "ev11_0080",
+     "ev11_btl0020"
+    ],
+    "map": "t106d42"
+   },
+   {
+    "step": 15,
+    "done": 326,
+    "after": [
+     325
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 17,
+    "done": 327,
+    "after": [
+     326
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0085"
+    ],
+    "map": null
+   },
+   {
+    "step": 18,
+    "done": 328,
+    "after": [
+     327
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev11_0090",
+     "ev11_btl0030"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 19,
+    "done": 329,
+    "after": [
+     328
+    ],
+    "kind": "winning a fight",
+    "events": [],
+    "map": null
+   },
+   {
+    "step": 22,
+    "done": 330,
+    "after": [
+     329
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0095"
+    ],
+    "map": null
+   },
+   {
+    "step": 23,
+    "done": 331,
+    "after": [
+     330
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev98_0020",
+     "ev11_0100",
+     "ev11_btl0040"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 24,
+    "done": 332,
+    "after": [
+     331
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev11_0105"
+    ],
+    "map": null
+   },
+   {
+    "step": 27,
+    "done": 334,
+    "after": [
+     330
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev98_0020",
+     "ev11_0110",
+     "ev11_btl0050"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 28,
+    "done": 335,
+    "after": [
+     334
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev11_0115"
+    ],
+    "map": null
+   },
+   {
+    "step": 31,
+    "done": 337,
+    "after": [
+     330
+    ],
+    "kind": "talking to someone in Uptown Springdale",
+    "events": [
+     "ev98_0020",
+     "ev11_0120",
+     "ev11_btl0060"
+    ],
+    "map": "t101g00"
+   },
+   {
+    "step": 32,
+    "done": 338,
+    "after": [
+     337
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev11_0125"
+    ],
+    "map": null
+   },
+   {
+    "step": 35,
+    "done": 340,
+    "after": [
+     333,
+     336,
+     339
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0130"
+    ],
+    "map": null
+   },
+   {
+    "step": 41,
+    "done": 481,
+    "after": [
+     1
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0210"
+    ],
+    "map": null
+   },
+   {
+    "step": 42,
+    "done": 481,
+    "after": [
+     1
+    ],
+    "kind": "a chapter start or the end of a fight",
+    "events": [
+     "ev11_0210"
+    ],
+    "map": null
+   },
+   {
+    "step": 43,
+    "done": 479,
+    "after": [
+     481
+    ],
+    "kind": "talking to someone in Stone House",
+    "events": [
+     "ev11_0215"
+    ],
+    "map": "t106i05"
+   },
+   {
+    "step": 44,
+    "done": 480,
+    "after": [
+     479
+    ],
+    "kind": "a path in Stone House",
+    "events": [
+     "ev11_0218"
+    ],
+    "map": "t106i05"
+   },
+   {
+    "step": 45,
+    "done": 482,
+    "after": [
+     480
+    ],
+    "kind": "something in Prayer's Peak Tunnel",
+    "events": [
+     "ev11_0220"
+    ],
+    "map": "t103i33"
+   },
+   {
+    "step": 46,
+    "done": 483,
+    "after": [
+     482
+    ],
+    "kind": "a path in Infinite Inferno - 1st Circle",
+    "events": [
+     "ev11_0230"
+    ],
+    "map": "t103d41"
+   },
+   {
+    "step": 47,
+    "done": 484,
+    "after": [
+     483
+    ],
+    "kind": "a path in Infinite Inferno - 1st Circle",
+    "events": [
+     "ev11_btl0110"
+    ],
+    "map": "t103d41"
+   },
+   {
+    "step": 48,
+    "done": 484,
+    "after": [
+     483
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0240"
+    ],
+    "map": null
+   },
+   {
+    "step": 49,
+    "done": 485,
+    "after": [
+     484
+    ],
+    "kind": "winning a fight",
+    "events": [
+     "ev11_0250"
+    ],
+    "map": null
+   },
+   {
+    "step": 50,
+    "done": 486,
+    "after": [
+     485
+    ],
+    "kind": "something in Infinite Inferno - 2nd Circle",
+    "events": [
+     "ev98_0040",
+     "ev11_0260"
+    ],
+    "map": "t103d42"
+   },
+   {
+    "step": 51,
+    "done": 487,
+    "after": [
+     486
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev98_0080",
+     "ev11_0270"
+    ],
+    "map": null
+   },
+   {
+    "step": 52,
+    "done": 488,
+    "after": [
+     487
+    ],
+    "kind": "a path in Infinite Inferno - 2nd Circle",
+    "events": [
+     "ev11_btl0120"
+    ],
+    "map": "t103d42"
+   },
+   {
+    "step": 53,
+    "done": 488,
+    "after": [
+     487
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0280"
+    ],
+    "map": null
+   },
+   {
+    "step": 54,
+    "done": 496,
+    "after": [
+     488
+    ],
+    "kind": "something in Infinite Inferno - 3rd Circle",
+    "events": [
+     "ev98_0040"
+    ],
+    "map": "t103d43"
+   },
+   {
+    "step": 55,
+    "done": 496,
+    "after": [
+     488
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev98_0080"
+    ],
+    "map": null
+   },
+   {
+    "step": 56,
+    "done": 489,
+    "after": [
+     488
+    ],
+    "kind": "a path in Infinite Inferno - 3rd Circle",
+    "events": [
+     "ev11_btl0130"
+    ],
+    "map": "t103d43"
+   },
+   {
+    "step": 57,
+    "done": 489,
+    "after": [
+     488
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0290"
+    ],
+    "map": null
+   },
+   {
+    "step": 58,
+    "done": 490,
+    "after": [
+     489
+    ],
+    "kind": "a path in Infinite Inferno - 4th Circle",
+    "events": [
+     "ev11_btl0140"
+    ],
+    "map": "t103d44"
+   },
+   {
+    "step": 59,
+    "done": 490,
+    "after": [
+     489
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0300"
+    ],
+    "map": null
+   },
+   {
+    "step": 60,
+    "done": 497,
+    "after": [
+     490
+    ],
+    "kind": "something in Infinite Inferno - 5th Circle",
+    "events": [
+     "ev98_0040"
+    ],
+    "map": "t103d45"
+   },
+   {
+    "step": 61,
+    "done": 497,
+    "after": [
+     490
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev98_0080"
+    ],
+    "map": null
+   },
+   {
+    "step": 62,
+    "done": 491,
+    "after": [
+     490
+    ],
+    "kind": "a path in Infinite Inferno - 5th Circle",
+    "events": [
+     "ev11_btl0150"
+    ],
+    "map": "t103d45"
+   },
+   {
+    "step": 63,
+    "done": 491,
+    "after": [
+     490
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0310"
+    ],
+    "map": null
+   },
+   {
+    "step": 64,
+    "done": 498,
+    "after": [
+     491
+    ],
+    "kind": "something in Infinite Inferno - 6th Circle",
+    "events": [
+     "ev98_0040"
+    ],
+    "map": "t103d46"
+   },
+   {
+    "step": 65,
+    "done": 498,
+    "after": [
+     491
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev98_0080"
+    ],
+    "map": null
+   },
+   {
+    "step": 66,
+    "done": 492,
+    "after": [
+     491
+    ],
+    "kind": "a path in Infinite Inferno - 6th Circle",
+    "events": [
+     "ev11_btl0160"
+    ],
+    "map": "t103d46"
+   },
+   {
+    "step": 67,
+    "done": 492,
+    "after": [
+     491
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0320"
+    ],
+    "map": null
+   },
+   {
+    "step": 68,
+    "done": 499,
+    "after": [
+     492
+    ],
+    "kind": "something in Infinite Inferno - 7th Circle",
+    "events": [
+     "ev98_0040"
+    ],
+    "map": "t103d47"
+   },
+   {
+    "step": 69,
+    "done": 499,
+    "after": [
+     492
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev98_0080"
+    ],
+    "map": null
+   },
+   {
+    "step": 70,
+    "done": 493,
+    "after": [
+     492
+    ],
+    "kind": "a path in Infinite Inferno - 7th Circle",
+    "events": [
+     "ev11_btl0170"
+    ],
+    "map": "t103d47"
+   },
+   {
+    "step": 71,
+    "done": 493,
+    "after": [
+     492
+    ],
+    "kind": "something in ?",
+    "events": [
+     "ev11_0330"
+    ],
+    "map": null
+   }
+  ]
+ }
+}

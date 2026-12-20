@@ -18,6 +18,8 @@ Commands, in the window's input box:
     /installed             which patch is installed, and where things are
     /warps <folder>        the door spoiler (no argument: the output folder)
     /tp <place> <door>     debug: go to a place (its main door, or that one)
+    /story [skip | c s]    debug: where the story is; play the step it waits on
+    /debug                 show the diagnosis lines in this window (or hide)
 
 The two connections are kept apart on purpose. The room is Archipelago's to
 manage, and it reconnects on its own; the emulator is ours, and it comes and
@@ -221,6 +223,24 @@ class YW1CommandProcessor(ClientCommandProcessor):
         are not meant to be yet."""
         for line in self.ctx.teleport_to(place):
             self.output(line)
+
+    @mark_raw
+    def _cmd_story(self, what: str = ""):
+        """Debug: where the story stands. /story skip plays the step it waits
+        on, wherever its trigger is (it sends you to its map); /story 4 21 plays
+        steps until chapter 4's step 21 is next. Each step plays as in the
+        game, the items it asks for included. Save first."""
+        for line in self.ctx.story_command(what):
+            self.output(line)
+
+    def _cmd_debug(self):
+        """Show the client's diagnosis lines in this window, or hide them
+        again. They are always written to research/client_debug.log beside
+        the client: send that file with a bug report."""
+        ap_client.show_debug = not ap_client.show_debug
+        self.output("diagnosis lines " + ("shown" if ap_client.show_debug
+                                          else "hidden") + "; all of them "
+                    f"are in {os.path.normpath(ap_client.DEBUG_LOG)}")
 
     def _cmd_goal(self):
         """Where the goal stands: the boss, the Medallium, the Goal Items
@@ -480,7 +500,8 @@ async def attach(ctx):
         ctx.story = None
         ctx.story_said = None
         ctx.waiting_said = False
-        logger.info(f"save loaded, inventory at {ctx.inventory_base:#010x}")
+        logger.info("save loaded")
+        ap_client.debug(f"inventory at {ctx.inventory_base:#010x}")
     return True
 
 

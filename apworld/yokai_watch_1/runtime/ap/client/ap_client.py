@@ -34,6 +34,7 @@ import medallium  # noqa: E402
 import scriptheap  # noqa: E402
 import state  # noqa: E402
 import teleport  # noqa: E402
+import storyskip  # noqa: E402
 import whereami  # noqa: E402
 
 _MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
@@ -481,6 +482,10 @@ DEATH_TAKE = 1.0
 # is waited for (an older mod first shows "You lost...", to be closed).
 TP_WAIT = 60.0
 TP_ARRIVE = 60.0
+# /story: how long a step has to play once the player is in the bedroom, and
+# how long a skip waits in all (the jump, the scenes, a fight)
+STORY_START = 20.0
+STORY_GIVE_UP = 600.0
 # The defeat counter rises within this long of the battle's last sight.
 BATTLE_RECENT = 120.0
 # 2026-12-04 (ANT): a second Terror Time Trap cut the first short - taken a
@@ -623,6 +628,32 @@ def notice_pack(queue, room=NOTICE_BYTES):
                        other), count
 
 
+# -- Debug lines (2026-12-20) ------------------------------------------------
+#
+# ANT, before the async with every beta tester: "a version without debug lines
+# in the client (the commands kept)". What only a diagnosis needs goes to
+# research/client_debug.log, with the time; /debug shows it in the window too.
+DEBUG_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                         "research", "client_debug.log")
+DEBUG_MAX = 2_000_000
+show_debug = False
+
+
+def debug(text):
+    """A line for diagnosis: always in client_debug.log, in the window only
+    while /debug is on."""
+    if show_debug:
+        print(text)
+    try:
+        if os.path.exists(DEBUG_LOG) and os.path.getsize(DEBUG_LOG) > DEBUG_MAX:
+            os.replace(DEBUG_LOG, DEBUG_LOG + ".old")
+        with open(DEBUG_LOG, "a", encoding="utf-8") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S ")
+                    + str(text).strip("\n") + "\n")
+    except Exception:
+        pass
+
+
 class Received(int):
     """A received item id that remembers who sent it, from where, and its
     flags, for the bubble; everything else uses it as the plain id."""
@@ -689,10 +720,10 @@ class Client:
                 try:
                     self.inventory_base = game.find_inventory(self.rpc)
                 except Exception as error:
-                    print(f"  looking for the inventory: {error}")
+                    debug(f"  looking for the inventory: {error}")
         if self.inventory_base is None:
             raise RuntimeError("inventory not found - load a save first")
-        print(f"inventory at {self.inventory_base:#010x}")
+        debug(f"inventory at {self.inventory_base:#010x}")
         self.reset_state()
 
     def reset_state(self):
@@ -997,9 +1028,9 @@ class Client:
                   f"    the mod has   : {has}\n"
                   f"    reinstall this room's .apyw1.")
             return
-        print(f"  mod: {done.get('patch')} (seed {done.get('seed_name')}), "
+        debug(f"  mod: {done.get('patch')} (seed {done.get('seed_name')}), "
               f"Yo-kai YStR {want['status']} / YSpR {want['spawns']}")
-        print(f"slot data: {len(self.location_by_game_id)} locations, "
+        debug(f"slot data: {len(self.location_by_game_id)} locations, "
               f"{len(self.item_by_ap_id)} items, "
               f"{len(self.location_by_marker)} markers, "
               f"{len(self.location_by_flag)} shop flags")
@@ -1117,7 +1148,7 @@ class Client:
             if not self.story.write_rank(owed):
                 return
         except Exception as error:
-            print(f"  Watch rank not written: {error}")
+            debug(f"  Watch rank not written: {error}")
             return
         letter = "EDCBAS"[owed]
         print(f"<- Yo-kai Watch rank {letter} ({owed}/{self.watch_copies} "
@@ -1221,7 +1252,7 @@ class Client:
         self.battle_at = None
         if getattr(self, "death_caused", 0) > 0:
             self.death_caused -= 1
-            print("   defeat caused by the Death Link: not sent back")
+            debug("   defeat caused by the Death Link: not sent back")
             return False
         return True
 
@@ -1314,7 +1345,7 @@ class Client:
             self.fix_terror_start()
         if crc == TERROR_INTRO or running:
             if since is None:
-                print("   Terror Time: the traps wait for its end")
+                debug("   Terror Time: the traps wait for its end")
                 self.terror_since = since = now
             if running and not getattr(self, "terror_seen", False):
                 self.terror_seen = True
@@ -1334,7 +1365,7 @@ class Client:
                    if now - since <= TERROR_HOLD else "time limit")
             self.terror_since, self.terror_seen = None, False
             self.terror_spot = None
-            print("   Terror Time over: the traps can come again")
+            debug("   Terror Time over: the traps can come again")
             journal.note(f"Terror Time over ({why}, {now - since:.0f} s)")
 
     def fix_terror_start(self):
@@ -1375,13 +1406,13 @@ class Client:
                     f"{client_y:.2f}, {client_z:.1f}) - {apart:.1f} apart")
                 return
             self.rpc.write(block + RETURN_POINT + 4, spot)
-            print(f"   Terror Time start put on the ground (height "
+            debug(f"   Terror Time start put on the ground (height "
                   f"{game_y:.2f} -> {client_y:.2f})")
             journal.note(f"Terror Time start: game height {game_y:.2f}, "
                          f"client's {client_y:.2f} written ({apart:.1f} "
                          f"apart)")
         except Exception as error:
-            print(f"   Terror Time start not fixed: {error}")
+            debug(f"   Terror Time start not fixed: {error}")
 
     def track_entry(self):
         """Mark where the player arrives after every warp: the defeat's "safe
@@ -1527,7 +1558,8 @@ class Client:
             return
         self.track_entry()
         if self.detect_defeat():
-            await self.report_death(f"{SLOT} a perdu un combat")
+            # every player of the room reads it (2026-12-20: was French)
+            await self.report_death(f"{SLOT} lost a battle")
         self.drop_stray_death()
         if self.death_pending and self.may_write() and self.suffer_death():
             self.death_pending = None
@@ -1592,7 +1624,7 @@ class Client:
             if step == 1:                         # taken: the arrival
                 here = self.current_map()
                 if here == self.tp_to[0] and now - self.tp_left_at > 1:
-                    print(f"   /tp: arrived, {self.tp_to[2]}")
+                    debug(f"   /tp: arrived, {self.tp_to[2]}")
                 elif now - self.tp_left_at <= TP_ARRIVE:
                     return
                 else:
@@ -1632,6 +1664,164 @@ class Client:
         except Exception as error:
             print(f"  /tp failed: {error}")
             self.tp_want = self.tp_step = None
+
+    # -- /story (2026-12-20) -------------------------------------------------
+    #
+    # ANT: "a debug command that moves us on one step of the story, or sets
+    # us at a given point of it, in case we are stuck". storyskip.py reads
+    # the steps; the game plays them (make_story_skip.py): the skip flag on,
+    # the player sent to the bedroom, where the step's twin runs it.
+
+    def story_command(self, text):
+        """/story's answer; the lines to show."""
+        try:
+            got = storyskip.parse(text)
+        except Exception as error:
+            return [f"/story: the story's steps cannot be read ({error})"]
+        if isinstance(got, list):
+            return got
+        if self.rpc is None or self.story is None or self.slot_number is None:
+            return ["/story: connect to the room and load your save first"]
+        try:
+            chapter = self.story.native_chapter()
+            phase = self.story.phase()
+            wait = storyskip.waiting(chapter, self.story.flag)
+        except Exception as error:
+            return [f"/story: the save cannot be read ({error})"]
+        if got == "status":
+            out = [f"/story: chapter {chapter}, phase {phase}"]
+            out += ["  waiting: " + storyskip.line(s) for s in wait] or [
+                "  no step waiting (a scene playing, or the chapter's end: "
+                "go through a door)"]
+            if getattr(self, "story_goal", None):
+                out.append(f"  moving on to: {self.story_goal}")
+            return out
+        if not storyskip.steps(chapter):
+            return [f"/story: chapter {chapter} has no step to play"]
+        if got == "skip":
+            if not wait:
+                return ["/story: no step waiting right now (a scene playing, "
+                        "or the chapter's end: go through a door first)"]
+            self.story_goal = "skip"
+        else:
+            want_chapter, number = got
+            here = storyskip.done(want_chapter, number, self.story.flag)
+            if want_chapter < chapter or (want_chapter == chapter and here):
+                return [f"/story: chapter {want_chapter}, step {number} is "
+                        "behind you - the story does not go back"]
+            if want_chapter == chapter and number in [s["step"]
+                                                      for s in wait]:
+                return [f"/story: chapter {want_chapter}, step {number} is "
+                        "already the next one"]
+            self.story_goal = got
+        self.story_run, self.story_said = None, None
+        return ["/story: every step plays as in the game (its scenes, "
+                "checks and the items it asks for); it ignores the logic. "
+                "Save first."]
+
+    def run_story(self):
+        """Once a tick: arm the next step towards the goal, see it played."""
+        if self.story is None or not self.may_write():
+            return
+        try:
+            skip = storyskip.data()["skip_flag"]
+        except Exception:
+            return
+        goal = getattr(self, "story_goal", None)
+        run = getattr(self, "story_run", None)
+        if goal is None and run is None:
+            if getattr(self, "story_swept", None) is not self.story:
+                # once a save: a skip left on by a client closed right then
+                self.story_swept = self.story
+                try:
+                    if self.story.flag(skip):
+                        self.story.set_flag(skip, False)
+                        journal.note("story skip flag on without a /story: "
+                                     "turned off")
+                except Exception:
+                    pass
+            return
+        now = time.monotonic()
+        try:
+            chapter = self.story.native_chapter()
+            flag = self.story.flag
+            if run is not None:
+                played = [s for s in run["steps"] if flag(s["done"])]
+                if played or chapter != run["chapter"]:
+                    # the game's own trigger may have played it first
+                    self.story.set_flag(skip, False)
+                    for s in played:
+                        print(f"<- /story: chapter {run['chapter']} "
+                              + storyskip.line(s) + " played")
+                    journal.note(f"/story: chapter {run['chapter']} steps "
+                                 f"{[s['step'] for s in played]} played")
+                    self.story_run = None
+                    if goal == "skip":
+                        self.story_goal = None
+                    return
+                there = self.current_map() == run["room"]
+                if there and run.get("in_room") is None:
+                    run["in_room"] = now
+                # back in the player's hands in the bedroom, nothing played:
+                # its item gate said no, or its condition (night, the other
+                # character...) does not hold. A scene playing stops the
+                # walking, so a long one is not taken for a refusal.
+                late = run.get("in_room") is not None \
+                    and now - run["in_room"] > STORY_START \
+                    and self.player_walking(now)
+                if late or now - run["at"] > STORY_GIVE_UP:
+                    self.story.set_flag(skip, False)
+                    print("!! /story: the step did not play. It may ask for "
+                          "an item you do not have yet, a time of day, or "
+                          "the other character; /story shows what waits.")
+                    journal.note(f"/story: chapter {run['chapter']} steps "
+                                 f"{[s['step'] for s in run['steps']]} did "
+                                 "not play")
+                    self.story_run = self.story_goal = None
+                return
+            wait = storyskip.waiting(chapter, flag)
+            if isinstance(goal, tuple):
+                want_chapter, number = goal
+                if chapter > want_chapter or storyskip.done(
+                        want_chapter, number, flag) and chapter == want_chapter:
+                    print(f"<- /story: past chapter {want_chapter}, step "
+                          f"{number}")
+                    self.story_goal = None
+                    return
+                if chapter == want_chapter and number in [
+                        s["step"] for s in wait]:
+                    print(f"<- /story: chapter {want_chapter}, step {number} "
+                          "is next: " + storyskip.line(
+                              [s for s in wait if s["step"] == number][0]))
+                    self.story_goal = None
+                    return
+            if not wait:
+                if getattr(self, "story_said", None) != chapter:
+                    self.story_said = chapter
+                    print("   /story: no step waiting - the chapter's end or a "
+                          "scene: go through a door and it carries on")
+                return
+            if getattr(self, "tp_step", None) is not None \
+                    or getattr(self, "tp_want", None) is not None:
+                return
+            # the step's own map (its twin waits there), else the bedroom
+            room = next((s["map"] for s in wait if s.get("map")), None) \
+                or storyskip.data()["bedrooms"].get(
+                    getattr(self, "character", "nate"), "t101i02")
+            said = self.teleport_to(room)
+            if not said[0].startswith("/tp: ") or "walk a few" not in said[0]:
+                print(f"!! /story: {said[0]}")
+                self.story_goal = None
+                return
+            self.story.set_flag(skip, True)
+            self.story_run = {"chapter": chapter, "steps": wait, "at": now,
+                              "room": room}
+            print(f"   /story: chapter {chapter}, next "
+                  + "; ".join(storyskip.line(s) for s in wait[:3])
+                  + " - walk a few steps and it plays as you arrive")
+        except Exception as error:
+            print(f"  /story failed: {error}")
+            self.story_goal = self.story_run = None
 
     # -- Item notices (2026-11-28) ------------------------------------------
     #
@@ -1816,7 +2006,7 @@ class Client:
                                  f"tried again")
                     if not getattr(self, "notice_refused_said", False):
                         self.notice_refused_said = True
-                        print("   bubble not shown by the game (a menu?): "
+                        debug("   bubble not shown by the game (a menu?): "
                               "trying again")
                 return False
             # 3: open; wait for the player to close it. A bubble open for ten
@@ -1834,10 +2024,10 @@ class Client:
                          f"{self.notice_edge}")
             if getattr(self, "notice_edge_said", None) != self.notice_edge:
                 self.notice_edge_said = self.notice_edge
-                print(f"   bubble taken on the {self.notice_edge}")
+                debug(f"   bubble taken on the {self.notice_edge}")
             return True
         except Exception as error:
-            print(f"  bubble not shown: {error}")
+            debug(f"  bubble not shown: {error}")
             self.notice_step = None
             try:
                 self.pulse_off()
@@ -1974,7 +2164,7 @@ class Client:
             try:
                 if self.story.flag(flag):
                     self.story.set_flag(flag, False)
-                    print("  WARNING trap flag on without the client asking: "
+                    debug("  WARNING trap flag on without the client asking: "
                           "turned off")
                     journal.note("trap flag on without being asked: turned off")
             except Exception:
@@ -2016,7 +2206,7 @@ class Client:
                     self.story.set_flag(kind_flag, False)
                     self.trap_step = None
                     self.trap_retry_at = now + TRAP_RETRY
-                    print("   trap put down: the map changed before the game "
+                    debug("   trap put down: the map changed before the game "
                           "took it")
                     return False
                 if self.story.flag(flag):
@@ -2054,11 +2244,11 @@ class Client:
                     self.story.set_flag(kind_flag, False)
                     self.trap_step = None
                     self.trap_retry_at = now + TRAP_RETRY
-                    print("   trap not taken by the game (Terror Time running,"
+                    debug("   trap not taken by the game (Terror Time running,"
                           " a menu?): trying again later")
             return False
         except Exception as error:
-            print(f"  trap not played: {error}")
+            debug(f"  trap not played: {error}")
             self.trap_step = None
             try:
                 self.pulse_off()
@@ -2209,7 +2399,7 @@ class Client:
         if least is None or largest < least:
             self.heap_least = largest
             if largest < HEAP_LOW:
-                print(f"  WARNING script heap: only {largest // 1024} KB "
+                debug(f"  WARNING script heap: only {largest // 1024} KB "
                       f"in one piece in {here}")
                 journal.note(f"script heap LOW in {here}: largest run "
                              f"{largest // 1024} KB")
@@ -2249,7 +2439,7 @@ class Client:
                 self._stamina_at = base + i - STAMINA_AFTER
                 if not getattr(self, "stamina_said", False):
                     self.stamina_said = True
-                    print(f"   infinite stamina: gauge at "
+                    debug(f"   infinite stamina: gauge at "
                           f"{self._stamina_at:#010x}")
                 return self._stamina_at
         return None
@@ -2269,7 +2459,7 @@ class Client:
                 self.rpc.write(at, struct.pack("<f", 1.0))
                 if not getattr(self, "stamina_wrote_said", False):
                     self.stamina_wrote_said = True
-                    print(f"   stamina set back to 1.0 (it was at "
+                    debug(f"   stamina set back to 1.0 (it was at "
                           f"{value:.2f})")
         except Exception:
             self._stamina_at = None
@@ -2315,11 +2505,11 @@ class Client:
                     self.rpc.write(at, bytes([value | 1 << (bit % 8)]))
                     name = next((m for m, b in MIRAPO_BITS.items()
                                  if b == bit), f"row {bit}")
-                    print(f"   Mirapo awake: {name} ({why})")
+                    debug(f"   Mirapo awake: {name} ({why})")
             self.mirapo_map = here
         except Exception as error:
             self.mirapo_base = None
-            print(f"  Mirapo not woken: {error}")
+            debug(f"  Mirapo not woken: {error}")
 
     def check_exp_code(self):
         """Once per session: is the Experience Rate in the game's code? The
@@ -2337,7 +2527,7 @@ class Client:
             print(f"  WARNING the game's EXP is x{have:g}, the seed wants "
                   f"x{want:g}: reinstall the .apyw1 and restart Azahar")
         elif want != 1.0:
-            print(f"   EXP x{want:g} in the game's code")
+            debug(f"   EXP x{want:g} in the game's code")
 
     def queue_trap(self, ap_item):
         self.trap_queue = getattr(self, "trap_queue", [])
@@ -2377,7 +2567,7 @@ class Client:
             with open(STATE, "w", encoding="utf-8") as f:
                 json.dump(state, f, indent=2)
         except Exception as error:
-            print(f"  cannot write {STATE}: {error}")
+            debug(f"  cannot write {STATE}: {error}")
 
     def player_label(self, slot):
         names = getattr(self, "player_names", None) or {}
@@ -2465,14 +2655,14 @@ class Client:
                 if a != b:
                     self.rpc.write(base + i, bytes([b]))
         except Exception as error:
-            print(f"  check classes not written: {error}")
+            debug(f"  check classes not written: {error}")
             return
         if not self.classes_set:
             self.classes_set = True
             code_ids = script_code_ids()
             shown = sum(1 for c in spec
                         if self.classes.get(code_ids.get(int(c), int(c))))
-            print(f"   script checks' coins set ({shown} of "
+            debug(f"   script checks' coins set ({shown} of "
                   f"{len(spec)} are not filler)")
 
     def keep_bicycle(self):
@@ -2510,13 +2700,13 @@ class Client:
             for number in BICYCLE_FLAGS:
                 self.story.set_flag(number, held)
         except Exception as error:
-            print(f"  bicycle not updated: {error}")
+            debug(f"  bicycle not updated: {error}")
             return
         if held:
             print("<- bicycle usable (Bicycle in the bag)")
             journal.note("bicycle unlocked: the Bicycle is in the bag")
         else:
-            print("   bicycle locked: no Bicycle in the bag")
+            debug("   bicycle locked: no Bicycle in the bag")
 
     def own_item(self, item_id):
         """the player's own copy of an item the game has one of per child
@@ -2581,7 +2771,7 @@ class Client:
         names = game.item_names()
         for item_id in sorted(self.owed_key_items - present):
             container.add(item_id, 1)
-            print(f"   restored {names.get(item_id, hex(item_id))} "
+            debug(f"   restored {names.get(item_id, hex(item_id))} "
                   f"(lost to a reload)")
 
     def restore_goal_tokens(self):
@@ -2604,7 +2794,7 @@ class Client:
             self.rpc, self.inventory_base) if item == in_game)
         if have < owed:
             self.grant(in_game, owed - have)
-            print(f"   restored {owed - have} {self.goal_token_name()} "
+            debug(f"   restored {owed - have} {self.goal_token_name()} "
                   f"(lost to a reload)")
 
     def goal_token_name(self):
@@ -2667,7 +2857,7 @@ class Client:
             with open(STATE, "w", encoding="utf-8") as f:
                 json.dump(state, f, indent=2)
         except Exception as error:
-            print(f"  cannot write {STATE}: {error}")
+            debug(f"  cannot write {STATE}: {error}")
 
     # Randomize Warp (ANT, 2026-12-13): the spoiler is two text files, the
     # whole door graph and the part already walked. What was walked is the
@@ -2708,7 +2898,7 @@ class Client:
             with open(WARP_SEEN, "w", encoding="utf-8") as f:
                 json.dump(state, f, indent=1)
         except Exception as error:
-            print(f"  cannot write {WARP_SEEN}: {error}")
+            debug(f"  cannot write {WARP_SEEN}: {error}")
 
     def warp_spoiler(self, folder):
         """Write the two spoiler files; returns their paths, or a reason"""
@@ -2777,7 +2967,7 @@ class Client:
             "default": "", "want_reply": False,
             "operations": [{"operation": "replace", "value": name}],
         })
-        print(f"   -> {MAP_NAMES.get(name, name)}")
+        debug(f"   -> {MAP_NAMES.get(name, name)}")
 
     async def watch_story(self):
         """Tell the server the chapter, the Watch rank and whether night is on.
@@ -2811,7 +3001,7 @@ class Client:
                 self.story = state.locate(
                     self.rpc, inventory.find_containers(self.rpc))
                 if self.story is not None:
-                    print(f"   {self.story}")
+                    debug(f"   {self.story}")
             if self.story is None:
                 return
             reading = self.story.read()
@@ -2872,7 +3062,7 @@ class Client:
             with open(HELD, "w", encoding="utf-8") as f:
                 json.dump(held, f, indent=2, ensure_ascii=False)
         except Exception as error:
-            print(f"  cannot write {HELD}: {error}")
+            debug(f"  cannot write {HELD}: {error}")
         kind = CATEGORY.get(item_id, "?")
         # Something goes in anyway: 55 of this seed's 490 placements are
         # equipment, and handing the player nothing for one in nine locations
@@ -2909,7 +3099,7 @@ class Client:
         except inventory.InventoryFull:
             return
         except Exception as error:
-            print(f"  equipment set aside not put back: {error}")
+            debug(f"  equipment set aside not put back: {error}")
             return
         mine.pop(0)
         if mine:
@@ -2920,7 +3110,7 @@ class Client:
             with open(HELD, "w", encoding="utf-8") as f:
                 json.dump(held, f, indent=2, ensure_ascii=False)
         except Exception as error:
-            print(f"  cannot write {HELD}: {error}")
+            debug(f"  cannot write {HELD}: {error}")
         name = game.item_names().get(item_id, f"{item_id:#010x}")
         print(f"<- set-aside equipment handed over: {name} "
               f"({len(mine)} still waiting)")
@@ -2952,7 +3142,7 @@ class Client:
             with open(PENDING, "w", encoding="utf-8") as f:
                 json.dump(every, f, indent=1)
         except Exception as error:
-            print(f"  cannot write {PENDING}: {error}")
+            debug(f"  cannot write {PENDING}: {error}")
 
     def add_pending(self, coin):
         """A shop line or a quest reward put this coin in the bag: one of
@@ -3070,7 +3260,7 @@ class Client:
         """Send one check, unless the server already has it."""
         ap_location = self.location_by_game_id.get(game_id)
         if ap_location is None:
-            print(f"  {source}: unknown location {game_id} - ignoring")
+            debug(f"  {source}: unknown location {game_id} - ignoring")
             return
         if ap_location in self.checked:
             # Said once. While a removal is waiting out a purchase the item sits
@@ -3078,11 +3268,11 @@ class Client:
             # this line several times a second and buried everything else.
             if ap_location not in self.announced:
                 self.announced.add(ap_location)
-                print(f"  location {game_id} was already checked - "
+                debug(f"  location {game_id} was already checked - "
                       f"clearing it, no item is owed")
             return
         self.checked.add(ap_location)
-        print(f"-> check: in-game location {game_id} "
+        debug(f"-> check: in-game location {game_id} "
               f"(archipelago {ap_location}, via {source})")
         journal.found(game_id, source)
         await self.send({"cmd": "LocationChecks", "locations": [ap_location]})
@@ -3145,7 +3335,7 @@ class Client:
             with open(SAVE_BINDING, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=1)
         except Exception as error:
-            print(f"  cannot write {SAVE_BINDING}: {error}")
+            debug(f"  cannot write {SAVE_BINDING}: {error}")
 
     def foreign_progress(self, known_too=False):
         """What an unstamped save has done that this seed's server never
@@ -3187,7 +3377,7 @@ class Client:
                             not in self.checked):
                         found.append(g)
         except Exception as error:
-            print(f"  save progress unreadable: {error}")
+            debug(f"  save progress unreadable: {error}")
             return None
         return [g for g in found if g not in inherited]
 
@@ -3217,7 +3407,7 @@ class Client:
         try:
             stamp = self.read_stamp()
         except Exception as error:
-            print(f"  save stamp unreadable: {error}")
+            debug(f"  save stamp unreadable: {error}")
             return False
         if stamp is None:
             return False
@@ -3250,7 +3440,7 @@ class Client:
                 # Said once per new look, so a stuck game shows what the
                 # client saw (ANT, 2026-11-28: a new game over a loaded one
                 # "blocks my interactions but does not freeze").
-                print(f"   save seen: chapter {chapter}, stamp "
+                debug(f"   save seen: chapter {chapter}, stamp "
                       f"{stamp:#06x} - waiting for it to settle")
                 return False
             if not self.may_write():
@@ -3259,7 +3449,7 @@ class Client:
                     or chapter >= BICYCLE_HANDS_OFF:
                 if not chapter and not getattr(self, "said_no_chapter", False):
                     self.said_no_chapter = True
-                    print("   no chapter yet (start of a game?): "
+                    debug("   no chapter yet (start of a game?): "
                           "writing nothing until there is one")
                 return False
             self.said_no_chapter = False
@@ -3408,11 +3598,11 @@ class Client:
             for flag in [channel["ready"]] + channel["bits"]:
                 self.story.set_flag(flag, False)
         except Exception as error:
-            print(f"  quest flags unreadable: {error}")
+            debug(f"  quest flags unreadable: {error}")
             return
         game_id = channel["games"].get(number)
         if game_id is None:
-            print(f"  quest {number} reported, not a location of this seed")
+            debug(f"  quest {number} reported, not a location of this seed")
             return
         if game_id in getattr(self, "inherited", ()):
             return                       # done before this seed: not a check
@@ -3446,10 +3636,10 @@ class Client:
                 self.flags = flags.locate(
                     self.rpc, inventory.find_containers(self.rpc),
                     size=max(self.location_by_flag) + 1)
-                print(f"   {self.flags}")
+                debug(f"   {self.flags}")
             raw = self.flags.read()
         except Exception as error:
-            print(f"  flag read failed: {error}")
+            debug(f"  flag read failed: {error}")
             return
 
         # The first pass sees whatever the save already holds, which is not a
@@ -3489,7 +3679,7 @@ class Client:
                     self.add_pending(coin)
             await self.report(game_id, "shop")
         if already:
-            print(f"  {len(already)} shop line(s) were already bought "
+            debug(f"  {len(already)} shop line(s) were already bought "
                   f"in this save: {sorted(already)}")
             journal.note(f"{len(already)} line(s) already bought in the save "
                          f"when the client started")
@@ -3539,12 +3729,12 @@ class Client:
         try:
             state = medallium.read_checked(self.rpc)
         except Exception as error:
-            print(f"  lecture du Medallium impossible: {error}")
+            debug(f"  lecture du Medallium impossible: {error}")
             return
         if state is None:
             if not self.medal_warned:
                 self.medal_warned = True
-                print("  Medallium not readable yet (no save loaded?)")
+                debug("  Medallium not readable yet (no save loaded?)")
             return
         seen, friends = state
         filled = seen if self.medal_trigger == "seen" else friends
@@ -3646,7 +3836,7 @@ class Client:
                     journal.note(f"goal fight {boss}: "
                                  f"{'open' if on else 'locked'}")
         except Exception as error:
-            print(f"  goal fight not updated: {error}")
+            debug(f"  goal fight not updated: {error}")
 
     async def watch_goal(self):
         """Finish the game once enough goal conditions hold in the Medallium.
@@ -3670,7 +3860,7 @@ class Client:
         met, need, said = self.goal_progress(state[1])
         if said != self.goal_said:
             self.goal_said = said
-            print(f"   objectif: {said} ({met}/{need} condition(s))")
+            print(f"   goal: {said} ({met}/{need} condition(s))")
         if met >= need:
             self.goal_sent = True
             print("-> GOAL REACHED: the game is done for Archipelago")
@@ -3717,6 +3907,7 @@ class Client:
         self.watch_terror()
         self.run_trap()
         self.run_teleport()
+        self.run_story()
         self.watch_befriends()
         self.note_field_poll()
         self.watch_script_heap()
@@ -3727,7 +3918,7 @@ class Client:
         try:
             inventory = game.read_inventory(self.rpc, self.inventory_base)
         except Exception as error:
-            print(f"  memory read failed: {error}")
+            debug(f"  memory read failed: {error}")
             return
         await self.watch_creatures(inventory)
         self.forget_gone_pending(inventory)
@@ -3754,7 +3945,7 @@ class Client:
                     # if one does, the rewrite missed it. Say so, and report
                     # nothing: the location is not in the seed.
                     name = self.starter_grants[code][2]
-                    print(f"  location {code} ({name}) arrived as a "
+                    debug(f"  location {code} ({name}) arrived as a "
                           f"sentinel: the script was not put back to "
                           f"vanilla, nothing is reported")
                 elif code in getattr(self, "ground_by_code", {}):
@@ -3789,7 +3980,7 @@ class Client:
                 # menu has had time to close: removing a slot under an open
                 # shop menu is what crashed the game in the first place.
                 if self.may_remove() and self.drop(item):
-                    print(f"   {game.sentinels()[item]} removed from "
+                    debug(f"   {game.sentinels()[item]} removed from "
                           f"the inventory ({item:#010x} x{quantity})")
 
         # One item per tick, and nothing at all until the save has settled.
@@ -3810,7 +4001,7 @@ class Client:
                 # Nothing for the bag: played later (run_trap).
                 self.queue_trap(ap_item)
             elif in_game is None:
-                print(f"  item {ap_item} is not ours to place in game")
+                debug(f"  item {ap_item} is not ours to place in game")
             elif in_game == self.watch_item:
                 # Not an inventory item: keep_rank writes the rank itself,
                 # from the whole history, just below.
@@ -3831,7 +4022,7 @@ class Client:
                 # (ANT, 2026-11-28, bought and never received). The
                 # precollected one the game gives in chapter 1 itself.
                 names = game.item_names()
-                print(f"   {names.get(in_game, hex(in_game))}: given by the "
+                debug(f"   {names.get(in_game, hex(in_game))}: given by the "
                       f"game, not by the client")
             else:
                 names = game.item_names()
@@ -3857,7 +4048,7 @@ class Client:
                 if stride is False:
                     pass
                 elif stride is None:
-                    print(f"   already have "
+                    debug(f"   already have "
                           f"{names.get(in_game, hex(in_game))}, "
                           f"not granting a duplicate")
                     self.notify_received(ap_item)
@@ -3894,7 +4085,7 @@ class Client:
                 self.restore_missing_key_items()
                 self.restore_goal_tokens()
             except Exception as error:
-                print(f"  reconciliation failed: {error}")
+                debug(f"  reconciliation failed: {error}")
 
 
 if __name__ == "__main__":

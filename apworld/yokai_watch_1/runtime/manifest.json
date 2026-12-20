@@ -1,5 +1,5 @@
 {
- "version": "3448ac9c3969cce6",
+ "version": "ca8ebe0ab596708d",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -20,6 +20,7 @@
   "ap/client/scriptheap.py",
   "ap/client/sellprice.py",
   "ap/client/state.py",
+  "ap/client/storyskip.py",
   "ap/client/teleport.py",
   "ap/client/whereami.py",
   "ap/tools/arc0.py",
@@ -63,6 +64,7 @@
   "ap/research/shop_locations.json",
   "ap/research/state_flags.json",
   "ap/research/state_offsets.json",
+  "ap/research/story_steps.json",
   "ap/research/tp_spots.json",
   "ap/research/watch_zones.json",
   "ap/research/waterway_regions.json",

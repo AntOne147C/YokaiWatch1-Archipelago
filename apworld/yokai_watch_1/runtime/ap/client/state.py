@@ -176,6 +176,18 @@ class Story:
             return None
         return int.from_bytes(self.rpc.read(save + 4, 2), "little")
 
+    def phase(self):
+        """GetPhase(): chapter * 10000 + the u16 at save block + 6 (the
+        native 0x2AED34, read 2026-12-20). The phase follows the story's
+        flags through phase_set_cNN; it is shown, never written."""
+        root = int.from_bytes(self.rpc.read(SAVE_ROOT, 4), "little")
+        save = root and int.from_bytes(self.rpc.read(root + 0x10, 4),
+                                       "little")
+        if not save:
+            return None
+        chapter, phase = struct.unpack("<2H", self.rpc.read(save + 4, 4))
+        return chapter * 10000 + phase
+
     def flag(self, number):
         byte = self.rpc.read(self.bits + number // 8, 1)[0]
         return bool(byte >> (number % 8) & 1)
