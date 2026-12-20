@@ -433,7 +433,7 @@ never in a battle, a cutscene or a menu.
 How hard each Yo-kai is to befriend **in the base game**, before any option. A beaten Yo-kai wants to
 join you with a chance of:
 
-> **1/N + food bonus + Popularity bonus**
+> **1/N + food bonus + Popularity bonus (+ wisp bonus)**
 
 - **Class**: 1 (easy) to 8 (very hard). It sets N and the bonuses, and can get harder with each copy
   you own (6 at most).
