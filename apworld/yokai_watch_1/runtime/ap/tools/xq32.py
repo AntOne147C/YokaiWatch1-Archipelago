@@ -123,6 +123,43 @@ def set_jump(raw, name, area, where):
     return _rebuild(raw, head, args, strings)
 
 
+FLOAT = 3
+
+
+def set_mirror(raw, model, area, where):
+    """The script with its telemirror call (..., "<map>", x, y, z, facing,
+    "<model>": the museum's y171, call 0x3E1DE9C3) made to lead to `area`,
+    `where` = [x, y, z, facing], each number written as a float. Raises
+    unless exactly one call shows that model."""
+    head, (_f, _j, _i, args, strings) = tables(raw)
+    args = bytearray(args)
+
+    def text(value):
+        return strings[value:strings.index(b"\0", value)]
+
+    hits = [n for n in range(5, len(args) // 8)
+            if struct.unpack_from("<I", args, n * 8)[0] == STRING
+            and text(struct.unpack_from("<I", args, n * 8 + 4)[0])
+            == model.encode("ascii")
+            and struct.unpack_from("<I", args, (n - 5) * 8)[0] == STRING]
+    if len(hits) != 1:
+        raise ValueError(f"{len(hits)} mirror call(s) with {model}")
+    n = hits[0]
+    wanted = area.encode("ascii")
+    at = strings.find(b"\0" + wanted + b"\0")
+    if strings.startswith(wanted + b"\0"):
+        offset = 0
+    elif at >= 0:
+        offset = at + 1
+    else:
+        offset = len(strings)
+        strings = strings + wanted + b"\0"
+    struct.pack_into("<II", args, (n - 5) * 8, STRING, offset)
+    for i, v in enumerate(where):
+        struct.pack_into("<If", args, (n - 4 + i) * 8, FLOAT, float(v))
+    return _rebuild(raw, head, args, strings)
+
+
 # the placeholder numbers of such a jump
 JUMP_HERE = (7001.5, 7002.5, 7003.5, 7004.5)
 
@@ -203,6 +240,25 @@ def hide_actors(raw, actors):
             struct.pack_into("<II", args, n * 8 + 16, INT, 0)
             changed += 1
     return _rebuild(raw, head, args, strings) if changed else raw
+
+
+def set_float(raw, placeholder, value):
+    """The script with every number argument equal to `placeholder` (a float
+    written in the source, Lens Speed's 7101.5f) made `value`. Raises if the
+    script has none: an installer must not believe it changed something."""
+    head, (_f, _j, _i, args, strings) = tables(raw)
+    args = bytearray(args)
+    want = struct.pack("<f", placeholder)
+    changed = 0
+    for n in range(len(args) // 8):
+        kind = struct.unpack_from("<I", args, n * 8)[0]
+        if kind not in (STRING, INT, HASH) and \
+                bytes(args[n * 8 + 4:n * 8 + 8]) == want:
+            struct.pack_into("<f", args, n * 8 + 4, value)
+            changed += 1
+    if not changed:
+        raise ValueError(f"no {placeholder} in this script")
+    return _rebuild(raw, head, args, strings)
 
 
 HASH = 2        # an argument written 0x...h in the source

@@ -58,7 +58,7 @@ def model_extra():
             for name in os.listdir(here):
                 everywhere[name] = os.path.join(here, name)
     areas = yr.encounter_names(everywhere)
-    wander, watchmap, paths = {}, {}, {}
+    wander, watchmap, paths, path_pops = {}, {}, {}, {}
     for area in areas:
         folder = os.path.join(maps, area)
         pos = os.path.join(folder, f"{area}_enc_pos.cfg.bin")
@@ -71,6 +71,12 @@ def model_extra():
             # (research/path_locks.json, lock_marker.py, 2026-12-02)
             paths[area] = [sorted({p[0] for p in pops[v[7]:v[7] + v[8]]})
                            for v in (e.values for e in enc.by_key("SET_PATH"))]
+            # and their weights (SET_POP_ENM [1]): which table a path's next
+            # Yo-kai is drawn from (ANT, 2026-12-24: a wanderer's chance is
+            # its weight among the path's Yo-kai)
+            path_pops[area] = [[[p[0], p[1]] for p in pops[v[7]:v[7] + v[8]]]
+                               for v in (e.values
+                                         for e in enc.by_key("SET_PATH"))]
         wms = sorted(f for f in os.listdir(folder) if "watchmap" in f) \
             if os.path.isdir(folder) else []
         if wms:
@@ -98,7 +104,7 @@ def model_extra():
     # the fusion recipes (evolutions.py), 2026-12-01
     import evolutions
     return {"wander": wander, "watchmap": watchmap, "reach": reach,
-            "paths": paths,
+            "paths": paths, "path_pops": path_pops,
             "evolve": evolve, "friend": friend,
             "fusion": evolutions.model_extra_fusion(),
             "hiding": hiding_extra(maps, areas)}
@@ -256,6 +262,34 @@ def wander_lock(extra, area):
     return out
 
 
+def wander_shares(extra, area, members, wild):
+    """[(place, rank, {who: chance %})], one per spawn path: a wanderer's
+    chance is its weight among the Yo-kai of the path (ANT, 2026-12-24: "le
+    poids du yokai par spots, même en wandering"), empty tables left out.
+    `members`: table key -> the set of who is in it (scripts, entries).
+    None without the weights (a model made before them)."""
+    pops = (extra.get("path_pops") or {}).get(area)
+    if pops is None:
+        return None
+    split = waterway_regions().get(area, {}).get("paths", {})
+    locks = path_locks().get(area, {})
+    out = []
+    for n, rows in enumerate(pops):
+        region = split.get(str(n))
+        place = f"{area}@{region}" if region else area
+        rank = int(locks.get(str(n), 0))
+        rows = [(k, w) for k, w in rows if k in wild and members.get(k)]
+        total = sum(w for _k, w in rows)
+        if not total:
+            continue
+        share = {}
+        for k, w in rows:
+            for script in members[k]:
+                share[script] = share.get(script, 0.0) + 100.0 * w / total
+        out.append((place, rank, share))
+    return out
+
+
 def zone_scenes(extra, area, zone):
     """The lens scenes (crc) of a zone's search points, [] when unknown."""
     return [int(s) for s in ((extra.get("hiding") or {}).get("zones", {})
@@ -283,8 +317,11 @@ def entries(model, plan=None, trigger="befriended", friend_rate=1.0):
 
     `watch` is the Progressive Watch count the route itself asks (the
     Yo-kai's rank when it hides, 0 when it wanders); the map's own locks are
-    the caller's (MAP_COSTS). `chance` is the best chance, over the hiding
-    places and presets, that one search shows it - 100 for a wanderer.
+    the caller's (MAP_COSTS). `chance` is its weight among the Yo-kai of a
+    spot, the best over the hiding places and presets, or over the spawn
+    paths for a wanderer (ANT, 2026-12-24); until then a hiding chance was
+    per search (the preset's chance that anyone shows, times that weight)
+    and a wanderer was 100.
     """
     raw = yr.raw_from_model(model)
     if plan:
@@ -298,9 +335,10 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
     game's (verify_medallium.py checks that both give the same answer).
 
     2026-12-01: the plan's evolutions replace the base game's when it has
-    some (Evolution Randomization), and with Fusion Randomization each
-    entry also lists its fusions: "fused" [(Yo-kai A's entry, Yo-kai B's
-    entry or None, item id or None)] (evolutions.py)."""
+    some (Evolution Randomization), and each entry also lists its fusions,
+    the plan's results with Fusion Randomization (since 2026-12-24 the base
+    game's without): "fused" [(Yo-kai A's entry, Yo-kai B's entry or None,
+    item id or None)] (evolutions.py)."""
     param = _rows(raw[os.path.basename(yr.PARAM[0])], yr.PARAM[1])
     base = {r[yr.SHARED_IN_BASE]: r for r in
             _rows(raw[os.path.basename(yr.BASE[0])], yr.BASE[1])}
@@ -352,15 +390,26 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
                              if i != NONE and i < len(chara)}
         # a wanderer met only behind a Watch-rank door asks that rank, and
         # on the Waterway each region is a place of its own
-        places = wander_places(extra, area)
-        for key, scripts in members.items():
-            if key in wild and key in walks:
-                for script in scripts:
-                    index = medal.get(shared_of.get(script))
-                    if index is None:
-                        continue
-                    for place, rank in places.get(key) or {(area, 0)}:
-                        add(index, (place, rank, False, 100.0))
+        # table key -> its Yo-kai's entries; one with no entry (not in the
+        # Medallium) still makes the table a Yo-kai's: ("-", script)
+        groups = {k: {medal.get(shared_of.get(s), ("-", s)) for s in scripts}
+                  for k, scripts in members.items()}
+        shares = wander_shares(extra, area, groups, wild)
+        if shares is not None:
+            # its weight among the path's Yo-kai (ANT, 2026-12-24)
+            for place, rank, share in shares:
+                for index, c in share.items():
+                    if isinstance(index, int):
+                        add(index, (place, rank, False, round(c, 2)))
+        else:
+            places = wander_places(extra, area)
+            for key, ids in groups.items():
+                if key in wild and key in walks:
+                    for index in ids:
+                        if not isinstance(index, int):
+                            continue
+                        for place, rank in places.get(key) or {(area, 0)}:
+                            add(index, (place, rank, False, 100.0))
         wm = extra["watchmap"].get(area)
         if not wm:
             continue
@@ -369,32 +418,38 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
                 if t[1] != NONE and t[1] < len(chara)}
         # one search of a hiding place: a config (time, weather) draws a
         # table of the block of that category, by weight - among the tables
-        # whose hiding Yo-kai fits the object searched (2026-12-02)
+        # whose hiding Yo-kai fits the object searched (2026-12-02). The
+        # chance is the Yo-kai's weight among those that show there, once a
+        # Yo-kai shows (ANT, 2026-12-24): the preset's chance that anybody
+        # does is left out, and so are the empty tables
         best = {}                     # (index, night) -> best chance
         where = {}                    # (index, zone, scene, night) -> best
         led = set()                   # (index, zone, scene) it hides in
         for time, _weather, off, count, pct in wm["configs"]:
             night = time == NIGHT
+            if not pct:
+                continue
             for cat, doff, dn in wm["blocks"][off:off + count]:
                 data = wm["data"][doff:doff + dn]
                 for scene in zone_scenes(extra, area, cat) or [None]:
-                    fit = data if scene is None else [
-                        (k, w) for k, w in data if k in lead
-                        and hides(extra, shared_of.get(lead[k], 0), scene)]
+                    fit = [(k, w) for k, w in data
+                           if k in wild and groups.get(k) and (
+                               scene is None or (k in lead and hides(
+                                   extra, shared_of.get(lead[k], 0),
+                                   scene)))]
                     total = sum(w for _k, w in fit) or 1
                     here = {}
                     for key, weight in fit:
-                        if key not in wild:
-                            continue
+                        for index in groups[key]:
+                            if isinstance(index, int):
+                                here[index] = here.get(index, 0.0) + \
+                                    100.0 * weight / total
                         for script in members.get(key, ()):
                             index = medal.get(shared_of.get(script))
-                            if index is not None:
-                                here[index] = here.get(index, 0.0) + \
-                                    pct * weight / total
-                                # hiding there itself, or only coming along
-                                # with the one who does
-                                if lead.get(key) == script:
-                                    led.add((index, cat, scene))
+                            # hiding there itself, or only coming along
+                            # with the one who does
+                            if index is not None and lead.get(key) == script:
+                                led.add((index, cat, scene))
                     for index, c in here.items():
                         k = (index, night)
                         best[k] = max(best.get(k, 0.0), c)
@@ -437,7 +492,9 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
             # (evolutions.chapter_for_level, 2026-12-05)
             levels = out[b].setdefault("levels", {})
             levels[a] = min(levels.get(a, level), level)
-    if (plan or {}).get("fusion"):
+    # every fusion, the base game's results or the plan's (ANT, 2026-12-24:
+    # fusions in logic with or without Fusion Randomization)
+    if extra.get("fusion"):
         import evolutions
         for ka, a, kb, b, result in evolutions.fusions(extra, plan):
             r = by_script.get(result)
@@ -515,40 +572,59 @@ def slots(model):
     for area in yr.encounter_names(raw):
         _chara, members = _vanilla_rows(raw, area)
         wild = set(extra["reach"].get(area, ()))
-        found = {}                     # (zone, script) -> [chance, night]
+        # (zone, script) -> [chance, night, per search]: the chance is the
+        # Yo-kai's weight among those of the spot (ANT, 2026-12-24); "per
+        # search" is the old number (the preset's chance that anybody shows
+        # times that weight, 100 for a wanderer), which YSpR still sorts
+        # rare places by (place_chances)
+        found = {}
         locked = wander_lock(extra, area)
         lock_of = {}                   # wanderer script -> door rank
         place_of = {}                  # wanderer script -> its places
         wplaces = wander_places(extra, area)
+        shares = {}
+        for _place, _rank, share in wander_shares(
+                extra, area, {k: set(v) for k, v in members.items()},
+                wild) or ():
+            for script, c in share.items():
+                shares[script] = max(shares.get(script, 0.0), c)
         for key in extra["wander"].get(area, ()):
             if key in wild:
                 for script in members.get(key, ()):
-                    found[(0, script)] = [100.0, False]
+                    found[(0, script)] = [round(shares.get(script, 100.0), 1),
+                                          False, 100.0]
                     rank = locked.get(key, 0)
                     lock_of[script] = min(lock_of.get(script, rank), rank)
                     place_of.setdefault(script, set()).update(
                         p for p, _r in wplaces.get(key, {(area, 0)}))
         wm = extra["watchmap"].get(area)
-        best = {}
+        best, per_search = {}, {}
         for time, _weather, off, count, pct in (wm or {}).get("configs", ()):
             for cat, doff, dn in wm["blocks"][off:off + count]:
                 data = wm["data"][doff:doff + dn]
                 total = sum(w for _k, w in data) or 1
-                here = {}
+                shown_w = sum(w for k, w in data
+                              if k in wild and members.get(k)) or 1
+                here, old = {}, {}
                 for key, weight in data:
                     if key in wild:
                         for script in members.get(key, ()):
                             here[script] = here.get(script, 0.0) + \
+                                100.0 * weight / shown_w
+                            old[script] = old.get(script, 0.0) + \
                                 pct * weight / total
                 for script, c in here.items():
                     k = (cat, script, time == NIGHT)
                     best[k] = max(best.get(k, 0.0), c)
+                    per_search[k] = max(per_search.get(k, 0.0), old[script])
         for (cat, script, night), c in best.items():
             if night and best.get((cat, script, False)):
                 continue
-            found[(cat or SEARCH0, script)] = [round(c, 1), night]
+            found[(cat or SEARCH0, script)] = [
+                round(c, 1), night,
+                round(per_search.get((cat, script, night), 0.0), 1)]
         rows = []
-        for (zone, script), (chance, night) in found.items():
+        for (zone, script), (chance, night, search) in found.items():
             s = shared_of.get(script)
             if s not in shown or s not in base:
                 continue
@@ -556,6 +632,7 @@ def slots(model):
                          "zone": zone, "script": script,
                          "rank": base[s][yr.RANK_IN_BASE],
                          "chance": chance, "night": night,
+                         "search": search,
                          # a wanderer only behind a Watch-rank door
                          "lock": 0 if zone else lock_of.get(script, 0),
                          # where it is met: the map, or the Waterway's
@@ -612,11 +689,13 @@ def watch_zones():
 
 def place_chances(model):
     """(zone, base-game script id) -> its best chance there, any zone of the
-    map or wandering (100): how YSpR tells a rare place from a common one."""
+    map or wandering (100): how YSpR tells a rare place from a common one.
+    Per search, as before 2026-12-24 (slots' "search"), so YSpR draws the
+    same world."""
     out = {}
     for s in slots(model):
         k = (s["area"], s["script"])
-        out[k] = max(out.get(k, 0.0), s["chance"])
+        out[k] = max(out.get(k, 0.0), s.get("search", s["chance"]))
     return out
 
 

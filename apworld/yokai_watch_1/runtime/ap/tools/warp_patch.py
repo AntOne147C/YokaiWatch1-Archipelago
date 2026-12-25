@@ -156,8 +156,9 @@ def apply(warps, read, report=print):
     std_pos, rot] each); `read(member)` gives a member's current bytes"""
     by_map = {}
     for area, door, jump_to, std_pos, rot in warps:
-        if door.startswith(LIFT):
-            continue                    # no door of the map: move_lift
+        if door.startswith(LIFT) or door.startswith(MIRROR):
+            continue                    # no door of the map: move_lift,
+            #                             move_mirrors
         by_map.setdefault(area, {})[door] = (jump_to, std_pos, rot)
     files = {}
     for area, doors in sorted(by_map.items()):
@@ -237,6 +238,31 @@ def move_lift(warps, read, report=print):
     report(f"  Randomize Warp: Mount Wildwood's lift goes to "
            f"{ends['t102g00'][0]}, Yo-kai World's way back to "
            f"{ends['t106d41'][0]}")
+    return files
+
+
+# The museum's telemirrors (ANT, 2026-12-24): no door of their map but a
+# mirror its script places, call 0x3E1DE9C3 with the other side's map, spot,
+# facing and the mirror's model (make_warp_data.mirrors)
+MIRROR = "TM_"
+
+
+def move_mirrors(warps, scripts, read, report=print):
+    """{script: new bytes}: each telemirror among the seed's doors (scripts:
+    {"map|door": [script, model]}) leads where the seed says"""
+    import xq32
+    files, done = {}, []
+    for area, door, jump_to, std_pos, rot in warps:
+        spec = (scripts or {}).get(f"{area}|{door}")
+        if not spec:
+            continue
+        script, model = spec
+        where = list(std_pos) + [float(rot or 0)]
+        files[script] = xq32.set_mirror(files.get(script) or read(script),
+                                        model, jump_to, where)
+        done.append(f"{area} -> {jump_to}")
+    if done:
+        report(f"  Randomize Warp: the museum's telemirrors ({', '.join(done)})")
     return files
 
 
@@ -445,6 +471,46 @@ def move_places(gates, read, report=print):
            f"follow their place ({moved - ranked} copied), {ranked} door(s) "
            f"wait for a Watch Lock's rank")
     return tables
+
+
+def move_story(gates, read, report=print):
+    """{table: new bytes}: the story's rows that fire on opening a shuffled
+    door (gates["story"], [table, phase, type, "map|door"] each) fire on the
+    door that leads to that place on this seed instead (gates["moves"], as
+    move_places reads them): its route id, and type 21 if it is walked
+    through. A chapter row is not tied to a map, so the row itself changes.
+    ANT, 2026-12-24: chapter 8's "Go to Eddie's house". A door whose place
+    no door leads to keeps its row."""
+    import zlib
+    from cfgbin import CfgBin
+    to = {}
+    for door, old, _rank, walk in gates.get("moves", ()):
+        if door.split("|", 1)[1].startswith("TM_"):
+            continue                # a telemirror: the main door has it
+        to[old] = (zlib.crc32(door.split("|", 1)[1].encode()),
+                   21 if walk else 23, door)
+    by_table = {}
+    for table, phase, kind, old in gates.get("story", ()):
+        if old in to:
+            by_table.setdefault(table, {})[phase] = (kind, old)
+    files, moved = {}, []
+    for table, phases in sorted(by_table.items()):
+        raw = bytearray(read(table))
+        for e in CfgBin(None, bytes(raw)).entries:
+            if e.key != "DATA_ITEM" or e.values[-1] not in phases:
+                continue
+            kind, old = phases[e.values[-1]]
+            if e.values[0] != kind or e.values[1] != zlib.crc32(
+                    old.split("|", 1)[1].encode()):
+                raise ValueError(f"{table} phase {e.values[-1]}: "
+                                 f"{e.values[:2]} is not over {old}")
+            crc, new_kind, door = to[old]
+            struct.pack_into("<2I", raw, e.values_offset, new_kind, crc)
+            moved.append(f"{table[:3]} Phase{e.values[-1]} -> {door}")
+        files[table] = bytes(raw)
+    report(f"  Randomize Warp: {len(moved)} story door row(s) follow their "
+           f"place" + (f" ({', '.join(moved)})" if moved else ""))
+    return files
 
 
 if __name__ == "__main__":

@@ -12,11 +12,22 @@ fight ({fight: boss}, battle names). Applied here to the player's own tables:
     the script of the boss put in his Inferno fight, that boss's soultimate,
     animations and stuck "You lost" - ANT, three reports.)
   - every row of the boss (itself, helpers, parts, phases) is scaled to the
-    fight, ANT's formula: each stat x k, k = CBTS / BBTS, where
+    fight by one factor, so a part or a helper keeps its ratio to its boss.
+    Boss Scaling "exp" (ANT, 2026-12-22, the default): a boss's level is the
+    EXP its own fight gives in the base game, and the stats follow EXP^0.78
+    (BASE: the slope of the base game's bosses' attack against their EXP,
+    make_boss_scaling.py); boss B in fight C gets
+        (EXP_C / EXP_B)^BASE * (EXP_C / EXP_first)^(exponent - BASE)
+    the second term bending the whole curve when the YAML's exponent is not
+    BASE (EXP_first: Slimamander's, the first boss, which never changes).
+    "stats", the 2026-12-11 formula: k = CBTS / BBTS, where
         BTS = Str + Spr + Def + Spd + HP / 25
     of the fight's own boss (C) and of the boss put there (B), the main rows
-    only: a part or a helper keeps its ratio to its boss (ANT: "le k entre le
-    boss randomize et le boss du combat");
+    only (ANT: "le k entre le boss randomize et le boss du combat"); it broke
+    with bosses whose stats are in their heads (Eyedra) and whose parts
+    regenerate (Tarantutor at 21 000 HP in Hoggles' fight). A patch made
+    before Boss Scaling existed names no scaling: "stats", as it was built;
+  - Boss Strength: every boss row's Str/Spr/Def/Spd x the percentage;
   - the EXP, money and drops are the fight's own boss's (ANT: the end-of-fight
     menu shows the original boss's drops);
   - Boss Health: every boss row's HP x the percentage, shuffled or not;
@@ -69,6 +80,20 @@ def script_name(battle):
 
 def bts(row):
     return row[4] + row[5] + row[6] + row[7] + row[HP] / 25
+
+
+# Boss Scaling "exp": the base game's bosses' attack grows as EXP^0.777
+# (make_boss_scaling.py, each boss's real attack - Str or Spirit after its
+# commands - against chara_param 30, the EXP)
+BASE_EXPONENT = 0.78
+SCALINGS = ("exp", "stats")
+
+
+def exp_factor(fight_exp, boss_exp, exponent, first_exp):
+    """Boss Scaling "exp": the factor of every stat of a boss whose own fight
+    gives boss_exp, put in a fight giving fight_exp."""
+    return (fight_exp / boss_exp) ** BASE_EXPONENT * \
+        (fight_exp / first_exp) ** (exponent - BASE_EXPONENT)
 
 
 def check_plan(plan, data=None):
@@ -366,10 +391,15 @@ def swap_models(plan, read, report=print):
 
 
 def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
-          stub=None, report=print):
+          stub=None, report=print, scaling="stats", exponent=None,
+          strength=100, oni=True):
     """{file name: bytes} for chara_param, common_enc_0.02m and the moved
     scripts. `read(name)`: a file of the player's game; `variant(boss)`: the
-    second Slimamander script for that boss; `stub()`: the empty script."""
+    second Slimamander script for that boss; `stub()`: the empty script.
+    `scaling`: "exp" or "stats" (Boss Scaling); `exponent`: the YAML's, a
+    float (BASE_EXPONENT if None); `strength`: Boss Strength, percent;
+    `oni`: False leaves the three oni as the base game has them (Exclude
+    Oni from Boss Multipliers, ANT 2026-12-24)."""
     from cfgbin import CfgBin
     data = load()
     fights = data["fights"]
@@ -377,7 +407,18 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
     problems = check_plan(plan, data)
     if problems:
         raise SystemExit("boss plan: " + "; ".join(problems))
+    if scaling not in SCALINGS:
+        raise SystemExit(f"boss scaling {scaling!r}: not one of {SCALINGS}")
     hp = health / 100.0
+    st = strength / 100.0
+    exponent = BASE_EXPONENT if exponent is None else float(exponent)
+    first_exp = fights[data["first_slimamander"]]["exp"]
+
+    def factor(fight, boss, fight_row, boss_row):
+        """The scale of boss's rows in fight (fight/boss: fights{} records)"""
+        if scaling == "exp":
+            return exp_factor(fight["exp"], boss["exp"], exponent, first_exp)
+        return bts(fight_row) / bts(boss_row)
 
     pc = CfgBin(None, param_raw)
     rows = {e.values[0]: e for e in pc.by_key("CHARA_PARAM_INFO")}
@@ -414,7 +455,7 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
         r = list(now[src])
         r[HP] = max(1, round(r[HP] * k * hp))
         for i in STATS:
-            r[i] = max(1, round(r[i] * k)) if r[i] else 0
+            r[i] = max(1, round(r[i] * k * st)) if r[i] else 0
         return r
 
     # The arena stays the fight's own (ANT, 2026-12-13). From 2026-12-11 the
@@ -423,7 +464,7 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
     # battle with it); ANT preferred the fight's.
     for fight, boss in plan.items():
         f, b = fights[fight], fights[boss]
-        k = bts(now[f["main"]]) / bts(now[b["main"]])
+        k = factor(f, b, now[f["main"]], now[b["main"]])
         for s in b["rows"]:
             new_rows[s] = scaled(s, k)
         for i in REWARD:
@@ -432,20 +473,35 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
             # field 5 comes along: the boss's own script runs
             new_tables[fight] = [vanilla_table[fight][0]] + \
                 vanilla_table[boss][1:]
+    # The goal bosses stay in their fights; their own factor is 1, unless
+    # the YAML's exponent bends the curve (Boss Scaling "exp")
     for fight in data["fixed"]:
-        for s in fights[fight]["rows"]:
-            new_rows[s] = scaled(s, 1.0)
+        f = fights[fight]
+        k = factor(f, f, now[f["main"]], now[f["main"]])
+        for s in f["rows"]:
+            new_rows[s] = scaled(s, k)
+
+    # The three oni (Terror Time, goal_oni): never shuffled, but Boss Health,
+    # Boss Strength and a bent EXP curve reach them like the goal bosses
+    # (ANT, 2026-12-22). A table made before them has no "oni". The YAML
+    # can leave them out (ANT, 2026-12-24): then they are the base game's.
+    for s, o in (data.get("oni", {}) if oni else {}).items():
+        s = int(s)
+        k = exp_factor(o["exp"], o["exp"], exponent, first_exp) \
+            if scaling == "exp" else 1.0
+        new_rows[s] = scaled(s, k)
 
     # The second Slimamander fight: a copy of whoever took the first
     second = data["second_slimamander"]
     copy = fights[second]
     x = plan[data["first_slimamander"]]
     if x == data["first_slimamander"]:
+        k = factor(copy, copy, now[copy["main"]], now[copy["main"]])
         for s in copy["rows"]:
-            new_rows[s] = scaled(s, 1.0)
+            new_rows[s] = scaled(s, k)
     else:
         xf = fights[x]
-        k = bts(now[copy["main"]]) / bts(now[xf["main"]])
+        k = factor(copy, xf, now[copy["main"]], now[xf["main"]])
         helpers = [s for s in xf["charas"] if s != xf["main"]]
         target = {xf["main"]: copy["main"]}
         target.update(zip(helpers, data["copy_helpers"]))
@@ -494,7 +550,9 @@ def apply(param_raw, enc_raw, plan, health=100, read=None, variant=None,
         out[COMMON_ENC] = bytes(ebuf)
     out.update(scripts)
     moved = sum(1 for f, b in plan.items() if f != b)
-    report(f"  Bosses: {moved} fight(s) moved, health {health}%, "
+    curve = f"exp^{exponent:.2f}" if scaling == "exp" else "stats"
+    report(f"  Bosses: {moved} fight(s) moved, scaling {curve}, health "
+           f"{health}%, strength {strength}%, "
            f"{len(new_rows)} row(s) scaled, {len(scripts)} file(s), "
            f"{len(new_parts)} attack list(s) copied")
     return out

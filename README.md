@@ -162,6 +162,7 @@ Yo-kai Watch 1:
   randomize_music: false
   randomize_warp: false
   area_in_logic_from_chapter: 1
+  early_infinite_inferno: false
   start_with_bicycle: true
   item_notifications: false
   trap_percentage: 5
@@ -186,7 +187,8 @@ Every option is described under [Options](#options).
    the Archipelago wordmark under the Yo-kai Watch logo.
 4. **Connect** the client to the room. **The client starts Azahar with the game by itself.** It
    finds your game from Azahar's recent games and game list. If it cannot find `azahar.exe` or your
-   `.3ds`, a window asks you for them once, then they are remembered.
+   `.3ds`, a window asks you for them once, then they are remembered. You can also give Azahar
+   yourself: `/azahar C:\path\to\azahar.exe` (or the folder that holds it).
 5. **Start a new game**, and save normally.
 
 Things to know:
@@ -270,7 +272,8 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
   Watch rank D opens his door too, but that way is out of logic;
 - a **fusion** counts once both its ingredients do and fusing is open ("Fusion Time!" at the Shoten Temple);
 - the **Infinite Inferno** needs the **Shack Key** and counts after the ending; with the key you can
-  enter it from chapter 4 (Blossom Heights), out of logic, and PopTracker shows it that way. With
+  enter it from chapter 4 (Blossom Heights), out of logic, and PopTracker shows it that way
+  (`early_infinite_inferno` puts it in logic from chapter 4). With
   `randomize_warp` the key only opens the shack of Prayer's Peak Tunnel, where the Inferno's usual
   entrance is: a door that leads straight to the Inferno asks for no key. In the same way,
   **Dad's Papers** only open the train: a door that leads to Downtown asks for nothing;
@@ -327,16 +330,21 @@ own patch gives you the right game.
 | `medallium_sanity` | on | Each Yo-kai page of the Medallium is a check, sent when the entry fills. A hint on one of these checks also says where that Yo-kai appears in your seed: every map and spot (zone, chance, night), or the evolution, fusion or gift it comes from. |
 | `medallium_trigger` | `befriended` | What fills an entry: `befriended` (it joined you) or `seen` (you met it in battle). |
 | `medallium_filler_percentage` | 30 | 0–100. How much of the Medallium is forced to hold filler. Lower, entries can hold items a run needs. |
-| `medallium_minimum_chance` | 15 | 0–100. An entry whose Yo-kai shows up less often than this (one search of a hiding place, at the best time and weather) only holds filler. Wanderers and gifts count as 100. |
+| `medallium_minimum_chance` | 15 | 0–100. An entry whose Yo-kai shows up less often than this only holds filler. The chance is the Yo-kai's weight among the Yo-kai of a spot, once a Yo-kai shows (empty searches are not counted): among those of a hiding place at the best time and weather, or among those that walk a path for a wanderer. Gifts count as 100. It is the chance the hints, PopTracker and `/spots` show. |
 | `medallium_minimum_befriend_chance` | 15 | 0–100. With the `befriended` trigger, an entry whose Yo-kai is harder to befriend than this (first copy, best liked food, Befriending Rate applied: 4.6 to 50) only holds filler. |
-| `boss_sanity` | off | Each boss is a check, sent when you beat it (its Medallium page fills). A boss the story makes you fight is in logic from the chapter after its own. An optional boss is in logic when the base game expects you to beat it (Duwheel at chapter 8, with rank A, like the chest behind him; Chirpster at chapter 11; the Infinite Inferno's at the end game), though you can fight it earlier, out of logic, as soon as you can reach it. The goal boss and the three Terror Time oni only hold filler. |
+| `boss_sanity` | off | Each boss is a check, sent when you beat it (its Medallium page fills). A boss the story makes you fight is in logic from the chapter after its own. An optional boss is in logic when the base game expects you to beat it (Duwheel at chapter 8, with rank A, like the chest behind him; Chirpster at chapter 11; the Infinite Inferno's at the end game, or chapter 4 with `early_infinite_inferno`), though you can fight it earlier, out of logic, as soon as you can reach it. The goal boss and the three Terror Time oni only hold filler. |
 | `optional_boss_filler_count` | 5 | 0–10. How many of the 10 optional bosses (Duwheel, Chirpster and the 8 of the Infinite Inferno, Wobblewok included) only hold filler, drawn at random. With the Wobblewok goal, Wobblewok counts as one of them. Story bosses can always hold anything. |
-| `boss_randomization` | off | Shuffles the story bosses, Duwheel, Chirpster and the Infinite Inferno's bosses but Wobblewok: each fight puts up another boss, every boss once, with its helpers, parts and mechanics, in the fight's own arena (Dr. Maddiman in Sproink's fight fights in the Hot Spring). The boss is scaled to the fight it takes. Each boss has a total = Strength + Spirit + Defense + Speed + HP ÷ 25. The new boss's HP and each of its stats are multiplied by k = (total of the fight's own boss) ÷ (total of the new boss), rounded, at least 1 (a 0 stays 0); its helpers and parts use the same k. Example: SV Snaggerjag (HP 5100, total 683) in Slimamander's fight (total 48) gets k = 48 ÷ 683 ≈ 0.07, so HP 358 and Strength 119 → 8: same total as Slimamander, but SV Snaggerjag's own balance, so a tanky boss stays tanky and a hard hitter stays one. Its attacks, soultimate and heals follow those stats. `boss_health` then multiplies the HP. The EXP, money and drops stay the fight's. The second Slimamander fight puts up a copy of whoever took the first. McKraken's two fights, Wobblewok and the Terror Time oni stay. With `boss_sanity`, a boss's check is in logic where its fight now is, and PopTracker ticks that fight's square. Cutscenes still show the base game's boss, unless `boss_model_swap` is on. |
+| `boss_randomization` | off | Shuffles the story bosses, Duwheel, Chirpster and the Infinite Inferno's bosses but Wobblewok: each fight puts up another boss, every boss once, with its helpers, parts and mechanics, in the fight's own arena (Dr. Maddiman in Sproink's fight fights in the Hot Spring). The boss is scaled to the fight it takes (see `boss_scaling`): its HP and each of its stats, and those of its helpers and parts, get one factor, so a tanky boss stays tanky and a hard hitter stays one. Its attacks, soultimate and heals follow those stats. `boss_health` then multiplies the HP, `boss_strength` the stats. The EXP, money and drops stay the fight's. The second Slimamander fight puts up a copy of whoever took the first. McKraken's two fights, Wobblewok and the Terror Time oni stay. With `boss_sanity`, a boss's check is in logic where its fight now is, and PopTracker ticks that fight's square. Cutscenes still show the base game's boss, unless `boss_model_swap` is on. |
 | `boss_model_swap` | off | With `boss_randomization` only. Outside battles too, a boss is shown as the boss that took its fight: as an actor in the cutscenes, and where it stands on a map (the Infinite Inferno's floors, Tarantutor's and Chirpster's rooms). A boss of several models (Slimamander's three heads...) brings its own, or the old extra ones are hidden. In cutscenes the new boss plays the old boss's animations, its own bones standing in for the old ones: expect ridiculous moves. Its speech bubbles carry the new boss's name, and the cutscene lines that name the old boss name the new one ("Dr. Maddiman loves a hot soak"). Dialogue portraits don't change. |
-| `boss_health` | 100 | 25–400. Every boss's HP (helpers and parts too), in percent: lower for shorter fights, higher for longer ones. Works with or without `boss_randomization`. |
+| `boss_health` | 100 | 25–400. Every boss's HP (helpers and parts too), in percent: lower for shorter fights, higher for longer ones. The goal bosses (McKraken, Wobblewok) and the three oni (Gargaros, Ogralus, Orcanos) included. Works with or without `boss_randomization`. |
+| `boss_scaling` | exp | How a boss moved by `boss_randomization` is made as strong as the fight it takes. **exp**: a boss's level is the EXP its own fight gives in the base game. In a fight giving more EXP it gets stronger, following the base game's own curve: its HP and every stat (helpers, parts and heads too) are multiplied by (EXP of the fight ÷ EXP of its own fight)^0.78. Example: Tarantutor (2,500 EXP) in Hoggles' fight (5,400 EXP) gets × 1.82, a Tarantutor of Hoggles' level: its legs still come back, so its fight stays as long as in the base game. **stats**: the old formula. Each boss has a total = Strength + Spirit + Defense + Speed + HP ÷ 25, and the new boss gets k = (total of the fight's own boss) ÷ (its own total). It misjudges Eyedra, whose strength is in its heads, and the bosses whose parts come back: Tarantutor in Hoggles' fight gets × 3: a 7,166 HP body behind four 1,194 HP legs that come back each time. |
+| `boss_exp_exponent` | 78 | 30–150, in hundredths (78 = 0.78). With `boss_scaling: exp`, how steeply the bosses grow with the EXP of their fight. 78 is the base game's curve, measured on its bosses (twice the EXP, about 1.7 times the strength), and leaves a boss in its own fight as it is. Higher makes the game harder the further you go: Slimamander, the first boss, never changes, and each later boss gets stronger, the more so the later it is. At 88: chapter 9's boss × 1.25, the Infinite Inferno × 1.35 to × 1.45, Wobblewok × 1.5. At 100: × 1.7, × 2 to × 2.2, × 2.4. Lower makes the late bosses weaker. It applies to every boss, shuffled or not, the goal bosses and the three oni included. |
+| `boss_strength` | 100 | 25–400. Every boss's Strength, Spirit, Defense and Speed (helpers and parts too), in percent, as `boss_health` does for HP, the goal bosses and the three oni included. Works with or without `boss_randomization`. |
+| `exclude_oni_from_boss_multipliers` | off | On: the three Terror Time oni (Gargaros, Ogralus, Orcanos) keep the base game's HP and stats, whatever `boss_health`, `boss_strength` and `boss_exp_exponent` say. The other bosses, the goal bosses included, still get them. |
 | `bug_sanity` | on | The first catch of each bug and fish species is a check (60 in all). |
 | `rare_forms_filler` | on | With Bug Sanity, the rare (star) forms only ever hold filler. |
 | `bug_filler_percentage` | 40 | 0–100. How much of Bug Sanity is forced to hold filler. |
+| `early_infinite_inferno` | off | The Infinite Inferno is in logic before the ending: its 20 chests, its Yo-kai and its 8 bosses (with `boss_sanity`). Without `randomize_warp`, all of it is in logic from chapter 4 with the **Shack Key** (the shack of Prayer's Peak Tunnel, in Blossom Heights). With `randomize_warp`, the Inferno and Prayer's Peak Tunnel count as places of chapter 4 (`area_in_logic_from_chapter` applies to them), so what is in them is in logic as soon as a door leads there. Off: the Inferno is in logic only after the ending, and you can still go in from chapter 4, out of logic. The goal boss (Wobblewok with that goal) stays filed with the goal. |
 | `filler_item` | `['All']` | The fillers used when the pool needs more items: a list of item names, each filler drawn at random among them, or `['All']` for all of them (Black Syrup, A Serious Life, Medium Exporb, Getaway Plush, Bronze Doll, Hidden Hits, Silver Doll, Staminum Alpha). A single name such as `a_serious_life` still works. |
 
 ### Goal
@@ -356,10 +364,10 @@ own patch gives you the right game.
 | Option | Default | Description |
 |---|---|---|
 | `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are traded one for one between the 218 Yo-kai you can befriend; each tribe is drawn freely among the eight. An empty list turns YStR off. Details: [What YStR changes](#what-ystr-changes). |
-| `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The 23 Yo-kai of the Crank-a-kai can be met too, see [Crank-a-kai Yo-kai in the wild](#crank-a-kai-yo-kai-in-the-wild). The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. |
+| `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The 23 Yo-kai of the Crank-a-kai can be met too, see [Crank-a-kai Yo-kai in the wild](#crank-a-kai-yo-kai-in-the-wild). The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. The Medallium's map page and the quest lines that send you after a Yo-kai to befriend ("We'll find Cutta-nah in the Abandoned Tunnel") name its new place: the first one in logic, as the hints do; "???" when it is met nowhere in the wild. The Timers & More fights stay where they are. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
 | `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). A Yo-kai never met in the wild always evolves from one you can meet, so every Yo-kai can be had. With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
-| `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With Medallium Sanity a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. |
+| `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With or without it, the fusions are in logic for Medallium Sanity: a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it; the fusion items are progression) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. Jibanyan, whom the story gives once, goes into two fusions (Thornyan, Baddinyan): those need a Jibanyan met in the wild, and `yokai_spawn_randomizer` always gives him a wild place. |
 
 #### What YStR changes
 
@@ -416,6 +424,7 @@ Elder Bloom, Gilgaros) are not touched by YStR.
 | `all_befriending_possibilities` | on | In the base game only one Yo-kai can befriend you after a battle, even when several want to. With this on, the game gives its one and the others follow one by one when you walk again, each with a bubble and the game's "joined" message. A small patch to the game's code; needs the client running. |
 | `befriend_guarantee` | off | Every Yo-kai you beat wants to befriend you (bosses and legendaries excepted); Befriending Rate no longer matters. The game still keeps only one per battle, so turning on `all_befriending_possibilities` too is recommended. |
 | `infinite_stamina` | on | The running gauge never empties. |
+| `lens_speed` | 100 | How fast the Yo-kai Lens finds a hidden Yo-kai (in trees, under cars, on electric poles...), in percent of the game's speed: the circle that fills while the lens rests on it fills this much faster. 100 to 1000 (ten times). |
 | `mirapo_first_visit` | on | The Mirapo stand on their maps from the start (chapter 8 in the base game), the one in your room is awake from the start, and each other one wakes up the first time you set foot on the map it takes you to, so it is in the warp menu without talking to it. Needs the client running. |
 | `mirapo_warp_button` | on | The **Help** button of the Info menu becomes **Map Warp** and opens the Mirapo warp menu, from any map: pick an awake Mirapo and you warp to it, as if you had talked to one. Not during Terror Time. Off: Help shows the game's help pages. |
 | `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. With `Story`, Yo-kai World's three Oni skip their lines and questions too: they let you through, or drop you in the area behind the gate, and the gate is open from then on. Empty (the default): every cutscene plays. |
@@ -1058,14 +1067,17 @@ maps of Springdale and follows by itself:
 With Medallium Sanity, the Yo-kai spots are on the maps too. Each search zone of a map ("Zone 5 -
 south (near Piggleston Bank)") has a small Medallium dot on every group of its search points, so you
 can see where it is; the wandering Yo-kai are in the big dot in the top-left corner. Each line is one
-Yo-kai of the zone, with its rank and its chance: "Rank D 1 (41.7%)". A line goes grey when the
-Medallium entry of the Yo-kai standing there is done.
+Yo-kai of the zone, with its rank and its chance: "Rank D 1 (41.7%)" - its weight among the Yo-kai
+that show there, once one shows (for a wanderer, among those walking its path). A line goes grey
+when the Medallium entry of the Yo-kai standing there is done.
 
 With Bug Sanity, each map with bugs or fish has a **Bugs** square (B) in its top-right corner and a
 **Fish** square (F) beside it. They have one line per species, drawn with the game's own picture of
-it, with when it comes out and in which zones: "Firefly - Night - Riverbank", "Long-Horn - Day & Night - all zones but Riverbank". A line
-holds both checks of the species, the normal one and the rare one, and goes grey once you have
-caught both.
+it, with when it comes out, in which zones and its chance: "Firefly - Night - Riverbank (8.37%)",
+"Long-Horn - Day & Night - all zones but Riverbank; Day - Riverbank (18.9%)". The chance is that of
+a spot holding a bug (or a fish) at all, times this species' weight among them, at the best time,
+weather and zone; the rare forms are not counted. A line holds both checks of the species, the
+normal one and the rare one, and goes grey once you have caught both.
 
 With Boss Sanity, each boss is a square on the map where you fight it, in logic like the apworld
 (the chapter after a story fight; an optional boss when the base game expects it beaten).
@@ -1098,8 +1110,9 @@ Type these in the client window's input box:
 | `/connect <host:port>` | Connect to the room, as in any Archipelago client. |
 | `/patch <file>` | Install a `.apyw1`. Without an argument, opens a file dialog. |
 | `/game` | Attach again to Azahar and the save that is loaded. |
+| `/azahar [path]` | Start Azahar on the game (or say that it is already running). With a path (`azahar.exe`, or the folder that holds it), remember that Azahar first: for one the client does not find by itself, such as an Azahar unzipped somewhere of your own. |
 | `/installed` | Show which patch is installed and where the game and the mod are. |
-| `/spots` | With Medallium Sanity: list the Yo-kai spots of the map you are on (trees, cars, wandering...), the Medallium check each one's Yo-kai holds in this seed, and which are done. PopTracker shows the same as a big "Yo-kai" dot in the top-left corner of each map. |
+| `/spots [Yo-kai]` | With Medallium Sanity: list the Yo-kai spots of the map you are on (trees, cars, wandering...), the Medallium check each one's Yo-kai holds in this seed, and which are done. With a Yo-kai's name (`/spots Dulluma`, part of a name works too): that Yo-kai's spots on every map. PopTracker shows the same as a big "Yo-kai" dot in the top-left corner of each map. |
 | `/warps [folder]` | With `randomize_warp`: write the door spoiler, two text files (every shuffled door and where it lands, and the doors already walked). Without a folder they go into Archipelago's `output` folder; with one (`/warps C:\My folder`, created if it does not exist) they go there. A name alone (`/warps spoilers`) is a folder inside `output`. |
 | `/tp <place> [door]` | Debug tool: teleports you to a place's main door, or to the door whose number you add (`/tp Downtown Springdale`, `/tp Downtown Springdale 12`). Walk a few steps in the game and you leave. The numbers are the ones of `/warps` and the hints; a wrong number lists the place's doors, `/tp list` every place. It ignores the logic and the story, so it can put you somewhere you are not meant to be yet: save first. |
 | `/story [skip \| <chapter> <step>]` | Debug tool, if the story is stuck: alone, it shows the chapter, the game's phase and the step(s) the story waits on (where its trigger is). `/story skip` plays that step, wherever its trigger is: walk a few steps, you are sent to the step's map (your bedroom for a chapter start) and the step plays as you arrive, as in the game (its scenes, its checks, the items it asks for). `/story 4 21` plays steps one after the other until chapter 4's step 21 is the next one. The story never goes back. It ignores the logic: save first. Needs a seed made with 0.5.10 or later. |
@@ -1109,8 +1122,10 @@ Type these in the client window's input box:
 
 ## Troubleshooting
 
-**The client never finds the game.** Enable Azahar's RPC server (see
-[Azahar settings](#azahar-settings)), restart Azahar, then use `/game`.
+**The client never finds the game** ("Azahar's RPC server does not answer"). Enable Azahar's RPC
+server (see [Azahar settings](#azahar-settings)), restart Azahar, then use `/game`. The setting only
+takes effect once Azahar has been restarted, and nothing in the game (the School Janitor or any
+other step) replaces it.
 
 **The title screen has no Archipelago wordmark.** The mod is not loaded. Install the seed's
 `.apyw1`, then restart Azahar: it only reads the mods folder at boot.
@@ -1127,6 +1142,20 @@ binds itself to one save per seed.
 **"Where is yw1_a.fa?"** You have not dumped the game's RomFS yet, or it is somewhere unusual. In
 Azahar, right-click Yo-kai Watch → *Dump RomFS*, then install the patch again. If the window opens,
 choose `yw1_a.fa` inside the folder Azahar dumped to.
+
+**A "too old for this seed" window opens while installing the `.apyw1`.** One of your programs is
+the right one but older than the seed needs, and the window names it:
+- **the apworld:** install the `yokai_watch_1.apworld` of the version it gives, restart the
+  Launcher, then open the patch again;
+- **Archipelago:** install a newer Archipelago;
+- **Azahar:** install Azahar 2121.2 or later, the first with the RPC server setting.
+
+The install still goes on. The window only warns you.
+
+**"N file(s) could not be rebuilt".** Your `yw1_a.fa` is not the build of the game the mod is made
+from (Yo-kai Watch 1 USA, version 1.0, as on the cartridge). If an update of the game is installed in
+Azahar, the client says so: uninstall the update (right-click Yo-kai Watch → *Uninstall* → *Update*),
+dump the RomFS again, then install the patch again.
 
 **The client asks again where the game is.** Its settings are in
 `%LOCALAPPDATA%\YokaiWatch1Archipelago`. Run `/installed` to see what it is using.

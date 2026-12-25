@@ -1568,7 +1568,7 @@
             "name": "Gift from Matt (Ch.8)",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|183"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|183"
             ]
           },
           {
@@ -2091,7 +2091,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
               "^$door|326"
             ],
             "visibility_rules": [
@@ -2200,7 +2200,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
               "^$door|330"
             ],
             "visibility_rules": [
@@ -2226,7 +2226,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,rank_c,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "chapter_6,rank_s,[chapter_12],photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
               "^$door|331"
             ],
             "visibility_rules": [
@@ -2963,7 +2963,7 @@
             "name": "Strange Doc's Shop : 1st slot",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,night,$doors_off",
               "^$door|543"
             ],
             "visibility_rules": [
@@ -2974,7 +2974,7 @@
             "name": "Strange Doc's Shop : 2nd slot",
             "item_count": 1,
             "access_rules": [
-              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,$doors_off",
+              "chapter_6,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,night,$doors_off",
               "^$door|544"
             ],
             "visibility_rules": [
@@ -3376,7 +3376,7 @@
             "name": "Item found in Flower Pot (Ch.8)",
             "item_count": 1,
             "access_rules": [
-              "chapter_8,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|182"
+              "chapter_8,rank_b,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,^$door_too|182"
             ]
           }
         ],
@@ -3554,6 +3554,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|279"
             ],
@@ -3580,6 +3581,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|280"
             ],
@@ -3606,6 +3608,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|281"
             ],
@@ -3632,6 +3635,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|282"
             ],
@@ -3663,6 +3667,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|283"
             ],
@@ -3694,6 +3699,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|284"
             ],
@@ -3720,6 +3726,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|285"
             ],
@@ -3746,6 +3753,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|286"
             ],
@@ -3772,6 +3780,7 @@
             "name": "Chest 4",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|287"
             ],
@@ -3798,6 +3807,7 @@
             "name": "Chest 5",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|288"
             ],
@@ -3824,6 +3834,7 @@
             "name": "Chest 6",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|289"
             ],
@@ -3855,6 +3866,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|290"
             ],
@@ -3881,6 +3893,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|291"
             ],
@@ -3907,6 +3920,7 @@
             "name": "Chest 3",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|292"
             ],
@@ -3938,6 +3952,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|293"
             ],
@@ -3964,6 +3979,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|294"
             ],
@@ -3995,6 +4011,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|295"
             ],
@@ -4021,6 +4038,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|296"
             ],
@@ -4052,6 +4070,7 @@
             "name": "Chest 1",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|297"
             ],
@@ -4078,6 +4097,7 @@
             "name": "Chest 2",
             "item_count": 1,
             "access_rules": [
+              "chapter_4,photo_of_amy,shack_key,$inferno_early,$doors_off",
               "chapter_4,photo_of_amy,shack_key,[chapter_12],$doors_off",
               "^$door|298"
             ],
@@ -4236,7 +4256,7 @@
             "name": "Reward for Beating SV Snaggerjag (Ch.5)",
             "item_count": 1,
             "access_rules": [
-              "chapter_5,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,special_ring,^$door_too|178"
+              "chapter_5,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,special_ring,fishing_rod,^$door_too|178"
             ]
           }
         ],
@@ -6918,7 +6938,7 @@
             "name": "Chest 2 (Night)",
             "item_count": 1,
             "access_rules": [
-              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,night,$doors_off",
+              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,pretty_rib,night,$doors_off",
               "^$door|240"
             ],
             "visibility_rules": [
@@ -6944,7 +6964,7 @@
             "name": "Chest 3 (Night)",
             "item_count": 1,
             "access_rules": [
-              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,night,$doors_off",
+              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,pretty_rib,night,$doors_off",
               "^$door|241"
             ],
             "visibility_rules": [
@@ -7013,7 +7033,7 @@
             "name": "Item Found in a Shelf 3F (Ch.9)",
             "item_count": 1,
             "access_rules": [
-              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,night,^$door_too|184"
+              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,pretty_rib,night,^$door_too|184"
             ]
           }
         ],
@@ -7032,7 +7052,7 @@
             "name": "Chest 1 (Night)",
             "item_count": 1,
             "access_rules": [
-              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,night,$doors_off",
+              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,pretty_rib,night,$doors_off",
               "^$door|242"
             ],
             "visibility_rules": [
@@ -7084,7 +7104,7 @@
             "name": "Chest 3 (Night)",
             "item_count": 1,
             "access_rules": [
-              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,night,$doors_off",
+              "chapter_9,photo_of_amy,watch_cog,watch_screw,watch_spring,old_man_undies,old_mansion_key,fishing_rod,special_ring,dad_s_papers,vault_key,museum_ticket,school_keys,pretty_rib,night,$doors_off",
               "^$door|244"
             ],
             "visibility_rules": [

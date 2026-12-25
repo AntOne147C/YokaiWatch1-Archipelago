@@ -186,7 +186,8 @@ def from_patch(path):
         return manifest.get("player_name") or None, manifest.get("server") \
             or None
     except Exception as error:
-        print(f"  cannot read {os.path.basename(path)}: {error}")
+        print(f"  cannot read {os.path.basename(path)}: "
+              f"{game.describe(error)}")
         return None, None
 
 
@@ -478,6 +479,9 @@ PULSE_ALLOWED = False
 # A Death Link is taken by the field within a frame or two; still armed after
 # this long, it is put down and tried again at the next walk (2026-12-19).
 DEATH_TAKE = 1.0
+# A Death Link in a battle: once the battle's records clear, how long the
+# defeat counter has to rise before the battle counts as won (2026-12-21).
+DEATH_BATTLE_GRACE = 30.0
 # /tp: given up when the player has not walked within this long; the arrival
 # is waited for (an older mod first shows "You lost...", to be closed).
 TP_WAIT = 60.0
@@ -553,6 +557,11 @@ EXP_LITERAL = 0x00403DC0
 # Traps: what the slot data's "traps" kinds are called in the console
 TRAP_LABELS = {"terror": "Terror Time Trap", "time": "Change Time Trap"}
 TRAP_RETRY = 20.0                # not taken: the next try after this
+# 2026-12-24 (ANT: "a Terror Time Trap right behind a Change Time Trap
+# glitches under the map and the Terror Time is cancelled"): after a trap has
+# played, and after a Terror Time ends, the next one waits this long (ANT:
+# 60 s was too long, 10 s)
+TRAP_GAP = 10.0
 TRAP_WAIT = "_wait"              # bubble kind suffix: the trap waits
 # The player walks this long, a step at every poll, before a bubble, a trap
 # or a befriend is armed (player_walking).
@@ -698,7 +707,8 @@ def wait_for_game(wait=True):
                 install.start_emulator()
                 continue
             if not said:
-                print(f"  waiting for Azahar and the game ({error})",
+                print(f"  waiting for Azahar and the game "
+                      f"({game.describe(error)})",
                       end="", flush=True)
                 said = True
             else:
@@ -1266,7 +1276,9 @@ class Client:
     # battle"): "You lost...", a fade, and back to where the
     # player came into this map. Knocking the party out in battle was tried
     # first: the game only checks for a K.O. on a hit, and writing the K.O.
-    # state by hand crashed it.
+    # state by hand crashed it. Since 2026-12-21 a death received IN a battle
+    # loses that battle instead, with the allies held at 1 HP
+    # (death_in_battle); out of one, the field plays it as below.
     #
     # The mod's prog_common does the playing (make_death_hook.py); this side
     # arms it - the return point, the map's number, the flag - and the field's
@@ -1365,6 +1377,9 @@ class Client:
                    if now - since <= TERROR_HOLD else "time limit")
             self.terror_since, self.terror_seen = None, False
             self.terror_spot = None
+            # the field settles before the next trap (TRAP_GAP)
+            self.trap_retry_at = max(getattr(self, "trap_retry_at", 0),
+                                     now + TRAP_GAP)
             debug("   Terror Time over: the traps can come again")
             journal.note(f"Terror Time over ({why}, {now - since:.0f} s)")
 
@@ -1378,6 +1393,12 @@ class Client:
         applied that frame, so the stored height is a little low. The client's
         own readings come between frames: the last one taken while the trap
         waited replaces the game's, if the return point is still that map's.
+
+        2026-12-24 (a beta tester, out of Downtown's station): the 3-2-1 runs
+        before the return point is taken, and the player can walk through a
+        door meanwhile - Terror Time then started in the station, a softlock.
+        A return point on another map than the trap's is put back where the
+        trap was armed: that map, that spot, outdoors.
         """
         trap_map, spot = self.terror_spot
         self.terror_spot = None
@@ -1386,10 +1407,21 @@ class Client:
         try:
             block = self.player_block()
             stored = self.rpc.read(block + RETURN_POINT, 20)
-            if int.from_bytes(stored[:4], "little") != zlib.crc32(
-                    trap_map.encode()):
-                journal.note("Terror Time start left alone: the return point "
-                             "is another map's")
+            # 2026-12-25: from chapter 4 the game's own countdown plays the
+            # trap (make_death_hook.NATIVE_TERROR), 3 s of walking first - a
+            # return point on another Terror Time map is the game's choice
+            terror_crcs = {zlib.crc32(m.encode()) for m in
+                           getattr(self, "_terror_maps", ())}
+            here = int.from_bytes(stored[:4], "little")
+            if here != zlib.crc32(trap_map.encode()) \
+                    and here not in terror_crcs:
+                self.rpc.write(block + RETURN_POINT,
+                               zlib.crc32(trap_map.encode()).to_bytes(
+                                   4, "little") + spot)
+                debug(f"   Terror Time start put back on {trap_map}: a door "
+                      f"was taken during the countdown")
+                journal.note(f"Terror Time start: the return point was "
+                             f"another map's, put back on {trap_map}")
                 return
             game_x, game_y, game_z = struct.unpack_from("<3f", stored, 4)
             client_x, client_y, client_z = struct.unpack_from("<3f", spot, 0)
@@ -1499,7 +1531,14 @@ class Client:
                                  f"not taken by the game, tried again when "
                                  f"the player walks")
                 return False
-            if not self.player_walking(now) or self.ally_hp(spec) \
+            # in a battle, the battle is lost (2026-12-21)
+            allies = self.ally_hp(spec)
+            if allies or getattr(self, "death_battle", None) is not None:
+                done = self.death_in_battle(spec, allies, now)
+                if done is not None:
+                    return done
+                allies = []
+            if not self.player_walking(now) or allies \
                     or self.story.flag(PULSE_FLAG) \
                     or getattr(self, "notice_step", None) is not None \
                     or getattr(self, "trap_step", None) is not None \
@@ -1509,7 +1548,7 @@ class Client:
                 if not getattr(self, "death_wait_said", False):
                     self.death_wait_said = True
                     print("   Death Link: it waits until you walk (no "
-                          "cutscene, battle or menu)")
+                          "cutscene or menu)")
                 return False
             here = self.current_map()
             block = self.player_block()
@@ -1530,9 +1569,63 @@ class Client:
                   f"{here or 'this map'}")
             return False
         except Exception as error:
-            print(f"  Death Link not applied: {error}")
+            print(f"  Death Link not applied: {game.describe(error)}")
             self.death_step = None
             return False
+
+    def defeat_count(self):
+        """The save's defeat counter, or None."""
+        spec = self.death_spec()
+        try:
+            at = state.block(self.rpc, state.FLAGS_ROOT)
+            if at is None or not spec:
+                return None
+            return self.rpc.read(at + spec["defeat_counter"], 1)[0]
+        except Exception:
+            return None
+
+    def death_in_battle(self, spec, allies, now):
+        """A Death Link received in a battle loses that battle (ANT,
+        2026-12-21: "fait en sorte qu'on perde le combat si on a un death
+        link"). True once lost, False while it goes on, None when it ended
+        otherwise (won, fled) - the death then waits for the field as before.
+
+        The game only checks for a K.O. on a hit, and writing the K.O. state
+        crashed it (2026-11-27), so every ally is held at 1 HP, written again
+        whenever healed: the next hit on each knocks it out, and the game
+        plays its own defeat. The defeat is not sent back to the room
+        (death_caused)."""
+        fight = getattr(self, "death_battle", None)
+        if allies:
+            if fight is None:
+                self.death_battle = self.defeat_count()
+                self.death_battle_end = None
+                self.death_caused = getattr(self, "death_caused", 0) + 1
+                print("-> Death Link: this battle is lost - your Yo-kai "
+                      "stay at 1 HP, the next hit knocks each one out")
+                journal.note("death link in a battle: allies held at 1 HP")
+            self.death_battle_end = None
+            for at, hp, _top in allies:
+                if hp > 1:
+                    self.rpc.write(at, (1).to_bytes(4, "little"))
+            return False
+        # out of the battle: the defeat counter says how it ended; it may
+        # rise a little after the battle's records clear
+        count = self.defeat_count()
+        if fight is not None and count is not None and count > fight:
+            self.death_battle = self.death_battle_end = None
+            journal.note("death link played: the battle was lost")
+            return True
+        if getattr(self, "death_battle_end", None) is None:
+            self.death_battle_end = now
+        if now - self.death_battle_end < DEATH_BATTLE_GRACE:
+            return False
+        self.death_battle = self.death_battle_end = None
+        if getattr(self, "death_caused", 0) > 0:
+            self.death_caused -= 1
+        journal.note("death link: the battle was not lost (won or fled), "
+                     "it waits for the field")
+        return None
 
     def drop_stray_death(self):
         """The death flag on with nothing armed (a client closed at the wrong
@@ -1578,7 +1671,8 @@ class Client:
         try:
             got = teleport.parse(text)
         except Exception as error:
-            return [f"/tp: the list of places cannot be read ({error})"]
+            return [f"/tp: the list of places cannot be read "
+                    f"({game.describe(error)})"]
         if isinstance(got, list):
             return got
         if self.rpc is None or self.story is None or self.slot_number is None:
@@ -1662,7 +1756,7 @@ class Client:
             self.tp_step, self.tp_at = 0, now
             self.story.set_flag(flag, True)
         except Exception as error:
-            print(f"  /tp failed: {error}")
+            print(f"  /tp failed: {game.describe(error)}")
             self.tp_want = self.tp_step = None
 
     # -- /story (2026-12-20) -------------------------------------------------
@@ -1677,7 +1771,8 @@ class Client:
         try:
             got = storyskip.parse(text)
         except Exception as error:
-            return [f"/story: the story's steps cannot be read ({error})"]
+            return [f"/story: the story's steps cannot be read "
+                    f"({game.describe(error)})"]
         if isinstance(got, list):
             return got
         if self.rpc is None or self.story is None or self.slot_number is None:
@@ -1687,7 +1782,8 @@ class Client:
             phase = self.story.phase()
             wait = storyskip.waiting(chapter, self.story.flag)
         except Exception as error:
-            return [f"/story: the save cannot be read ({error})"]
+            return [f"/story: the save cannot be read "
+                    f"({game.describe(error)})"]
         if got == "status":
             out = [f"/story: chapter {chapter}, phase {phase}"]
             out += ["  waiting: " + storyskip.line(s) for s in wait] or [
@@ -1820,7 +1916,7 @@ class Client:
                   + "; ".join(storyskip.line(s) for s in wait[:3])
                   + " - walk a few steps and it plays as you arrive")
         except Exception as error:
-            print(f"  /story failed: {error}")
+            print(f"  /story failed: {game.describe(error)}")
             self.story_goal = self.story_run = None
 
     # -- Item notices (2026-11-28) ------------------------------------------
@@ -2234,6 +2330,7 @@ class Client:
                         self.terror_spot = (getattr(self, "trap_map", None),
                                             getattr(self, "trap_spot", None))
                     self.trap_spot = None
+                    self.trap_retry_at = now + TRAP_GAP
                     queue.pop(0)
                     self.save_traps()
                     print(f"-> trap played: {label} ({len(queue)} waiting)")
@@ -2311,15 +2408,18 @@ class Client:
             print("  PopTracker: the old Yo-kai names override was removed - "
                   "use this seed's own pack (..._PopTracker.zip)")
 
-    def spots_report(self, names=None):
+    def spots_report(self, names=None, yokai=""):
         """/spots (ANT, 2026-12-01): the Yo-kai spots of the map the player
         is on, the Medallium check each one's Yo-kai holds in this seed, and
         whether it is done. `names`: location id -> name, when the room's
-        data package is at hand."""
+        data package is at hand. `yokai` (ANT, 2026-12-25: "/spots Dulluma
+        gives only Dulluma's spots"): that Yo-kai's spots on every map."""
         spots = getattr(self, "yokai_spots", None) or {}
         if not spots:
             return ["no Yo-kai spots in this seed (Medallium Sanity off, or a "
                     "seed from before them)"]
+        if yokai.strip():
+            return self.spots_of(spots, names, yokai.strip())
         here = self.map_said()
         rows = spots.get(here)
         if not rows:
@@ -2333,6 +2433,43 @@ class Client:
             who = (names(loc) if names else None) or self.location_name(loc)
             mark = "done" if loc in getattr(self, "checked", ()) else "TO DO"
             out.append(f"  {name}: {who} - {mark}")
+        return out
+
+    def spots_of(self, spots, names, yokai):
+        """/spots <Yo-kai>: the spots, on every map, whose Medallium check is
+        that Yo-kai's ("Medallium - Dulluma"), case and accents aside; an
+        exact name first, else every name that contains what was typed."""
+        import unicodedata
+
+        def plain(text):
+            text = unicodedata.normalize("NFKD", text or "")
+            return "".join(c for c in text if not unicodedata.combining(c)) \
+                .casefold().replace("’", "'").strip()
+
+        want = plain(yokai)
+        found = {}                      # Yo-kai name -> [(map, spot, loc)]
+        for area, rows in spots.items():
+            for spot, loc in rows:
+                loc = int(loc or 0)
+                if not loc:
+                    continue
+                who = (names(loc) if names else None) \
+                    or self.location_name(loc) or ""
+                short = who.split(" - ", 1)[-1]
+                found.setdefault(short, []).append((area, spot, loc))
+        exact = [n for n in found if plain(n) == want]
+        hits = exact or sorted(n for n in found if want in plain(n))
+        if not hits:
+            return [f"no Yo-kai spot holds {yokai} in this seed (it may only "
+                    f"be met another way: a gift, an evolution, a fusion...)"]
+        out = []
+        for who in hits:
+            rows = found[who]
+            done = any(loc in getattr(self, "checked", ()) for *_r, loc in rows)
+            out.append(f"{who}'s spots ({'done' if done else 'TO DO'}):")
+            for area, spot, _loc in sorted(
+                    rows, key=lambda r: (MAP_NAMES.get(r[0], r[0]), r[1])):
+                out.append(f"  {MAP_NAMES.get(area, area)}: {spot}")
         return out
 
     def map_said(self):
@@ -3505,7 +3642,7 @@ class Client:
             self.save_binding({"stamp": ours, "chapter": chapter,
                                "inherited": sorted(self.inherited)})
         except Exception as error:
-            return f"not done: {error}"
+            return f"not done: {game.describe(error)}"
         # judged again on the next tick: the seed's stamp, so accepted
         self.stamp_seen, self.stamp_candidate = -1, None
         self.save_ok = None
@@ -3729,7 +3866,7 @@ class Client:
         try:
             state = medallium.read_checked(self.rpc)
         except Exception as error:
-            debug(f"  lecture du Medallium impossible: {error}")
+            debug(f"  Medallium unreadable: {game.describe(error)}")
             return
         if state is None:
             if not self.medal_warned:

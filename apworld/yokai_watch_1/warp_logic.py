@@ -157,6 +157,21 @@ class Graph:
         # door that leads there now; a door landing before a Watch Lock asks
         # for its rank (place_gates, ANT 2026-12-15)
         self.door_rank = {}
+        # the story's door rows follow their place too (warp_patch.move_story,
+        # ANT 2026-12-24: Eddie's house): a step at "B|@door:B" happens at the
+        # door that leads where B did
+        self.story_spot = {}
+        self.night_lands = {}
+        if links:
+            moved = {k for _t, _p, _k, k in data.get("story_doors", ())}
+            mirrors = mirror_doors(data)
+            for k, y in links.items():
+                b = data["partner"].get(y)
+                if b in moved and k not in mirrors:
+                    bm, bd = b.split("|", 1)
+                    km, kd = k.split("|", 1)
+                    self.story_spot[f"{bm}|@door:{bd}"] = (f"{km}|@door:{kd}",
+                                                           km)
         if links:
             self.hours = dict(self.hours)
             partner, pockets = data["partner"], data.get("pockets", {})
@@ -174,6 +189,27 @@ class Graph:
                         self.door_items[k] = tuple(gate)
                 if y in pockets:
                     self.door_rank[k] = pockets[y]
+            # a telemirror keeps its own hours (the museum's: by night) on
+            # top of its place's: a mirror to a place shut by night leads
+            # nowhere the logic counts
+            for mirror in mirror_doors(data):
+                if mirror not in links:
+                    continue
+                door = mirror.split("|", 1)[1]
+                own = data["hours"].get(door)
+                placed = self.hours.get(door)
+                if own and placed and own != placed:
+                    self.lands.pop(mirror, None)
+                elif own:
+                    self.hours[door] = own
+            # the door leading to the museum's front door: by night it lands
+            # at the inside mirror (the museum is no longer shut by night)
+            night = (data.get("mirrors") or {}).get("night", {})
+            for k, y in links.items():
+                b = partner.get(y)
+                if b in night and k not in mirror_doors(data):
+                    self.night_lands[k] = tuple(night[b])
+                    self.hours.pop(k.split("|", 1)[1], None)
         for v in self.door_items.values():
             self.items |= set(v)
         self.check_spots = data["checks"]
@@ -225,6 +261,13 @@ class Graph:
         return hit
 
     # --- the whole town ----------------------------------------------------
+    def land(self, key, night):
+        """where a door leads, by night or by day (the museum's door by
+        night: its inside mirror, 2026-12-24)"""
+        if night and key in self.night_lands:
+            return self.night_lands[key]
+        return self.lands.get(key)
+
     def enterable(self, m, chapter, items, night=False):
         v = self.maps[m]
         if night and "night" in v:
@@ -265,7 +308,7 @@ class Graph:
                 if self.door_rank.get(f"{m}|{d}", 0) > rank or \
                         self.door_chapter.get(f"{m}|{d}", 0) > chapter:
                     continue
-                nxt = self.lands.get(f"{m}|{d}")
+                nxt = self.land(f"{m}|{d}", night)
                 if nxt and nxt not in seen and nxt[1] in self.entries.get(
                         nxt[0], ()) and self.enterable(nxt[0], chapter,
                                                        items, night):
@@ -297,7 +340,7 @@ class Graph:
                 if self.door_rank.get(f"{m}|{d}", 0) > rank or \
                         self.door_chapter.get(f"{m}|{d}", 0) > chapter:
                     continue
-                nxt = self.lands.get(f"{m}|{d}")
+                nxt = self.land(f"{m}|{d}", night)
                 if nxt and nxt[1] in self.entries.get(nxt[0], ()) and \
                         self.enterable(nxt[0], chapter, items, night):
                     nxts.add(nxt)
@@ -359,6 +402,12 @@ class Graph:
                         continue
                     if not all(f in flags for f in need):
                         continue
+                    if self.story_spot and any(r in self.story_spot
+                                               for r in rows):
+                        pmaps = [self.story_spot[r][1] if r in self.story_spot
+                                 else x for r, x in zip(rows, pmaps)] \
+                            if len(rows) == len(pmaps) else pmaps
+                        rows = [self.story_spot.get(r, (r,))[0] for r in rows]
                     if rows:
                         if not any(r in spots for r in rows):
                             continue
@@ -721,13 +770,51 @@ def shuffle(rng, data, offset=0, gates=None, tries=200, why=None):
             if why is not None:
                 why.update(["connexité"])
             continue
-        out = {k: f"{v[0]}|{v[1]}" for k, v in links.items()}
+        out = with_mirrors(data, {k: f"{v[0]}|{v[1]}"
+                                  for k, v in links.items()}, rng)
         p = problems(data, out, offset, gates, all_checks)
         if p is None:
             return out
         if why is not None:
             why.update([p])
     return None
+
+
+def mirror_doors(data):
+    """the telemirrors (make_warp_data.mirrors), none in an older file"""
+    m = data.get("mirrors") or {}
+    return set(m.get("in", {})) | set(m.get("out", ()))
+
+
+def with_mirrors(data, links, rng):
+    """links and the museum's telemirrors (ANT, 2026-12-24): the inside one
+    where the museum's main way out goes, the outside one where a shuffled
+    door the rng picks goes - one way, to a place with nothing to refuse
+    (no hours, key, Watch Lock nor refusal: the mirror is no door and runs
+    no trigger)"""
+    m = data.get("mirrors") or {}
+    if not m:
+        return dict(links)
+    out = dict(links)
+    for mirror, main in m.get("in", {}).items():
+        if main in links:
+            out[mirror] = links[main]
+    # the inside mirror's map (the museum's 1F) and the arrivals by night
+    museum = {k.split("|")[0] for k in m.get("in", {})} | \
+        {v[0] for v in m.get("night", {}).values()}
+    refused = {r[3] for r in data.get("place_rows", ())}
+    partner, pockets = data["partner"], data.get("pockets", {})
+    calm = sorted(
+        k for k, y in links.items()
+        if k.split("|")[0] not in museum and y.split("|")[0] not in museum
+        and partner.get(y) and partner[y].split("|")[0] not in museum
+        and partner[y].split("|", 1)[1] not in data["hours"]
+        and partner[y] not in data.get("door_items", {})
+        and partner[y] not in refused and y not in pockets)
+    for mirror in m.get("out", ()):
+        if calm and links:
+            out[mirror] = links[rng.choice(calm)]
+    return out
 
 
 def _trapped(data, links, offset, gates, before=None):

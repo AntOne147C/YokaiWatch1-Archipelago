@@ -32,6 +32,36 @@ class RpcError(Exception):
     pass
 
 
+# What the player is told when nothing answers on the RPC port. Windows says
+# it in its own language ("[WinError 10054] Une connexion existante a dû être
+# fermée par l'hôte distant", a beta tester, 2026-12-24): on UDP that is the
+# port answering "nobody here" - Azahar not running, or its RPC server off.
+NO_SERVER = ("Azahar's RPC server does not answer (nothing listens on UDP "
+             f"port {DEFAULT_PORT}): start Azahar, tick Emulation > "
+             "Configure... > Debug > \"Enable RPC Server\", then restart "
+             "Azahar")
+
+
+def describe(error):
+    """An error as the player reads it: always in English, whatever the
+    language of Windows, with what to do about the usual ones"""
+    if isinstance(error, (ConnectionResetError, ConnectionRefusedError)):
+        return NO_SERVER
+    if isinstance(error, OSError):
+        code = getattr(error, "winerror", None)
+        if code in (10054, 10061):
+            return NO_SERVER
+        import errno as _errno
+        import os as _os
+        name = _errno.errorcode.get(error.errno, "") if error.errno else ""
+        english = _os.strerror(error.errno) if error.errno else ""
+        what = f"Windows error {code}" if code else type(error).__name__
+        where = f" ({error.filename})" if error.filename else ""
+        return f"{what}{': ' + english if english else ''}" \
+               f"{' [' + name + ']' if name else ''}{where}"
+    return str(error) or type(error).__name__
+
+
 class AzaharRPC:
     def __init__(self, host="127.0.0.1", port=DEFAULT_PORT, timeout=2.0, retries=3):
         self.host = host
@@ -54,8 +84,8 @@ class AzaharRPC:
         self.socket.settimeout(self.timeout if timeout is None else timeout)
         attempts = self.retries + 1 if resend else 1
         for _ in range(attempts):
-            self.socket.sendto(header + payload, (self.host, self.port))
             try:
+                self.socket.sendto(header + payload, (self.host, self.port))
                 while True:
                     raw = self.socket.recv(MAX_DATA_SIZE + HEADER_SIZE)
                     version, reply_id, reply_kind, size = struct.unpack("<IIII", raw[:HEADER_SIZE])
@@ -65,6 +95,8 @@ class AzaharRPC:
                         return body
             except socket.timeout:
                 continue
+            except (ConnectionResetError, ConnectionRefusedError) as error:
+                raise RpcError(NO_SERVER) from error
         raise RpcError(f"no reply to {Request(kind).name} after {attempts} attempt(s)")
 
     def process_list(self):

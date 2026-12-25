@@ -140,6 +140,10 @@ GIVEN_YOKAI = {
 STORY_GIVEN = {0x2C203544, 0x490D4E9F, 0x8559B825, 0x86DD6C4B, 0xADF03F88,
                0xB3E2A615, 0xB4EB0EC9, 0xD3031FA3, 0xE1357D21, 0xE2B1A94F,
                0xF82E4C60, 0xFBAA980E, 0xFD615AE5}
+# Of those, the ones YSpR still gives a wild place (ANT, 2026-12-24):
+# Jibanyan goes into two fusions (Thornyan, Baddinyan), and the story's one
+# Jibanyan only makes one of them - the logic wants him met in the wild.
+WILD_GIFTS = {0xB4EB0EC9}
 # NO Yo-kai is held in place for a quest, and this is measured, not assumed.
 # A quest names a Yo-kai in quest/quest_config: QUEST_CONFIG [6],[7] give its
 # phases, QUEST_PHASE [3],[4] its conditions, and a QUEST_NECESSARY_CONDITION
@@ -686,7 +690,8 @@ def encounters(raw, rank_now, vanilla_rank, rng, report, shared_of=None,
     at_home = {shared_of.get(i) for area, held in held_back.items()
                for i in held if wild_place(area, i)}
     must = {i for i in known if i in wild_somewhere
-            and shared_of[i] not in STORY_GIVEN
+            and (shared_of[i] not in STORY_GIVEN
+                 or shared_of[i] in WILD_GIFTS)
             and shared_of[i] not in at_home}
 
     replacement = {area: {} for area in rows_of}

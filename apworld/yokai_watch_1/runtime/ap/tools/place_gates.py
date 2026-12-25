@@ -27,7 +27,7 @@ import zlib
 # runs (ANT, 2026-12-15: 9011 ran Uptown's RunCmd_Map51, Hungry Lulu's step
 # that takes the Soul Tea; 9015 ran Mount Wildwood's RunCmd_Map55, Ms. Frost's
 # reward). The highest number any gateable map uses is 164 (Uptown), so the
-# roles live in 200..217.
+# roles live in 200..219.
 BASE = 200
 NO_DOOR = zlib.crc32(b"ap_no_door")         # an object no map has
 
@@ -43,22 +43,36 @@ LOCAL = {"mess_stop_info_01": "sysmes_info-shop_02",
 
 MUSEUM = "museum"                           # the Museum Ticket gate's body
 
-# fixed order: a role's function number is BASE + 2 * index + walk-in
+# the Hot Springs in chapter 4 before its Terror Time (make_hot_spring_terror,
+# ANT 2026-12-22)
+TERROR_MESSAGE = "ap_terror_first"
+TERROR_TEXT = "<O34>Not yet... Walk outside at night\\nuntil Terror Time starts."
+
+# fixed order: a role's function number is BASE + 2 * index + walk-in (new
+# roles go at the END, so the others keep their numbers)
 MESSAGES = ["sysmes_info-shop_01", "sysmes_info-shop_02",
             "sysmes_info-stop_01", "sysmes_info-stop_02",
             "sysmes_lock_door01", "sysmes_lock_door06",
-            "sysmes_orgetime_lock2", RANK_MESSAGE, MUSEUM]
+            "sysmes_orgetime_lock2", RANK_MESSAGE, MUSEUM, TERROR_MESSAGE]
 
 SAY = '\t$local1 = call(0x2BB1ABC4h, "{}", 0, 0);'
 TURN_BACK = '\t$local1 = call(0x67A28EF1h, "ev98_0020");'
+# The museum's refusal holds by night or without the Museum Ticket. ANT,
+# 2026-12-24: by night the door that leads to the museum takes one in by its
+# telemirror instead (the game's way in after dark: its front door is shut),
+# so with the ticket - it can only be night then - this lands at the mirror
+# inside, where t106g00's own mirror puts one (make_warp_data.mirrors).
+MIRROR_LANDING = ("t106d31", -1.88, 0.4, 110.48, -130)
 MUSEUM_BODY = "\n".join([
     "\t$object0 = sub15119(0xA60825A2h);",
     "\t$local1 = $object0 < 1;",
     '\tif not $local1 goto "@500@"h;',
     '\t$local1 = call(0x2BB1ABC4h, "ap_missing_museum_ticket", 0, 0);',
+    "{turn_back}",
     '\tgoto "@501@"h;',
     '"@500@":',
-    '\t$local1 = call(0x2BB1ABC4h, "sysmes_info-stop_02", 0, 0);',
+    '\t$local1 = sub13609("{0}", {1}f, {2}f, {3}f, {4}f, 0, 1);'.format(
+        *MIRROR_LANDING),
     '"@501@":'])
 
 
@@ -89,9 +103,14 @@ def functions():
     out = []
     for message in MESSAGES:
         for walk in (False, True):
-            body = MUSEUM_BODY if message == MUSEUM else SAY.format(message)
-            if walk:
-                body += "\n" + TURN_BACK
+            if message == MUSEUM:
+                # the turn back after the refusal only, not after the mirror
+                body = MUSEUM_BODY.replace(
+                    "{turn_back}\n", TURN_BACK + "\n" if walk else "")
+            else:
+                body = SAY.format(message)
+                if walk:
+                    body += "\n" + TURN_BACK
             out.append((number(message, walk), body))
     return out
 

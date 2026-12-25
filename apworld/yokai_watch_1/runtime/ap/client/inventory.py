@@ -67,9 +67,16 @@ RECORD_VTABLE = {16: 0x005B461C, 20: 0x005B48A8, 12: 0x005B48D0}
 CONTAINER_TAG = {16: 0x0000, 20: 0x1000, 12: 0x2000}
 EQUIPMENT_TAG = 0x1000
 # How many of one item a stack holds: item_config field 6 - 99 in vanilla for
-# every consumable, piece of equipment, bug and fish, 999 in the mod since
-# 2026-11-28 (make_markers.ITEM_STACK_CAP). Key items do not stack.
-STACK_CAP = 999
+# every consumable, piece of equipment, bug and fish, 255 in the mod
+# (make_markers.ITEM_STACK_CAP). Key items do not stack.
+#
+# 255, not 999 (2026-12-21, ANT: "the real limit of the Getaway Plush is 231,
+# and when I used one the whole stack disappeared"). The record holds a u32,
+# but the game's own add and use compute the new total in 8 bits (notes,
+# 2026-11-07: 235 + 234 gave 213): a stack above 255 wraps the moment the game
+# touches it - one used out of 256 leaves 255, out of 257 nothing at all. And
+# 999 read as a byte is 231. 255 is the most a stack can hold and survive.
+STACK_CAP = 255
 SEARCH_BASE = 0x08600000
 
 
@@ -173,8 +180,16 @@ class Container:
         have no quantity and never stack.
         """
         if self.stride >= 16:
-            for slot, item, held in self.items():
-                if item != item_id or held >= cap:
+            stacks = [(slot, held) for slot, item, held in self.items()
+                      if item == item_id]
+            for slot, held in stacks:
+                # a stack over the cap (given before 2026-12-21, up to 999)
+                # is brought down before the game wraps it to nothing
+                if held > cap:
+                    self.rpc.write_u32(self.records + slot * self.stride + 12,
+                                       cap)
+                    held = cap
+                if held >= cap:
                     continue
                 room = min(cap - held, quantity)
                 self.rpc.write_u32(self.records + slot * self.stride + 12,
@@ -182,6 +197,11 @@ class Container:
                 quantity -= room
                 if quantity <= 0:
                     return slot
+            if stacks:
+                # every stack of it full: the rest is lost, as when the game
+                # hands over more than fits. A second stack is no way out -
+                # the game adds them up in 8 bits when the save loads.
+                return stacks[0][0]
         taken = set(self.occupied())
         if self.count >= self.capacity or len(taken) >= self.capacity:
             raise InventoryFull(f"{self} is full")

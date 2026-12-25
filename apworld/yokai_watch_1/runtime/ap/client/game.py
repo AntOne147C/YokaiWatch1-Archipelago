@@ -24,6 +24,7 @@ import os
 import struct
 
 from azahar_rpc import AzaharRPC
+from azahar_rpc import describe  # noqa: F401  errors in English, for the clients
 
 YW1_USA_TITLE_ID = 0x0004000000167700
 RECORD_VTABLE = 0x005B461C

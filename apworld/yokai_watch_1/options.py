@@ -255,6 +255,22 @@ class AreaInLogicFromChapter(Range):
     default = 1
 
 
+class EarlyInfiniteInferno(Toggle):
+    """The Infinite Inferno is in logic before the ending. The game lets you
+    in from chapter 4, with the Shack Key, through the shack of Prayer's
+    Peak Tunnel (Blossom Heights), and its fights can be played in any
+    chapter. Off, its chests, its Yo-kai and its bosses are in logic only
+    after the ending (chapter 12).
+
+    Without Randomize Warp: everything in it is in logic from chapter 4 with
+    the Shack Key. With Randomize Warp: the Inferno and Prayer's Peak Tunnel
+    count as places of chapter 4 (so "Area in logic from Chapter" applies),
+    and what is in them is in logic as soon as a door leads there.
+    """
+
+    display_name = "Early Infinite Inferno"
+
+
 class SkipCutscenes(OptionSet):
     """Skip these cutscenes: any of Story, Side Stories, Quests and Terror
     Time, or [All] for every one. Empty [] (the default): every cutscene
@@ -336,9 +352,11 @@ class MedalliumMinimumChance(Range):
     """With Medallium Sanity, an entry whose Yo-kai is rarer than this (in
     percent) only holds filler.
 
-    The chance is the best one in your seed: one search of a hiding place,
-    at the best time and weather. A Yo-kai that wanders a map or is given to
-    you counts as 100. 0 keeps every entry.
+    The chance is the Yo-kai's weight among the Yo-kai of a spot, the best
+    one in your seed: among those that can show in a hiding place (at the
+    best time and weather), or among those that walk a path for a wanderer.
+    Empty searches are not counted. A Yo-kai that is given to you counts as
+    100. 0 keeps every entry.
     """
 
     display_name = "Medallium Minimum Chance"
@@ -507,9 +525,8 @@ class OptionalBossFillerCount(Range):
 class BossRandomization(Toggle):
     """Shuffle the boss fights: each fight puts up another boss, every boss
     once. The boss comes with its helpers, parts and mechanics, in the
-    fight's own arena, scaled to the fight it takes: each stat x (fight's boss total / its own total), total
-    = Strength + Spirit + Defense + Speed + HP / 25, so a tanky boss stays
-    tanky. The EXP, money and drops stay the fight's. The second Slimamander
+    fight's own arena, scaled to the fight it takes (see Boss Scaling), so a
+    tanky boss stays tanky. The EXP, money and drops stay the fight's. The second Slimamander
     fight puts up a copy of whoever took the first. The two goal bosses
     (McKraken's two fights, Wobblewok) and the Terror Time oni stay. With
     Boss Sanity, a boss's check is in logic where its fight now is.
@@ -535,12 +552,98 @@ class BossModelSwap(Toggle):
 
 class BossHealth(Range):
     """Every boss's HP (its parts and helpers too), in percent of what it
-    would have: lower makes the fights shorter, higher makes them last.
+    would have: lower makes the fights shorter, higher makes them last. The
+    goal bosses (McKraken, Wobblewok) and the three oni (Gargaros, Ogralus,
+    Orcanos) included.
     """
 
     display_name = "Boss Health"
     range_start = 25
     range_end = 400
+    default = 100
+
+
+class BossScaling(Choice):
+    """How a boss moved by Boss Randomization is made as strong as the fight
+    it takes. Every stat and the HP of all its rows (body, parts, heads,
+    helpers) get the same factor, so it keeps its own way of fighting.
+
+    exp: a boss's level is the EXP its own fight gives in the base game.
+    Moved into a fight that gives more EXP, it is made stronger, following
+    the base game's own curve (see Boss EXP Exponent). Tarantutor in Hoggles'
+    fight becomes a Tarantutor of Hoggles' level.
+    stats: the old formula - each stat x (fight's boss total / its own
+    total), total = Strength + Spirit + Defense + Speed + HP / 25. It misjudges
+    bosses whose strength is in their heads (Eyedra) and bosses whose parts
+    come back (Tarantutor gets very long in the Infinite Inferno).
+    """
+
+    display_name = "Boss Scaling"
+    option_exp = 0
+    option_stats = 1
+    default = 0
+
+
+class BossExpExponent(Range):
+    """With Boss Scaling exp: how steeply bosses grow with the EXP of their
+    fight, in hundredths (78 = 0.78).
+
+    78 is the base game's own curve, measured on its bosses: when a fight
+    gives twice the EXP, its boss hits about 1.7 times harder. At 78 a boss
+    that stays in its own fight is exactly the base game's.
+
+    Higher makes the curve steeper: the first boss (Slimamander) does not
+    change, and every later fight gets harder the further into the game it
+    is - for players who want tougher bosses towards the end. At 88 the
+    chapter 9 boss is about x1.25, the Infinite Inferno about x1.35 to
+    x1.45, Wobblewok about x1.5; at 100, x1.7, x2 to x2.2 and x2.4. Lower
+    flattens it: late bosses get weaker. It
+    applies to every boss, shuffled or not, the goal bosses and the three
+    oni included, and
+    only to their stats and HP (Boss Health and Boss Strength still apply on
+    top).
+    """
+
+    display_name = "Boss EXP Exponent"
+    range_start = 30
+    range_end = 150
+    default = 78
+
+
+class BossStrength(Range):
+    """Every boss's Strength, Spirit, Defense and Speed (its parts and
+    helpers too), in percent of what it would have: lower makes bosses hit
+    softer and fall faster, higher the reverse. The goal bosses and the
+    three oni included. Works with or without Boss Randomization; Boss
+    Health does the same for HP.
+    """
+
+    display_name = "Boss Strength"
+    range_start = 25
+    range_end = 400
+    default = 100
+
+
+class ExcludeOniFromBossMultipliers(Toggle):
+    """Leave the three oni of Terror Time (Gargaros, Ogralus, Orcanos) out of
+    Boss Health, Boss Strength and Boss EXP Exponent: they keep the base
+    game's HP and stats, whatever those options say. The other bosses,
+    the goal bosses included, still get them.
+    """
+
+    display_name = "Exclude Oni from Boss Multipliers"
+
+
+class LensSpeed(Range):
+    """How fast the Yo-kai Lens finds a hidden Yo-kai (in trees, under cars,
+    on electric poles...), in percent of the game's speed: the circle that
+    fills while the lens rests on it fills this much faster. 100: the game's
+    own speed; 200: twice as fast; 1000: ten times.
+    """
+
+    display_name = "Lens Speed"
+    range_start = 100
+    range_end = 1000
     default = 100
 
 
@@ -689,6 +792,7 @@ class YokaiWatchOptions(PerGameCommonOptions):
     mirapo_warp_button: MirapoWarpButton
     randomize_warp: RandomizeWarp
     area_in_logic_from_chapter: AreaInLogicFromChapter
+    early_infinite_inferno: EarlyInfiniteInferno
     skip_cutscenes: SkipCutscenes
     randomize_music: RandomizeMusic
     medallium_sanity: MedalliumSanity
@@ -706,6 +810,10 @@ class YokaiWatchOptions(PerGameCommonOptions):
     boss_randomization: BossRandomization
     boss_model_swap: BossModelSwap
     boss_health: BossHealth
+    boss_scaling: BossScaling
+    boss_exp_exponent: BossExpExponent
+    boss_strength: BossStrength
+    exclude_oni_from_boss_multipliers: ExcludeOniFromBossMultipliers
     bug_sanity: BugSanity
     rare_forms_filler: RareFormsFiller
     bug_filler_percentage: BugFillerPercentage
@@ -720,5 +828,6 @@ class YokaiWatchOptions(PerGameCommonOptions):
     goal_items_placed: GoalItemsPlaced
     goal_items_required: GoalItemsRequired
     start_with_bicycle: StartWithBicycle
+    lens_speed: LensSpeed
     item_notifications: ItemNotifications
     death_link: YW1DeathLink

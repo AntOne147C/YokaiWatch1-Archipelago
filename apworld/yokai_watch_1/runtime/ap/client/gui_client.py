@@ -171,7 +171,8 @@ class YW1CommandProcessor(ClientCommandProcessor):
                     "Choose your room's patch",
                     (("Patch Yo-kai Watch 1", (install.PATCH_ENDING,)),)) or ""
             except Exception as error:
-                self.output(f"no file dialog possible ({error}): "
+                self.output(f"no file dialog possible "
+                            f"({game.describe(error)}): "
                             f"give the path to /patch")
                 return
         if not chosen:
@@ -179,15 +180,17 @@ class YW1CommandProcessor(ClientCommandProcessor):
             return
         asyncio.create_task(self.ctx.install_patch(chosen))
 
-    def _cmd_spots(self):
+    @mark_raw
+    def _cmd_spots(self, yokai: str = ""):
         """List the Yo-kai spots of the map you are on, the Medallium check
-        each one holds in this seed, and which are done."""
+        each one holds in this seed, and which are done. With a Yo-kai's
+        name (/spots Dulluma): that Yo-kai's spots on every map."""
         def name(loc):
             try:
                 return self.ctx.location_names.lookup_in_slot(loc)
             except Exception:
                 return None
-        for line in self.ctx.spots_report(name):
+        for line in self.ctx.spots_report(name, yokai):
             self.output(line)
 
     @mark_raw
@@ -207,7 +210,7 @@ class YW1CommandProcessor(ClientCommandProcessor):
         try:
             got = self.ctx.warp_spoiler(where)
         except OSError as error:
-            self.output(f"cannot write in {where}: {error}")
+            self.output(f"cannot write in {where}: {game.describe(error)}")
             return
         if isinstance(got, str):
             self.output(got)
@@ -257,8 +260,14 @@ class YW1CommandProcessor(ClientCommandProcessor):
         played with another seed). What it has already done does not count."""
         self.output(self.ctx.adopt_loaded_save())
 
-    def _cmd_azahar(self):
-        """Start Azahar on the game (or say that it is already running)."""
+    @mark_raw
+    def _cmd_azahar(self, path: str = ""):
+        """Start Azahar on the game (or say that it is already running). With
+        a path - azahar.exe, or its folder - the client remembers it first:
+        for an Azahar it does not find by itself."""
+        if path.strip() and not install.set_emulator_exe(
+                path, report=self.output):
+            return
         self.ctx.launched = True
         install.start_emulator(report=self.output)
 
@@ -468,7 +477,8 @@ async def attach(ctx):
                                         report=logger.info)
                 return False
             if not ctx.waiting_said:
-                logger.info(f"waiting for Azahar and the game ({error})")
+                logger.info(f"waiting for Azahar and the game "
+                            f"({game.describe(error)})")
                 ctx.waiting_said = True
             return False
         ctx.inventory_base = None
@@ -479,7 +489,7 @@ async def attach(ctx):
         try:
             ctx.inventory_base = game.find_inventory(ctx.rpc)
         except Exception as error:
-            logger.info(f"the game went away ({error})")
+            logger.info(f"the game went away ({game.describe(error)})")
             ctx.rpc = None
             return False
         if ctx.inventory_base is None:
@@ -517,7 +527,8 @@ async def game_loop(ctx):
         try:
             ctx.rpc.read(ctx.inventory_base, 4)
         except Exception as error:
-            logger.info(f"the game went away ({error}) - reconnecting")
+            logger.info(f"the game went away ({game.describe(error)}) - "
+                        f"reconnecting")
             ctx.rpc = None
             ctx.waiting_said = False
             continue
@@ -528,7 +539,7 @@ async def game_loop(ctx):
         try:
             await ctx.tick()
         except Exception as error:
-            logger.exception(f"the game loop stumbled: {error}")
+            logger.exception(f"the game loop stumbled: {game.describe(error)}")
         await asyncio.sleep(ap_client.POLL)
 
 

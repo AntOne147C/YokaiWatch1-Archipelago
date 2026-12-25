@@ -23,7 +23,7 @@
         ],
         "sections": [
           {
-            "name": "Brown Cicada - Day & Night - all zones",
+            "name": "Brown Cicada - Day & Night - all zones (56.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -36,7 +36,7 @@
             ]
           },
           {
-            "name": "Firefly - Night - Riverbank, Fish Place",
+            "name": "Firefly - Night - Riverbank, Fish Place (24.3%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -49,7 +49,7 @@
             ]
           },
           {
-            "name": "Flower Scarab - Day & Night - all zones but Triangle Park, Little Buds Preschool",
+            "name": "Flower Scarab - Day & Night - all zones but Triangle Park, Little Buds Preschool (26.3%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -62,7 +62,7 @@
             ]
           },
           {
-            "name": "Grasshopper - Day & Night - all zones but Triangle Park, Little Buds Preschool",
+            "name": "Grasshopper - Day & Night - all zones but Triangle Park, Little Buds Preschool (35.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -75,7 +75,7 @@
             ]
           },
           {
-            "name": "Green Cicada - Day & Night - all zones",
+            "name": "Green Cicada - Day & Night - all zones (75.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -88,7 +88,7 @@
             ]
           },
           {
-            "name": "Ladybug - Day & Night - all zones but Triangle Park, Little Buds Preschool",
+            "name": "Ladybug - Day & Night - all zones but Triangle Park, Little Buds Preschool (26.3%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -101,7 +101,7 @@
             ]
           },
           {
-            "name": "Locust - Day - all zones but Triangle Park, Little Buds Preschool",
+            "name": "Locust - Day - all zones but Triangle Park, Little Buds Preschool (16.7%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -114,7 +114,7 @@
             ]
           },
           {
-            "name": "Long-Horn - Day & Night - all zones",
+            "name": "Long-Horn - Day & Night - all zones (37.9%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -127,7 +127,7 @@
             ]
           },
           {
-            "name": "Praying Mantis - Day & Night - all zones but Triangle Park, Little Buds Preschool",
+            "name": "Praying Mantis - Day & Night - all zones but Triangle Park, Little Buds Preschool (17.6%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -140,7 +140,7 @@
             ]
           },
           {
-            "name": "Rhino Beetle - Night - Riverbank, Fish Place",
+            "name": "Rhino Beetle - Night - Riverbank, Fish Place (2.02%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -153,7 +153,7 @@
             ]
           },
           {
-            "name": "Sawtooth Stag - Night - Riverbank, Fish Place",
+            "name": "Sawtooth Stag - Night - Riverbank, Fish Place (4.04%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -166,7 +166,7 @@
             ]
           },
           {
-            "name": "Swallowtail - Day & Night - all zones",
+            "name": "Swallowtail - Day & Night - all zones (18%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -206,7 +206,7 @@
         ],
         "sections": [
           {
-            "name": "Carp - Day & Night - Riverbank, Fish Place",
+            "name": "Carp - Day & Night - Riverbank, Fish Place (18%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -219,7 +219,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night - Riverbank, Fish Place",
+            "name": "Catfish - Day & Night - Riverbank, Fish Place (6.75%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -232,7 +232,7 @@
             ]
           },
           {
-            "name": "Snakehead - Day & Night - Riverbank",
+            "name": "Snakehead - Day & Night - Riverbank (2.25%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -245,7 +245,7 @@
             ]
           },
           {
-            "name": "Sweetfish - Day & Night - Riverbank, Fish Place",
+            "name": "Sweetfish - Day & Night - Riverbank, Fish Place (6.75%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -285,7 +285,7 @@
         ],
         "sections": [
           {
-            "name": "Brown Cicada - Day & Night - all zones",
+            "name": "Brown Cicada - Day & Night - all zones (24%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -298,7 +298,7 @@
             ]
           },
           {
-            "name": "Dorcus Stag - Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House",
+            "name": "Dorcus Stag - Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House (4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -311,7 +311,7 @@
             ]
           },
           {
-            "name": "Firefly - Night - Catfish Pond, Spirit Falls Stream",
+            "name": "Firefly - Night - Catfish Pond, Spirit Falls Stream (24%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -324,7 +324,7 @@
             ]
           },
           {
-            "name": "Flower Scarab - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
+            "name": "Flower Scarab - Day & Night - all zones but Catfish Pond, Spirit Falls Stream (16.7%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -337,7 +337,7 @@
             ]
           },
           {
-            "name": "Grasshopper - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
+            "name": "Grasshopper - Day & Night - all zones but Catfish Pond, Spirit Falls Stream (22.3%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -350,7 +350,7 @@
             ]
           },
           {
-            "name": "Green Cicada - Day & Night - all zones",
+            "name": "Green Cicada - Day & Night - all zones (48%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -363,7 +363,7 @@
             ]
           },
           {
-            "name": "Ladybug - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
+            "name": "Ladybug - Day & Night - all zones but Catfish Pond, Spirit Falls Stream (16.7%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -376,7 +376,7 @@
             ]
           },
           {
-            "name": "Locust - Day - all zones but Catfish Pond, Spirit Falls Stream",
+            "name": "Locust - Day - all zones but Catfish Pond, Spirit Falls Stream (2.79%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -389,7 +389,7 @@
             ]
           },
           {
-            "name": "Long-Horn - Day & Night - all zones",
+            "name": "Long-Horn - Day & Night - all zones (24%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -402,7 +402,7 @@
             ]
           },
           {
-            "name": "Praying Mantis - Day & Night - all zones but Catfish Pond, Spirit Falls Stream",
+            "name": "Praying Mantis - Day & Night - all zones but Catfish Pond, Spirit Falls Stream (11.2%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -415,7 +415,7 @@
             ]
           },
           {
-            "name": "Rhino Beetle - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House",
+            "name": "Rhino Beetle - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House (8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -428,7 +428,7 @@
             ]
           },
           {
-            "name": "Sawtooth Stag - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House",
+            "name": "Sawtooth Stag - Day & Night - Mountain Trail, Catfish Pond, Spirit Falls Stream, Deserted House (16%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -441,7 +441,7 @@
             ]
           },
           {
-            "name": "Swallowtail - Day & Night - all zones",
+            "name": "Swallowtail - Day & Night - all zones (6%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -481,7 +481,7 @@
         ],
         "sections": [
           {
-            "name": "Black Bass - Day & Night - Catfish Pond, Spirit Falls Stream",
+            "name": "Black Bass - Day & Night - Catfish Pond, Spirit Falls Stream (10.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -494,7 +494,7 @@
             ]
           },
           {
-            "name": "Carp - Day & Night - Catfish Pond, Spirit Falls Stream",
+            "name": "Carp - Day & Night - Catfish Pond, Spirit Falls Stream (10.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -507,7 +507,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night - Catfish Pond, Spirit Falls Stream",
+            "name": "Catfish - Day & Night - Catfish Pond, Spirit Falls Stream (14.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -520,7 +520,7 @@
             ]
           },
           {
-            "name": "Giant Huchen - Day & Night - Catfish Pond",
+            "name": "Giant Huchen - Day & Night - Catfish Pond (5.54%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -533,7 +533,7 @@
             ]
           },
           {
-            "name": "Turtle - Day & Night - Catfish Pond",
+            "name": "Turtle - Day & Night - Catfish Pond (11.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -573,7 +573,7 @@
         ],
         "sections": [
           {
-            "name": "Brown Cicada - Day & Night - all zones but Riverbank",
+            "name": "Brown Cicada - Day & Night - all zones but Riverbank (31.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -586,7 +586,7 @@
             ]
           },
           {
-            "name": "Evening Cicada - Day - all zones but Riverbank",
+            "name": "Evening Cicada - Day - all zones but Riverbank (19.2%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -599,7 +599,7 @@
             ]
           },
           {
-            "name": "Firefly - Night - Riverbank",
+            "name": "Firefly - Night - Riverbank (96%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -612,7 +612,7 @@
             ]
           },
           {
-            "name": "Flower Scarab - Day & Night - all zones but Riverbank, Moonlight Pass",
+            "name": "Flower Scarab - Day & Night - all zones but Riverbank, Moonlight Pass (10.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -625,7 +625,7 @@
             ]
           },
           {
-            "name": "Grasshopper - Day & Night - all zones but Riverbank, Moonlight Pass",
+            "name": "Grasshopper - Day & Night - all zones but Riverbank, Moonlight Pass (15.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -638,7 +638,7 @@
             ]
           },
           {
-            "name": "Green Cicada - Day & Night - all zones but Riverbank",
+            "name": "Green Cicada - Day & Night - all zones but Riverbank (41.5%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -651,7 +651,7 @@
             ]
           },
           {
-            "name": "Ladybug - Day & Night - all zones but Riverbank, Moonlight Pass",
+            "name": "Ladybug - Day & Night - all zones but Riverbank, Moonlight Pass (10.5%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -664,7 +664,7 @@
             ]
           },
           {
-            "name": "Long-Horn - Day & Night - all zones but Riverbank",
+            "name": "Long-Horn - Day & Night - all zones but Riverbank (10.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -677,7 +677,7 @@
             ]
           },
           {
-            "name": "Praying Mantis - Day & Night - all zones but Riverbank, Moonlight Pass",
+            "name": "Praying Mantis - Day & Night - all zones but Riverbank, Moonlight Pass (15.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -690,7 +690,7 @@
             ]
           },
           {
-            "name": "Rhino Beetle - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way",
+            "name": "Rhino Beetle - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way (2.59%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -703,7 +703,7 @@
             ]
           },
           {
-            "name": "Sawtooth Stag - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way",
+            "name": "Sawtooth Stag - Night - Bamboo Path, Moonlight Pass, Shoten Temple, Shoten Temple Way (5.19%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -716,7 +716,7 @@
             ]
           },
           {
-            "name": "Swallowtail - Day & Night - all zones but Riverbank",
+            "name": "Swallowtail - Day & Night - all zones but Riverbank (9.6%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -756,7 +756,7 @@
         ],
         "sections": [
           {
-            "name": "Carp - Day & Night - Riverbank",
+            "name": "Carp - Day & Night - Riverbank (7.38%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -769,7 +769,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night - Riverbank",
+            "name": "Catfish - Day & Night - Riverbank (7.38%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -782,7 +782,7 @@
             ]
           },
           {
-            "name": "Snakehead - Day & Night - Riverbank",
+            "name": "Snakehead - Day & Night - Riverbank (3.69%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -795,7 +795,7 @@
             ]
           },
           {
-            "name": "Sweetfish - Day & Night - Riverbank",
+            "name": "Sweetfish - Day & Night - Riverbank (5.54%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -835,7 +835,7 @@
         ],
         "sections": [
           {
-            "name": "Firefly - Night",
+            "name": "Firefly - Night (6%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -875,7 +875,7 @@
         ],
         "sections": [
           {
-            "name": "Carp - Day & Night",
+            "name": "Carp - Day & Night (2.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -888,7 +888,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night",
+            "name": "Catfish - Day & Night (2.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -901,7 +901,7 @@
             ]
           },
           {
-            "name": "Snakehead - Day & Night",
+            "name": "Snakehead - Day & Night (1.08%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -914,7 +914,7 @@
             ]
           },
           {
-            "name": "Sweetfish - Day & Night",
+            "name": "Sweetfish - Day & Night (1.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -954,7 +954,7 @@
         ],
         "sections": [
           {
-            "name": "Brown Cicada - Day & Night - all zones",
+            "name": "Brown Cicada - Day & Night - all zones (9.47%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -967,7 +967,7 @@
             ]
           },
           {
-            "name": "Firefly - Night - Riverbank",
+            "name": "Firefly - Night - Riverbank (8.37%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -980,7 +980,7 @@
             ]
           },
           {
-            "name": "Flower Scarab - Day & Night - Riverbank, Sunrise Way, Business District",
+            "name": "Flower Scarab - Day & Night - Riverbank, Sunrise Way, Business District (6.43%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -993,7 +993,7 @@
             ]
           },
           {
-            "name": "Grasshopper - Day & Night - Riverbank, Sunrise Way, Business District",
+            "name": "Grasshopper - Day & Night - Riverbank, Sunrise Way, Business District (6.43%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1006,7 +1006,7 @@
             ]
           },
           {
-            "name": "Green Cicada - Day & Night - all zones",
+            "name": "Green Cicada - Day & Night - all zones (14.2%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1019,7 +1019,7 @@
             ]
           },
           {
-            "name": "Ladybug - Day & Night - Riverbank, Sunrise Way, Business District",
+            "name": "Ladybug - Day & Night - Riverbank, Sunrise Way, Business District (6.43%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1032,7 +1032,7 @@
             ]
           },
           {
-            "name": "Long-Horn - Day & Night - all zones but Riverbank; Day - Riverbank",
+            "name": "Long-Horn - Day & Night - all zones but Riverbank; Day - Riverbank (18.9%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1045,7 +1045,7 @@
             ]
           },
           {
-            "name": "Praying Mantis - Day & Night - Riverbank, Sunrise Way, Business District",
+            "name": "Praying Mantis - Day & Night - Riverbank, Sunrise Way, Business District (4.29%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1058,7 +1058,7 @@
             ]
           },
           {
-            "name": "Rhino Beetle - Night - Riverbank",
+            "name": "Rhino Beetle - Night - Riverbank (1.05%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1071,7 +1071,7 @@
             ]
           },
           {
-            "name": "Sawtooth Stag - Night - Riverbank",
+            "name": "Sawtooth Stag - Night - Riverbank (1.05%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1084,7 +1084,7 @@
             ]
           },
           {
-            "name": "Swallowtail - Day & Night - all zones",
+            "name": "Swallowtail - Day & Night - all zones (4.5%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1124,7 +1124,7 @@
         ],
         "sections": [
           {
-            "name": "Anglerfish - Night - Rolling Waves Park",
+            "name": "Anglerfish - Night - Rolling Waves Park (1.55%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1137,7 +1137,7 @@
             ]
           },
           {
-            "name": "Beakfish - Day & Night - Rolling Waves Park",
+            "name": "Beakfish - Day & Night - Rolling Waves Park (10.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1150,7 +1150,7 @@
             ]
           },
           {
-            "name": "Carp - Day & Night - Riverbank",
+            "name": "Carp - Day & Night - Riverbank (15%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1163,7 +1163,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night - Riverbank",
+            "name": "Catfish - Day & Night - Riverbank (15%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1176,7 +1176,7 @@
             ]
           },
           {
-            "name": "Cowfish - Day - Rolling Waves Park",
+            "name": "Cowfish - Day - Rolling Waves Park (3.6%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1189,7 +1189,7 @@
             ]
           },
           {
-            "name": "Firefly Squid - Night - Rolling Waves Park",
+            "name": "Firefly Squid - Night - Rolling Waves Park (6.21%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1202,7 +1202,7 @@
             ]
           },
           {
-            "name": "Jellyfish - Night - Rolling Waves Park",
+            "name": "Jellyfish - Night - Rolling Waves Park (12.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1215,7 +1215,7 @@
             ]
           },
           {
-            "name": "Mackerel - Day & Night - Rolling Waves Park",
+            "name": "Mackerel - Day & Night - Rolling Waves Park (12.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1228,7 +1228,7 @@
             ]
           },
           {
-            "name": "Marlin - Day - Rolling Waves Park",
+            "name": "Marlin - Day - Rolling Waves Park (1.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1241,7 +1241,7 @@
             ]
           },
           {
-            "name": "Red Snapper - Day - Rolling Waves Park",
+            "name": "Red Snapper - Day - Rolling Waves Park (7.2%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1254,7 +1254,7 @@
             ]
           },
           {
-            "name": "Rockfish - Day & Night - Rolling Waves Park",
+            "name": "Rockfish - Day & Night - Rolling Waves Park (14.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1267,7 +1267,7 @@
             ]
           },
           {
-            "name": "Sweetfish - Day & Night - Riverbank",
+            "name": "Sweetfish - Day & Night - Riverbank (15%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1307,7 +1307,7 @@
         ],
         "sections": [
           {
-            "name": "Brown Cicada - Day & Night - all zones",
+            "name": "Brown Cicada - Day & Night - all zones (11.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1320,7 +1320,7 @@
             ]
           },
           {
-            "name": "Firefly - Night - Riverbank",
+            "name": "Firefly - Night - Riverbank (8.82%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1333,7 +1333,7 @@
             ]
           },
           {
-            "name": "Flower Scarab - Day & Night - all zones but Market Lane",
+            "name": "Flower Scarab - Day & Night - all zones but Market Lane (5.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1346,7 +1346,7 @@
             ]
           },
           {
-            "name": "Grasshopper - Day & Night - all zones but Market Lane",
+            "name": "Grasshopper - Day & Night - all zones but Market Lane (8.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1359,7 +1359,7 @@
             ]
           },
           {
-            "name": "Green Cicada - Day & Night - all zones",
+            "name": "Green Cicada - Day & Night - all zones (22.7%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1372,7 +1372,7 @@
             ]
           },
           {
-            "name": "Ladybug - Day & Night - all zones but Market Lane",
+            "name": "Ladybug - Day & Night - all zones but Market Lane (10.5%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1385,7 +1385,7 @@
             ]
           },
           {
-            "name": "Long-Horn - Day & Night - all zones",
+            "name": "Long-Horn - Day & Night - all zones (17.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1398,7 +1398,7 @@
             ]
           },
           {
-            "name": "Praying Mantis - Day & Night - all zones but Market Lane",
+            "name": "Praying Mantis - Day & Night - all zones but Market Lane (5.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1411,7 +1411,7 @@
             ]
           },
           {
-            "name": "Rhino Beetle - Night - Riverbank",
+            "name": "Rhino Beetle - Night - Riverbank (1.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1424,7 +1424,7 @@
             ]
           },
           {
-            "name": "Sawtooth Stag - Night - Riverbank",
+            "name": "Sawtooth Stag - Night - Riverbank (1.1%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1437,7 +1437,7 @@
             ]
           },
           {
-            "name": "Swallowtail - Day & Night - all zones",
+            "name": "Swallowtail - Day & Night - all zones (5.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1477,7 +1477,7 @@
         ],
         "sections": [
           {
-            "name": "Carp - Day & Night - Riverbank",
+            "name": "Carp - Day & Night - Riverbank (12%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1490,7 +1490,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night - Riverbank",
+            "name": "Catfish - Day & Night - Riverbank (9%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1503,7 +1503,7 @@
             ]
           },
           {
-            "name": "Sweetfish - Day & Night - Riverbank",
+            "name": "Sweetfish - Day & Night - Riverbank (9%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1543,7 +1543,7 @@
         ],
         "sections": [
           {
-            "name": "Brown Cicada - Day & Night - all zones",
+            "name": "Brown Cicada - Day & Night - all zones (48%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1556,7 +1556,7 @@
             ]
           },
           {
-            "name": "Evening Cicada - Day - Gourd Pond Park",
+            "name": "Evening Cicada - Day - Gourd Pond Park (8.89%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1569,7 +1569,7 @@
             ]
           },
           {
-            "name": "Firefly - Night - Estates, Glams, Stone House, Jogging Road",
+            "name": "Firefly - Night - Estates, Glams, Stone House, Jogging Road (38.4%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1582,7 +1582,7 @@
             ]
           },
           {
-            "name": "Flower Scarab - Day & Night - all zones but Jogging Road",
+            "name": "Flower Scarab - Day & Night - all zones but Jogging Road (34.6%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1595,7 +1595,7 @@
             ]
           },
           {
-            "name": "Grasshopper - Day & Night - all zones but Jogging Road",
+            "name": "Grasshopper - Day & Night - all zones but Jogging Road (18.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1608,7 +1608,7 @@
             ]
           },
           {
-            "name": "Green Cicada - Day & Night - all zones",
+            "name": "Green Cicada - Day & Night - all zones (64%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1621,7 +1621,7 @@
             ]
           },
           {
-            "name": "Ladybug - Day & Night - all zones but Jogging Road",
+            "name": "Ladybug - Day & Night - all zones but Jogging Road (17.3%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1634,7 +1634,7 @@
             ]
           },
           {
-            "name": "Locust - Day - all zones but Jogging Road",
+            "name": "Locust - Day - all zones but Jogging Road (17.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1647,7 +1647,7 @@
             ]
           },
           {
-            "name": "Long-Horn - Day & Night - all zones",
+            "name": "Long-Horn - Day & Night - all zones (48%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1660,7 +1660,7 @@
             ]
           },
           {
-            "name": "Praying Mantis - Day & Night - all zones but Jogging Road",
+            "name": "Praying Mantis - Day & Night - all zones but Jogging Road (18.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1673,7 +1673,7 @@
             ]
           },
           {
-            "name": "Rhino Beetle - Night - Gourd Pond Park",
+            "name": "Rhino Beetle - Night - Gourd Pond Park (4.71%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1686,7 +1686,7 @@
             ]
           },
           {
-            "name": "Sawtooth Stag - Night - Gourd Pond Park",
+            "name": "Sawtooth Stag - Night - Gourd Pond Park (4.71%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1699,7 +1699,7 @@
             ]
           },
           {
-            "name": "Swallowtail - Day & Night - all zones but Jogging Road; Night - Jogging Road",
+            "name": "Swallowtail - Day & Night - all zones but Jogging Road; Night - Jogging Road (17.8%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1739,7 +1739,7 @@
         ],
         "sections": [
           {
-            "name": "Carp - Day & Night - Estates, Glams, Stone House, Jogging Road",
+            "name": "Carp - Day & Night - Estates, Glams, Stone House, Jogging Road (12%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1752,7 +1752,7 @@
             ]
           },
           {
-            "name": "Catfish - Day & Night - Estates, Glams, Stone House, Jogging Road",
+            "name": "Catfish - Day & Night - Estates, Glams, Stone House, Jogging Road (12%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"
@@ -1765,7 +1765,7 @@
             ]
           },
           {
-            "name": "Sweetfish - Day & Night - Estates, Glams, Stone House, Jogging Road",
+            "name": "Sweetfish - Day & Night - Estates, Glams, Stone House, Jogging Road (12%)",
             "item_count": 2,
             "visibility_rules": [
               "bug_sanity"

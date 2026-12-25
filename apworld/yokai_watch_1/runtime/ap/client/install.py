@@ -215,6 +215,8 @@ WARP_BUTTON_ART = ("mm_info_d00_en.xa",  # ...drawn as "Map Warp" (Nate,
                    "mm_info_d00_en_f.xa",  # Katie), its hint "Warp Using
                    "infomenu_text_en.cfg.bin")  # Mirapo Here!"
 FUSION_TABLE = "combine_config.cfg.bin"   # Fusion Randomization's table
+LENS_SCRIPT = "WatchAnalyze_Common_008h.xq"   # the Yo-kai Lens
+LENS_SPEED_HERE = 7101.5   # its speed's placeholder (make_fishing_gate.py)
 
 
 def exefs_folder(emulator):
@@ -666,6 +668,27 @@ def emulator_command(report=print):
     return exe, rom
 
 
+def set_emulator_exe(path, report=print):
+    """`/azahar <path>` (ANT, 2026-12-24): azahar.exe, or the folder that
+    holds it, remembered in setup.json for every start after. False (and
+    why, said) when no azahar.exe is there."""
+    path = os.path.expandvars(os.path.expanduser(path.strip().strip('"')))
+    if os.path.isdir(path):
+        inside = os.path.join(path, "azahar.exe")
+        if not os.path.isfile(inside):
+            report(f"  no azahar.exe in {path}")
+            return False
+        path = inside
+    if not os.path.isfile(path) or not path.lower().endswith(".exe"):
+        report(f"  not a program: {path} (give azahar.exe, or its folder)")
+        return False
+    config = read_json(SETUP)
+    config["exe"] = os.path.normpath(path)
+    write_json(SETUP, config)
+    report(f"  Azahar: {config['exe']} (remembered)")
+    return True
+
+
 def start_emulator(report=print):
     """Start Azahar on the game, unless it is already running.
 
@@ -684,7 +707,8 @@ def start_emulator(report=print):
     try:
         subprocess.Popen([exe, rom], cwd=os.path.dirname(exe))
     except OSError as error:
-        report(f"  Azahar did not start: {error}")
+        from azahar_rpc import describe
+        report(f"  Azahar did not start: {describe(error)}")
         return False
     report(f"  Azahar started on {os.path.basename(rom)}")
     return True
@@ -795,7 +819,161 @@ def own_version():
         return None
 
 
-def install(patch_path, report=print):
+# --- too old? (ANT, 2026-12-23) ------------------------------------------
+# At install, the client tells a player whose programs are the right ones in
+# a version too old for the seed: the apworld (and the client it carries),
+# Archipelago, Azahar, and the game's dump (another build of Yo-kai Watch 1).
+# A notice, not a refusal - except the dump, which mod_bundle already
+# refuses: this only says why.
+
+# Azahar 2121.2 is the first with the "Enable RPC server" setting the README
+# asks for (before it the server was always on, and the setting is missing)
+MIN_AZAHAR = (2121, 2)
+RELEASES = "https://github.com/AntOne147C/YokaiWatch1-Archipelago/releases"
+
+
+def version_tuple(text):
+    """'0.5.10' / '0.6.0-beta' / '2126.2' -> (0, 5, 10) ..., None if no
+    number at all"""
+    import re
+    parts = re.findall(r"\d+", str(text or "").split("-", 1)[0])
+    return tuple(int(p) for p in parts) or None
+
+
+def own_world_version():
+    """{"world_version", "minimum_ap_version"} of the apworld this client
+    was unpacked from (world_version.json beside this file), {} from the
+    project"""
+    try:
+        with open(os.path.join(HERE, "world_version.json"),
+                  encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def archipelago_version():
+    """The running Archipelago's version (the client lives in its
+    process), or None outside it"""
+    try:
+        import Utils
+        return str(Utils.__version__)
+    except Exception:
+        return None
+
+
+def azahar_version(emulator):
+    """Azahar's version as its last log says it ("Azahar Version: 2126.2"),
+    or None"""
+    import re
+    if not emulator:
+        return None
+    path = os.path.join(emulator, "log", "azahar_log.txt")
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            head = f.read(64 * 1024)
+    except OSError:
+        return None
+    found = re.search(r"Azahar Version:\s*(\d+(?:\.\d+)*)", head)
+    return found.group(1) if found else None
+
+
+def game_update(emulator):
+    """The folder of a Yo-kai Watch 1 update installed in Azahar, or None"""
+    if not emulator:
+        return None
+    root = os.path.join(emulator, "sdmc", "Nintendo 3DS")
+    try:
+        for id0 in os.listdir(root):
+            for id1 in os.listdir(os.path.join(root, id0)):
+                path = os.path.join(root, id0, id1, "title", "0004000e",
+                                    TITLE_ID[8:].lower())
+                if os.path.isdir(path):
+                    return path
+    except OSError:
+        pass
+    return None
+
+
+def too_old(data, emulator, mine=None, archipelago=None, azahar=None):
+    """The lines telling the player what is older than this seed needs.
+    `mine`, `archipelago`, `azahar`: the versions found (read here when
+    None; tests give them)"""
+    mine = own_world_version() if mine is None else mine
+    archipelago = archipelago_version() if archipelago is None \
+        else archipelago
+    azahar = azahar_version(emulator) if azahar is None else azahar
+    out = []
+    theirs = data.get("world_version")
+    if version_tuple(theirs) and version_tuple(mine.get("world_version")) \
+            and version_tuple(mine["world_version"]) < version_tuple(theirs):
+        out.append(f"Your Yo-kai Watch 1 apworld is {mine['world_version']}, "
+                   f"older than the {theirs} this seed was generated with: "
+                   f"some of its options would be missing from your game. "
+                   f"Install yokai_watch_1.apworld {theirs} ({RELEASES}), "
+                   f"restart the Archipelago Launcher, then open the patch "
+                   f"again.")
+    need = data.get("minimum_ap_version") or mine.get("minimum_ap_version")
+    if version_tuple(archipelago) and version_tuple(need) \
+            and version_tuple(archipelago) < version_tuple(need):
+        out.append(f"Your Archipelago is {archipelago}, older than the "
+                   f"{need} this apworld needs: install a newer Archipelago "
+                   f"(https://archipelago.gg/downloads).")
+    if version_tuple(azahar) and version_tuple(azahar) < MIN_AZAHAR:
+        out.append(f"Your Azahar is {azahar}, older than "
+                   f"{'.'.join(map(str, MIN_AZAHAR))}: it has no \"Enable RPC "
+                   f"server\" setting and the client may not reach the game. "
+                   f"Install a newer Azahar (https://azahar-emu.org).")
+    return out
+
+
+def notify(lines, report=print, popup=True):
+    """Say it in the log, and in a window the player cannot miss"""
+    if not lines:
+        return
+    for line in lines:
+        report(f"  WARNING {line}")
+    if not popup:
+        return
+    try:
+        import tkinter
+        import tkinter.messagebox
+        root = tkinter.Tk()
+    except Exception:
+        return
+    try:
+        root.withdraw()
+        root.attributes("-topmost", True)
+        tkinter.messagebox.showwarning(
+            "Yo-kai Watch 1 - too old for this seed",
+            "\n\n".join(lines), parent=root)
+    except Exception:
+        pass
+    finally:
+        root.destroy()
+
+
+def why_refused(stop, emulator):
+    """mod_bundle's refusal, with what most likely causes it: a dump of
+    another build of the game (an update installed in Azahar)"""
+    text = str(stop)
+    if "could not be rebuilt" not in text:
+        return stop
+    update = game_update(emulator)
+    hint = ("\n  Your yw1_a.fa is not the build of Yo-kai Watch 1 (USA) the "
+            "mod is made from (version 1.0, as on the cartridge).")
+    if update:
+        hint += (f"\n  An update of the game is installed in Azahar "
+                 f"({update}): dump the RomFS of the game without it "
+                 f"(Azahar: right-click Yo-kai Watch > Uninstall > Update, "
+                 f"then Dump RomFS again).")
+    else:
+        hint += ("\n  Dump the RomFS again from the USA game "
+                 "(Azahar: right-click Yo-kai Watch > Dump RomFS).")
+    return SystemExit(text + hint)
+
+
+def install(patch_path, report=print, popup=True):
     """Apply a .apyw1 and deploy the result where the emulator will load it."""
     arc0_pack, mod_bundle, randomise_yokai = tools()
 
@@ -810,16 +988,28 @@ def install(patch_path, report=print):
         # 2026-12-05: a tester's Torn Ofuda stayed an Excitement Coin - a
         # patch read by an installer that did not know what it asked for.
         theirs, mine = data.get("apworld_version"), own_version()
-        if theirs and mine and theirs != mine:
+        number = version_tuple(data.get("world_version"))
+        own_number = version_tuple(own_world_version().get("world_version"))
+        if theirs and mine and theirs != mine and not (
+                number and own_number and own_number < number):
+            # (too old is said by too_old below, louder)
             report(f"  WARNING this patch was made by another apworld "
-                   f"({theirs}) than yours ({mine}): install the apworld "
-                   f"the seed was generated with, or some options will "
-                   f"be missing from your game")
+                   f"({data.get('world_version') or theirs}) than yours "
+                   f"({own_world_version().get('world_version') or mine}): "
+                   f"install the apworld the seed was generated with, or "
+                   f"some options will be missing from your game")
 
         config = setup(read_json(SETUP), report=report)
         game = config["game"]
+        # the right programs, in a version too old for this seed (ANT,
+        # 2026-12-23): said before the long part, in a window too
+        notify(too_old(data, config.get("emulator")), report=report,
+               popup=popup)
 
-        files = mod_bundle.apply(game, patch, report=report)
+        try:
+            files = mod_bundle.apply(game, patch, report=report)
+        except SystemExit as stop:
+            raise why_refused(stop, config.get("emulator"))
         # Skip Cutscenes (ANT, 2026-12-07): the emptied event scripts of the
         # categories the YAML chose, carried by the patch itself. No event
         # script is in the mod, so they only add to it.
@@ -888,6 +1078,17 @@ def install(patch_path, report=print):
         for name in (WARP_BUTTON_MENU,) + WARP_BUTTON_ART:
             files.pop(name, None)
         report("  Help shows the help pages (no Mirapo Warp Button)")
+    # Lens Speed (ANT, 2026-12-24): the lens script's circle grows by the
+    # frame's time times a placeholder (make_fishing_gate.py), which is
+    # always made a number here - the game's speed, 1.0, when the patch says
+    # nothing (one from before the option)
+    if LENS_SCRIPT in files:
+        import xq32
+        speed = max(100, int(data.get("lens_speed") or 100)) / 100
+        files[LENS_SCRIPT] = xq32.set_float(files[LENS_SCRIPT],
+                                            LENS_SPEED_HERE, speed)
+        if speed != 1:
+            report(f"  the Yo-kai Lens finds {speed:g} times faster")
     # YStR: a list of the parts the YAML chose (an older patch: a bool)
     status = yokai.get("status") or False
     if isinstance(status, list):
@@ -906,7 +1107,8 @@ def install(patch_path, report=print):
     medallium = data.get("medallium") or {"sanity": False}
     forced = sorted(int(s) for s in medallium.get("forced") or ())
     # The Medallium entries holding something important, befriended at least
-    # one time in two (ANT, 2026-12-06; randomise_yokai.befriend_boost)
+    # one time in two (ANT, 2026-12-06; randomise_yokai.befriend_boost), and
+    # since 2026-12-22 every Yo-kai a quest asks for, Medallium Sanity or not
     boost = sorted(int(s) for s in medallium.get("boost") or ())
     if status or spawns or legendary or friend != 1.0 or exp != 1.0 \
             or money != 1.0 or guarantee or yokai.get("plan") or boost:
@@ -976,7 +1178,14 @@ def install(patch_path, report=print):
     # the rows carry over to the fights' rewards.
     boss_plan = data.get("boss_plan") or {}
     boss_health = int(data.get("boss_health") or 100)
-    if boss_plan or boss_health != 100:
+    # Boss Scaling (ANT, 2026-12-22): a patch made before it names none and
+    # keeps the stats formula it was built with
+    boss_scaling = data.get("boss_scaling") or "stats"
+    boss_exponent = data.get("boss_exp_exponent")
+    boss_exponent = 0.78 if boss_exponent is None else boss_exponent / 100.0
+    boss_strength = int(data.get("boss_strength") or 100)
+    bend = boss_scaling == "exp" and abs(boss_exponent - 0.78) > 1e-9
+    if boss_plan or boss_health != 100 or boss_strength != 100 or bend:
         import boss_rando
         boss_archive = mod_bundle.Archive(game)
 
@@ -999,7 +1208,9 @@ def install(patch_path, report=print):
         files.update(boss_rando.apply(
             current(boss_rando.PARAM), current(boss_rando.COMMON_ENC),
             boss_plan, boss_health, read=current, variant=variant,
-            stub=stub, report=report))
+            stub=stub, report=report, scaling=boss_scaling,
+            exponent=boss_exponent, strength=boss_strength,
+            oni=not data.get("exclude_oni_from_boss_multipliers")))
         # Boss Model Swap (ANT, 2026-12-12): cutscenes and maps show the boss
         # that took the fight; after Skip Cutscenes, so an emptied event is
         # left empty
@@ -1039,6 +1250,13 @@ def install(patch_path, report=print):
     # What the menus say, from the table the game will really use: the three
     # Archipelago items by class, the Exporbs' EXP and the dolls' price.
     files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items, token, encoded=encode)
+    # YSpR (ANT, 2026-12-22): the Medallium's world-map pins and the quest
+    # lines that say where a Yo-kai is, as the seed decided (after the Yo-kai
+    # tables, whose chara_base it writes into)
+    if data.get("yokai_places"):
+        import yokai_places
+        files.update(yokai_places.apply(data["yokai_places"], own,
+                                        report=report))
     # Mirapo on First Visit: the Mirapo on their maps from the start
     if data.get("mirapo_first_visit"):
         if archive is None:
@@ -1059,6 +1277,11 @@ def install(patch_path, report=print):
         files.update(warp_patch.apply(warps, own, report=report))
         # Yo-kai World's lift, no door of any map (an older seed has none)
         files.update(warp_patch.move_lift(warps, own, report=report))
+        # the museum's telemirrors, placed by the maps' scripts (2026-12-24)
+        files.update(warp_patch.move_mirrors(
+            warps, (data.get("warp_gates") or {}).get("mirrors"),
+            lambda name: files[name] if name in files else own(name),
+            report=report))
         # and the roads the story shuts in chapters 2-7, open
         files.update(warp_patch.lift_blockers(data.get("warp_blockers") or [],
                                               own, report=report))
@@ -1071,6 +1294,12 @@ def install(patch_path, report=print):
         # the Janitor's edit: the gym's rows move with it)
         if data.get("warp_gates"):
             files.update(warp_patch.move_places(
+                data["warp_gates"],
+                lambda name: files[name] if name in files else own(name),
+                report=report))
+            # the story's door rows too (Eddie's house, 2026-12-24), on the
+            # chapter tables as the blockers left them
+            files.update(warp_patch.move_story(
                 data["warp_gates"],
                 lambda name: files[name] if name in files else own(name),
                 report=report))

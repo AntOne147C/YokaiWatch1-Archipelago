@@ -1,5 +1,5 @@
 {
- "version": "ca8ebe0ab596708d",
+ "version": "8e177507aee7c0a9",
  "files": [
   "ap/client/ap_client.py",
   "ap/client/azahar_rpc.py",
@@ -41,6 +41,7 @@
   "ap/tools/warp_patch.py",
   "ap/tools/xpck.py",
   "ap/tools/xq32.py",
+  "ap/tools/yokai_places.py",
   "ap/tools/encounter_kinds.json",
   "ap/tools/encounter_reach.json",
   "ap/research/boss_rando.json",
@@ -68,6 +69,8 @@
   "ap/research/tp_spots.json",
   "ap/research/watch_zones.json",
   "ap/research/waterway_regions.json",
-  "ap/research/yokai_model.json"
+  "ap/research/yokai_model.json",
+  "ap/research/yokai_places.json",
+  "ap/client/world_version.json"
  ]
 }

@@ -22,6 +22,20 @@
   "ev11_btl0070",
   "ev11_btl0180"
  ],
+ "oni": {
+  "1780518448": {
+   "page": 243,
+   "exp": 6700
+  },
+  "4079607690": {
+   "page": 244,
+   "exp": 10000
+  },
+  "2217668380": {
+   "page": 245,
+   "exp": 15000
+  }
+ },
  "first_slimamander": "ev03_btl0040",
  "second_slimamander": "ev11_btl0030",
  "maddiman": "ev10_btl0040",
@@ -68,6 +82,7 @@
     3344411403
    ],
    "page": 224,
+   "exp": 240,
    "script": true,
    "copyable": true,
    "launch": {
@@ -94,6 +109,7 @@
     635305769
    ],
    "page": 225,
+   "exp": 480,
    "script": true,
    "copyable": false,
    "launch": {
@@ -116,6 +132,7 @@
     1928975686
    ],
    "page": 226,
+   "exp": 750,
    "script": true,
    "copyable": true,
    "launch": {
@@ -140,6 +157,7 @@
     1544280480
    ],
    "page": 227,
+   "exp": 1160,
    "script": true,
    "copyable": false,
    "launch": {
@@ -169,6 +187,7 @@
     4110424751
    ],
    "page": 228,
+   "exp": 1880,
    "script": true,
    "copyable": false,
    "launch": {
@@ -195,6 +214,7 @@
     1223912271
    ],
    "page": 229,
+   "exp": 2500,
    "script": true,
    "copyable": false,
    "launch": {
@@ -217,6 +237,7 @@
     2312394747
    ],
    "page": 230,
+   "exp": 3100,
    "script": false,
    "copyable": true,
    "launch": {
@@ -245,6 +266,7 @@
     3967482056
    ],
    "page": 235,
+   "exp": 5000,
    "script": true,
    "copyable": true,
    "launch": {
@@ -280,6 +302,7 @@
     546498988
    ],
    "page": 236,
+   "exp": 5400,
    "script": true,
    "copyable": false,
    "launch": {
@@ -311,6 +334,7 @@
     3969728741
    ],
    "page": 237,
+   "exp": 5900,
    "script": true,
    "copyable": true,
    "launch": {
@@ -344,6 +368,7 @@
     1497681701
    ],
    "page": 238,
+   "exp": 6500,
    "script": true,
    "copyable": false,
    "launch": {
@@ -375,6 +400,7 @@
     397460056
    ],
    "page": 239,
+   "exp": 7100,
    "script": true,
    "copyable": true,
    "launch": {
@@ -413,6 +439,7 @@
     4031712298
    ],
    "page": 240,
+   "exp": 7800,
    "script": true,
    "copyable": false,
    "launch": {
@@ -451,6 +478,7 @@
     3348233240
    ],
    "page": 241,
+   "exp": 9000,
    "script": true,
    "copyable": false,
    "launch": {
@@ -488,6 +516,7 @@
     2262385466
    ],
    "page": 233,
+   "exp": 3800,
    "script": true,
    "copyable": false,
    "launch": {
@@ -514,6 +543,7 @@
     2373917466
    ],
    "page": 234,
+   "exp": 3500,
    "script": true,
    "copyable": true,
    "launch": {
@@ -543,6 +573,7 @@
     3638768740
    ],
    "page": 231,
+   "exp": 4200,
    "script": true,
    "copyable": false,
    "model": "y941",
@@ -570,6 +601,7 @@
     3269388957
    ],
    "page": 232,
+   "exp": 6000,
    "script": true,
    "copyable": false,
    "model": "y951",
@@ -591,6 +623,7 @@
     3496691059
    ],
    "page": 242,
+   "exp": 12000,
    "script": true,
    "copyable": false,
    "model": "y961",
@@ -613,6 +646,7 @@
     1496530600
    ],
    "page": null,
+   "exp": 4500,
    "script": true,
    "copyable": true,
    "launch": {

@@ -14,6 +14,8 @@
 -- night, from the player's house.
 
 WARPS = nil          -- the seed's doors (warp_setup), nil without the option
+-- Early Infinite Inferno (ANT, 2026-12-22): the room's option, warp or not
+INFERNO_EARLY = false
 local walks = {}     -- what was walked, for the state `walks_key`
 local walks_key = nil
 
@@ -23,6 +25,8 @@ local DAY, NIGHT = 1, 2
 -- a new room: its doors over the base game's
 function warp_setup(slot_data)
     WARPS, walks, walks_key = nil, {}, nil
+    INFERNO_EARLY = slot_data ~= nil
+        and slot_data["early_infinite_inferno"] == true
     local rows = slot_data and slot_data["warps"]
     if type(rows) ~= "table" or next(rows) == nil then
         return false
@@ -54,9 +58,41 @@ function warp_setup(slot_data)
         W.items[x] = D.place_items[y]
         W.rank[x] = D.pockets[y]
     end
-    W.offset = math.floor(tonumber(slot_data["area_in_logic_from_chapter"])
+    -- a telemirror keeps its own hours on top of its place's (the museum's,
+    -- by night, 2026-12-24): to a place shut by night it leads nowhere
+    for x in pairs(D.mirrors or {}) do
+        if links[x] then
+            local own, placed = D.hours[x], W.hours[x]
+            if own and placed and own ~= placed then
+                W.lands[x] = nil
+            elseif own then
+                W.hours[x] = own
+            end
+        end
+    end
+    -- the door that leads to the museum's front door: by night it lands at
+    -- the inside mirror, so the museum is open day and night
+    W.night_lands = {}
+    for x, y in pairs(links) do
+        local at = (D.museum_night or {})[y]
+        if at and not (D.mirrors or {})[x] then
+            W.night_lands[x] = at
+            W.hours[x] = nil
+        end
+    end
+    W.offset =math.floor(tonumber(slot_data["area_in_logic_from_chapter"])
                           or WARP_OFFSET)
     W.start = D.start[slot_data["character"]] or D.start["nate"]
+    -- Early Infinite Inferno: the Inferno and its tunnel are of chapter 4
+    W.chapter = {}
+    for m, map in ipairs(D.maps) do
+        W.chapter[m] = map.chapter
+    end
+    if INFERNO_EARLY and D.inferno then
+        for _, m in ipairs(D.inferno.maps) do
+            W.chapter[m] = math.min(W.chapter[m], D.inferno.chapter)
+        end
+    end
     WARPS = W
     return true
 end
@@ -124,7 +160,7 @@ local function walk(far, night, chapter, rank, held)
         elseif far then
             open[m] = true
         else
-            open[m] = math.max(1, map.chapter - W.offset) <= chapter
+            open[m] = math.max(1, W.chapter[m] - W.offset) <= chapter
                 and all_held(map.needs, held)
         end
     end
@@ -141,14 +177,14 @@ local function walk(far, night, chapter, rank, held)
     -- a place only an event leads to, at its own chapter and no earlier
     for _, x in ipairs(D.event_start) do
         local m = D.map_of[x]
-        if not seen[x] and open[m] and D.maps[m].chapter <= chapter then
+        if not seen[x] and open[m] and W.chapter[m] <= chapter then
             go(x)
         end
     end
     local hours, lands, stood = W.hours, W.lands, {}
     local function leave(d)
         stood[d] = true
-        local to = lands[d]
+        local to = (night and W.night_lands and W.night_lands[d]) or lands[d]
         -- a door of the story (Mount Wildwood's lift) waits for its chapter
         if to and not seen[to] and open[D.map_of[to]]
                 and (D.door_chapter[d] or 0) <= chapter
@@ -279,6 +315,13 @@ end
 -- $doors_on: the seed shuffles them
 function doors_on()
     return WARPS ~= nil and 1 or 0
+end
+
+-- $inferno_early: the room's Early Infinite Inferno - the Inferno in logic
+-- from chapter 4 with the Shack Key (with Randomize Warp, the walk's places
+-- say where it is instead: warp_setup)
+function inferno_early()
+    return INFERNO_EARLY and 1 or 0
 end
 
 -- ^$door|<check>: a chest or a shop line, whose place is its whole rule

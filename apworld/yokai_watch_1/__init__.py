@@ -34,6 +34,7 @@ from .data import (CHAPTERS, CHESTS, CREATURES, EXCLUDED, FILLER_NAMES,
                    STARTER, STARTER_GRANTS, STORY_WATCH, WATCH_COPIES,
                    WATCH_ITEM, WATCH_RULES)
 from .data import TRAPS
+from .data import MIN_AP_VERSION, WORLD_VERSION
 from .data import ALT_RULES
 from .data import MAP_COSTS, MAP_NEEDS, MEDAL_GIFTS, QUEST_YOKAI
 from .data import QUEST_LOCATIONS
@@ -43,6 +44,7 @@ from .data import EXCITEMENT_COIN, GOAL_TOKENS
 from .data import NIGHT_CREATURES, CREATURE_PLACES
 from .data import BOSSES
 from .data import BOSS_RANDO
+from .data import INFERNO
 from .data import MUSIC
 from .options import YW1DeathLink
 from .options import (AllBefriendingPossibilities, BefriendGuarantee,
@@ -54,6 +56,7 @@ from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       YokaiWatchOptions)
 from .options import AreaInLogicFromChapter, RandomizeWarp
 from .options import RandomizeMusic
+from .options import LensSpeed
 from . import warp_logic
 
 
@@ -443,7 +446,7 @@ class YokaiWatchWeb(WebWorld):
                                         MoneyRate,
                                         AllBefriendingPossibilities,
                                         BefriendGuarantee,
-                                        InfiniteStamina,
+                                        InfiniteStamina, LensSpeed,
                                         MirapoFirstVisit,
                                         MirapoWarpButton,
                                         SkipCutscenes, RandomizeMusic]),
@@ -511,7 +514,13 @@ class YokaiWatchWorld(World):
                                                    min(len(quests), want)))
         excluded = (excluded - set(quests)) | self.quest_filler
         self.vanilla_events = {}
+        early_inferno = set(INFERNO["locations"]) if self.inferno_early()             else set()
         for name, (code, _game_id, chapter) in LOCATIONS.items():
+            # Early Infinite Inferno: its chests from chapter 4, with the
+            # Shack Key (NEEDS) - that is all they ask
+            if name in early_inferno:
+                chapter = min((c for c in order if c >= INFERNO["chapter"]),
+                              default=chapter)
             region = regions[chapter]
             # Randomize Warp: a chest or a shop line is wherever its doors
             # are (its rule, set_rules); a quest, a person, a story reward
@@ -683,11 +692,47 @@ class YokaiWatchWorld(World):
 
     def warp_model(self) -> dict:
         """warp_data as this player's child sees it (Character: Katie
-        starts from her house, walks her phases)"""
+        starts from her house, walks her phases); Early Infinite Inferno:
+        the Inferno and Prayer's Peak Tunnel are places of chapter 4"""
         if getattr(self, "_warp_model", None) is None:
+            data = warp_data()
+            if self.inferno_early():
+                data = dict(data)
+                data["maps"] = {
+                    m: (dict(v, chapter=min(v["chapter"],
+                                            INFERNO["chapter"]))
+                        if self.inferno_map(m) else v)
+                    for m, v in data["maps"].items()}
             self._warp_model = warp_logic.with_character(
-                warp_data(), self.character_name())
+                data, self.character_name())
         return self._warp_model
+
+    def inferno_early(self) -> bool:
+        """Early Infinite Inferno is on"""
+        return bool(self.options.early_infinite_inferno.value)
+
+    @staticmethod
+    def inferno_map(area) -> bool:
+        """a map of the Infinite Inferno, or the tunnel its shack is in"""
+        m = (area or "").split("@", 1)[0]
+        return m.startswith(INFERNO["prefix"]) or m == INFERNO["tunnel"]
+
+    def map_costs(self, area) -> list:
+        """[(chapter, Watch count)]: the ways a map opens in logic (no warp);
+        Early Infinite Inferno: its circles at chapter 4"""
+        costs = MAP_COSTS[area]
+        if self.inferno_early() and area.startswith(INFERNO["prefix"]):
+            return [(min(c, INFERNO["chapter"]), r) for c, r in costs]
+        return costs
+
+    @staticmethod
+    def map_needs(area) -> tuple:
+        """the keys a map asks for (no warp): every circle of the Inferno
+        the Shack Key, the 8th too (the table only knew seven)"""
+        needs = tuple(MAP_NEEDS.get(area, ()))
+        if area.startswith(INFERNO["prefix"]) and INFERNO["key"] not in needs:
+            needs += (INFERNO["key"],)
+        return needs
 
     def music_plan(self) -> list:
         """Randomize Music: [[target, source], ...], each pool (looping,
@@ -779,11 +824,20 @@ class YokaiWatchWorld(World):
         data = warp_data()
         pockets = data.get("pockets", {})
         moves = []
+        mirrors = data.get("mirrors") or {}
         for x, y in sorted(self.warp_links.items()):
+            # a telemirror runs no trigger: nothing of a place's follows it
+            if x in mirrors.get("in", {}) or x in mirrors.get("out", ()):
+                continue
             exit_ = data["exits"].get(x)
             walk = bool(exit_ and exit_[2] is not None)
             moves.append([x, data["partner"][y], pockets.get(y, 0), walk])
-        return {"rows": data.get("place_rows", []), "moves": moves}
+        # and the story's door rows, which follow their place the same way
+        # (warp_patch.move_story, ANT 2026-12-24: Eddie's house)
+        return {"rows": data.get("place_rows", []), "moves": moves,
+                "story": data.get("story_doors", []),
+                # the museum's telemirrors, rewritten in their maps' scripts
+                "mirrors": mirrors.get("scripts", {})}
 
     def write_spoiler(self, spoiler_handle) -> None:
         if not self.warp_links:
@@ -930,7 +984,11 @@ class YokaiWatchWorld(World):
                                        min(len(dated), max(0, want - undated))))
         for name in names:
             code, index = MEDALLIUM[name]
-            chapter, kind, _extra, _watch = rules[index]
+            chapter, kind, extra, _watch = rules[index]
+            # Early Infinite Inferno: met first in the Inferno (its key is
+            # what the entry asks for) -> from chapter 4 with that key
+            if self.inferno_early() and kind == "wild" and                     INFERNO["key"] in extra and chapter > INFERNO["chapter"]:
+                chapter = INFERNO["chapter"]
             # The first region at or after that chapter; chapter 1 has none
             # because it is played vanilla, so it lands in the first.
             target = min((c for c in order if c >= chapter), default=order[-1])
@@ -984,7 +1042,12 @@ class YokaiWatchWorld(World):
         want = self.options.optional_boss_filler_count.value - len(already)
         drawn = set(self.random.sample(free, max(0, min(len(free), want))))
         player = self.player
+        early_fights = set(INFERNO["bosses"]) if self.inferno_early()             else set()
         for name, (code, page, chapter, kind, items, watch, night)                 in bosses.items():
+            # Early Infinite Inferno: a fight of its circles (whoever Boss
+            # Randomization put there) from chapter 4, with the Shack Key
+            if place[name] in early_fights:
+                chapter = min(chapter, INFERNO["chapter"])
             if kind == "story":
                 chapter += 1
             if night:
@@ -1038,6 +1101,7 @@ class YokaiWatchWorld(World):
         """
         self.medal_paths, self.medal_paths_all = {}, {}
         self.fusion_items = set()
+        self.fuse_wild = set()
         info = self.medal_info
         if info is None:
             return
@@ -1102,14 +1166,31 @@ class YokaiWatchWorld(World):
         # where Dulluma or Mochismo stands nowhere: "Fusion Time!" cannot be
         # done, so nothing may wait on a fusion.
 
-        def stands(had, p, fusing):
+        # A Yo-kai the story hands over once and that goes into two fusions
+        # or more (Jibanyan: Thornyan, Baddinyan) is fused only once met in
+        # the wild (ANT, 2026-12-24); YSpR keeps him a wild place
+        # (randomise_yokai.WILD_GIFTS)
+        uses = {}
+        for e in info.values():
+            for a, b, _item in e.get("fused") or ():
+                for x in (a, b):
+                    if x is not None:
+                        uses[x] = uses.get(x, 0) + 1
+        tools = yokai_tools()
+        story = set(getattr(tools, "STORY_GIVEN", ())) if tools else set()
+        self.fuse_wild = {i for i, n in uses.items() if n >= 2 and i in info
+                          and info[i]["shared"] & 0xFFFFFFFF in story}
+
+        def stands(had, p, fusing, table):
             if p[0] == "from":
                 return p[1] in had
             if p[0] == "seals":
                 return all(i in had for i in p[1])
             if p[0] == "fuse":
                 return fusing and p[1] in had and (
-                    p[2] is None or p[2] in had)
+                    p[2] is None or p[2] in had) and all(
+                    any(q[0] == "route" for q in table.get(x, ()))
+                    for x in (p[1], p[2]) if x in self.fuse_wild)
             return True
 
         def ground_up(table, fusing):
@@ -1117,14 +1198,15 @@ class YokaiWatchWorld(World):
             while len(had) != before:
                 before = len(had)
                 had |= {index for index, paths in table.items()
-                        if any(stands(had, p, fusing) for p in paths)}
+                        if any(stands(had, p, fusing, table) for p in paths)}
             return had
 
         fusing = ground_up(self.medal_paths_all, False) >= set(FUSION_YOKAI)
         for table in (self.medal_paths, self.medal_paths_all):
             had = ground_up(table, fusing)
             for index, paths in table.items():
-                table[index] = [p for p in paths if stands(had, p, fusing)]
+                table[index] = [p for p in paths
+                                if stands(had, p, fusing, table)]
 
     def medal_ok(self, state, index: int, every: bool = False,
                  depth: int = 0) -> bool:
@@ -1157,6 +1239,13 @@ class YokaiWatchWorld(World):
                 return False
             if item is not None and not state.has(item, player):
                 return False
+            # Jibanyan (fuse_wild): met in the wild, not the story's one
+            table = self.medal_paths_all if every else self.medal_paths
+            for x in (a, b):
+                if x in getattr(self, "fuse_wild", ()) and not any(
+                        q[0] == "route" and self.route_ok(state, q)
+                        for q in table.get(x, ())):
+                    return False
             return self.medal_ok(state, a, every, depth + 1) and (
                 b is None or self.medal_ok(state, b, every, depth + 1))
         return False
@@ -1169,7 +1258,7 @@ class YokaiWatchWorld(World):
             base = area.split("@", 1)[0]
             if warp_data()["lifts"].get(base, base) in self.warp_graph.maps:
                 return tuple(warp_data()["yokai_needs"].get(base, ()))
-        return tuple(MAP_NEEDS.get(area, ()))
+        return self.map_needs(area)
 
     def route_ok(self, state, path) -> bool:
         """One ("route", map, Watch count, night) path of an entry, in
@@ -1183,7 +1272,7 @@ class YokaiWatchWorld(World):
             # seed's doors (by night if it only comes out then)
             return state.has(WATCH_ITEM, player, watch) and                 self.warp_graph.map_ok(self.warp_result(state), area, night)
         floor = self.NIGHT_CHAPTER if night else 0
-        for chapter, rank in MAP_COSTS[area]:
+        for chapter, rank in self.map_costs(area):
             if state.has(WATCH_ITEM, player, max(rank, watch)) and                     self.chapter_reached(state, max(chapter, floor)):
                 return True
         return False
@@ -1208,7 +1297,14 @@ class YokaiWatchWorld(World):
                 for index, paths in (self.medal_paths_all if every
                                      else self.medal_paths).items()}
         todo = {i: ps for i, ps in todo.items() if ps}
+        # with `every`, the first PLACE too, whatever came before it (the
+        # Medallium's map and the quest lines, yokai_places_data)
+        places = {i: [p for p in ps if p[0] == "route"]
+                  for i, ps in todo.items()} if every else {}
+        places = {i: ps for i, ps in places.items() if ps}
+        first_place = self.__dict__.setdefault("_earliest_place", {})
         out = {}
+        why = self.__dict__.setdefault("_earliest_why", {})[every] = {}
         state = CollectionState(self.multiworld)
         spheres = [()]
         for s in self.multiworld.get_spheres():
@@ -1216,6 +1312,7 @@ class YokaiWatchWorld(World):
                 break               # what follows is the unreachable rest
             spheres.append(list(s))
         for n, sphere in enumerate(spheres):
+            before = state.copy() if n else None
             for location in sphere:
                 if location.item is not None:
                     state.collect(location.item, True, location)
@@ -1223,12 +1320,68 @@ class YokaiWatchWorld(World):
                 for path in todo[index]:
                     if self.path_ok(state, path, every):
                         out[index] = (n, path)
+                        if before is not None:
+                            why[index] = self.unlock_text(
+                                before, state, sphere, path, every)
                         del todo[index]
                         break
-            if not todo:
+            for index in list(places):
+                for path in places[index]:
+                    if self.path_ok(state, path, every):
+                        first_place[index] = (n, path)
+                        del places[index]
+                        break
+            if not todo and not places:
                 break
         kept[every] = out
         return out
+
+    def earliest_place(self, index):
+        """The first place in logic to meet this entry's Yo-kai, ("route",
+        map, watch, night), or None."""
+        self.earliest_routes(True)
+        got = self.__dict__.get("_earliest_place", {}).get(index)
+        return got[1] if got else None
+
+    def chapter_now(self, state) -> int:
+        """The last chapter the state has reached."""
+        return max((c for c in self.chapter_order
+                    if self.chapter_reached(state, c)), default=0)
+
+    def unlock_text(self, before, after, sphere, path, every) -> str:
+        """What opened this way in, when it was not open from the start
+        (ANT, 2026-12-21: "le rang ou le dernier item dont on a besoin ou le
+        chapitre si ça change quelque chose"): the one item of its sphere
+        that opens it alone - a Watch rank, a key, with the chapter it
+        brought - else the chapter the sphere reached; "" when none says it
+        """
+        player = self.player
+        mine = [loc.item for loc in sphere if loc.item is not None
+                and loc.item.player == player and loc.item.advancement]
+        chapter_before = self.chapter_now(before)
+        for item in mine:
+            s = before.copy()
+            s.collect(item, True)
+            if not self.path_ok(s, path, every):
+                continue
+            if item.name == WATCH_ITEM:
+                count = s.count(WATCH_ITEM, player)
+                return f"rank {'EDCBAS'[min(count, 5)]}"
+            # the chapter the way names itself (a gift's, an evolution's),
+            # when this item is what brought it: a key may open several
+            # chapters at once, and the furthest says nothing of this way
+            own = path[1] if path[0] == "gift" else                 path[2] if path[0] == "from" else None
+            return item.name + (f", chapter {own}" if own
+                                and own > chapter_before else "")
+        chapter = self.chapter_now(after)
+        return f"chapter {chapter}" if chapter > chapter_before else ""
+
+    def earliest_why(self, index, every: bool = False) -> str:
+        """" (opens with ...)" for an entry's earliest way, or ""."""
+        self.earliest_routes(every)
+        text = self.__dict__.get("_earliest_why", {}).get(every, {}).get(
+            index, "")
+        return f" (opens with {text})" if text else ""
 
     def fusion_open(self, state, depth: int = 0) -> bool:
         """Can the player fuse? "Fusion Time!" at the Shoten Temple: its
@@ -1286,9 +1439,9 @@ class YokaiWatchWorld(World):
         out = []
         for area, night in CREATURE_PLACES[name]:
             least = max(floor, self.NIGHT_CHAPTER if night else 0)
-            for chapter, rank in MAP_COSTS[area]:
+            for chapter, rank in self.map_costs(area):
                 out.append((max(chapter, least), rank,
-                            tuple(MAP_NEEDS.get(area, ()))))
+                            self.map_needs(area)))
         return out
 
     def create_creatures(self, order, regions) -> None:
@@ -1371,10 +1524,17 @@ class YokaiWatchWorld(World):
         beaucoup trop de temps". Only when befriending is what fills an entry
         (trigger "befriended"); seeing one asks nothing of the rate. Shared
         ids (randomise_yokai.shuffle's `boost`). Only meaningful after fill.
+
+        And every Yo-kai a quest asks for (ANT, 2026-12-22: "je veux
+        m'assurer que les yokais de quêtes ont au moins 50% de chance
+        d'obtention"; Dimmy was 1 in 34 in the async), Medallium Sanity or
+        not. A legendary or never-befriended one keeps class 0 (the boost
+        leaves those alone): it comes from its seal, gift or fusion.
         """
-        if self.medallium_trigger() != "befriended":
-            return []
-        out = set()
+        out = {MEDALLIUM_SHARED[index] for indexes in QUEST_YOKAI.values()
+               for index in indexes}
+        if self.medallium_trigger() != "befriended"                 or not getattr(self, "medallium_locations", None):
+            return sorted(out)
         for name, (index, _kind, _filler) in getattr(
                 self, "medallium_locations", {}).items():
             item = self.multiworld.get_location(name, self.player).item
@@ -1384,7 +1544,9 @@ class YokaiWatchWorld(World):
 
     def medallium_data(self) -> dict:
         if not getattr(self, "medallium_locations", None):
-            return {"sanity": False}
+            # the quests' Yo-kai are boosted all the same (medallium_boost);
+            # the installer reads the boost from here either way
+            return {"sanity": False, "boost": self.medallium_boost()}
         return {"sanity": True, "trigger": self.medallium_trigger(),
                 "forced": self.medallium_forced(),
                 "boost": self.medallium_boost()}
@@ -1918,7 +2080,7 @@ class YokaiWatchWorld(World):
             if first is not None:
                 facts.append(self.earliest_text(
                     index, first[1], by_index.get(index, {}), name_of,
-                    every=True)[0])
+                    every=True)[0] + self.earliest_why(index, True))
             else:
                 facts.append(self.nowhere_text(index))
             return name_of.get(index, str(index)) + (
@@ -1926,6 +2088,102 @@ class YokaiWatchWorld(World):
         return {LOCATIONS[name][0]:
                 "needs " + " and ".join(who(i) for i in indexes)
                 for name, indexes in QUEST_YOKAI.items() if name in LOCATIONS}
+
+    def quest_start_hints(self) -> dict:
+        """{location code: "quest starts in chapter 5, rank D"} for every
+        quest check (ANT, 2026-12-24): the chapter the logic gives it and the
+        lowest Watch rank among its ways in (WATCH_RULES), none for rank E"""
+        out = {}
+        for name, (code, _game_id, chapter) in LOCATIONS.items():
+            if not (name.startswith("Quest Completed")
+                    or 'Q-"' in name):
+                continue
+            pairs = WATCH_RULES.get(name) or []
+            watch = min((w for _c, w in pairs), default=0)
+            text = f"quest starts in chapter {chapter}"
+            if watch:
+                text += f", rank {'EDCBAS'[min(watch, 5)]}"
+            out[code] = text
+        return out
+
+    def yokai_places_data(self):
+        """YSpR moves every Yo-kai, and the game still says where the base
+        game had them (ANT, 2026-12-22): the Medallium's third page (its
+        world-map pin) and the quest lines that send the player after a
+        Yo-kai to befriend now say this seed's first place in logic
+        (yokai_places.py; the installer writes it). None without YSpR."""
+        if not self.yokai.get("spawns") or self.medal_info is None                 or self.medal_logic is None or yokai_tools() is None:
+            return None
+        import importlib
+        try:
+            places = importlib.import_module("yokai_places")
+            table = places.load()
+        except (ImportError, OSError, ValueError) as error:
+            logging.warning("%s: no Yo-kai places table (%s): the Medallium "
+                            "and quests keep the base game's places",
+                            self.player_name, error)
+            return None
+        logic, model = self.medal_logic, self.yokai_model
+        slot_list = logic.slots(model)
+        holders = logic.slot_holders(model, self.yokai_plan, slot_list)
+        zone_name = {(s["area"], logic.watch_cat(s["zone"])):
+                     s.get("where") or "" for s in slot_list if s["zone"]}
+        wanders = {}
+        for s in slot_list:
+            index = holders.get(s["key"])
+            if index is not None and not s["zone"]:
+                wanders.setdefault(index, set()).add(s["area"])
+
+        def place_of(index):
+            """(route path, its description) of the first place in logic,
+            else of the best place out of it, else (None, None)"""
+            e = self.medal_info[index]
+            path = self.earliest_place(index)
+            if path is None:
+                wild = [r for r in e["routes"]
+                        if r[0].split("@")[0] in MAP_NAMES]
+                if not wild:
+                    return None, None
+                best = max(wild, key=lambda r: (r[3], -r[1]))
+                path = ("route", best[0], best[1], best[2])
+            return path, places.describe(e, path[1], path[3],
+                                         wanders.get(index, set()), zone_name)
+
+        habitat = {}
+        for index, e in self.medal_info.items():
+            _path, desc = place_of(index)
+            habitat[str(e["shared"])] = places.habitat_row(
+                desc, SCENE_OBJECTS, MAP_NAMES, table)
+        # the quest lines: the first way of all, as a quest's hint says it
+        name_of = self.yokai_names()
+        index_of = {n: i for i, n in name_of.items()}
+        earliest = self.earliest_routes(True)
+        ways = {}
+        for yokai in {line[3] for line in table["lines"]}:
+            index = index_of.get(yokai)
+            if index is None or index not in self.medal_info:
+                continue
+            first = earliest.get(index)
+            kind = first[1][0] if first else None
+            if kind == "from":
+                base = first[1][1]
+                level = ((self.medal_info[index].get("levels") or {})
+                         .get(base))
+                ways[yokai] = ("from", name_of.get(base, base), level)
+            elif kind == "fuse":
+                _k, a, b, item = first[1]
+                ways[yokai] = ("fuse", name_of.get(a, a),
+                               name_of.get(b, b) if b is not None
+                               else (item or "an item"))
+            elif kind in ("gift", "seals"):
+                ways[yokai] = (kind,)
+            else:
+                path, desc = place_of(index)
+                ways[yokai] = None if desc is None else (
+                    "place", places.place_words(desc, SCENE_OBJECTS,
+                                                MAP_NAMES), desc["night"])
+        return {"habitat": habitat,
+                "lines": places.line_edits(table, ways)}
 
     def spot_hints(self) -> dict:
         """Medallium location id -> where that Yo-kai is met this seed:
@@ -1945,7 +2203,8 @@ class YokaiWatchWorld(World):
             if first is not None:
                 text, first_area = self.earliest_text(index, first[1],
                                                       spots_of, name_of)
-                head = [f"earliest in logic: {text}"]
+                head = [f"earliest in logic: {text}"
+                        f"{self.earliest_why(index)}"]
             parts = head + [f"{area} ({', '.join(spots)})"
                             for area, spots in sorted(spots_of.items())
                             if area != first_area]
@@ -2038,6 +2297,11 @@ class YokaiWatchWorld(World):
         texts = {code: text for code, text in
                  {**self.spot_hints(), **self.quest_hints()}.items()
                  if code in mine}
+        # ANT, 2026-12-24: a quest's check says the chapter and the Watch
+        # rank its quest starts at, before the rest
+        for code, start in self.quest_start_hints().items():
+            if code in mine:
+                texts[code] = (start + "; " + texts[code]) if code in texts                     else start
         # ANT, 2026-12-15: under Randomize Warp a hinted check says the
         # doors to take from Uptown to reach it on this seed
         for code, route in self.warp_routes().items():
@@ -2098,6 +2362,11 @@ class YokaiWatchWorld(World):
                 # a player whose apworld differs is warned at install
                 # (2026-12-05, a tester's Torn Ofuda never drawn).
                 "apworld_version": runtime_version(),
+                # ... and by number, so the installer can say "too old"
+                # rather than "another" (ANT, 2026-12-23): the apworld, and
+                # the oldest Archipelago it runs on
+                "world_version": WORLD_VERSION,
+                "minimum_ap_version": MIN_AP_VERSION,
                 # The client checks this against the mod it installed, so a
                 # patch from another seed cannot be mistaken for this one.
                 "title_id": "0004000000167700",
@@ -2125,6 +2394,18 @@ class YokaiWatchWorld(World):
                 # and Boss Health: applied by boss_rando.py at install
                 "boss_plan": self.boss_plan,
                 "boss_health": self.options.boss_health.value,
+                # Boss Scaling (ANT, 2026-12-22): "exp" or "stats", the
+                # exponent in hundredths, Boss Strength in percent
+                "boss_scaling": self.options.boss_scaling.current_key,
+                "boss_exp_exponent": self.options.boss_exp_exponent.value,
+                "boss_strength": self.options.boss_strength.value,
+                # ANT, 2026-12-24: the three oni keep the base game's HP and
+                # stats whatever the three options above say
+                "exclude_oni_from_boss_multipliers": bool(
+                    self.options.exclude_oni_from_boss_multipliers.value),
+                # Lens Speed (ANT, 2026-12-24): percent of the game's speed
+                # at which the lens's circle fills on a hidden Yo-kai
+                "lens_speed": self.options.lens_speed.value,
                 # Boss Model Swap: only with a shuffle (boss_plan empty else)
                 "boss_model_swap": bool(self.boss_plan
                                         and self.options.boss_model_swap.value),
@@ -2141,6 +2422,9 @@ class YokaiWatchWorld(World):
                 # a place's refusals go with it, Watch Lock pockets refuse
                 # below their rank (place_gates, 2026-12-15)
                 "warp_gates": self.warp_gates(),
+                # YSpR: the Medallium's world-map pins and the quest lines
+                # that say where a Yo-kai is (yokai_places.py; None off)
+                "yokai_places": self.yokai_places_data(),
             })
         patch.write()
         self.write_poptracker_pack(output_directory, base)
@@ -2238,6 +2522,9 @@ class YokaiWatchWorld(World):
             # (tracker_warps.py, 2026-12-19)
             "area_in_logic_from_chapter":
                 int(self.options.area_in_logic_from_chapter.value),
+            # ... and whether the Infinite Inferno is in logic from chapter 4
+            # (PopTracker: $inferno_early, the walk's places)
+            "early_infinite_inferno": self.inferno_early(),
             "yokai_seed": self.yokai["seed"],
             # Medallium index -> location id, for the entries that are
             # locations in this seed; empty without Medallium Sanity.

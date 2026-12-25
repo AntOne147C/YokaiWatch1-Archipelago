@@ -2,6 +2,9 @@
 
 BASE_ID = 95710000
 
+WORLD_VERSION = '0.6.0'
+MIN_AP_VERSION = '0.6.7'
+
 # location name -> (archipelago id, mod-reported id, chapter)
 LOCATIONS = {
     'Item from Q-"Detective Quest 1"': (95710016, 16, 4),
@@ -201,12 +204,12 @@ LOCATIONS = {
     'Construction Site - 1F : Chest 11': (95710323, 323, 6),
     'Construction Site - 1F : Chest 12': (95710324, 324, 6),
     'Construction Site - 2F : Chest 1': (95710325, 325, 12),
-    'Construction Site - 2F : Chest 2': (95710326, 326, 6),
+    'Construction Site - 2F : Chest 2': (95710326, 326, 12),
     'Construction Site - 2F : Chest 3': (95710327, 327, 6),
     'Construction Site - 2F : Chest 4': (95710328, 328, 8),
     'Construction Site - 2F : Chest 5': (95710329, 329, 8),
-    'Construction Site - 3F : Chest 1': (95710330, 330, 6),
-    'Construction Site - 3F : Chest 2': (95710331, 331, 6),
+    'Construction Site - 3F : Chest 1': (95710330, 330, 12),
+    'Construction Site - 3F : Chest 2': (95710331, 331, 12),
     'Construction Site - 3F : Chest 3': (95710332, 332, 6),
     'Construction Site - 3F : Chest 4': (95710333, 333, 6),
     'Construction Site - 3F : Chest 5': (95710334, 334, 6),
@@ -551,8 +554,13 @@ NEEDS = {
     'Item from Q-"Detective Quest 5" 1': ['Detective Badge', 'Detective Badge EX', 'Detective Badge+', 'Super Badge'],
     'Reward for Beating Baku (Ch.4)': ['Old Mansion Key'],
     'Reward for Beating Sproink (Ch.4)': ['Old Man Undies', 'Old Mansion Key', 'Watch Cog', 'Watch Screw', 'Watch Spring'],
-    'Reward for Beating SV Snaggerjag (Ch.5)': ['Special Ring'],
+    'Reward for Beating SV Snaggerjag (Ch.5)': ['Fishing Rod', 'Special Ring'],
+    'Item Found in a Shelf 3F (Ch.9)': ['Pretty Rib'],
     'Signiton Engine - Abandoned Tunnel East': ['Payn Oil'],
+    'Springdale Elementary - 2F : Chest 2 (Night)': ['Pretty Rib'],
+    'Springdale Elementary - 2F : Chest 3 (Night)': ['Pretty Rib'],
+    'Springdale Elementary - 3F : Chest 1 (Night)': ['Pretty Rib'],
+    'Springdale Elementary - 3F : Chest 3 (Night)': ['Pretty Rib'],
     'Abandoned Tunnel West : Chest 6': ['Leadoni Wheel', 'Payn Oil', 'Signiton Engine'],
     'Infinite Inferno - 1st Circle : Chest 1': ['Shack Key'],
     'Infinite Inferno - 1st Circle : Chest 2': ['Shack Key'],
@@ -593,10 +601,7 @@ NEEDS = {
     'Construction Site - 1F : Chest 10': ["Dad's Papers"],
     'Construction Site - 1F : Chest 11': ["Dad's Papers"],
     'Construction Site - 1F : Chest 12': ["Dad's Papers"],
-    'Construction Site - 2F : Chest 2': ["Dad's Papers"],
     'Construction Site - 2F : Chest 3': ["Dad's Papers"],
-    'Construction Site - 3F : Chest 1': ["Dad's Papers"],
-    'Construction Site - 3F : Chest 2': ["Dad's Papers"],
     'Construction Site - 3F : Chest 3': ["Dad's Papers"],
     'Construction Site - 3F : Chest 4': ["Dad's Papers"],
     'Construction Site - 3F : Chest 5': ["Dad's Papers"],
@@ -680,6 +685,8 @@ WATCH_RULES = {
     'Item from Q-"Detective Quest 5" 1': [(8, 3)],
     'Item from Q-"The Lost Earring"': [(10, 3)],
     'Item from Casanuva (Night)': [(8, 4)],
+    'Item found in Flower Pot (Ch.8)': [(8, 3)],
+    'Gift from Matt (Ch.8)': [(8, 3)],
     'Mr. Goodwatch - Rank C Challenge!': [(6, 1)],
     'Mr. Goodwatch - Rank B Challenge!': [(7, 2)],
     'Mr. Goodwatch - Rank A Challenge!': [(8, 3)],
@@ -728,12 +735,12 @@ WATCH_RULES = {
     'Construction Site - 1F : Chest 11': [(6, 2)],
     'Construction Site - 1F : Chest 12': [(6, 2)],
     'Construction Site - 2F : Chest 1': [(12, 5)],
-    'Construction Site - 2F : Chest 2': [(6, 2)],
+    'Construction Site - 2F : Chest 2': [(12, 5)],
     'Construction Site - 2F : Chest 3': [(6, 2)],
     'Construction Site - 2F : Chest 4': [(8, 4)],
     'Construction Site - 2F : Chest 5': [(8, 4)],
-    'Construction Site - 3F : Chest 1': [(6, 2)],
-    'Construction Site - 3F : Chest 2': [(6, 2)],
+    'Construction Site - 3F : Chest 1': [(12, 5)],
+    'Construction Site - 3F : Chest 2': [(12, 5)],
     'Construction Site - 3F : Chest 3': [(6, 2)],
     'Construction Site - 3F : Chest 4': [(6, 2)],
     'Construction Site - 3F : Chest 5': [(6, 2)],
@@ -2559,7 +2566,7 @@ MEDALLIUM_RULES = {
 # (chapter, rank) front, map -> the keys of its own doors, entry
 # -> its gifts (chapter, Progressive Watch count, items).
 MAP_COSTS = {'t100d00': [(8, 0)], 't100d00@centre': [(2, 0)], 't100d00@east': [(2, 0)], 't100d00@north': [(8, 0)], 't100d00@north_junction': [(4, 0)], 't100d00@northeast': [(8, 0)], 't100d00@south_centre': [(2, 2), (6, 0)], 't100d00@southeast': [(6, 0)], 't100d00@southwest': [(7, 0)], 't100d00@west': [(4, 0)], 't101d01': [(2, 0)], 't101d02': [(2, 0)], 't101d03': [(2, 0)], 't101d05': [(2, 0)], 't101g00': [(2, 0)], 't101i01': [(2, 0)], 't101i02': [(2, 0)], 't101i03': [(2, 0)], 't101i04': [(2, 0)], 't101i21': [(2, 0)], 't101i23': [(2, 0)], 't101i25': [(2, 0)], 't101i27': [(2, 0)], 't101i29': [(2, 0)], 't101i31': [(2, 0)], 't101i51': [(9, 0)], 't101i52': [(9, 0)], 't101i53': [(9, 0)], 't101i55': [(9, 0)], 't101i58': [(9, 0)], 't101i59': [(2, 0)], 't102d31': [(2, 0)], 't102d32': [(2, 4)], 't102g00': [(2, 0)], 't102i21': [(2, 0)], 't103d01': [(4, 0)], 't103d03': [(4, 3)], 't103d11': [(4, 0)], 't103d31': [(4, 0)], 't103d33': [(4, 5)], 't103d35': [(4, 0)], 't103d36': [(4, 5)], 't103d41': [(12, 0)], 't103d42': [(12, 0)], 't103d43': [(12, 0)], 't103d44': [(12, 0)], 't103d45': [(12, 0)], 't103d46': [(12, 0)], 't103d47': [(12, 0)], 't103d48': [(12, 0)], 't103g00': [(4, 0)], 't103i01': [(4, 0)], 't103i02': [(5, 0)], 't103i03': [(5, 0)], 't103i21': [(4, 0)], 't103i23': [(4, 0)], 't103i25': [(4, 0)], 't103i27': [(4, 0)], 't103i28': [(4, 0)], 't103i31': [(4, 0)], 't103i33': [(4, 0)], 't103i51': [(4, 0)], 't103i53': [(4, 0)], 't103i60': [(4, 0)], 't103i61': [(4, 0)], 't103i62': [(4, 0)], 't103i63': [(4, 0)], 't103i64': [(4, 0)], 't103i65': [(4, 0)], 't103i66': [(4, 0)], 't103i67': [(4, 0)], 't103i68': [(4, 0)], 't103i69': [(4, 0)], 't104d01': [(6, 0)], 't104d03': [(6, 0)], 't104d05': [(6, 0)], 't104d11': [(6, 0)], 't104d13': [(6, 0)], 't104d31': [(6, 2)], 't104d32': [(6, 2)], 't104d33': [(6, 2)], 't104g00': [(6, 0)], 't104i21': [(6, 0)], 't104i23': [(6, 0)], 't104i25': [(6, 0)], 't104i27': [(6, 0)], 't104i29': [(6, 0)], 't104i31': [(6, 0)], 't104i33': [(6, 0)], 't104i51': [(6, 0)], 't104i53': [(6, 0)], 't104i61': [(6, 0)], 't105d01': [(7, 0)], 't105d11': [(7, 0)], 't105d12': [(7, 0)], 't105d13': [(7, 0)], 't105d14': [(7, 0)], 't105d15': [(7, 0)], 't105d16': [(7, 0)], 't105d17': [(7, 0)], 't105d18': [(7, 0)], 't105d19': [(7, 0)], 't105d20': [(7, 0)], 't105d21': [(7, 0)], 't105d22': [(7, 0)], 't105d23': [(7, 0)], 't105d24': [(7, 0)], 't105d25': [(7, 0)], 't105d26': [(7, 0)], 't105d41': [(7, 4)], 't105d43': [(7, 4)], 't105d45': [(7, 4)], 't105g00': [(7, 0)], 't105i20': [(7, 0)], 't105i21': [(7, 0)], 't105i23': [(7, 0)], 't105i25': [(7, 0)], 't105i27': [(7, 0)], 't105i31': [(7, 0)], 't105i33': [(7, 0)], 't105i35': [(7, 0)], 't106d11': [(8, 0)], 't106d31': [(8, 3)], 't106d32': [(8, 3)], 't106d33': [(8, 3)], 't106d41': [(11, 0)], 't106d42': [(11, 0)], 't106d43': [(11, 0)], 't106d44': [(11, 0)], 't106d45': [(11, 0)], 't106g00': [(8, 0)], 't106i01': [(8, 3)], 't106i02': [(8, 3)], 't106i05': [(8, 0)], 't106i21': [(8, 0)], 't106i23': [(8, 0)], 't106i52': [(8, 0)]}
-MAP_NEEDS = {'t101i51': ['School Keys'], 't101i52': ['School Keys'], 't101i53': ['School Keys'], 't101i55': ['School Keys'], 't101i58': ['School Keys'], 't103d35': ['Old Mansion Key'], 't103d41': ['Shack Key'], 't103d42': ['Shack Key'], 't103d43': ['Shack Key'], 't103d44': ['Shack Key'], 't103d45': ['Shack Key'], 't103d46': ['Shack Key'], 't103d47': ['Shack Key'], 't104d03': ["Dad's Papers"], 't104d05': ["Dad's Papers"], 't104d11': ["Dad's Papers"], 't104d13': ["Dad's Papers"], 't104d31': ["Dad's Papers"], 't104d32': ["Dad's Papers"], 't104d33': ["Dad's Papers"], 't104g00': ["Dad's Papers"], 't104i21': ["Dad's Papers"], 't104i25': ["Dad's Papers"], 't106d31': ['Museum Ticket'], 't106d32': ['Museum Ticket']}
+MAP_NEEDS = {'t101i51': ['School Keys'], 't101i52': ['School Keys'], 't101i53': ['School Keys'], 't101i55': ['School Keys'], 't101i58': ['School Keys'], 't103d35': ['Old Mansion Key'], 't103d41': ['Shack Key'], 't103d42': ['Shack Key'], 't103d43': ['Shack Key'], 't103d44': ['Shack Key'], 't103d45': ['Shack Key'], 't103d46': ['Shack Key'], 't103d47': ['Shack Key'], 't103d48': ['Shack Key'], 't104d03': ["Dad's Papers"], 't104d05': ["Dad's Papers"], 't104d11': ["Dad's Papers"], 't104d13': ["Dad's Papers"], 't104d31': ["Dad's Papers"], 't104d32': ["Dad's Papers"], 't104d33': ["Dad's Papers"], 't104g00': ["Dad's Papers"], 't104i21': ["Dad's Papers"], 't104i25': ["Dad's Papers"], 't106d31': ['Museum Ticket'], 't106d32': ['Museum Ticket']}
 MEDAL_GIFTS = {15: [(6, 2, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers"))], 26: [(12, 5, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers", 'Vault Key', 'Museum Ticket', 'School Keys', 'Sheet Music', 'Pretty Rib', 'Blossoming Powder'))], 30: [(6, 0, ())], 37: [(3, 0, ())], 46: [(8, 0, ())], 53: [(12, 5, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers", 'Vault Key', 'Museum Ticket', 'School Keys', 'Sheet Music', 'Pretty Rib', 'Blossoming Powder'))], 55: [(12, 5, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers", 'Vault Key', 'Museum Ticket', 'School Keys', 'Sheet Music', 'Pretty Rib', 'Blossoming Powder'))], 82: [(12, 5, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers", 'Vault Key', 'Museum Ticket', 'School Keys', 'Sheet Music', 'Pretty Rib', 'Blossoming Powder'))], 85: [(9, 0, ())], 87: [(2, 0, ())], 93: [(2, 0, ())], 96: [(5, 0, ())], 99: [(7, 0, ())], 103: [(4, 0, ('Old Mansion Key',))], 119: [(8, 2, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers"))], 166: [(2, 0, ())], 177: [(6, 2, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring'))], 179: [(2, 0, ())], 198: [(10, 0, ())], 207: [(11, 3, ('Photo of Amy', 'Watch Cog', 'Watch Screw', 'Watch Spring', 'Old Man Undies', 'Old Mansion Key', 'Fishing Rod', 'Special Ring', "Dad's Papers", 'Vault Key', 'Museum Ticket', 'School Keys', 'Sheet Music', 'Pretty Rib'))], 212: [(11, 0, ())]}
 # Quest Sanity: quest location -> the Medallium indexes of the
 # Yo-kai its quest (or one before it) asks for
@@ -3073,6 +3080,10 @@ BOSSES = {
     'Boss - Orcanos': (95715245, 245, 5, 'filler', (), 0, True),
 }
 LOCATION_NAME_TO_ID.update({n: v[0] for n, v in BOSSES.items()})
+# Early Infinite Inferno: its maps' prefix, the tunnel its shack
+# is in, the chapter it opens at with its key, its chests and its
+# boss fights (location ids)
+INFERNO = {'prefix': 't103d4', 'tunnel': 't103i33', 'chapter': 4, 'key': 'Shack Key', 'locations': ['Infinite Inferno - 1st Circle : Chest 1', 'Infinite Inferno - 1st Circle : Chest 2', 'Infinite Inferno - 1st Circle : Chest 3', 'Infinite Inferno - 1st Circle : Chest 4', 'Infinite Inferno - 2nd Circle : Chest 1', 'Infinite Inferno - 3rd Circle : Chest 1', 'Infinite Inferno - 3rd Circle : Chest 2', 'Infinite Inferno - 3rd Circle : Chest 3', 'Infinite Inferno - 3rd Circle : Chest 4', 'Infinite Inferno - 3rd Circle : Chest 5', 'Infinite Inferno - 3rd Circle : Chest 6', 'Infinite Inferno - 4th Circle : Chest 1', 'Infinite Inferno - 4th Circle : Chest 2', 'Infinite Inferno - 4th Circle : Chest 3', 'Infinite Inferno - 5th Circle : Chest 1', 'Infinite Inferno - 5th Circle : Chest 2', 'Infinite Inferno - 6th Circle : Chest 1', 'Infinite Inferno - 6th Circle : Chest 2', 'Infinite Inferno - 7th Circle : Chest 1', 'Infinite Inferno - 7th Circle : Chest 2'], 'bosses': [95715235, 95715236, 95715237, 95715238, 95715239, 95715240, 95715241, 95715242]}
 # Boss Randomization: the fights the shuffle moves (battle names),
 # their Medallium pages and the two constraints (boss_rando.py)
 BOSS_RANDO = {'shuffled': ['ev03_btl0040', 'ev04_btl0020', 'ev05_btl0010', 'ev07_btl0010', 'ev08_btl0010', 'ev09_btl0010', 'ev10_btl0040', 'ev11_btl0110', 'ev11_btl0120', 'ev11_btl0130', 'ev11_btl0140', 'ev11_btl0150', 'ev11_btl0160', 'ev11_btl0170', 'ev13_btl0010', 'ev13_btl0020'], 'maddiman': 'ev10_btl0040', 'first_slimamander': 'ev03_btl0040', 'safe_without_script': ['ev05_btl0010', 'ev10_btl0040', 'ev11_btl0130'], 'copyable': ['ev03_btl0040', 'ev05_btl0010', 'ev10_btl0040', 'ev11_btl0110', 'ev11_btl0130', 'ev11_btl0150', 'ev13_btl0020'], 'pages': {'ev03_btl0040': 224, 'ev04_btl0020': 225, 'ev05_btl0010': 226, 'ev07_btl0010': 227, 'ev08_btl0010': 228, 'ev09_btl0010': 229, 'ev10_btl0040': 230, 'ev11_btl0110': 235, 'ev11_btl0120': 236, 'ev11_btl0130': 237, 'ev11_btl0140': 238, 'ev11_btl0150': 239, 'ev11_btl0160': 240, 'ev11_btl0170': 241, 'ev13_btl0010': 233, 'ev13_btl0020': 234, 'ev11_btl0020': 231, 'ev11_btl0070': 232, 'ev11_btl0180': 242}}

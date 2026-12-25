@@ -341,7 +341,9 @@
         "name": "Eyedra",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715235",
           "$doors_on,[chapter_12],^$door_too|95715235"
         ],
         "visibility_rules": [
@@ -371,7 +373,9 @@
         "name": "Hoggles",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715236",
           "$doors_on,[chapter_12],^$door_too|95715236"
         ],
         "visibility_rules": [
@@ -401,7 +405,9 @@
         "name": "Styx Mk.VI",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715237",
           "$doors_on,[chapter_12],^$door_too|95715237"
         ],
         "visibility_rules": [
@@ -431,7 +437,9 @@
         "name": "Clipso",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715238",
           "$doors_on,[chapter_12],^$door_too|95715238"
         ],
         "visibility_rules": [
@@ -461,7 +469,9 @@
         "name": "Dr. Nogut",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715239",
           "$doors_on,[chapter_12],^$door_too|95715239"
         ],
         "visibility_rules": [
@@ -491,7 +501,9 @@
         "name": "Spooklunk",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715240",
           "$doors_on,[chapter_12],^$door_too|95715240"
         ],
         "visibility_rules": [
@@ -521,7 +533,9 @@
         "name": "Squisker",
         "item_count": 1,
         "access_rules": [
+          "chapter_4,shack_key,$inferno_early,$doors_off",
           "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715241",
           "$doors_on,[chapter_12],^$door_too|95715241"
         ],
         "visibility_rules": [
@@ -551,7 +565,9 @@
         "name": "Wobblewok",
         "item_count": 1,
         "access_rules": [
-          "chapter_4,[chapter_12],shack_key,$doors_off",
+          "chapter_4,shack_key,$inferno_early,$doors_off",
+          "chapter_4,shack_key,[chapter_12],$doors_off",
+          "$doors_on,$inferno_early,^$door_too|95715242",
           "$doors_on,[chapter_12],^$door_too|95715242"
         ],
         "visibility_rules": [

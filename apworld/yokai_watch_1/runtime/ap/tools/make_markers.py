@@ -84,9 +84,12 @@ SCRIPT_MARKERS = ()
 # are not handed out by anything yet — see sentinels.json — but a cap of 99 is
 # exactly the trap that was fallen into once already, and raising it costs
 # nothing while nothing uses them.
-SENTINEL_STACK_CAP = 999
+# 255, not 999 (2026-12-21): the game adds and uses in 8 bits, so a stack
+# above 255 wraps (ANT lost a whole stack of Getaway Plush using one), and
+# 999 read as a byte is the 231 he saw. See inventory.STACK_CAP.
+SENTINEL_STACK_CAP = 255
 VANILLA_STACK_CAP = 99
-ITEM_STACK_CAP = 999
+ITEM_STACK_CAP = 255
 ITEM_STACK_KEYS = ("ITEM_CONSUME", "ITEM_EQUIPMENT", "ITEM_CREATURE")
 SELF_REF_FIELD = 20            # an item's row points back at its own id here
 CATEGORY_FIELD = 2             # and carries its own category, mirroring ITEM_INDEX
