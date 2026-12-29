@@ -1807,9 +1807,14 @@ class YokaiWatchWorld(World):
         if name in getattr(self, "fusion_items", ()):
             return ItemClassification.progression
         # an Orenyan's Bell (ANT, 2026-12-26): its daily fight, with
-        # Medallium Sanity
-        if name in DAILY_BELLS.values() and                 getattr(self, "medal_info", None) is not None:
-            return ItemClassification.progression
+        # Medallium Sanity. Without it no check waits on a Bell (the
+        # Medallium goal is filed where everything is open): useful, as ANT
+        # asked 2026-12-29. medal_info alone was not enough - it is loaded
+        # whenever the tools are, Medallium Sanity or not.
+        if name in DAILY_BELLS.values():
+            if self.options.medallium_sanity.value and                     getattr(self, "medal_info", None) is not None:
+                return ItemClassification.progression
+            return ItemClassification.useful
         # quest turn-ins are not logic-bearing, but they are not junk either
         if ITEMS[name][1] in KEY_ITEM_IDS:
             return ItemClassification.useful
