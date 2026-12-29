@@ -21,12 +21,7 @@
                 [
                   "chapter_2",
                   "rank_e",
-                  "night",
-                  "diamond_bell",
-                  "emerald_bell",
-                  "ruby_bell",
-                  "sapphire_bell",
-                  "topaz_bell"
+                  "night"
                 ]
               ]
             }
@@ -47,16 +42,18 @@
                   "watch_spring",
                   "old_mansion_key",
                   "old_man_undies",
-                  "fishing_rod",
-                  "special_ring"
+                  "fishing_rod"
                 ],
                 [
+                  "special_ring",
                   "dad_s_papers",
                   "museum_ticket",
                   "vault_key",
                   "school_keys",
                   "pretty_rib",
-                  "sheet_music",
+                  "sheet_music"
+                ],
+                [
                   "blossoming_powder",
                   "shack_key"
                 ]
@@ -79,51 +76,58 @@
                   "super_badge",
                   "kd_note",
                   "ultra_det_badge",
-                  "faded_idol_pic",
-                  "shiny_idol_pic"
+                  "faded_idol_pic"
                 ],
                 [
+                  "shiny_idol_pic",
                   "illusion_blade",
                   "walkappa_s_bottle",
                   "cracked_plate",
                   "munched_cucumber",
                   "dusty_charm",
-                  "composer_portrait",
-                  "principal_photo",
-                  "yo_kai_guide"
+                  "composer_portrait"
                 ],
                 [
+                  "principal_photo",
+                  "yo_kai_guide",
                   "thermometer",
                   "frog_anatomy",
                   "noko_dirt",
                   "noko_skin",
-                  "noko_dung",
-                  "tasty_mushroom",
-                  "comic_book",
-                  "toy_missile"
+                  "noko_dung"
                 ],
                 [
+                  "tasty_mushroom",
+                  "comic_book",
+                  "toy_missile",
                   "busted_bucket",
                   "plastic_bottle",
                   "old_magazine",
-                  "soccer_ball",
+                  "soccer_ball"
+                ],
+                [
                   "love_poetry",
                   "refreshing_herbs",
                   "precious_earring",
-                  "rare_model_kit"
-                ],
-                [
+                  "rare_model_kit",
                   "empty_can",
                   "empty_bottle",
-                  "battered_boots",
+                  "battered_boots"
+                ],
+                [
                   "used_firework",
                   "plastic_bag",
                   "time_capsule",
                   "leadoni_wheel",
-                  "payn_oil"
+                  "payn_oil",
+                  "signiton_engine"
                 ],
                 [
-                  "signiton_engine"
+                  "diamond_bell",
+                  "emerald_bell",
+                  "ruby_bell",
+                  "sapphire_bell",
+                  "topaz_bell"
                 ]
               ]
             }

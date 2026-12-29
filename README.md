@@ -288,7 +288,7 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
 - the nine **daily fights** do count: Awevil (the Waterway's arena), Corptain (the Side House's attic),
   Skreek (Byrd House's hidden room), Grainpa (Hungry Pass) and the five Orenyan, each by day on its
   own map while you **hold its Bell** (Sapphire, Emerald, Ruby, Topaz, Diamond: Archipelago items,
-  progression with Medallium Sanity, useful without; on PopTracker's Progress row). Their Yo-kai always befriends you, wherever you meet it. Each
+  progression with Medallium Sanity, useful without; the last row of PopTracker's Quest items). Their Yo-kai always befriends you, wherever you meet it. Each
   fight is in logic with its own way in: the museum man on 2F by day and rank S for Corptain, the two
   Bird Collection quests and Get the Ball Back for Skreek, the Waterway's levers for Awevil, rank S
   for Grainpa, the Museum Ticket too for Dianyan. With YSpR they put up other Yo-kai, drawn for the
