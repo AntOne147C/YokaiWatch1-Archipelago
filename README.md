@@ -284,7 +284,15 @@ With Medallium Sanity, the logic reads **this seed's own world**, after the Yo-k
   Crank-a-kai that stands in the wild counts like any other;
 - nor does the **crosswalk fight**, though you can befriend its Yo-kai: cross on a red light ten
   times (without pressing the button) and it attacks - Snartle in the base game, another Yo-kai with
-  the Spawn Randomizer.
+  the Spawn Randomizer;
+- the nine **daily fights** do count: Awevil (the Waterway's arena), Corptain (the Side House's attic),
+  Skreek (Byrd House's hidden room), Grainpa (Hungry Pass) and the five Orenyan, each by day on its
+  own map while you **hold its Bell** (Sapphire, Emerald, Ruby, Topaz, Diamond: Archipelago items,
+  progression with Medallium Sanity). Their Yo-kai always befriends you, wherever you meet it. Each
+  fight is in logic with its own way in: the museum man on 2F by day and rank S for Corptain, the two
+  Bird Collection quests and Get the Ball Back for Skreek, the Waterway's levers for Awevil, rank S
+  for Grainpa, the Museum Ticket too for Dianyan. With YSpR they put up other Yo-kai, drawn for the
+  seed (see `daily_fights_rescue`); a hint on that Yo-kai's entry gives every condition and the route.
 
 A quest that asks for a Yo-kai is only in logic once that Yo-kai can be met (all of its checks, its
 steps as well as its end).
@@ -366,7 +374,8 @@ own patch gives you the right game.
 | `yokai_status_randomizer` | `['All']` | **YStR**: list the stats to shuffle between Yo-kai, any of `Rank`, `Befriend Rate`, `Tribe`, `Rarity`, or `['All']` for the four. Rank, befriend rate and rarity are traded one for one between the 218 Yo-kai you can befriend; each tribe is drawn freely among the eight. An empty list turns YStR off. Details: [What YStR changes](#what-ystr-changes). |
 | `yokai_spawn_randomizer` | on | **YSpR**: repopulate the wild encounters zone by zone, keeping each Yo-kai's rank. Every wild Yo-kai keeps at least one place, except the 13 the story always gives you. The 23 Yo-kai of the Crank-a-kai can be met too, see [Crank-a-kai Yo-kai in the wild](#crank-a-kai-yo-kai-in-the-wild). The crosswalk fight (ten red lights crossed) puts up another Yo-kai than Snartle. The Medallium's map page and the quest lines that send you after a Yo-kai to befriend ("We'll find Cutta-nah in the Abandoned Tunnel") name its new place: the first one in logic, as the hints do; "???" when it is met nowhere in the wild. The Timers & More fights stay where they are. |
 | `legendary_randomizer` | on | Five other Yo-kai become legendary, each with a new seal of eight Yo-kai, all revealed in the Medallium from the start. Everything stays obtainable. |
-| `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). A Yo-kai never met in the wild always evolves from one you can meet, so every Yo-kai can be had. With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. |
+| `evolution_randomization` | `pairs_at_level_20` | `random_targets`: the Yo-kai that evolve in the base game still do, at the same level, but each into a random Yo-kai. `pairs_at_level_20`: the base game's evolutions are replaced; the Yo-kai are paired up and the lower rank one of each pair evolves into the other at level 20 (`pairs_at_level_30` in an older YAML means the same). A Yo-kai never met in the wild always evolves from one you can meet, so every Yo-kai can be had. With Medallium Sanity an evolved Yo-kai is in logic once its base form is and the story is far enough for that level: level 15 from chapter 5, 20 from chapter 6, 25 from 7, 30 from 8, 35 from 9, higher from 10. In both modes the evolved forms carry a **★** before their name in the game ("★Baddinyan"), so you can tell an evolved Yo-kai from one that still evolves at a glance. |
+| `daily_fights_rescue` | on | With `yokai_spawn_randomizer`, the nine daily fights put up other Yo-kai, drawn for the seed. On: the Yo-kai the shuffle left with no way at all (no place, no evolution, no fusion, no gift) are put there first, so that as many Medallium entries as possible can be filled. Off: the nine are drawn at random. |
 | `fusion_randomization` | on | The fusions that give a Yo-kai keep their ingredients but give another Yo-kai, drawn among those results. With or without it, the fusions are in logic for Medallium Sanity: a fused Yo-kai is in logic once both ingredients are (a Yo-kai through its entry, an item once you have it; the fusion items are progression) and fusing is open ("Fusion Time!" at the Shoten Temple). Fusing, and "Fusion Time!" itself, always need Dulluma and Mochismo in logic, and their recipe (Darumacho) is never reshuffled, since the quest walks you through it. Jibanyan, whom the story gives once, goes into two fusions (Thornyan, Baddinyan): those need a Jibanyan met in the wild, and `yokai_spawn_randomizer` always gives him a wild place. |
 
 #### What YStR changes
@@ -427,8 +436,9 @@ Elder Bloom, Gilgaros) are not touched by YStR.
 | `lens_speed` | 100 | How fast the Yo-kai Lens finds a hidden Yo-kai (in trees, under cars, on electric poles...), in percent of the game's speed: the circle that fills while the lens rests on it fills this much faster. 100 to 1000 (ten times). |
 | `mirapo_first_visit` | on | The Mirapo stand on their maps from the start (chapter 8 in the base game), the one in your room is awake from the start, and each other one wakes up the first time you set foot on the map it takes you to, so it is in the warp menu without talking to it. Needs the client running. |
 | `mirapo_warp_button` | on | The **Help** button of the Info menu becomes **Map Warp** and opens the Mirapo warp menu, from any map: pick an awake Mirapo and you warp to it, as if you had talked to one. Not during Terror Time. Off: Help shows the game's help pages. |
+| `swap_everywhere` | on | Swap the Yo-kai of your team from the menu anywhere, not only at home or by Eyepo: Swap is never greyed out. Off: the base game's rule. |
+| `food_shop` | off | Jungle Hunter (Uptown Springdale) sells every food of the game at its base-game price: rice balls, bread, candy, milk, drinks, burgers, ramen, Chinese food, vegetables, meat and fish. Its trading counter becomes a shop (no more bug trades) and both counters sell the same list, the Black Syrup and the Getaway Plush included. Outside Archipelago: nothing to check there. |
 | `skip_cutscenes` | `[]` | Skip these cutscenes: any of `Story` (the chapters and after the ending), `Side Stories` (the side areas, such as the Abandoned Tunnels), `Quests`, `Terror Time` (its intros), or `['All']`. A skipped cutscene ends as soon as it starts; everything it leads to still happens (items, flags, the story moving on). About twenty scenes that do more than show something always play. With `Story`, Yo-kai World's three Oni skip their lines and questions too: they let you through, or drop you in the area behind the gate, and the gate is open from then on. Empty (the default): every cutscene plays. |
-
 | `randomize_music` | off | Shuffles the game's music: a looping track (towns, houses, shops, battles, bosses, Terror Time...) plays in place of another looping track, a one-shot scene piece (title, ending, scenes) in place of another, a jingle (item, level up, quest, evolution) in place of another. Voices and sound effects stay. The client copies the music from your RomFS dump (`snd/product/stream`, beside `yw1_a.fa`) into Azahar's mods folder. |
 
 The Exporb and Doll descriptions in the menus show the real amounts for your seed.
@@ -1081,6 +1091,11 @@ normal one and the rare one, and goes grey once you have caught both.
 
 With Boss Sanity, each boss is a square on the map where you fight it, in logic like the apworld
 (the chapter after a story fight; an optional boss when the base game expects it beaten).
+
+With Medallium Sanity, each of the nine daily fights is a square too, "Skreek (Daily fight)", on the
+spot where it happens, in logic with its own conditions (its Bell for an Orenyan). It is ticked
+when the Medallium entry of the Yo-kai it puts up is done. Your seed's own pack names that Yo-kai:
+"Skreek (Daily fight) : Mochismo".
 
 With `randomize_warp`, the maps follow the doors of your seed. A check is green when you can walk to
 it through places that are in logic at your chapter (see `area_in_logic_from_chapter`), yellow when

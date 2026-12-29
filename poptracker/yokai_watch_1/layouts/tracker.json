@@ -122,7 +122,14 @@
                   "time_capsule",
                   "leadoni_wheel",
                   "payn_oil",
-                  "signiton_engine"
+                  "signiton_engine",
+                  "diamond_bell"
+                ],
+                [
+                  "emerald_bell",
+                  "ruby_bell",
+                  "sapphire_bell",
+                  "topaz_bell"
                 ]
               ]
             }

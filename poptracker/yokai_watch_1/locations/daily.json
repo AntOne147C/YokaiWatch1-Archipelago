@@ -1,0 +1,271 @@
+[
+  {
+    "name": "Awevil (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t100d00",
+        "x": 513,
+        "y": 478,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Awevil (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "@Springdale Underground Waterway/Chest 24/Chest 24,@Springdale Underground Waterway/Chest 22/Chest 22,@Springdale Underground Waterway/Chest 23/Chest 23,@Springdale Underground Waterway/Chest 9/Chest 9,@Springdale Underground Waterway/Chest 16/Chest 16"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Corptain (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103g00",
+        "x": 490,
+        "y": 339,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Corptain (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,chapter_8,rank_b,museum_ticket,rank_s,$doors_off",
+          "^$yokai|t103d33|0,^$yokai|t106d32|0"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dianyan (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t106d32",
+        "x": 670,
+        "y": 414,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Dianyan (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_8,rank_b,museum_ticket,diamond_bell,$doors_off",
+          "^$yokai|t106d32|0,diamond_bell,museum_ticket"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Emenyan (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t102g00",
+        "x": 415,
+        "y": 458,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Emenyan (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_2,emerald_bell,$doors_off",
+          "^$yokai|t102g00|0,emerald_bell"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Grainpa (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t106d45",
+        "x": 666,
+        "y": 657,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Grainpa (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_11,rank_s,$doors_off",
+          "^$yokai|t106d45|0,rank_s"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rubinyan (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t101i53",
+        "x": 538,
+        "y": 321,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Rubinyan (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_9,school_keys,ruby_bell,$doors_off",
+          "^$yokai|t101i53|0,ruby_bell"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sapphinyan (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t104g00",
+        "x": 710,
+        "y": 615,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Sapphinyan (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_6,dad_s_papers,sapphire_bell,$doors_off",
+          "^$yokai|t104g00|0,sapphire_bell"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Skreek (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103g00",
+        "x": 499,
+        "y": 548,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Skreek (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,@Blossom Heights/Byrd House/Quest Completed - \"Bird Collection 1\",@Blossom Heights/Byrd House/Quest Completed - \"Bird Collection 2\",@Blossom Heights/Quest Completed - \"Get the Ball Back!\"/Quest Completed - \"Get the Ball Back!\",$doors_off",
+          "^$yokai|t103i51|0,@Blossom Heights/Byrd House/Quest Completed - \"Bird Collection 1\",@Blossom Heights/Byrd House/Quest Completed - \"Bird Collection 2\",@Blossom Heights/Quest Completed - \"Get the Ball Back!\"/Quest Completed - \"Get the Ball Back!\""
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Topanyan (Daily fight)",
+    "visibility_rules": [
+      "medallium_sanity"
+    ],
+    "map_locations": [
+      {
+        "map": "t103g00",
+        "x": 504,
+        "y": 603,
+        "size": 26,
+        "border_thickness": 4
+      }
+    ],
+    "chest_unopened_img": "images/items/medallium_sanity.png",
+    "chest_opened_img": "images/items/medallium_done.png",
+    "sections": [
+      {
+        "name": "Topanyan (Daily fight)",
+        "item_count": 1,
+        "access_rules": [
+          "chapter_4,topaz_bell,$doors_off",
+          "^$yokai|t103g00|0,topaz_bell"
+        ],
+        "visibility_rules": [
+          "medallium_sanity"
+        ]
+      }
+    ]
+  }
+]

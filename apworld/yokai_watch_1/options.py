@@ -216,6 +216,15 @@ class MirapoWarpButton(DefaultOnToggle):
     display_name = "Mirapo Warp Button"
 
 
+class SwapEverywhere(DefaultOnToggle):
+    """Swap the Yo-kai of your team from the menu anywhere, not only at
+    home or by Eyepo: Swap is never greyed out. Off: the base game's rule.
+    Does not change the logic.
+    """
+
+    display_name = "Swap Everywhere"
+
+
 class RandomizeWarp(Toggle):
     """Shuffles the doors between maps: a door leads to another place, and
     the door there leads back. Shops, houses, back alleys, the waterway,
@@ -634,6 +643,31 @@ class ExcludeOniFromBossMultipliers(Toggle):
     display_name = "Exclude Oni from Boss Multipliers"
 
 
+class FoodShop(Toggle):
+    """Jungle Hunter (Uptown Springdale) sells every food of the game, each
+    at its base-game price: rice balls, bread, candy, milk, drinks, burgers,
+    ramen, Chinese food, vegetables, meat and fish. Its trading counter
+    becomes a shop (no more bug trades) and both counters sell the same
+    list, the Black Syrup and the Getaway Plush included. Outside
+    Archipelago, nothing to check there.
+    """
+
+    display_name = "Food Shop"
+
+
+class DailyFightsRescue(DefaultOnToggle):
+    """With Yo-kai Spawn Randomizer, the nine daily fights (Awevil, Corptain,
+    Skreek, Grainpa and the five Orenyan's places) put up other Yo-kai, drawn
+    for the seed. On: the Yo-kai the shuffle left with no way at all (no
+    place, no evolution, no fusion, no gift) are put there first, so that
+    as many Medallium entries as possible can be filled (Awevil and
+    Corptain, met nowhere else, would otherwise be missing on about half the
+    seeds). Off: the nine are drawn at random.
+    """
+
+    display_name = "Daily Fights Rescue"
+
+
 class LensSpeed(Range):
     """How fast the Yo-kai Lens finds a hidden Yo-kai (in trees, under cars,
     on electric poles...), in percent of the game's speed: the circle that
@@ -790,6 +824,7 @@ class YokaiWatchOptions(PerGameCommonOptions):
     infinite_stamina: InfiniteStamina
     mirapo_first_visit: MirapoFirstVisit
     mirapo_warp_button: MirapoWarpButton
+    swap_everywhere: SwapEverywhere
     randomize_warp: RandomizeWarp
     area_in_logic_from_chapter: AreaInLogicFromChapter
     early_infinite_inferno: EarlyInfiniteInferno
@@ -814,6 +849,8 @@ class YokaiWatchOptions(PerGameCommonOptions):
     boss_exp_exponent: BossExpExponent
     boss_strength: BossStrength
     exclude_oni_from_boss_multipliers: ExcludeOniFromBossMultipliers
+    food_shop: FoodShop
+    daily_fights_rescue: DailyFightsRescue
     bug_sanity: BugSanity
     rare_forms_filler: RareFormsFiller
     bug_filler_percentage: BugFillerPercentage

@@ -241,7 +241,7 @@
       {
         "map": "t102g00",
         "x": 673,
-        "y": 506,
+        "y": 502,
         "size": 28,
         "border_thickness": 4
       }
@@ -552,8 +552,8 @@
     "map_locations": [
       {
         "map": "t103d48",
-        "x": 158,
-        "y": 197,
+        "x": 159,
+        "y": 196,
         "size": 28,
         "border_thickness": 4
       }

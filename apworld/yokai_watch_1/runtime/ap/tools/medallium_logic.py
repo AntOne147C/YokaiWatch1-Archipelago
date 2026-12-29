@@ -482,6 +482,14 @@ def world_entries(raw, extra, trigger="befriended", friend_rate=1.0,
                           or yr.CROSSWALK_VANILLA)
     if cross is not None:
         add(cross, (CROSSWALK, 0, False, 100.0))
+    # the daily fights (ANT, 2026-12-26/27): the battles whose Yo-kai this
+    # is - the plan's picks with YSpR, the base game's nine else. The
+    # apworld gives it each fight's way in (make_apworld.daily_ok).
+    daily = (plan or {}).get("daily") or yr.DAILY_VANILLA
+    for battle, script in sorted(daily.items()):
+        index = by_script.get(script)
+        if index is not None:
+            out[index].setdefault("daily", []).append(battle)
     evolve = (plan or {}).get("evolve")
     for base_script, level, target in (extra["evolve"] if evolve is None
                                        else evolve):

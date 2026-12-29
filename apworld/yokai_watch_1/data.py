@@ -2,7 +2,7 @@
 
 BASE_ID = 95710000
 
-WORLD_VERSION = '0.6.0'
+WORLD_VERSION = '0.7.0'
 MIN_AP_VERSION = '0.6.7'
 
 # location name -> (archipelago id, mod-reported id, chapter)
@@ -1119,6 +1119,11 @@ ITEMS = {
     'Bug Net': (95711231, '0x4806448e'),
     'Yo-kai Watch': (95711232, '0x4f6b8097'),
     'Yo-kai Medallium': (95711233, '0xa165e1bb'),
+    'Sapphire Bell': (95711234, '0x4ea9eaa0'),
+    'Emerald Bell': (95711235, '0xd7a0bb1a'),
+    'Ruby Bell': (95711236, '0xa0a78b8c'),
+    'Topaz Bell': (95711237, '0x3ec31e2f'),
+    'Diamond Bell': (95711238, '0x49c42eb9'),
 }
 
 # how many of each the vanilla game hands out
@@ -1392,6 +1397,9 @@ QUEST_NEEDS = {
 # progression only with Quest Sanity on
 QUEST_ITEMS = ['Battered Boots', 'Busted Bucket', 'Comic Book', 'Composer Portrait', 'Empty Bottle', 'Empty Can', 'Frog Anatomy', 'Love Poetry', 'Noko Dirt', 'Noko Skin', 'Old Magazine', 'Plastic Bag', 'Plastic Bottle', 'Precious Earring', 'Rare Model Kit', 'Refreshing Herbs', 'Shiny Idol Pic', 'Soccer Ball', 'Tasty Mushroom', 'Thermometer', 'Time Capsule', 'Toy Missile', 'Used Firework', 'Yo-kai Guide']
 
+# keys only a quest check asks for: useful without Quest Sanity
+QUEST_ONLY_KEYS = ['Ultra Det. Badge']
+
 # chapter 1 hands these over itself, so the player starts with
 # them and nothing is placed where they belong
 STARTER = ['Black Syrup', 'Bug Net', 'Yo-kai Medallium', 'Yo-kai Watch']
@@ -1401,7 +1409,7 @@ STARTER = ['Black Syrup', 'Bug Net', 'Yo-kai Medallium', 'Yo-kai Watch']
 STARTER_GRANTS = {164: ['0x4806448e', 1, 'Bug Net'], 165: ['0x345e1ef4', 3, 'Black Syrup'], 166: ['0x4f6b8097', 1, 'Yo-kai Watch'], 167: ['0x4806448e', 1, 'Bug Net'], 168: ['0xd662d12d', 1, 'Yo-kai Watch'], 169: ['0xa165e1bb', 1, 'Yo-kai Medallium']}
 
 # ITEM_IMPORTANT ids: quest turn-ins worth marking useful
-KEY_ITEM_IDS = ['0x00c2b79f', '0x04815ab1', '0x07af7386', '0x0a5ad283', '0x0d37169a', '0x1341e3c2', '0x142c27db', '0x19d986de', '0x1eb442c7', '0x21778140', '0x261a4559', '0x2b074593', '0x2befe45c', '0x2c822045', '0x2fac0972', '0x36b73833', '0x3f017418', '0x41b008a5', '0x4806448e', '0x4f6b8097', '0x511d75cf', '0x5670b1d6', '0x58ab39e4', '0x5b6db11c', '0x5b8510d3', '0x5c007505', '0x632b174d', '0x69b37251', '0x6a9d5b66', '0x6edeb648', '0x70a84310', '0x73866a27', '0x77c58709', '0x7a30260c', '0x7d5de215', '0x87bd137d', '0x8d257661', '0x8e0b5f56', '0x93538339', '0x97106e17', '0x99cbe625', '0x9ea6223c', '0xa165e1bb', '0xa60825a2', '0xb20e1429', '0xb2e6b5e6', '0xb58b71ff', '0xb87ed0fa', '0xbf1314e3', '0xc28c4169', '0xc50924bf', '0xc8142475', '0xd10f1534', '0xe0175e81', '0xe454b3af', '0xe9a112aa', '0xeeccd6b3', '0xf0ba23eb', '0xf7d7e7f2', '0xf90c6fc0', '0xfa2246f7']
+KEY_ITEM_IDS = ['0x00c2b79f', '0x04815ab1', '0x07af7386', '0x0a5ad283', '0x0d37169a', '0x1341e3c2', '0x142c27db', '0x19d986de', '0x1eb442c7', '0x21778140', '0x261a4559', '0x2b074593', '0x2befe45c', '0x2c822045', '0x2fac0972', '0x36b73833', '0x3ec31e2f', '0x3f017418', '0x41b008a5', '0x4806448e', '0x49c42eb9', '0x4ea9eaa0', '0x4f6b8097', '0x511d75cf', '0x5670b1d6', '0x58ab39e4', '0x5b6db11c', '0x5b8510d3', '0x5c007505', '0x632b174d', '0x69b37251', '0x6a9d5b66', '0x6edeb648', '0x70a84310', '0x73866a27', '0x77c58709', '0x7a30260c', '0x7d5de215', '0x87bd137d', '0x8d257661', '0x8e0b5f56', '0x93538339', '0x97106e17', '0x99cbe625', '0x9ea6223c', '0xa0a78b8c', '0xa165e1bb', '0xa60825a2', '0xb20e1429', '0xb2e6b5e6', '0xb58b71ff', '0xb87ed0fa', '0xbf1314e3', '0xc28c4169', '0xc50924bf', '0xc8142475', '0xd10f1534', '0xd7a0bb1a', '0xe0175e81', '0xe454b3af', '0xe9a112aa', '0xeeccd6b3', '0xf0ba23eb', '0xf7d7e7f2', '0xf90c6fc0', '0xfa2246f7']
 
 # what the YAML may pick from for spare locations
 FILLER_NAMES = ['Black Syrup', 'A Serious Life', 'Medium Exporb', 'Getaway Plush', 'Bronze Doll', 'Hidden Hits', 'Silver Doll', 'Staminum Alpha']
@@ -2587,6 +2595,12 @@ MAP_NAMES = {'t100d00': 'Springdale Underground Waterway', 't100d01': 'Springdal
 # lens scene crc -> the object searched (plural)
 SCENE_OBJECTS = {2742496243: 'trees', 2287630384: 'grass', 2436974961: 'bamboo', 3724599222: 'flower beds', 3340496631: 'water spots', 3963010356: 'the river', 4113402997: 'the waterway channel', 1924501690: 'the beach', 1806606843: 'trash cans', 3148771461: 'cardboard boxes', 2308444679: 'utility poles', 2424513350: 'cars', 3754079617: 'blue vending machines', 3336144064: 'wooden decks', 3992246019: 'gravestones', 4109362754: 'Tranquility Apartments'}
 FUSION_YOKAI = (7, 57)
+
+# the daily fights (ANT, 2026-12-26): Yo-kai -> its battle, map,
+# Medallium index and its way in, without (plain) and with
+# Randomize Warp (warp); the Orenyan's Bells
+DAILY_FIGHTS = {'Awevil': {'battle': 'edy_y712_01', 'map': 't100d00', 'plain': {'places': ['Springdale Underground Waterway : Chest 24', 'Springdale Underground Waterway : Chest 22', 'Springdale Underground Waterway : Chest 23', 'Springdale Underground Waterway : Chest 9', 'Springdale Underground Waterway : Chest 16']}, 'warp': {'places': ['Springdale Underground Waterway : Chest 24', 'Springdale Underground Waterway : Chest 22', 'Springdale Underground Waterway : Chest 23', 'Springdale Underground Waterway : Chest 9', 'Springdale Underground Waterway : Chest 16']}, 'index': 161}, 'Corptain': {'battle': 'edy_y053_01', 'map': 't103d36', 'plain': {'maps': [['t103g00', 'any'], ['t106d32', 'day']], 'watch': 5}, 'warp': {'maps': [['t103d33', 'any'], ['t106d32', 'day']]}, 'index': 11}, 'Skreek': {'battle': 'edy_y323_01', 'map': 't103i53', 'plain': {'places': ['Quest Completed - "Bird Collection 1"', 'Quest Completed - "Bird Collection 2"', 'Quest Completed - "Get the Ball Back!"'], 'maps': [['t103g00', 'any']]}, 'warp': {'places': ['Quest Completed - "Bird Collection 1"', 'Quest Completed - "Bird Collection 2"', 'Quest Completed - "Get the Ball Back!"'], 'maps': [['t103i51', 'any']]}, 'index': 168}, 'Sapphinyan': {'battle': 'edy_y337_01', 'map': 't104g00', 'plain': {'maps': [['t104g00', 'day']], 'items': ['Sapphire Bell']}, 'warp': {'maps': [['t104g00', 'day']], 'items': ['Sapphire Bell'], 'zones': False}, 'index': 219}, 'Emenyan': {'battle': 'edy_y338_01', 'map': 't102g00', 'plain': {'maps': [['t102g00', 'day']], 'items': ['Emerald Bell']}, 'warp': {'maps': [['t102g00', 'day']], 'items': ['Emerald Bell'], 'zones': True}, 'index': 220}, 'Rubinyan': {'battle': 'edy_y339_01', 'map': 't101i53', 'plain': {'maps': [['t101i53', 'day']], 'items': ['Ruby Bell']}, 'warp': {'maps': [['t101i53', 'day']], 'items': ['Ruby Bell'], 'zones': False}, 'index': 221}, 'Topanyan': {'battle': 'edy_y340_01', 'map': 't103g00', 'plain': {'maps': [['t103g00', 'day']], 'items': ['Topaz Bell']}, 'warp': {'maps': [['t103g00', 'day']], 'items': ['Topaz Bell'], 'zones': False}, 'index': 222}, 'Dianyan': {'battle': 'edy_y336_01', 'map': 't106d32', 'plain': {'maps': [['t106d32', 'day']], 'items': ['Diamond Bell', 'Museum Ticket']}, 'warp': {'maps': [['t106d32', 'day']], 'items': ['Diamond Bell', 'Museum Ticket'], 'zones': False}, 'index': 223}, 'Grainpa': {'battle': 'edy_y413_01', 'map': 't106d45', 'plain': {'maps': [['t106d45', 'any']], 'watch': 5}, 'warp': {'maps': [['t106d45', 'any']], 'watch': 5}, 'index': 118}}
+DAILY_BELLS = {'Sapphinyan': 'Sapphire Bell', 'Emenyan': 'Emerald Bell', 'Rubinyan': 'Ruby Bell', 'Topanyan': 'Topaz Bell', 'Dianyan': 'Diamond Bell'}
 
 # Chest Sanity / Shop Sanity off: location -> its base game item
 CHESTS = {

@@ -66,7 +66,6 @@ NONE = 0xFFFFFFFF
 # which is scaled (ANT, 2026-12-12). Those tables are never written.
 ATTACKS = range(6, 11)
 
-
 def load():
     with open(DATA, encoding="utf-8") as f:
         return json.load(f)
@@ -104,9 +103,6 @@ def check_plan(plan, data=None):
     if sorted(plan) != sorted(shuffled) or sorted(plan.values()) != \
             sorted(shuffled):
         problems.append("the plan is not a 1:1 shuffle of the boss fights")
-    if plan.get(data["maddiman"]) not in data["safe_without_script"]:
-        problems.append(f"{plan.get(data['maddiman'])} cannot fight without "
-                        f"its script")
     if plan.get(data["first_slimamander"]) not in data["copyable"]:
         problems.append(f"{plan.get(data['first_slimamander'])} cannot be "
                         f"copied into the second Slimamander fight")
@@ -114,14 +110,17 @@ def check_plan(plan, data=None):
 
 
 def draw(rng, data=None):
-    """A plan: each shuffled fight gets one boss, every boss one fight, with
-    the two constraints first (Maddiman's fight, the first Slimamander)."""
+    """A plan: each shuffled fight gets one boss, every boss one fight, the
+    first Slimamander fight first (its copy only takes some).
+
+    Dr. Maddiman's fight takes any boss since 2026-12-27: it was held to the
+    three bosses "without a script" because ev10_btl0040.xq does not exist,
+    but his battle row names ev10_btl0010.xq (his hearts) and the script
+    travels with the row since 2026-12-12 - every boss brings its own."""
     data = data or load()
     shuffled = list(data["shuffled"])
     plan = {}
-    plan[data["maddiman"]] = rng.choice(sorted(data["safe_without_script"]))
-    left = [b for b in data["copyable"] if b not in plan.values()]
-    plan[data["first_slimamander"]] = rng.choice(sorted(left))
+    plan[data["first_slimamander"]] = rng.choice(sorted(data["copyable"]))
     rest = [b for b in shuffled if b not in plan.values()]
     rng.shuffle(rest)
     for fight in shuffled:

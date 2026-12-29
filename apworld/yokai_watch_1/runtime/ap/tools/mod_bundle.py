@@ -459,6 +459,108 @@ def add_getaway_plush(blob):
     return add_shop_line(blob, "shpN019_02", GETAWAY_PLUSH, PLUSH_PRICE)
 
 
+# Food Shop (ANT, 2026-12-26): Jungle Hunter's other counter, the trading
+# one, sells every food of the game at its base-game price instead of its
+# bug trades ("change complètement le type du shop").
+#
+# A shopkeeper opens its shop from a talk choice: the choice's expression
+# in the map's npc_talk (TALK_SELECT, base64) sets three values the shop
+# menu reads when it starts (code 0x384380): 0xC99C90E8 the mode (0 buy, 1
+# sell), 0xADBA2641 the shop's number, 0xDEDC17BC its kind (0 shop, 1
+# trading, 2 vending machine); the table is data/res/shop/shop_shp +
+# "NTM"[kind] + %03d number. Jungle Hunter's trading counter (shop001 of
+# t101i31) sets number 1, kind 1: shpT001, the bug trades. Its choices are
+# made number 19, kind 0 - shpN019, the Black Syrup counter's table, opened
+# as a shop - since the archive takes no new file; that table gets the
+# foods after its own lines, so both counters sell the same list.
+#
+# A food is an ITEM_CONSUME row of kind 10 (field 2; 20 for the other
+# consumables), its price field 11 (Plum Rice Ball 100, $1.00), listed in
+# the game's own order (field 5).
+FOOD_TALK = "t101i31_npc_talk_0.03.cfg.bin"
+FOOD_SHOP = CIRCLET_SHOP
+FOOD_KIND, FOOD_PRICE, FOOD_ORDER = 2, 11, 5
+FOOD = 10
+SHOP_KEY, KIND_KEY = 0xADBA2641, 0xDEDC17BC
+TRADING, BUYING, BLACK_SYRUP_SHOP, JUNGLE_TRADES = 1, 0, 19, 1
+
+
+def foods(item_config):
+    """[(item id, price in cents)] of every food, in the game's order."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    rows = [r.values for r in CfgBin(None, bytes(item_config))
+            .by_key("ITEM_CONSUME") if r.values[FOOD_KIND] == FOOD]
+    rows.sort(key=lambda v: v[FOOD_ORDER])
+    return [(v[0] & 0xFFFFFFFF, v[FOOD_PRICE]) for v in rows]
+
+
+def food_shop(blob, item_config):
+    """The Black Syrup counter's table with every food after its own lines
+    (ids crc32 "shpN019_NN", like the game's own), or as it was if they are
+    there already (an install run twice)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    out = bytes(blob)
+    rows = CfgBin(None, out).by_key("SHOP_CONFIG_INFO")
+    have = {r.values[1] & 0xFFFFFFFF for r in rows}
+    n = len(rows)
+    for item, price in foods(item_config):
+        if item in have:
+            continue
+        n += 1
+        out = add_shop_line(out, f"shpN019_{n:02}", item, price)
+    return out
+
+
+def shop_settings(expression):
+    """[(key, offset of its value)] the expression sets: each is the bytes
+    34 <key u32 BE> ... 32 <value u32 BE>, the value after the key."""
+    found = []
+    for at in range(len(expression) - 5):
+        if expression[at] != 0x34:
+            continue
+        key = struct.unpack_from(">I", expression, at + 1)[0]
+        if key in (SHOP_KEY, KIND_KEY, 0xC99C90E8):
+            value = expression.find(b"\x32", at + 5)
+            if value > 0:
+                found.append((key, value + 1))
+    return found
+
+
+def food_counter(blob):
+    """Jungle Hunter's talk table with its trading choices opening the Black
+    Syrup counter's table as a shop: number 1 kind 1 -> number 19 kind 0,
+    each value written in place (same length). As it was if done already."""
+    import base64
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cfgbin import CfgBin
+    out = bytearray(blob)
+    table = CfgBin(None, bytes(blob))
+    changed = 0
+    for row in table.by_key("TALK_SELECT"):
+        if row.types[-1] != 0:
+            continue
+        start = table.string_offset + row.values[-1]
+        end = out.index(0, start)
+        expression = bytearray(base64.b64decode(bytes(out[start:end])))
+        sets = dict(shop_settings(expression))
+        if SHOP_KEY not in sets or KIND_KEY not in sets:
+            continue
+        shop = struct.unpack_from(">I", expression, sets[SHOP_KEY])[0]
+        kind = struct.unpack_from(">I", expression, sets[KIND_KEY])[0]
+        if (shop, kind) != (JUNGLE_TRADES, TRADING):
+            continue
+        struct.pack_into(">I", expression, sets[SHOP_KEY], BLACK_SYRUP_SHOP)
+        struct.pack_into(">I", expression, sets[KIND_KEY], BUYING)
+        text = base64.b64encode(bytes(expression))
+        if len(text) != end - start:
+            raise SystemExit("Food Shop: a talk choice of another length")
+        out[start:end] = text
+        changed += 1
+    return bytes(out), changed
+
+
 QUEST_CONFIG = "quest_config_0.02.cfg.bin"
 ITEM_CONFIG = "item_config_0.05d.cfg.bin"
 FIVE_STAR, SPECIAL = 0xCB567D2C, 0x5BE960BD

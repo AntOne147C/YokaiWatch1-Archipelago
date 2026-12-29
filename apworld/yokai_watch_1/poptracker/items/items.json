@@ -513,5 +513,35 @@
     "codes": "signiton_engine",
     "type": "toggle",
     "img": "images/items/signiton_engine.png"
+  },
+  {
+    "name": "Diamond Bell",
+    "codes": "diamond_bell",
+    "type": "toggle",
+    "img": "images/items/diamond_bell.png"
+  },
+  {
+    "name": "Emerald Bell",
+    "codes": "emerald_bell",
+    "type": "toggle",
+    "img": "images/items/emerald_bell.png"
+  },
+  {
+    "name": "Ruby Bell",
+    "codes": "ruby_bell",
+    "type": "toggle",
+    "img": "images/items/ruby_bell.png"
+  },
+  {
+    "name": "Sapphire Bell",
+    "codes": "sapphire_bell",
+    "type": "toggle",
+    "img": "images/items/sapphire_bell.png"
+  },
+  {
+    "name": "Topaz Bell",
+    "codes": "topaz_bell",
+    "type": "toggle",
+    "img": "images/items/topaz_bell.png"
   }
 ]

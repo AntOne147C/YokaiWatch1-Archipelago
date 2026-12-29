@@ -214,6 +214,8 @@ WARP_BUTTON_MENU = "InfoMenu.xq"       # Help -> the Mirapo warp menu
 WARP_BUTTON_ART = ("mm_info_d00_en.xa",  # ...drawn as "Map Warp" (Nate,
                    "mm_info_d00_en_f.xa",  # Katie), its hint "Warp Using
                    "infomenu_text_en.cfg.bin")  # Mirapo Here!"
+# Swap Everywhere: the Yo-kai menus that swap away from Eyepo
+SWAP_MENUS = ("MemberMenu.xq", "MemberMenuMain.xq", "MemberMenuReserve.xq")
 FUSION_TABLE = "combine_config.cfg.bin"   # Fusion Randomization's table
 LENS_SCRIPT = "WatchAnalyze_Common_008h.xq"   # the Yo-kai Lens
 LENS_SPEED_HERE = 7101.5   # its speed's placeholder (make_fishing_gate.py)
@@ -1059,6 +1061,23 @@ def install(patch_path, report=print, popup=True):
         files[name] = mod_bundle.add_getaway_plush(blob)
         report("  Getaway Plush sold at the Black Syrup Shop")
 
+    # Food Shop (ANT, 2026-12-26): Jungle Hunter's trading counter opens
+    # the Black Syrup counter's table as a shop, every food added to it at
+    # its base-game price (mod_bundle.food_counter / food_shop).
+    if data.get("food_shop"):
+        def current_file(name):
+            blob = files.get(name)
+            return blob if blob is not None else \
+                mod_bundle.Archive(game).read(name)
+        menu = mod_bundle.foods(current_file(mod_bundle.ITEM_CONFIG))
+        files[mod_bundle.FOOD_SHOP] = mod_bundle.food_shop(
+            current_file(mod_bundle.FOOD_SHOP),
+            current_file(mod_bundle.ITEM_CONFIG))
+        files[mod_bundle.FOOD_TALK], _choices = mod_bundle.food_counter(
+            current_file(mod_bundle.FOOD_TALK))
+        report(f"  Food Shop: Jungle Hunter's counters sell {len(menu)} "
+               f"foods ({_choices} trading choice(s) made a shop)")
+
     # The Yo-kai shuffle is not in the patch: it is four numbers, applied here
     # to the player's own tables. Those tables are deliberately NOT part of the
     # bundle, so this adds to the set rather than fighting with it.
@@ -1078,6 +1097,14 @@ def install(patch_path, report=print, popup=True):
         for name in (WARP_BUTTON_MENU,) + WARP_BUTTON_ART:
             files.pop(name, None)
         report("  Help shows the help pages (no Mirapo Warp Button)")
+    # Swap Everywhere (ANT, 2026-12-28): the Yo-kai menus that let the team
+    # be swapped away from Eyepo (make_swap_everywhere.py). Off, or a patch
+    # from before the option: the game's own menus, swapping at Eyepo only.
+    if data.get("swap_everywhere"):
+        report("  Swap Everywhere: the Yo-kai menu swaps your team anywhere")
+    else:
+        for name in SWAP_MENUS:
+            files.pop(name, None)
     # Lens Speed (ANT, 2026-12-24): the lens script's circle grows by the
     # frame's time times a placeholder (make_fishing_gate.py), which is
     # always made a number here - the game's speed, 1.0, when the patch says
@@ -1125,8 +1152,10 @@ def install(patch_path, report=print, popup=True):
         # and the older versions of those tables, which get the same Yo-kai
         names += [n for v in randomise_yokai.encounter_versions(
             archive.where).values() for n in v]
-        # the crosswalk fight's Yo-kai (2026-12-05): battle/common_enc
-        if (yokai.get("plan") or {}).get("crosswalk"):
+        # the crosswalk fight's Yo-kai (2026-12-05) and the daily fights'
+        # (2026-12-27): battle/common_enc
+        if (yokai.get("plan") or {}).get("crosswalk") or \
+                (yokai.get("plan") or {}).get("daily"):
             names += sorted(n for n in archive.where
                             if n.startswith(randomise_yokai.COMMON_ENC)
                             and n.endswith(".cfg.bin"))
@@ -1153,7 +1182,9 @@ def install(patch_path, report=print, popup=True):
                    + (f", {len(plan['fusion'])} fusion(s)"
                       if plan.get("fusion") else "")
                    + (f", crosswalk fight 0x{plan['crosswalk']:08X}"
-                      if plan.get("crosswalk") else ""))
+                      if plan.get("crosswalk") else "")
+                   + (f", {len(plan['daily'])} daily fight(s)"
+                      if plan.get("daily") else ""))
         else:
             # A patch from before the plan: the shuffle runs here, as it did.
             shuffled = randomise_yokai.shuffle(
@@ -1172,6 +1203,18 @@ def install(patch_path, report=print, popup=True):
                f"-> {len(shuffled)} table(s)")
     else:
         report("  Yo-kai: nothing randomised by this seed")
+    # The daily fights (ANT, 2026-12-26): their nine Yo-kai befriend for
+    # sure, in a class of their own, on top of whatever the shuffle wrote -
+    # the plan's nine with YSpR (2026-12-27), the base game's else
+    if yokai.get("daily_guarantee"):
+        name = os.path.basename(randomise_yokai.PARAM[0])
+        blob = files.get(name)
+        if blob is None:
+            blob = mod_bundle.Archive(game).read(name)
+        picks = list(((yokai.get("plan") or {}).get("daily") or {}).values())
+        files[name] = randomise_yokai.daily_guarantee(blob, picks or None)
+        report(f"  daily fights: {len(randomise_yokai.DAILY_YOKAI)} Yo-kai "
+               f"befriend for sure")
 
     # Boss Randomization and Boss Health (ANT, 2026-12-11): on top of the
     # Yo-kai tables just written, so the EXP and money multipliers already in
@@ -1250,6 +1293,20 @@ def install(patch_path, report=print, popup=True):
     # What the menus say, from the table the game will really use: the three
     # Archipelago items by class, the Exporbs' EXP and the dolls' price.
     files[ITEM_TEXT] = item_texts(own(ITEM_TEXT), items, token, encoded=encode)
+    # Evolution Randomization (ANT, 2026-12-28): a Yo-kai an evolution gives
+    # in this seed is named "★<name>"; one without the star that is in a pair
+    # is the sub-evolution
+    evolve = (yokai.get("plan") or {}).get("evolve")
+    if evolve:
+        import evolutions
+        text, marked = evolutions.mark_evolvers(
+            own(evolutions.CHARA_TEXT),
+            own(os.path.basename(randomise_yokai.PARAM[0])),
+            own(os.path.basename(randomise_yokai.BASE[0])), evolve)
+        if marked:
+            files[evolutions.CHARA_TEXT] = text
+        report(f"  evolutions: {marked} Yo-kai named with "
+               f"\"{evolutions.EVOLVE_MARK}\" (evolved forms)")
     # YSpR (ANT, 2026-12-22): the Medallium's world-map pins and the quest
     # lines that say where a Yo-kai is, as the seed decided (after the Yo-kai
     # tables, whose chara_base it writes into)

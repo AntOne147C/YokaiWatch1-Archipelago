@@ -15,6 +15,12 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # ANT's base mod (the sentinel items), where he unpacked it.
 USER_MOD = os.environ.get("YW1_BASE_MOD") or os.path.join(
     os.path.expanduser("~"), "Downloads", "BaseWork_Archipelago_mod", "include")
+# 2026-12-28: that folder was gone from Downloads. Its own files - the 17 no
+# overlay replaces - were rebuilt from the bundle of that morning (each delta
+# checked against its sha256) into the project, which keeps them since.
+PROJECT_BASE_MOD = os.path.join(ROOT, "research", "base_mod", "include")
+if not os.path.isdir(USER_MOD) and os.path.isdir(PROJECT_BASE_MOD):
+    USER_MOD = PROJECT_BASE_MOD
 OVERLAY = os.path.join(ROOT, "research", "mod_build")
 
 
@@ -38,6 +44,10 @@ def replacement_files(report=None):
         with open(path, "rb") as f:
             files[name] = f.read()
         over += 1
+    if not base:
+        # a bundle without the base mod would ship a game without its
+        # sentinel scripts, and nothing downstream would say so
+        raise SystemExit(f"no base mod found in {USER_MOD}")
     if report:
         report(f"{base} file(s) from the base mod, {over} overlaid")
     return files

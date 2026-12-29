@@ -1133,6 +1133,155 @@ def befriend_boost(param, friend_rows, boost):
     return moved
 
 
+# The daily fights (ANT, 2026-12-26): the nine Yo-kai the game puts up once a
+# day ("edy_" battles of battle/common_enc) are a sure befriend. A class is
+# a nibble of chara_param[27] per copy owned, and the game finds its row as
+# row[class] only while class < the rows' count (0x004858F8: "ldrh r0,
+# [r0, #0xa2]; cmp r0, r1"), so a tenth row, class 9 with N = 1, is theirs
+# alone: nobody else is made easier. Their own script ids, every form of
+# them follows through the shared id (Grainpa's fight puts up a form of its
+# own, 0x9942143C).
+DAILY_YOKAI = {0x316E7888: "Awevil", 0x274A9B9F: "Corptain",
+               0x6A4DB301: "Skreek", 0x442FF647: "Grainpa",
+               0x743B4659: "Sapphinyan", 0xE4845BC8: "Emenyan",
+               0x93836B5E: "Rubinyan", 0xA51E453D: "Topanyan",
+               0x033C76CF: "Dianyan"}
+DAILY_BATTLES = ("edy_y712_01", "edy_y053_01", "edy_y323_01", "edy_y413_01",
+                 "edy_y337_01", "edy_y338_01", "edy_y339_01", "edy_y340_01",
+                 "edy_y336_01")
+DAILY_CLASS = 9
+FRIEND_KEY = "CHARA_FRIEND_RATE_INFO"
+# battle -> the script id it puts up in the base game (same order)
+DAILY_VANILLA = dict(zip(DAILY_BATTLES, DAILY_YOKAI))
+# Each "edy_" table holds one ENCOUNT_CHARA row: [script id, level, 3, 1, 1,
+# 1, 5] (Awevil 40, Corptain 38, Skreek 33, Grainpa 27, the Orenyan 10).
+#
+# Randomized with YSpR (ANT, 2026-12-27: "les 9 sont randomisés dans la
+# logique avec leur règle d'accès"): like the crosswalk fight, each daily
+# fight puts up a Yo-kai drawn at generation (plan "daily": {battle: script
+# id}), nine different ones, at the fight's level; the logic gives that
+# Yo-kai the fight's way in (medallium_logic, make_apworld.daily_ok). The
+# map's own NPC (the Orenyan standing with its Bell, Awevil's ...) is left
+# as it is: it starts the fight. The sure befriend follows the picks.
+
+
+def daily_picks(raw, seed, nowhere=()):
+    """{battle: script id} for the nine daily fights this seed: Yo-kai that
+    can be befriended and show in the Medallium, never a legendary, nine
+    different ones (after the shuffle, like crosswalk_pick).
+
+    First the Yo-kai with no way at all (`nowhere`: their shared ids,
+    make_plan asks the logic - Daily Fights Rescue): the exclusive ones
+    only take the room the others leave, and Awevil and Corptain - met
+    nowhere but in their daily fight - were then nowhere at all on half the
+    seeds; Gilgaros, no legendary any more, once in 80. The rest drawn at
+    random."""
+    pool, shared_of = daily_pool(raw)
+    rng = random.Random(f"{seed}-daily")
+    need = len(DAILY_BATTLES)
+    nowhere = {s & 0xFFFFFFFF for s in nowhere}
+    lost = sorted(s for s in pool if shared_of[s] & 0xFFFFFFFF in nowhere)
+    first = rng.sample(lost, min(need, len(lost)))
+    rest = rng.sample(sorted(set(pool) - set(first)), need - len(first))
+    picks = first + rest
+    rng.shuffle(picks)
+    return dict(zip(DAILY_BATTLES, picks))
+
+
+def daily_pool(raw):
+    """([script id], {script id: shared id}): who a daily fight may put
+    up - befriendable, in the Medallium, no legendary, one script each."""
+    param = [e.values for e in CfgBin(None, raw[os.path.basename(PARAM[0])])
+             .by_key(PARAM[1])]
+    shared_of = {r[0] & 0xFFFFFFFF: r[SHARED_IN_PARAM] for r in param}
+    base = {e.values[SHARED_IN_BASE]: e.values for e in
+            CfgBin(None, raw[os.path.basename(BASE[0])]).by_key(BASE[1])}
+    legends = set()
+    name = os.path.basename(LEGEND[0])
+    if name in raw:
+        for e in CfgBin(None, raw[name]).by_key(LEGEND[1]):
+            legends.add(e.values[YOKAI_IN_LEGEND])
+    pool, seen = [], set()
+    for r in param:
+        shared = r[SHARED_IN_PARAM]
+        if shared in seen or not r[SHOWN_IN_PARAM] or not r[SCOUT_IN_PARAM]:
+            continue
+        seen.add(shared)
+        if r[0] in legends or base.get(shared, [0] * 14)[LEGEND_IN_BASE]:
+            continue
+        pool.append(r[0] & 0xFFFFFFFF)
+    return pool, shared_of
+
+
+def apply_daily(raw, daily):
+    """{name: bytes}: every common_enc version in `raw` with each daily
+    fight's Yo-kai turned into the plan's, at the level the fight had."""
+    tables = {zlib.crc32(b.encode()): s for b, s in daily.items()}
+    out = {}
+    for name in sorted(raw):
+        if not (name.startswith(COMMON_ENC) and name.endswith(".cfg.bin")):
+            continue
+        c = CfgBin(None, raw[name])
+        chara = c.by_key("ENCOUNT_CHARA")
+        data = bytearray(raw[name])
+        for t in c.by_key("ENCOUNT_TABLE"):
+            script = tables.get(t.values[0] & 0xFFFFFFFF)
+            if script is None:
+                continue
+            for i in set(t.values[1:5]):
+                if i < len(chara):
+                    struct.pack_into("<I", data, chara[i].values_offset,
+                                     int(script) & 0xFFFFFFFF)
+        if data != raw[name]:
+            out[name] = bytes(data)
+    return out
+
+
+def daily_guarantee(blob, scripts=None):
+    """chara_param bytes with the befriending class DAILY_CLASS added (N 1,
+    class 1's bonuses) and the daily fights' Yo-kai moved to it, every
+    copy - `scripts` (the plan's picks) or the base game's nine. Already
+    there: only the Yo-kai are moved again."""
+    import cfgbin_edit
+    c = CfgBin(None, blob)
+    rows = c.by_key(FRIEND_KEY)
+    if len(rows) == DAILY_CLASS:
+        begin = [e for e in c.entries if e.key == FRIEND_KEY + "_BEGIN"]
+        if len(begin) != 1 or begin[0].values != [DAILY_CLASS]:
+            raise SystemExit("chara_param: the befriending classes are not "
+                             "the game's nine")
+        last = rows[-1]
+        values = list(rows[1].values)
+        values[BASE_IN_FRIEND] = 1
+        entry = cfgbin_edit.encode_entry(
+            zlib.crc32(FRIEND_KEY.encode()),
+            [cfgbin_edit.INT] * len(values), values)
+        blob = cfgbin_edit.insert(
+            blob, [(last.values_offset + 4 * len(last.values), entry, 1)],
+            counters=[(begin[0].values_offset, DAILY_CLASS + 1)])
+        c = CfgBin(None, blob)
+        rows = c.by_key(FRIEND_KEY)
+    if len(rows) != DAILY_CLASS + 1 or rows[DAILY_CLASS].values[
+            BASE_IN_FRIEND] != 1:
+        raise SystemExit("chara_param: the daily fights' class did not "
+                         "take")
+    params = c.by_key(PARAM[1])
+    shared = {r.values[0] & 0xFFFFFFFF: r.values[SHARED_IN_PARAM]
+              for r in params}
+    wanted = {shared[s] for s in (scripts or DAILY_YOKAI) if s in shared}
+    nibbles = 0
+    for k in range(6):
+        nibbles |= DAILY_CLASS << (28 - 4 * k)
+    data = bytearray(blob)
+    for r in params:
+        value = r.values[BEFRIEND_IN_PARAM]
+        if r.values[SHARED_IN_PARAM] in wanted and value:
+            struct.pack_into("<I", data, r.values_offset
+                             + 4 * BEFRIEND_IN_PARAM,
+                             (nibbles | (value & 0xFF)) & 0xFFFFFFFF)
+    return bytes(data)
+
+
 def shuffle(raw, status=False, spawns=False, legendary=False, friend=1.0,
             seed=0, report=print, forced=(), exp=1.0, money=1.0,
             chances=None, guarantee=False, hiding=None, boost=(), attempt=0):
@@ -1701,10 +1850,47 @@ def apply_crosswalk(raw, script):
     return out
 
 
+def no_way(model, plan, given=None):
+    """The shared ids of the Yo-kai the logic has no way to on this plan,
+    the daily fights not counted: no route (the crosswalk's and the areas
+    out of logic left out), not handed over (`given`: shared ids of the
+    story's and quests' gifts), evolved from nobody met, fused from nobody
+    met, no seal complete - followed to the end."""
+    import medallium_logic
+    seen = medallium_logic.entries(model, plan, friend_rate=1024.0)
+    if given is None:
+        # the project's own list (the apworld passes its copy)
+        try:
+            with open(os.path.join(ROOT, "research", "medallium.json"),
+                      encoding="utf-8") as f:
+                given = [r["shared"] for r in json.load(f)["befriended"]
+                         if r.get("gifts")]
+        except OSError:
+            given = ()
+    given = {g & 0xFFFFFFFF for g in given}
+    had = {i for i, e in seen.items() if e["shared"] & 0xFFFFFFFF in given}
+    n = -1
+    while n != len(had):
+        n = len(had)
+        for i, e in seen.items():
+            if i in had:
+                continue
+            if any(r[0] != medallium_logic.CROSSWALK
+                   and r[0] not in NO_LOGIC_AREAS for r in e["routes"]) \
+                    or any(b in had for b in e["from"]) \
+                    or any(a in had and (b is None or b in had)
+                           for a, b, _item in e["fused"]) \
+                    or (e["seals"] and all(x in had for x in e["seals"])):
+                had.add(i)
+    return {e["shared"] & 0xFFFFFFFF for i, e in seen.items() if i not in had}
+
+
 def make_plan(model, status=False, spawns=False, legendary=False, seed=0,
-              forced=(), report=print, rare=True):
+              forced=(), report=print, rare=True, daily_rescue=True,
+              given=None):
     """Run the shuffle on the model; the values it changed, as a plan.
-    `rare`: keep Yo-kai out of rare-only places (off only to measure it)."""
+    `rare`: keep Yo-kai out of rare-only places (off only to measure it).
+    `daily_rescue`, `given`: Daily Fights Rescue (daily_picks, no_way)."""
     before = raw_from_model(model)
     # how often each place shows its Yo-kai, for "nobody only in rare
     # places" (encounters) - read off the model's watchmaps
@@ -1732,6 +1918,12 @@ def make_plan(model, status=False, spawns=False, legendary=False, seed=0,
     plan = {"format": PLAN_FORMAT, "seed": seed, "tables": tables}
     if spawns:
         plan["crosswalk"] = crosswalk_pick({**before, **after}, seed)
+        # Daily Fights Rescue (ANT, 2026-12-27, an option): the Yo-kai the
+        # logic has no way to yet go first
+        nowhere = ()
+        if daily_rescue and "extra" in model:
+            nowhere = no_way(model, dict(plan, daily={}), given)
+        plan["daily"] = daily_picks({**before, **after}, seed, nowhere)
     return plan
 
 
@@ -1755,6 +1947,9 @@ def apply_plan(raw, plan, structural=True):
             out[name] = bytes(data)
     if plan.get("crosswalk"):
         out.update(apply_crosswalk(raw, plan["crosswalk"]))
+    if plan.get("daily"):
+        # on top of the crosswalk's: the same common_enc files
+        out.update(apply_daily({**raw, **out}, plan["daily"]))
     if structural and (plan.get("evolve") is not None or plan.get("fusion")):
         import evolutions
         if plan.get("evolve") is not None:

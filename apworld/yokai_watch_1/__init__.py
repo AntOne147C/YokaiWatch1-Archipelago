@@ -39,6 +39,8 @@ from .data import ALT_RULES
 from .data import MAP_COSTS, MAP_NEEDS, MEDAL_GIFTS, QUEST_YOKAI
 from .data import QUEST_LOCATIONS
 from .data import FUSION_ACCESS, FUSION_TIME, FUSION_YOKAI, MAP_NAMES
+from .data import DAILY_BELLS, DAILY_FIGHTS
+from .data import QUEST_ONLY_KEYS
 from .data import SCENE_OBJECTS
 from .data import EXCITEMENT_COIN, GOAL_TOKENS
 from .data import NIGHT_CREATURES, CREATURE_PLACES
@@ -51,7 +53,7 @@ from .options import (AllBefriendingPossibilities, BefriendGuarantee,
                       BefriendRate, ChangeTimeTrapWeight, ExperienceRate,
                       MoneyRate,
                       InfiniteStamina, ItemNotifications, MirapoFirstVisit,
-                      MirapoWarpButton, SkipCutscenes,
+                      MirapoWarpButton, SkipCutscenes, SwapEverywhere,
                       StartWithBicycle, TerrorTimeTrapWeight, TrapPercentage,
                       YokaiWatchOptions)
 from .options import AreaInLogicFromChapter, RandomizeWarp
@@ -449,6 +451,7 @@ class YokaiWatchWeb(WebWorld):
                                         InfiniteStamina, LensSpeed,
                                         MirapoFirstVisit,
                                         MirapoWarpButton,
+                                        SwapEverywhere,
                                         SkipCutscenes, RandomizeMusic]),
         OptionGroup("Randomize Warp", [RandomizeWarp,
                                        AreaInLogicFromChapter]),
@@ -1117,8 +1120,19 @@ class YokaiWatchWorld(World):
         full = None
         if self.warp_graph is not None:
             full = self.warp_graph.progress(5, set(self.warp_graph.items))
+        # the daily fights a Yo-kai stands in: medallium_logic.entries
+        # names their battles - the plan's picks with YSpR (ANT, 2026-12-27:
+        # randomized, in logic with each fight's own way in)
+        who_of = {spec["battle"]: who for who, spec in DAILY_FIGHTS.items()}
         for index, e in info.items():
             every, kept = [], []
+            fights = [who_of[b] for b in e.get("daily", ()) if b in who_of]
+            # the daily fights' Yo-kai are a sure befriend wherever they are
+            # met (their own class, randomise_yokai.daily_guarantee)
+            friend = 100 if fights else e["befriend"]
+            for who in fights:
+                every.append(("daily", who))
+                kept.append(("daily", who))
             for area, watch, night, chance in e["routes"]:
                 if area not in MAP_COSTS:
                     continue
@@ -1126,7 +1140,7 @@ class YokaiWatchWorld(World):
                     continue
                 path = ("route", area, watch, night)
                 every.append(path)
-                if chance >= min_chance and e["befriend"] >= min_friend:
+                if chance >= min_chance and friend >= min_friend:
                     kept.append(path)
             for chapter, watch, items in MEDAL_GIFTS.get(index, ()):
                 path = ("gift", chapter, watch, tuple(items))
@@ -1223,6 +1237,8 @@ class YokaiWatchWorld(World):
         kind = path[0]
         if kind == "route":
             return self.route_ok(state, path)
+        if kind == "daily":
+            return self.daily_ok(state, path[1], depth)
         if kind == "gift":
             _kind, chapter, watch, items = path
             return state.has_all(items, player) and                 state.has(WATCH_ITEM, player, watch) and                 self.chapter_reached(state, chapter)
@@ -1277,8 +1293,74 @@ class YokaiWatchWorld(World):
                 return True
         return False
 
+    def daily_ok(self, state, who, depth: int = 0) -> bool:
+        """A daily fight (DAILY_FIGHTS) in logic: its checks, maps, items
+        and Watch rank, without or with Randomize Warp"""
+        player = self.player
+        warp = self.warp_graph is not None
+        spec = DAILY_FIGHTS[who]["warp" if warp else "plain"]
+        if not state.has_all(spec.get("items", ()), player) or                 not state.has(WATCH_ITEM, player, spec.get("watch", 0)):
+            return False
+        if depth >= 6:
+            return False
+        for name in spec.get("places", ()):
+            if not self.place_ok(state, name, depth + 1):
+                return False
+        if not spec.get("maps"):
+            return True
+        if not warp:
+            # its map as a Yo-kai's route there: cost, keys, Watch
+            return all(self.route_ok(state, ("route", area, 0, False))
+                       for area, _when in spec["maps"])
+        res = self.warp_result(state)
+        for area, when in spec["maps"]:
+            if not state.has_all(self.yokai_needs(area), player):
+                return False
+            if spec.get("zones"):
+                # a part of the map: its Medallium places, by day
+                mine = warp_data()["medallium"].get(area) or ()
+                if not any(s in res.day for s in mine):
+                    return False
+                continue
+            maps = res.maps_day if when == "day" else                 res.maps_day | res.maps_night
+            lift = warp_data().get("lifts", {})
+            if area not in maps and lift.get(area, area) not in maps:
+                return False
+        return True
+
+    def place_ok(self, state, name, depth: int = 0) -> bool:
+        """A check's way in, in logic - whether or not the check is a
+        location of this seed (a quest left vanilla): its location's own
+        reach when it has one, else its rule rebuilt"""
+        player = self.player
+        target = name
+        if name in self.vanilla_places:
+            target = self.vanilla_events.get(name)
+        if target is not None:
+            try:
+                location = self.multiworld.get_location(target, player)
+            except KeyError:
+                location = None
+            if location is not None:
+                return location.can_reach(state)
+        _code, game_id, chapter = LOCATIONS[name]
+        if not self.chapter_reached(state, chapter):
+            return False
+        if not state.has_all(NEEDS.get(name, ()), player):
+            return False
+        pairs = tuple(WATCH_RULES.get(name, ()))
+        if pairs and not self.watch_ok(state, pairs):
+            return False
+        if self.medal_info is not None and depth < 6:
+            for index in QUEST_YOKAI.get(name, ()):
+                if self.medal_paths_all.get(index) and                         not self.medal_ok(state, index, True, depth + 1):
+                    return False
+        if self.warp_graph is not None and                 str(game_id) in self.warp_graph.check_spots:
+            return bool(self.warp_check(state, game_id))
+        return True
+
     # within one sphere, the way a hint would rather give
-    EARLIEST_ORDER = ("route", "gift", "from", "fuse", "seals")
+    EARLIEST_ORDER = ("route", "daily", "gift", "from", "fuse", "seals")
 
     def earliest_routes(self, every: bool = False) -> dict:
         """{entry index: (sphere, path)}: the first way the logic lets the
@@ -1712,6 +1794,10 @@ class YokaiWatchWorld(World):
             return ItemClassification.progression_skip_balancing
         if name in TRAPS:
             return ItemClassification.trap
+        # a key only a quest check waits on (the Ultra Det. Badge): no
+        # check waits on it without Quest Sanity (ANT, 2026-12-28)
+        if name in QUEST_ONLY_KEYS and not self.options.quest_sanity.value:
+            return ItemClassification.useful
         if name in PROGRESSION:
             return ItemClassification.progression
         if name in QUEST_ITEMS and self.options.quest_sanity.value:
@@ -1719,6 +1805,10 @@ class YokaiWatchWorld(World):
         # an item a fusion of the Medallium logic takes (Glacial Clip, ...):
         # the logic only counts progression items
         if name in getattr(self, "fusion_items", ()):
+            return ItemClassification.progression
+        # an Orenyan's Bell (ANT, 2026-12-26): its daily fight, with
+        # Medallium Sanity
+        if name in DAILY_BELLS.values() and                 getattr(self, "medal_info", None) is not None:
             return ItemClassification.progression
         # quest turn-ins are not logic-bearing, but they are not junk either
         if ITEMS[name][1] in KEY_ITEM_IDS:
@@ -1780,6 +1870,10 @@ class YokaiWatchWorld(World):
                     if str(ITEMS[item.name][1]) != EXCITEMENT_COIN]
             pool += [self.create_item(token)
                      for _ in range(self.options.goal_items_placed.value)]
+
+        # The Orenyan's five Bells (ANT, 2026-12-26): each makes its Orenyan
+        # stand once a day (the daily fights), in place of fillers
+        pool += [self.create_item(bell) for bell in DAILY_BELLS.values()]
 
         # One item more than vanilla had places for: the fifth Progressive
         # Watch, rank D, which a cutscene used to give. A filler makes room.
@@ -1849,17 +1943,15 @@ class YokaiWatchWorld(World):
             self._warp_cache = {}
         # Boss Randomization (ANT, 2026-12-11): which boss each fight puts
         # up, decided here like the Yo-kai shuffle (the logic and the patch
-        # read the same draw). Same rules as boss_rando.draw: a boss that
-        # fights without its script in Dr. Maddiman's fight, a copyable one
-        # in the first Slimamander fight (the second copies it).
+        # read the same draw). Same rule as boss_rando.draw: a copyable boss
+        # in the first Slimamander fight (the second copies it). Dr.
+        # Maddiman's fight takes any boss since 2026-12-27 (his row names
+        # his script ev10_btl0010, it was never script-less).
         self.boss_plan = {}
         if self.options.boss_randomization.value and BOSS_RANDO:
             shuffled = list(BOSS_RANDO["shuffled"])
-            plan = {BOSS_RANDO["maddiman"]: self.random.choice(
-                sorted(BOSS_RANDO["safe_without_script"]))}
-            plan[BOSS_RANDO["first_slimamander"]] = self.random.choice(
-                sorted(b for b in BOSS_RANDO["copyable"]
-                       if b not in plan.values()))
+            plan = {BOSS_RANDO["first_slimamander"]: self.random.choice(
+                sorted(BOSS_RANDO["copyable"]))}
             rest = [b for b in shuffled if b not in plan.values()]
             self.random.shuffle(rest)
             for fight in shuffled:
@@ -1885,6 +1977,12 @@ class YokaiWatchWorld(World):
                 bool(self.options.all_befriending_possibilities.value),
             # the installer sets every befriending class's N to 1
             "befriend_guarantee": bool(self.options.befriend_guarantee.value),
+            # the daily fights' Yo-kai (ANT, 2026-12-26): a sure befriend,
+            # their own class (randomise_yokai.daily_guarantee)
+            "daily_guarantee": True,
+            # Daily Fights Rescue (ANT, 2026-12-27): with YSpR, the Yo-kai
+            # with no way at all go into the daily fights first
+            "daily_rescue": bool(self.options.daily_fights_rescue.value),
             # Evolution / Fusion Randomization (evolutions.py): decided below
             # and carried by the plan
             "evolution": ("off", "random", "pairs")[
@@ -1909,7 +2007,10 @@ class YokaiWatchWorld(World):
                     self.yokai_plan = tools.make_plan(
                         model, status=y["status"], spawns=y["spawns"],
                         legendary=y["legendary"], seed=y["seed"], forced=(),
-                        report=lambda *_a: None)
+                        report=lambda *_a: None,
+                        daily_rescue=y["daily_rescue"],
+                        given=[MEDALLIUM_SHARED[i] for i in MEDAL_GIFTS
+                               if i in MEDALLIUM_SHARED])
                 import importlib
                 if (y["evolution"] != "off" or y["fusion"]) and                         "fusion" in model["extra"]:
                     # on the world the shuffle leaves (ranks after YStR)
@@ -1991,6 +2092,21 @@ class YokaiWatchWorld(World):
         e = (self.medal_info or {}).get(index) or {}
         rank = e.get("rank")
         return "EDCBAS"[rank] if isinstance(rank, int) and 0 <= rank < 6             else ""
+
+    def daily_fights(self) -> dict:
+        """the base game's Yo-kai of a daily fight -> the Medallium location
+        id of the Yo-kai it puts up this seed, for the tracker's squares
+        (ANT, 2026-12-27); {} without the Medallium logic."""
+        if getattr(self, "medal_info", None) is None:
+            return {}
+        code_of = {index: code for code, index in MEDALLIUM.values()}
+        who_of = {spec["battle"]: who for who, spec in DAILY_FIGHTS.items()}
+        out = {}
+        for index, e in self.medal_info.items():
+            for battle in e.get("daily", ()):
+                if battle in who_of and index in code_of:
+                    out[who_of[battle]] = code_of[index]
+        return out
 
     def yokai_slots(self) -> dict:
         """slot key -> Medallium location id, for the tracker's panel."""
@@ -2177,6 +2293,10 @@ class YokaiWatchWorld(World):
                                else (item or "an item"))
             elif kind in ("gift", "seals"):
                 ways[yokai] = (kind,)
+            elif kind == "daily":
+                spec = DAILY_FIGHTS[first[1][1]]
+                where = MAP_NAMES.get(spec["map"], spec["map"])
+                ways[yokai] = ("place", f"once a day in {where}", False)
             else:
                 path, desc = place_of(index)
                 ways[yokai] = None if desc is None else (
@@ -2195,6 +2315,7 @@ class YokaiWatchWorld(World):
         by_index = self.spots_by_yokai()
         out = {}
         earliest = self.earliest_routes()
+        daily_of = {spec["battle"]: who for who, spec in DAILY_FIGHTS.items()}
         for name, (code, index) in MEDALLIUM.items():
             spots_of = by_index.get(index, {})
             # ANT, 2026-12-15: the first place the logic meets it, first
@@ -2223,6 +2344,11 @@ class YokaiWatchWorld(World):
                 parts.append(f"fusion of {name_of.get(a, a)} + {other}")
             if e.get("seals") and lead[:1] != ("seals",):
                 parts.append("legendary (Medallium seal)")
+            # a daily fight it stands in, when it is not the first way
+            for battle in e.get("daily") or ():
+                who = daily_of.get(battle)
+                if who and lead[:2] != ("daily", who):
+                    parts.append(self.daily_text(who))
             if not parts and MEDAL_GIFTS.get(index):
                 parts.append("given by the story or a quest")
             if not parts:
@@ -2261,6 +2387,8 @@ class YokaiWatchWorld(World):
             return self.place_text(path[1], path[3], spots_of)
         if kind == "gift":
             return f"given by the story or a quest (chapter {path[1]})", None
+        if kind == "daily":
+            return self.daily_text(path[1]), None
         earliest = self.earliest_routes(every)
 
         def first_of(other):
@@ -2287,6 +2415,76 @@ class YokaiWatchWorld(World):
             return ("legendary: fill its Medallium seal ("
                     + ", ".join(name_of.get(s, s) for s in path[1]) + ")"),                 None
         return kind, None
+
+    # what each daily fight asks of the player, in words (ANT, 2026-12-28:
+    # "say it takes the Bell", "talk to the man in the museum, rank S, and
+    # the Side House's route for Corptain")
+    # ({quests} is the fight's places, named; a deed without it names them)
+    DAILY_DEEDS = {
+        "Corptain": "talk to the man on the museum's 2F by day (he opens "
+                    "the Side House's attic)",
+        "Skreek": "finish the quests {quests} (they move Byrd House's "
+                  "bookcase)",
+        "Awevil": "pull the Waterway's levers (where chests 24, 22, 23 and "
+                  "9 are) and reach the arena of chest 16",
+    }
+
+    def map_way(self, area_id) -> str:
+        """", from chapter 8, rank B, with the Museum Ticket" - a map's way in
+        without Randomize Warp (with it, the route says the doors)"""
+        if self.warp_graph is not None:
+            return ""
+        costs = MAP_COSTS.get(area_id) or MAP_COSTS.get(
+            area_id.split("@")[0]) or []
+        if not costs:
+            return ""
+        chapter, watch = min(costs)
+        bits = [f"from chapter {chapter}"]
+        if watch:
+            bits.append(f"rank {'EDCBAS'[min(watch, 5)]}")
+        keys = self.map_needs(area_id.split("@")[0])
+        if keys:
+            bits.append("with the " + " and the ".join(keys))
+        return " (" + ", ".join(bits) + ")"
+
+    def daily_text(self, who) -> str:
+        """"daily fight, a sure befriend: needs the Sapphire Bell; by day:
+        Downtown Springdale (from chapter 6, with Dad's Papers)" - every
+        condition of the fight (make_apworld DAILY_FIGHTS) and the route to
+        each place it asks for"""
+        spec = DAILY_FIGHTS[who]
+        way = spec["warp" if self.warp_graph is not None else "plain"]
+        parts = []
+        places = list(way.get("places", ()))
+        deed = self.DAILY_DEEDS.get(who)
+        if deed:
+            named = [p.split(" - ", 1)[1] if p.startswith("Quest Completed")
+                     else p for p in places]
+            parts.append(deed.format(quests=", ".join(named[:-1])
+                                     + " and " + named[-1]
+                                     if len(named) > 1 else "".join(named)))
+            places = []
+        items = list(way.get("items", ()))
+        if items:
+            parts.append("needs the " + " and the ".join(items)
+                         + (" (it only stands while the Bell is held)"
+                            if who in DAILY_BELLS else ""))
+        if way.get("watch"):
+            parts.append(f"Watch rank {'EDCBAS'[min(way['watch'], 5)]}")
+        if places:
+            parts.append("after " + ", ".join(places))
+        named = set()
+        maps = [(a, w) for a, w in way.get("maps", ())]
+        if spec["map"] not in {a for a, _w in maps}:
+            maps.append((spec["map"], "any"))
+        for area_id, when in maps:
+            text, area = self.place_text(area_id, False)
+            if area in named:
+                continue
+            named.add(area)
+            parts.append(("by day: " if when == "day" else "")
+                         + text + self.map_way(area_id))
+        return "daily fight, a sure befriend: " + "; ".join(parts)
 
     def extend_hint_information(self, hint_data) -> None:
         # ANT, 2026-12-01: hinting a Yo-kai's entry says every spot it
@@ -2381,6 +2579,10 @@ class YokaiWatchWorld(World):
                 # game's own Info menu (Help = the help pages)
                 "mirapo_warp_button": bool(
                     self.options.mirapo_warp_button.value),
+                # Swap Everywhere: without it the installer leaves the
+                # game's own Yo-kai menus (swap at Eyepo only)
+                "swap_everywhere": bool(
+                    self.options.swap_everywhere.value),
                 # Skip Cutscenes: the categories chosen, [All] spelled out;
                 # the patch then carries those emptied event scripts
                 "skip_cutscenes": sorted(
@@ -2403,6 +2605,9 @@ class YokaiWatchWorld(World):
                 # stats whatever the three options above say
                 "exclude_oni_from_boss_multipliers": bool(
                     self.options.exclude_oni_from_boss_multipliers.value),
+                # Food Shop (ANT, 2026-12-26): Jungle Hunter's trading
+                # counter sells every food at its base-game price
+                "food_shop": bool(self.options.food_shop.value),
                 # Lens Speed (ANT, 2026-12-24): percent of the game's speed
                 # at which the lens's circle fills on a hidden Yo-kai
                 "lens_speed": self.options.lens_speed.value,
@@ -2442,7 +2647,15 @@ class YokaiWatchWorld(World):
                      and self.options.medallium_sanity.value)
         swaps = {BOSS_RANDO["pages"][f]: BOSS_RANDO["pages"][b]
                  for f, b in self.boss_plan.items() if f != b}
-        if not spots and not swaps:
+        # the daily fights' squares named after who stands there (ANT,
+        # 2026-12-27: "Skreek (Daily fight) : Mochismo"), with YSpR
+        daily = {}
+        if self.options.medallium_sanity.value and                 (self.yokai_plan or {}).get("daily"):
+            label = {code: name.split(" - ", 1)[-1]
+                     for name, (code, _index) in MEDALLIUM.items()}
+            daily = {who: label[code] for who, code in
+                     self.daily_fights().items() if code in label}
+        if not spots and not swaps and not daily:
             return
         try:
             files = json.loads(pkgutil.get_data(__name__,
@@ -2472,6 +2685,8 @@ class YokaiWatchWorld(World):
             boss_name = {page: name.split(" - ", 1)[-1]
                          for name, (_code, page, *_rest) in BOSSES.items()}
             texts.update(names.boss_names(swaps, boss_name, texts))
+        if daily and hasattr(names, "daily_names"):
+            texts.update(names.daily_names(daily, texts))
         seed = self.multiworld.seed_name
         path = os.path.join(output_directory, base + "_PopTracker.zip")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -2547,6 +2762,8 @@ class YokaiWatchWorld(World):
             # of the Medallium entry whose Yo-kai holds it in this seed.
             "medallium_sanity": bool(self.options.medallium_sanity.value),
             "yokai_slots": self.yokai_slots(),
+            # the daily fights' squares: whose entry ticks each
+            "daily_fights": self.daily_fights(),
             "yokai_spots": self.yokai_spots(),
             # hiding slot -> [objects, chance, night] for the Yo-kai there
             "yokai_slot_info": self.slot_info(),

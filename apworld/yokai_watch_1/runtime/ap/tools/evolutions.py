@@ -209,6 +209,46 @@ def apply_evolve(blob, evolve):
     return bytes(data)
 
 
+# ANT, 2026-12-28: with Pairs at X "we must see quickly, for any Yo-kai,
+# which one is a sub-evolution". The evolved forms carry the game's own star,
+# as the rare bugs do ("★Green Cicada"): "★Baddinyan" wherever the game names
+# it (battle, team, Medallium, befriend), and a Yo-kai without one that is in
+# a pair is the sub-evolution (ANT: "★ on the evolved one, nothing on the
+# sub-evolution; never mind if the bugs already use it").
+EVOLVE_MARK = "★"
+CHARA_TEXT = "chara_text_en.cfg.bin"
+NAME_IN_BASE = 4          # CHARA_BASE_YOKAI_INFO: its name's NOUN_INFO key
+NAME_IN_NOUN = 5          # NOUN_INFO: the name's string
+
+
+def mark_evolvers(text, param, base, evolve, mark=EVOLVE_MARK):
+    """(chara_text bytes with the name of every Yo-kai an evolution of the
+    plan gives behind `mark`, how many names changed). `param`, `base`: the
+    chara_param and chara_base bytes the game will use."""
+    from cfgbin import CfgBin
+    from cfgbin_edit import set_strings
+    yr = _yr()
+    shared = {r[0]: r[yr.SHARED_IN_PARAM]
+              for r in _rows(param, yr.PARAM[1])}
+    noun_of = {r[yr.SHARED_IN_BASE]: r[NAME_IN_BASE] & 0xFFFFFFFF
+               for r in _rows(base, yr.BASE[1])}
+    wanted = {noun_of[shared[t]] for _base, _level, t in evolve or ()
+              if t in shared and shared[t] in noun_of}
+    table = CfgBin(None, text)
+    strings = table.string_map()
+    edits, done = [], set()
+    for e in table.by_key("NOUN_INFO"):
+        key = e.values[0] & 0xFFFFFFFF
+        if key not in wanted or key in done or \
+                e.values[NAME_IN_NOUN] == NONE:
+            continue
+        name = strings.get(e.values[NAME_IN_NOUN])
+        if name and not name.startswith(mark):
+            edits.append((e, NAME_IN_NOUN, mark + name))
+            done.add(key)
+    return (set_strings(text, edits) if edits else text), len(edits)
+
+
 def apply_fusion(blob, fusion):
     """combine_config's bytes with the plan's fusion results."""
     from cfgbin import CfgBin

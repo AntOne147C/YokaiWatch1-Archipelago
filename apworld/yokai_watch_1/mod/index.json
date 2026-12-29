@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25 16:32",
+ "built": "2026-12-29 16:13",
  "files": {
   "AddMemberMenu.xq": {
    "base": "1a230b2834cf51b3c1131f8e5f55e3ac6d328ec14ce75ece23afb46f5b0d3be2",
@@ -30,6 +30,24 @@
    "delta": 6327,
    "result": "f1896e268afdaf2d5c65ab46d3d542a390bbe07f46ca2729439c659545acfe9b",
    "size": 6080
+  },
+  "MemberMenu.xq": {
+   "base": "5f0eeff75109a21726647f5f73eb0c9fbc035725606a223c4fa13663a9a5dbf9",
+   "delta": 1875,
+   "result": "d00b7d031677b9cb72ed5d58c784764bbf183e71a1d6615f26e8e9bb2548eeeb",
+   "size": 1812
+  },
+  "MemberMenuMain.xq": {
+   "base": "316c8fb060880071134275a7a6a73c173b275f9ad75b4083167643fc546bb0c6",
+   "delta": 20314,
+   "result": "cdbc31887c965ee9a9f68ffa11b18a4035e791426ec4bd76a733c06ee179fda7",
+   "size": 21292
+  },
+  "MemberMenuReserve.xq": {
+   "base": "76f4ab0ad6dcfa5f5f9f76cf5e88f7a4ed49fb1e51a9ad26af97ee50e49b154c",
+   "delta": 23042,
+   "result": "5a25f07a69f62de8f4e4ba0b81248c18ebd97e0f1225959e72ca5f79cba24610",
+   "size": 24140
   },
   "ShopMenu_001e.xq": {
    "base": "c9e81b2defe77cd2ebecdf8aa4b819444f6c6923ba62924c547bd076961fa975",
@@ -789,9 +807,9 @@
   },
   "t103d36.xq": {
    "base": "2972b56b623a3271aa2eba7be1e721a69598e50b9339a7d8f94bc3d031b945e6",
-   "delta": 1733,
-   "result": "ed87e898745307dafc3b13bb8467089643c23ed0bd37f78f23674ecf501be75a",
-   "size": 1388
+   "delta": 510,
+   "result": "cd180be47acc2e71015ad742fe465329ba1f5ebc55dfdf13fadc5e0a368118a9",
+   "size": 736
   },
   "t103d41.xq": {
    "base": "f2df99df88137b5dc13aadf11352a59c7b01c70ec44e0ffe6923838c53414f79",

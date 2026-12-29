@@ -603,6 +603,11 @@ ITEM = {
     [95711226] = "busted_bucket",
     [95711227] = "rare_model_kit",
     [95711228] = "payn_oil",
+    [95711234] = "sapphire_bell",
+    [95711235] = "emerald_bell",
+    [95711236] = "ruby_bell",
+    [95711237] = "topaz_bell",
+    [95711238] = "diamond_bell",
 }
 
 -- where to send the board when the player moves
@@ -832,6 +837,19 @@ CREATURE = {
     [95716059] = {"@Downtown Springdale - Fish/Fish/Beakfish - Day & Night - Rolling Waves Park (10.8%)"},
 }
 
+-- the daily fights' squares: the base game's Yo-kai -> path
+DAILY = {
+    ["Awevil"] = "@Awevil (Daily fight)/Awevil (Daily fight)",
+    ["Corptain"] = "@Corptain (Daily fight)/Corptain (Daily fight)",
+    ["Dianyan"] = "@Dianyan (Daily fight)/Dianyan (Daily fight)",
+    ["Emenyan"] = "@Emenyan (Daily fight)/Emenyan (Daily fight)",
+    ["Grainpa"] = "@Grainpa (Daily fight)/Grainpa (Daily fight)",
+    ["Rubinyan"] = "@Rubinyan (Daily fight)/Rubinyan (Daily fight)",
+    ["Sapphinyan"] = "@Sapphinyan (Daily fight)/Sapphinyan (Daily fight)",
+    ["Skreek"] = "@Skreek (Daily fight)/Skreek (Daily fight)",
+    ["Topanyan"] = "@Topanyan (Daily fight)/Topanyan (Daily fight)",
+}
+
 -- spawn panel: SLOT comes from scripts/yokai_slots.lua
 -- The client writes the map the player is standing on into Archipelago's
 -- data storage; the board follows it here. Cosmetic, so a stale reading costs
@@ -979,6 +997,24 @@ function onClear(slot_data)
     for key, path in pairs(SLOT) do
         local section = Tracker:FindObjectForCode(path)
         local loc = held[key]
+        if section then
+            if loc then
+                section.AvailableChestCount = section.ChestCount
+                loc = math.floor(loc)
+                MEDAL_SLOT[loc] = MEDAL_SLOT[loc] or {}
+                table.insert(MEDAL_SLOT[loc], path)
+            else
+                section.AvailableChestCount = 0
+            end
+        end
+    end
+    -- The daily fights' squares: ticked by the Medallium entry of the Yo-kai
+    -- each fight puts up this seed (slot data "daily_fights"); without it
+    -- (an older room) they are left done
+    local daily = (slot_data and slot_data["daily_fights"]) or {}
+    for who, path in pairs(DAILY) do
+        local section = Tracker:FindObjectForCode(path)
+        local loc = daily[who]
         if section then
             if loc then
                 section.AvailableChestCount = section.ChestCount

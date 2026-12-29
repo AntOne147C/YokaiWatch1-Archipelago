@@ -189,6 +189,49 @@ def boss_names(swaps, names, texts):
     return out
 
 
+DAILY_FILE = "locations/daily.json"
+DAILY_SUFFIX = " (Daily fight)"
+
+
+def daily_names(picks, texts):
+    """{pack file: text} with each daily fight's square named after the
+    Yo-kai it puts up this seed (ANT, 2026-12-27: "Skreek (Daily fight) :
+    Mochismo"), its path in the Lua tables following. `picks`: the base
+    game's Yo-kai of the fight -> this seed's. Only the files that change."""
+    if DAILY_FILE not in texts or not picks:
+        return {}
+    tree = json.loads(texts[DAILY_FILE])
+    paths = {}
+    for node in tree:
+        name = node.get("name", "")
+        who = name[:-len(DAILY_SUFFIX)] if name.endswith(DAILY_SUFFIX) \
+            else None
+        if who not in picks:
+            continue
+        new = f"{name} : {picks[who]}"
+        node["name"] = new
+        for section in node.get("sections", ()):
+            if section.get("name") == name:
+                section["name"] = new
+                paths[f"{name}/{name}"] = f"{new}/{new}"
+    if not paths:
+        return {}
+    out = {DAILY_FILE: json.dumps(tree, ensure_ascii=False, indent=1)}
+    for rel, text in texts.items():
+        if not rel.endswith(".lua"):
+            continue
+
+        def swap(m):
+            path = re.sub(r"\\(.)", r"\1", m.group(1))
+            if path.startswith("@") and path[1:] in paths:
+                return _quoted("@" + paths[path[1:]])
+            return m.group(0)
+        new = QUOTED.sub(swap, text)
+        if new != text:
+            out[rel] = new
+    return out
+
+
 def _write(path, text):
     """Write when different; True when it changed."""
     try:
